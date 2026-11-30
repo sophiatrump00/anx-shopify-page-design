@@ -51,7 +51,7 @@
         <span aria-hidden="true">›</span>
         <a href="{{ routes.collections_url }}/jump-starters">Jump Starters</a>
         <span aria-hidden="true">›</span>
-        <a href="#sales-summary" aria-current="page">B21AP</a>
+        <span class="sn-breadcrumb-current" aria-current="page">B21AP</span>
       </div>
 
       <section id="gallery" class="product-hero" aria-labelledby="product-title">
@@ -74,7 +74,7 @@
                           {%- else -%}
                             <img src="{{ slide_src }}" width="1000" height="1000" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" decoding="async" draggable="false">
                           {%- endif -%}
-                          <span class="zoom-label" aria-hidden="true">+</span>
+                          <span class="zoom-label" aria-hidden="true"></span>
                         </button>
                       </div>
                     </article>
@@ -85,7 +85,7 @@
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-01-main.jpg' | asset_url }}" data-zoom-title="B21AP Kit" data-zoom-gallery-index="0" aria-label="Enlarge B21AP Kit image">
                         <img src="{{ 'suntneew-b21ap-gallery-01-main.jpg' | asset_url }}" width="1000" height="1000" alt="{{ product.title | escape }}" loading="eager" fetchpriority="high" decoding="async" draggable="false">
-                        <span class="zoom-label" aria-hidden="true">+</span>
+                        <span class="zoom-label" aria-hidden="true"></span>
                       </button>
                     </div>
                   </article>
@@ -243,7 +243,7 @@
             <button type="button" class="buy-now"{% unless selected_variant.available %} disabled{% endunless %} data-suntneew-buy-now>Buy now</button>
             <input type="hidden" name="id" id="selected-variant" value="{{ selected_variant.id }}"{% unless selected_variant.available %} disabled{% endunless %}>
           {% endform %}
-          <ul class="sn-buynow-trust" aria-label="Direct checkout guarantees"><li>Free US Shipping (KY/CA · 2–5d)</li><li>30-Day Returns (RMA)</li><li>Official Warranty</li></ul>
+          <ul class="sn-buynow-trust" aria-label="Direct checkout guarantees"><li>Free US Shipping (KY/CA · 2–5d)</li><li>30-Day Returns (RMA)</li><li><a href="#support">2-Year Warranty</a></li></ul>
 
           <div class="cart-feedback-bar">
             <p class="cart-feedback" role="status" aria-live="polite" hidden></p>
@@ -300,7 +300,7 @@
               <div class="image-module">
                 <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-01-hero.jpg?v=1795491350" data-zoom-title="B21AP 2-in-1 Jump Starter & Air Compressor" aria-label="Enlarge B21AP introduction image">
                   <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-01-hero.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="SuntNeew B21AP 2-in-1 Jump Starter with 160 PSI Air Compressor" draggable="false">
-                  <span class="zoom-label" aria-hidden="true">+</span>
+                  <span class="zoom-label" aria-hidden="true"></span>
                 </button>
               </div>
             </section>
@@ -315,7 +315,7 @@
               <div class="image-module">
                 <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-02-5000a.jpg?v=1795491350" data-zoom-title="5000A Peak Jump Start Performance" aria-label="Enlarge 5000A peak starting performance image">
                   <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-02-5000a.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="5000A Peak Jump Start for Large 12V Vehicles" draggable="false">
-                  <span class="zoom-label" aria-hidden="true">+</span>
+                  <span class="zoom-label" aria-hidden="true"></span>
                 </button>
               </div>
             </section>
@@ -339,7 +339,7 @@
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-03-compressor.jpg?v=1795491350" data-zoom-title="High-Speed Metal-Cylinder Compressor" aria-label="Enlarge Metal-Cylinder Air Compressor image">
                         <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-03-compressor.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="Professional Grade Metal-Cylinder Air Compressor" draggable="false">
-                        <span class="zoom-label" aria-hidden="true">+</span>
+                        <span class="zoom-label" aria-hidden="true"></span>
                       </button>
                     </div>
                   </article>
@@ -348,7 +348,7 @@
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-04-inflate-anything.jpg?v=1795491350" data-zoom-title="Inflate Anything from 3 to 160 PSI" aria-label="Enlarge 3 to 160 PSI Presets image">
                         <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-04-inflate-anything.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="Inflate Anything on One Pump from 3 to 160 PSI" draggable="false">
-                        <span class="zoom-label" aria-hidden="true">+</span>
+                        <span class="zoom-label" aria-hidden="true"></span>
                       </button>
                     </div>
                   </article>
@@ -357,7 +357,7 @@
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-03-fixed-160psi.jpg?v=1795569605" data-zoom-title="160 PSI Professional Air Compressor for All Scenarios" aria-label="Enlarge 160 PSI All-Scenario Compressor image">
                         <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-03-fixed-160psi.jpg?v=1795569605&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="160 PSI Professional Air Compressor for All Scenarios" draggable="false">
-                        <span class="zoom-label" aria-hidden="true">+</span>
+                        <span class="zoom-label" aria-hidden="true"></span>
                       </button>
                     </div>
                   </article>
@@ -383,7 +383,7 @@
               <div class="image-module">
                 <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-05-smart-clamp.jpg?v=1795491350" data-zoom-title="Heavy-Duty Smart Clamps with 10+ Protections" aria-label="Enlarge Smart Clamp safety image">
                   <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-05-smart-clamp.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="Heavy-Duty Smart Clamp with 10+ Safety Protections" draggable="false">
-                  <span class="zoom-label" aria-hidden="true">+</span>
+                  <span class="zoom-label" aria-hidden="true"></span>
                 </button>
               </div>
             </section>
@@ -406,7 +406,7 @@
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-06-battery.jpg?v=1795491350" data-zoom-title="Premium Grade 20,000mAh Battery & PD 45W" aria-label="Enlarge 20000mAh Battery image">
                         <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-06-battery.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="Premium Grade 20000mAh Battery" draggable="false">
-                        <span class="zoom-label" aria-hidden="true">+</span>
+                        <span class="zoom-label" aria-hidden="true"></span>
                       </button>
                     </div>
                   </article>
@@ -415,7 +415,7 @@
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-07-compact.jpg?v=1795491350" data-zoom-title="Rugged Compact Build with EVA Carrying Case" aria-label="Enlarge Compact EVA Case image">
                         <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-07-compact.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="Rugged Compact Build with Carrying Case" draggable="false">
-                        <span class="zoom-label" aria-hidden="true">+</span>
+                        <span class="zoom-label" aria-hidden="true"></span>
                       </button>
                     </div>
                   </article>
@@ -449,7 +449,7 @@
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-08-how-to-jump.jpg?v=1795491350" data-zoom-title="How to Jump Start Your Car in 4 Easy Steps" aria-label="Enlarge 4-Step Jump Start guide image">
                         <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-08-how-to-jump.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="How to Jump Start Your Car in 4 Easy Steps" draggable="false">
-                        <span class="zoom-label" aria-hidden="true">+</span>
+                        <span class="zoom-label" aria-hidden="true"></span>
                       </button>
                     </div>
                   </div>
@@ -465,7 +465,7 @@
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-09-how-to-inflate.jpg?v=1795491350" data-zoom-title="How to Inflate Your Tires in 4 Easy Steps" aria-label="Enlarge 4-Step Tire Inflation guide image">
                         <img src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-aplus-09-how-to-inflate.jpg?v=1795491350&amp;width=1200" width="1464" height="600" loading="lazy" decoding="async" alt="How to Inflate Your Tires in 4 Easy Steps" draggable="false">
-                        <span class="zoom-label" aria-hidden="true">+</span>
+                        <span class="zoom-label" aria-hidden="true"></span>
                       </button>
                     </div>
                   </div>
@@ -570,7 +570,7 @@
                 <div class="image-module">
                   <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-main-08-fixed-box-contents.jpg?v=1795569573" data-zoom-title="What's in the Box — Complete B21AP Kit" aria-label="Enlarge B21AP kit contents diagram">
                     <img id="b21ap-box-diagram" src="https://cdn.shopify.com/s/files/1/0903/4815/9271/files/b21ap-main-08-fixed-box-contents.jpg?v=1795569573&amp;width=1200" alt="What's in the box: EVA case, B21AP unit, manual, smart clamps, detachable air hose, 4-piece nozzle kit, Type-C cable" width="1200" height="1200" decoding="async" draggable="false">
-                    <span class="zoom-label" aria-hidden="true">+</span>
+                    <span class="zoom-label" aria-hidden="true"></span>
                   </button>
                 </div>
               </div>
@@ -654,12 +654,12 @@
               <h2>Questions before you order.</h2>
               <p class="section-intro">Quick checks on engine compatibility, 160 PSI inflation, clamp safety, and PD 45W recharging.</p>
             </div>
-            <div class="sn-faq-list" data-progressive-faq>
+            <div class="sn-faq-list">
               <details data-faq-id="b21ap-q1">
                 <summary>Will B21AP start a dead V8 truck or diesel SUV?</summary>
                 <div class="faq-answer"><p>Yes. B21AP delivers 5,000A peak (2,500A starting) current, rated for 12V vehicles up to 9.0L gas or 6.0L diesel in operating temperatures from −20°C to 75°C (−4°F to 167°F). Never use it on 24V vehicles.</p></div>
               </details>
-              <details class="faq-related" data-faq-parent="b21ap-q1" hidden>
+              <details>
                 <summary>Can I carry the 20,000mAh B21AP in luggage or keep it in my car year-round?</summary>
                 <div class="faq-answer"><p>Its rated battery energy is 74Wh (below the standard 100Wh FAA cabin carry-on limit; always check your airline before flying). Keep it in your trunk or glove area within −20°C to 75°C operating limits and top off every 3 months.</p></div>
               </details>
@@ -668,7 +668,7 @@
                 <summary>How fast does the 160 PSI compressor inflate a car tire, and does it shut off automatically?</summary>
                 <div class="faq-answer"><p>It fills a typical car tire from 0 to 35 PSI in roughly 5 minutes. Select a preset (Car, Motorcycle, Bike, Ball) or dial in a custom PSI / BAR / KPA / kg/cm² target, and it stops automatically when reached.</p></div>
               </details>
-              <details class="faq-related" data-faq-parent="b21ap-q2" hidden>
+              <details>
                 <summary>How fast does B21AP recharge, and can it charge laptops or phones?</summary>
                 <div class="faq-answer"><p>Two-way USB-C PD 45W recharges devices rapidly and tops up B21AP from empty in around 2 hours with a compatible 45W PD wall adapter, alongside an 18W USB-A port.</p></div>
               </details>
@@ -677,13 +677,10 @@
                 <summary>What happens if I accidentally connect the jumper clamps backward?</summary>
                 <div class="faq-answer"><p>The spark-proof smart clamps detect reverse polarity or short circuits before sending power, blocking output and alerting you immediately with the indicator light and buzzer.</p></div>
               </details>
-              <details class="faq-related" data-faq-parent="b21ap-q3" hidden>
+              <details>
                 <summary>What accessories and warranty are included with B21AP?</summary>
                 <div class="faq-answer"><p>Included: B21AP unit, heavy-duty smart clamps, braided air hose, 4 nozzle adapters, USB-C charging cable, EVA hard carrying case, user manual, and a 2-year manufacturer warranty.</p></div>
               </details>
-            </div>
-            <div class="faq-more-row" hidden>
-              <button type="button" class="faq-more-toggle" data-faq-toggle-all aria-expanded="false"></button>
             </div>
           </section>
         </div>
@@ -723,7 +720,7 @@
       <button id="zoom-previous" type="button" aria-label="Previous enlarged image">←</button>
       <span id="zoom-counter" aria-live="polite" aria-atomic="true"></span>
       <button id="zoom-next" type="button" aria-label="Next enlarged image">→</button>
-      <button id="zoom-size" type="button" aria-label="View at original size" aria-pressed="false">+</button>
+      <button id="zoom-size" type="button" aria-label="View at original size" aria-pressed="false">2×</button>
     </div>
     <p class="zoom-hint">Click image or + to view full resolution. Press Esc to close.</p>
   </dialog>

@@ -262,7 +262,7 @@
     dialog.classList.toggle('is-zoomed', expanded);
     zoomSizeBtn.setAttribute('aria-pressed', String(expanded));
     zoomSizeBtn.setAttribute('aria-label', expanded ? 'Fit image to screen' : 'View at original size');
-    zoomSizeBtn.textContent = expanded ? '−' : '+';
+    zoomSizeBtn.textContent = expanded ? '1×' : '2×';
     if (!expanded) zoomScroll?.scrollTo({ left: 0, top: 0, behavior: 'instant' });
   };
 
@@ -308,6 +308,9 @@
   zoomNext?.addEventListener('click', () => showGalleryZoomAt(galleryZoomIdx + 1));
   zoomSizeBtn?.addEventListener('click', () => setZoomExpanded(!dialog?.classList.contains('is-zoomed')));
   zoomImg?.addEventListener('click', () => setZoomExpanded(!dialog?.classList.contains('is-zoomed')));
+  zoomScroll?.addEventListener('click', (e) => {
+    if (e.target === zoomScroll) dialog?.close();
+  });
   dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', (e) => {
     if (e.target !== dialog) return;

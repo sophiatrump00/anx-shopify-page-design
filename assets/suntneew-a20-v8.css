@@ -922,3 +922,17 @@
  .sn-a20-pdp #sticky-total{font-size:18px}
  .sn-a20-pdp .sticky-atc-button,.sn-a20-pdp .sticky-buy-now-button{min-height:40px;height:40px;font-size:13.5px}
 }
+
+/* Universal PDP fixes: clickable warranty badge, non-link breadcrumb, Verified Docs strip */
+.sn-a20-pdp .sn-buynow-trust a{pointer-events:auto;color:inherit;text-decoration:none;border-bottom:1px dotted #cbd5e1}
+.sn-a20-pdp .sn-buynow-trust a:hover{color:#111;border-bottom-color:#de580d}
+.sn-a20-pdp .sn-breadcrumb-current{color:#1f1f1f;font-weight:600}
+.sn-a20-pdp .sn-compliance-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;padding:8px 10px;border-radius:7px;background:#fafafa;border:1px solid #e5e7eb;font-size:11.5px;color:#374151}
+.sn-a20-pdp .sn-compliance-strip__label{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#1f2937;margin-right:2px}
+.sn-a20-pdp .sn-compliance-strip__label svg{width:14px;height:14px;color:#15803d;flex-shrink:0}
+.sn-a20-pdp .sn-doc-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;border:1px solid #d1d5db;background:#fff;color:#1f2937;font-size:11px;font-weight:650;text-decoration:none;line-height:1.3;transition:border-color 140ms ease,background-color 140ms ease,color 140ms ease}
+.sn-a20-pdp .sn-doc-pill:hover{border-color:#de580d;background:#fff7ed;color:#c2410c}
+.sn-a20-pdp .sn-doc-pill--all{margin-left:auto;border-color:transparent;background:transparent;color:#de580d;font-weight:700;padding-inline:4px}
+.sn-a20-pdp .sn-doc-pill--all:hover{background:transparent;text-decoration:underline}
+.sn-a20-pdp .sn-manual-card.is-doc-highlight{border-color:#de580d!important;background:#fff8f3!important;box-shadow:0 0 0 3px rgba(222,88,13,.16);transition:box-shadow 220ms ease,border-color 220ms ease,background-color 220ms ease}
+@media(max-width:749px){.sn-a20-pdp .sn-doc-pill--all{margin-left:0}}

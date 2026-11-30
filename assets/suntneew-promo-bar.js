@@ -24,6 +24,7 @@
     ['suntneew-b21ap-5000a-jump-starter-air-compressor', { code: 'B21APBF', amount: 24 }],
     ['suntneew-12-8v-100ah-lifepo4-rv-battery-group-24', { code: 'G24BF', amount: 60 }],
     ['suntneew-12-8v-230ah-lifepo4-rv-battery', { code: '230AHBF', amount: 94 }],
+    ['suntneew-12-8v-100ah-lifepo4-rv-battery-group-31', { code: 'SN10', amount: 10 }],
   ]);
 
   const RV_BONUS_BATTERY_HANDLES = new Set([
@@ -535,8 +536,22 @@
     }, 60);
   }
 
+  function syncInitialVariantCouponPrice() {
+    const selectedId = document.getElementById('selected-variant')?.value;
+    const raw = document.querySelector('[data-flagship-variant]')?.textContent;
+    if (!selectedId || !raw) return;
+    try {
+      const data = JSON.parse(raw);
+      const match = Array.isArray(data?.variants)
+        ? data.variants.find((v) => String(v.id) === String(selectedId))
+        : null;
+      if (match?.priceCents) syncCouponFinalPrice(match.priceCents);
+    } catch (_) {}
+  }
+
   function init() {
     syncAppliedUI();
+    syncInitialVariantCouponPrice();
     syncPackHint();
     if (window.themeVariables?.settings?.pageType === 'cart') {
       void ensureOptimalCartDiscount();
@@ -549,6 +564,22 @@
     init();
   }
 
+  function syncCouponFinalPrice(priceCents) {
+    const price = Number(priceCents || 0);
+    if (!Number.isFinite(price) || price <= 0) return;
+    document.querySelectorAll('[data-sn-promo-bar][data-sn-promo-group="coupon"]').forEach((bar) => {
+      if (bar.dataset.snCouponPerUnit === 'true') return;
+      const offCents = Number(bar.dataset.snCouponCents || Number(bar.dataset.snCouponOff || 0) * 100);
+      const finalEl = bar.querySelector('[data-sn-coupon-final]');
+      if (!finalEl || !Number.isFinite(offCents)) return;
+      const finalDollars = Math.max(0, price - offCents) / 100;
+      finalEl.textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(finalDollars);
+    });
+  }
+
+  document.addEventListener('sn:variant-change', (event) => {
+    syncCouponFinalPrice(event?.detail?.priceCents);
+  });
   document.addEventListener('variant:add', () => scheduleSync(true, true));
   document.addEventListener('variant:change', () => window.setTimeout(syncPackHint, 20));
   document.addEventListener('cart:refresh', () => scheduleSync(false, false));

@@ -200,7 +200,7 @@ const setZoomExpanded=expanded=>{
  $('image-dialog').classList.toggle('is-zoomed',expanded);
  $('zoom-size').setAttribute('aria-pressed',String(expanded));
  $('zoom-size').setAttribute('aria-label',expanded?'Fit image to screen':'View at original size');
- $('zoom-size').textContent=expanded?'−':'+';
+ $('zoom-size').textContent=expanded?'1×':'2×';
  if(!expanded)root.querySelector('.zoom-scroll').scrollTo({left:0,top:0,behavior:'instant'});
 };
 function zoom(asset,trigger){
@@ -259,6 +259,10 @@ zoomScroller.addEventListener('pointercancel',()=>{zoomDrag=null;});
 $('zoom-image').addEventListener('click',()=>{
  if(suppressNextZoomClick){suppressNextZoomClick=false;return;}
  setZoomExpanded(!$('image-dialog').classList.contains('is-zoomed'));
+});
+zoomScroller.addEventListener('click',event=>{
+ if(suppressNextZoomClick){suppressNextZoomClick=false;return;}
+ if(event.target===zoomScroller)$('image-dialog').close();
 });
 root.addEventListener('a20:colour',event=>{colour=event.detail.colour;if(selection)render();});
 root.addEventListener('a20:sale-update',event=>{
@@ -465,7 +469,13 @@ const A20Sales = (() => {
   if (detailsEl) { detailsEl.hidden = false; detailsEl.open = true; }
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
   updateNavOffset();
-  target.scrollIntoView({ block: 'start', behavior: link.getAttribute('href') === '#sales-summary' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  const isDocJump = Boolean(link.dataset.docJump);
+  target.scrollIntoView({ block: isDocJump ? 'center' : 'start', behavior: (isDocJump || link.getAttribute('href') === '#sales-summary') && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  if (isDocJump) {
+   root.querySelectorAll('.sn-manual-card.is-doc-highlight').forEach(c => c.classList.remove('is-doc-highlight'));
+   target.classList.add('is-doc-highlight');
+   window.setTimeout(() => target.classList.remove('is-doc-highlight'), 2200);
+  }
   updateSticky();
  }));
  root.querySelectorAll('[data-manual-download]').forEach(link => link.addEventListener('click', async event => {

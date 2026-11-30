@@ -140,6 +140,7 @@
   const formId = root.dataset.form;
   const form = formId ? document.getElementById(formId) : root.querySelector('form');
   const qtyInput = byId('quantity');
+  const qtyLabelEl = byId('quantity-label');
   const minusBtn = byId('quantity-minus');
   const plusBtn = byId('quantity-plus');
   const totalEl = byId('total-price');
@@ -153,14 +154,27 @@
   const stickyPurchaseBtn = byId('sticky-purchase-button');
   const buyNowBtns = [...root.querySelectorAll('[data-suntneew-buy-now]')];
   const rvPackButtons = [...root.querySelectorAll('[data-sn-pack-qty]')];
+  const variantPackButtons = [...root.querySelectorAll('[data-sn-variant-id]')];
+  const selectedVariantInput = byId('selected-variant');
+  const isMultiVariantMode = variantData.mode === 'multi-variant' && Array.isArray(variantData.variants) && variantData.variants.length > 0;
+  const firstGalleryImg = root.querySelector('#feature-gallery-1 img');
+  const firstGalleryBtn = root.querySelector('#feature-gallery-1 [data-zoom-trigger]');
+  const firstGalleryThumbImg = root.querySelector('.gallery-thumbnails button[data-carousel-tab="0"] img');
+  const firstGalleryLabel = root.querySelector('#feature-gallery-1 .card-title');
+  const galleryCurrentEl = root.querySelector('.gallery-current');
 
   let count = 1;
-  const maxQty = Math.max(1, Number(variantData.maxQty || 999));
+  let maxQty = Math.max(1, Number(variantData.maxQty || 999));
 
   const syncPackCards = () => {
     rvPackButtons.forEach((btn) => {
       const q = Number(btn.dataset.snPackQty || 0);
       const active = q === count;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    variantPackButtons.forEach((btn) => {
+      const active = String(btn.dataset.snVariantId || '') === String(variantData.id || '');
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
@@ -187,12 +201,31 @@
       savingEl.hidden = true;
       savingEl.textContent = '';
     }
+    const packUnits = Math.max(1, Number(variantData.packUnits || 1));
+    const totalUnits = packUnits * count;
+    const perUnitDisplayCents = isMultiVariantMode
+      ? Math.round(Number(variantData.priceCents || 0) / packUnits)
+      : Number(variantData.priceCents || 0);
+    if (qtyLabelEl) {
+      qtyLabelEl.textContent = isMultiVariantMode && packUnits > 1 ? 'Number of packs' : 'Number of units';
+    }
     if (summaryEl) {
-      summaryEl.textContent = `${count} ${count === 1 ? 'unit' : 'units'} · ${money(variantData.priceCents)} per unit`;
+      if (isMultiVariantMode) {
+        if (packUnits > 1) {
+          summaryEl.textContent = `${count} × ${packUnits}-unit ${count === 1 ? 'pack' : 'packs'} (${totalUnits} units total) · ${money(perUnitDisplayCents)} per unit`;
+        } else {
+          summaryEl.textContent = `${count} ${count === 1 ? 'unit' : 'units'} · ${money(perUnitDisplayCents)} per unit`;
+        }
+      } else {
+        summaryEl.textContent = `${count} ${count === 1 ? 'unit' : 'units'} · ${money(variantData.priceCents)} per unit`;
+      }
     }
     if (stickyTotal) stickyTotal.textContent = money(total);
     if (stickyOptions) {
-      stickyOptions.textContent = subLabel ? `${subLabel} · ${count} ${count === 1 ? 'unit' : 'units'}` : `${count} ${count === 1 ? 'unit' : 'units'}`;
+      const unitLabel = isMultiVariantMode
+        ? `${packUnits} Pack${count > 1 ? ` × ${count}` : ''}`
+        : `${count} ${count === 1 ? 'unit' : 'units'}`;
+      stickyOptions.textContent = subLabel ? `${subLabel} · ${unitLabel}` : unitLabel;
     }
     if (qtyInput) {
       qtyInput.value = String(count);
@@ -205,6 +238,73 @@
     buyNowBtns.forEach((btn) => { btn.disabled = !avail || busy; });
     syncPackCards();
   };
+
+  const selectVariantById = (targetId, { updateUrl = true, jumpGallery = false } = {}) => {
+    if (!isMultiVariantMode) return;
+    const match = variantData.variants.find((v) => String(v.id) === String(targetId));
+    if (!match) return;
+    variantData = {
+      ...variantData,
+      id: String(match.id),
+      sku: match.sku || variantData.sku,
+      title: match.title || '',
+      packUnits: Math.max(1, Number(match.packUnits || 1)),
+      priceCents: Number(match.priceCents || 0),
+      compareAtCents: Number(match.compareAtCents || 0),
+      available: Boolean(match.available),
+      maxQty: Math.max(1, Number(match.maxQty || 999)),
+      imageUrl: match.imageUrl || '',
+    };
+    maxQty = variantData.maxQty;
+    count = 1;
+    if (selectedVariantInput) selectedVariantInput.value = String(match.id);
+    if (match.imageUrl && firstGalleryImg) {
+      firstGalleryImg.src = match.imageUrl;
+      firstGalleryImg.alt = `${modelLabel} — ${match.title}`;
+    }
+    if (firstGalleryThumbImg && (match.thumbUrl || match.imageUrl)) {
+      firstGalleryThumbImg.src = match.thumbUrl || match.imageUrl;
+    }
+    if (firstGalleryBtn && (match.zoomUrl || match.imageUrl)) {
+      firstGalleryBtn.dataset.zoomSrc = match.zoomUrl || match.imageUrl;
+      firstGalleryBtn.dataset.zoomTitle = `${modelLabel} — ${match.title}`;
+    }
+    if (typeof galleryZoomItems !== 'undefined' && galleryZoomItems[0] && (match.zoomUrl || match.imageUrl)) {
+      galleryZoomItems[0].src = match.zoomUrl || match.imageUrl;
+      galleryZoomItems[0].title = `${modelLabel} — ${match.title}`;
+    }
+    if (firstGalleryLabel) {
+      firstGalleryLabel.innerHTML = `<span class="card-number">1</span>${modelLabel} — ${match.title}`;
+    }
+    if (galleryCurrentEl && jumpGallery) {
+      galleryCurrentEl.textContent = `${modelLabel} — ${match.title}`;
+    }
+    if (jumpGallery) carousels.gallery?.go(0);
+    if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', String(match.id));
+        window.history.replaceState(null, '', url.toString());
+      } catch (_) {}
+    }
+    syncPrice();
+    document.dispatchEvent(new CustomEvent('sn:variant-change', {
+      bubbles: true,
+      detail: {
+        variantId: String(match.id),
+        priceCents: Number(match.priceCents || 0),
+        packUnits: Math.max(1, Number(match.packUnits || 1)),
+        count,
+      },
+    }));
+  };
+
+  variantPackButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (form?.dataset.purchaseBusy === 'true') return;
+      selectVariantById(btn.dataset.snVariantId, { updateUrl: true, jumpGallery: true });
+    });
+  });
 
   rvPackButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -263,7 +363,20 @@
       } catch (_) {}
     });
   }
-  syncPrice();
+  if (isMultiVariantMode) {
+    try {
+      const urlVariant = new URLSearchParams(window.location.search).get('variant');
+      if (urlVariant && variantData.variants.some((v) => String(v.id) === String(urlVariant))) {
+        selectVariantById(urlVariant, { updateUrl: false, jumpGallery: false });
+      } else {
+        selectVariantById(variantData.id, { updateUrl: false, jumpGallery: false });
+      }
+    } catch (_) {
+      syncPrice();
+    }
+  } else {
+    syncPrice();
+  }
 
   /* 4. Image Zoom Modal */
   const dialog = byId('image-dialog');
@@ -287,8 +400,8 @@
     if (!dialog || !zoomSizeBtn) return;
     dialog.classList.toggle('is-zoomed', expanded);
     zoomSizeBtn.setAttribute('aria-pressed', String(expanded));
-    zoomSizeBtn.setAttribute('aria-label', expanded ? 'Fit image to screen' : 'View at original size');
-    zoomSizeBtn.textContent = expanded ? '−' : '+';
+    zoomSizeBtn.setAttribute('aria-label', expanded ? 'Fit image to screen (1x)' : 'View at full resolution (2x)');
+    zoomSizeBtn.textContent = expanded ? '1×' : '2×';
     if (!expanded) zoomScroll?.scrollTo({ left: 0, top: 0, behavior: 'instant' });
   };
 
@@ -315,12 +428,12 @@
       if (gIdx !== undefined) {
         dialog.classList.add('gallery-lightbox');
         if (zoomControls) zoomControls.hidden = false;
-        if (zoomHint) zoomHint.textContent = 'Click image or + to zoom. Use arrows to browse. Press Esc to close.';
+        if (zoomHint) zoomHint.textContent = 'Click image to toggle 1× / 2× zoom · Click outside or × to close.';
         showGalleryZoomAt(Number(gIdx));
       } else {
         dialog.classList.remove('gallery-lightbox');
         if (zoomControls) zoomControls.hidden = true;
-        if (zoomHint) zoomHint.textContent = 'Click image or + to view full resolution. Press Esc to close.';
+        if (zoomHint) zoomHint.textContent = 'Click image to toggle 1× / 2× zoom · Click outside or × to close.';
         zoomImg.src = btn.dataset.zoomSrc;
         zoomImg.alt = btn.dataset.zoomTitle || `${modelLabel} feature image`;
         if (zoomTitle) zoomTitle.textContent = btn.dataset.zoomTitle || `${modelLabel} product image`;
@@ -336,6 +449,10 @@
   zoomImg?.addEventListener('click', () => setZoomExpanded(!dialog?.classList.contains('is-zoomed')));
   dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', (e) => {
+    if (e.target === zoomScroll) {
+      dialog.close();
+      return;
+    }
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
@@ -434,23 +551,66 @@
     });
   });
 
+  const navigateToAnchor = (id, { updateHash = true } = {}) => {
+    if (!id) return false;
+    const matchingTab = navTabs.find((t) => t.dataset.pdpTab === id);
+    if (matchingTab) {
+      activateTab(id, { scroll: true, updateHash });
+      return true;
+    }
+    const targetEl = document.getElementById(id);
+    if (!targetEl) return false;
+    const ownerPanel = targetEl.closest('.pdp-tab-panel[data-tab-panel]');
+    if (ownerPanel) {
+      activateTab(ownerPanel.dataset.tabPanel, { scroll: false, updateHash: false });
+    }
+    if (updateHash && window.location.hash !== `#${id}`) {
+      history.pushState(null, '', `#${id}`);
+    }
+    requestAnimationFrame(() => {
+      targetEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (targetEl.classList.contains('sn-manual-card')) {
+        root.querySelectorAll('.sn-manual-card.is-doc-highlight').forEach((c) => c.classList.remove('is-doc-highlight'));
+        targetEl.classList.add('is-doc-highlight');
+        setTimeout(() => targetEl.classList.remove('is-doc-highlight'), 2200);
+      }
+    });
+    return true;
+  };
+
   root.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]:not([data-pdp-tab])');
     if (!link) return;
     const id = link.getAttribute('href').slice(1);
-    const matchingTab = navTabs.find((t) => t.dataset.pdpTab === id);
-    if (matchingTab) {
+    if (navigateToAnchor(id, { updateHash: true })) {
       e.preventDefault();
-      activateTab(id, { scroll: true, updateHash: true });
     }
   });
 
   const syncHash = () => {
     const id = window.location.hash.replace('#', '');
+    if (!id) return;
     if (navTabs.some((t) => t.dataset.pdpTab === id)) {
       activateTab(id, { scroll: false, updateHash: false });
+    } else {
+      navigateToAnchor(id, { updateHash: false });
     }
   };
   window.addEventListener('hashchange', syncHash);
   syncHash();
+
+  /* 8. Categorized FAQ Filter */
+  const faqFilterBtns = [...root.querySelectorAll('[data-faq-filter]')];
+  const faqItems = [...root.querySelectorAll('[data-faq-cat]')];
+  if (faqFilterBtns.length && faqItems.length) {
+    faqFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.faqFilter || 'all';
+        faqFilterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        faqItems.forEach((item) => {
+          item.hidden = cat !== 'all' && item.dataset.faqCat !== cat;
+        });
+      });
+    });
+  }
 })();

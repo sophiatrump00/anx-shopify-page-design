@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
@@ -92,7 +83,8 @@
           "settings": {
             "is_primary": true,
             "question": "Can G24 replace a Group 31 battery?",
-            "answer": "<p>Only if the planned battery bay, hold-down, terminal orientation and cable route suit the smaller 260 × 170 × 212mm G24 enclosure. Both batteries are 12.8V 100Ah, but their physical cases are different; measure the actual installation before ordering.</p>"
+            "answer": "<p>Only if the planned battery bay, hold-down, terminal orientation and cable route suit the smaller 260 × 170 × 212mm G24 enclosure. Both batteries are 12.8V 100Ah, but their physical cases are different; measure the actual installation before ordering.</p>",
+            "category": "fit"
           }
         },
         "faq_02": {
@@ -100,7 +92,8 @@
           "settings": {
             "is_primary": true,
             "question": "Are the stated dimensions including the terminals?",
-            "answer": "<p>No. The 260 × 170 × 212mm dimensions exclude the terminals. Allow additional clearance for terminal hardware, cable lugs, covers and bend radius.</p>"
+            "answer": "<p>No. The 260 × 170 × 212mm dimensions exclude the terminals. Allow additional clearance for terminal hardware, cable lugs, covers and bend radius.</p>",
+            "category": "fit"
           }
         },
         "faq_03": {
@@ -108,7 +101,8 @@
           "settings": {
             "is_primary": true,
             "question": "Can the battery continuously supply 100A?",
-            "answer": "<p>The current product data lists 100A as the maximum continuous charge and discharge rating. The practical system limit also depends on conductors, protection devices, connections, inverter and connected equipment.</p>"
+            "answer": "<p>The current product data lists 100A as the maximum continuous charge and discharge rating. The practical system limit also depends on conductors, protection devices, connections, inverter and connected equipment.</p>",
+            "category": "wiring"
           }
         },
         "faq_04": {
@@ -116,7 +110,8 @@
           "settings": {
             "is_primary": false,
             "question": "Can this battery start an engine?",
-            "answer": "<p>No. This is a deep-cycle auxiliary battery and is not intended to start a vehicle, boat engine or other device. Do not use it as a starting battery.</p>"
+            "answer": "<p>No. This is a deep-cycle auxiliary battery and is not intended to start a vehicle, boat engine or other device. Do not use it as a starting battery.</p>",
+            "category": "wiring"
           }
         },
         "faq_05": {
@@ -124,7 +119,8 @@
           "settings": {
             "is_primary": false,
             "question": "Can I use an automotive lead-acid charger?",
-            "answer": "<p>Only if the charger documentation explicitly supports the required LiFePO4 voltage profile and current limits. Do not assume every lead-acid charger is compatible.</p>"
+            "answer": "<p>Only if the charger documentation explicitly supports the required LiFePO4 voltage profile and current limits. Do not assume every lead-acid charger is compatible.</p>",
+            "category": "charging"
           }
         },
         "faq_06": {
@@ -132,7 +128,8 @@
           "settings": {
             "is_primary": false,
             "question": "What happens when the battery is too cold to charge?",
-            "answer": "<p>Low-temperature charging protection stops battery charging below 0°C and resumes above 5°C battery temperature. This protection does not change the specified charging, discharge, storage or installation limits in the manual.</p>"
+            "answer": "<p>Low-temperature charging protection stops battery charging below 0°C and resumes above 5°C battery temperature. This protection does not change the specified charging, discharge, storage or installation limits in the manual.</p>",
+            "category": "charging"
           }
         },
         "faq_07": {
@@ -140,7 +137,8 @@
           "settings": {
             "is_primary": false,
             "question": "What conditions apply to the 5,000-cycle reference?",
-            "answer": "<p>The G24 cycle-life reference is at least 5,000 cycles at 80% depth of discharge, from the approved test condition of 0.5C charge and discharge to 80% end-of-life. Actual cycle life varies with depth of discharge, charge and discharge rate, temperature and operating conditions.</p>"
+            "answer": "<p>The G24 cycle-life reference is at least 5,000 cycles at 80% depth of discharge, from the approved test condition of 0.5C charge and discharge to 80% end-of-life. Actual cycle life varies with depth of discharge, charge and discharge rate, temperature and operating conditions.</p>",
+            "category": "wiring"
           }
         },
         "faq_08": {
@@ -148,7 +146,8 @@
           "settings": {
             "is_primary": false,
             "question": "Which certificates and files are relevant to G24?",
-            "answer": "<p>The FCC SDoC and EMC certificate identify G24 among their listed models, and the RoHS report covers the RV battery series.</p>"
+            "answer": "<p>The FCC SDoC and EMC certificate identify G24 among their listed models, and the RoHS report covers the RV battery series.</p>",
+            "category": "warranty"
           }
         },
         "faq_09": {
@@ -156,7 +155,8 @@
           "settings": {
             "is_primary": false,
             "question": "What do 24/7 Support and the 5-Year Limited Warranty mean?",
-            "answer": "<p>24/7 Support covers product setup, charging, Bluetooth, installation and after-sales questions. The 5-Year Limited Warranty covers eligible product defects under the model-specific warranty terms.</p>"
+            "answer": "<p>24/7 Support covers product setup, charging, Bluetooth, installation and after-sales questions. The 5-Year Limited Warranty covers eligible product defects under the model-specific warranty terms.</p>",
+            "category": "warranty"
           }
         }
       },
@@ -197,13 +197,13 @@
         "features_lead": "First confirm the physical Group 24 bay clearance. Then put G24's 1,280Wh reserve, 9.4 kg net weight, and Bluetooth 5.0 visibility to work on every trip.",
         "cases_after_index": 2,
         "cases_sub": "Unedited creator tests and hands-on owner clips.",
-        "show_planner_banner": false,
-        "planner_eyebrow": "230AH OR 314AH?",
-        "planner_heading": "",
-        "planner_body": "",
+        "show_planner_banner": true,
+        "planner_eyebrow": "GROUP 24 VS. GROUP 31 OR 230AH?",
+        "planner_heading": "Verify bay dimensions & runtime in seconds.",
+        "planner_body": "Compare Group 24, Group 31, and 230Ah in inches or millimeters before finalizing your battery bank.",
         "planner_url": "/pages/power-calculator?scenario=rv",
         "planner_cta": "Compare in Power Planner ↗",
-        "assurance_warranty_label": "5-year warranty",
+        "assurance_warranty_label": "5-Year Warranty",
         "warranty_number": "5",
         "warranty_unit": "YEAR",
         "warranty_copy": "Covered by SuntNeew's 5-year limited warranty for eligible RV deep-cycle use, plus setup and sizing support from our U.S. support desk.",
