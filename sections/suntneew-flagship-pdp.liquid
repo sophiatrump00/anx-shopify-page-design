@@ -157,6 +157,7 @@
   }
   .sn-flagship-pdp .sn-rv-compare-table {
     width: 100%;
+    margin: 0;
     border-collapse: collapse;
     font-size: 12.5px;
     background: #ffffff;
@@ -222,6 +223,110 @@
     .sn-flagship-pdp .sn-doc-pill--all {
       margin-left: 0;
     }
+  }
+  .sn-flagship-pdp .sn-prep-section {
+    max-width: 1120px;
+    margin: 40px auto 0;
+    padding: 28px 24px;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .sn-flagship-pdp .sn-prep-section h2 {
+    margin: 4px 0 6px;
+    font-size: 24px;
+    color: #0f172a;
+  }
+  .sn-flagship-pdp .sn-prep-section .section-intro {
+    margin: 0 0 18px;
+    color: #475569;
+    font-size: 14px;
+  }
+  .sn-flagship-pdp .sn-prep-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .sn-flagship-pdp .sn-prep-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .sn-flagship-pdp .sn-prep-card .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: #de580d;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .sn-flagship-pdp .sn-prep-card h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: #111827;
+  }
+  .sn-flagship-pdp .sn-prep-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4b5563;
+  }
+  @media (max-width: 999px) {
+    .sn-flagship-pdp .sn-prep-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 639px) {
+    .sn-flagship-pdp .sn-prep-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .sn-flagship-pdp .sn-m7-compare-thumbs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 140px));
+    gap: 10px;
+  }
+  .sn-flagship-pdp #m7-b21ap-compare .sn-rv-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sn-flagship-pdp #m7-b21ap-compare .sn-rv-compare-grid > div {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .sn-flagship-pdp #m7-b21ap-compare .sn-rv-compare-table {
+    table-layout: fixed;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .sn-flagship-pdp #m7-b21ap-compare .sn-rv-compare-table th,
+  .sn-flagship-pdp #m7-b21ap-compare .sn-rv-compare-table td {
+    padding: 7px 6px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    word-wrap: break-word;
+  }
+  .sn-flagship-pdp .sn-m7-compare-thumbs figure {
+    margin: 0;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .sn-flagship-pdp .sn-m7-compare-thumbs figcaption {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
   }
 </style>
 
@@ -708,11 +813,16 @@
           <p class="stock-status" id="stock-status" role="status"{% if selected_variant.available %} hidden{% endif %}>Currently sold out.</p>
           {%- assign fit_handle_lc = product.handle | default: '' | downcase | strip -%}
           {%- assign is_g31_g24 = false -%}
+          {%- assign is_m7_b21ap = false -%}
           {%- if fit_handle_lc == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' or fit_handle_lc == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' -%}
             {%- assign is_g31_g24 = true -%}
+          {%- elsif fit_handle_lc == 'suntneew-m7-4000a-jump-starter-air-compressor' or fit_handle_lc == 'suntneew-b21ap-5000a-jump-starter-air-compressor' -%}
+            {%- assign is_m7_b21ap = true -%}
           {%- endif -%}
           {%- if is_g31_g24 -%}
             <a class="fit-help" href="#g31-g24-compare">Check full specs &amp; G31 vs G24 fit →</a>
+          {%- elsif is_m7_b21ap -%}
+            <a class="fit-help" href="#m7-b21ap-compare">Check full specs &amp; M7 vs B21AP →</a>
           {%- else -%}
             <a class="fit-help" href="#specs">Check full specifications →</a>
           {%- endif -%}
@@ -785,7 +895,12 @@
                     </div>
                   {%- endif -%}
                   {%- if block.settings.image_asset != blank -%}
-                    {%- assign f_img_url = block.settings.image_asset | asset_url -%}
+                    {%- assign raw_f_img = block.settings.image_asset | strip -%}
+                    {%- if raw_f_img contains 'http://' or raw_f_img contains 'https://' -%}
+                      {%- assign f_img_url = raw_f_img -%}
+                    {%- else -%}
+                      {%- assign f_img_url = raw_f_img | asset_url -%}
+                    {%- endif -%}
                     <div class="image-module">
                       <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ f_img_url }}" data-zoom-title="{{ block.settings.heading | default: block.settings.image_alt | escape }}" aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
                         <img src="{{ f_img_url }}" alt="{{ block.settings.image_alt | default: block.settings.heading | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
@@ -818,7 +933,12 @@
                       {%- endif -%}
                     </div>
                     <div class="pair-track" id="pair-{{ forloop.index }}" tabindex="0" role="region" aria-label="{{ block.settings.heading | escape }}">
-                      {%- assign img1_url = block.settings.img1_asset | asset_url -%}
+                      {%- assign raw_img1 = block.settings.img1_asset | strip -%}
+                      {%- if raw_img1 contains 'http://' or raw_img1 contains 'https://' -%}
+                        {%- assign img1_url = raw_img1 -%}
+                      {%- else -%}
+                        {%- assign img1_url = raw_img1 | asset_url -%}
+                      {%- endif -%}
                       <article class="feature-card" id="pair-{{ forloop.index }}-a">
                         <h3 class="card-title"><span class="card-number">01</span>{{ block.settings.tab1_label | escape }}</h3>
                         <div class="image-module">
@@ -828,7 +948,12 @@
                           </button>
                         </div>
                       </article>
-                      {%- assign img2_url = block.settings.img2_asset | asset_url -%}
+                      {%- assign raw_img2 = block.settings.img2_asset | strip -%}
+                      {%- if raw_img2 contains 'http://' or raw_img2 contains 'https://' -%}
+                        {%- assign img2_url = raw_img2 -%}
+                      {%- else -%}
+                        {%- assign img2_url = raw_img2 | asset_url -%}
+                      {%- endif -%}
                       <article class="feature-card" id="pair-{{ forloop.index }}-b">
                         <h3 class="card-title"><span class="card-number">02</span>{{ block.settings.tab2_label | escape }}</h3>
                         <div class="image-module">
@@ -839,7 +964,12 @@
                         </div>
                       </article>
                       {%- if pair_count == 3 -%}
-                        {%- assign img3_url = block.settings.img3_asset | asset_url -%}
+                        {%- assign raw_img3 = block.settings.img3_asset | strip -%}
+                        {%- if raw_img3 contains 'http://' or raw_img3 contains 'https://' -%}
+                          {%- assign img3_url = raw_img3 -%}
+                        {%- else -%}
+                          {%- assign img3_url = raw_img3 | asset_url -%}
+                        {%- endif -%}
                         <article class="feature-card" id="pair-{{ forloop.index }}-c">
                           <h3 class="card-title"><span class="card-number">03</span>{{ block.settings.tab3_label | escape }}</h3>
                           <div class="image-module">
@@ -923,6 +1053,30 @@
               {%- endif -%}
             {%- endfor -%}
           </div>
+
+          {%- if section.settings.prep_steps != blank -%}
+            <section class="pdp-section sn-prep-section" id="before-use">
+              <p class="eyebrow">BEFORE THE FIRST TRIP</p>
+              <h2>Before you need it.</h2>
+              <p class="section-intro">{{ section.settings.prep_intro | default: 'Charge the unit, check the included nozzles and clamps, and review the user guide at home.' | escape }}</p>
+              <div class="sn-prep-grid">
+                {%- assign prep_lines = section.settings.prep_steps | newline_to_br | split: '<br />' -%}
+                {%- assign prep_idx = 0 -%}
+                {%- for raw_prep in prep_lines -%}
+                  {%- assign clean_prep = raw_prep | strip -%}
+                  {%- if clean_prep == blank -%}{% continue %}{%- endif -%}
+                  {%- assign prep_idx = prep_idx | plus: 1 -%}
+                  {%- assign prep_parts = clean_prep | split: '|' -%}
+                  <article class="sn-prep-card">
+                    <span class="step-number">{% if prep_idx < 10 %}0{% endif %}{{ prep_idx }}</span>
+                    <h3>{{ prep_parts[0] | strip | escape }}</h3>
+                    {%- if prep_parts[1] != blank -%}<p>{{ prep_parts[1] | strip | escape }}</p>{%- endif -%}
+                  </article>
+                {%- endfor -%}
+              </div>
+              <a class="text-link" href="#manuals">Read the {{ section.settings.model_code | escape }} manual →</a>
+            </section>
+          {%- endif -%}
 
           <section class="support-section" id="support">
             <div class="pdp-section support-grid">
@@ -1030,6 +1184,58 @@
                     </div>
                   </div>
                 </div>
+              {%- elsif cmp_handle_lc == 'suntneew-m7-4000a-jump-starter-air-compressor' or cmp_handle_lc == 'suntneew-b21ap-5000a-jump-starter-air-compressor' -%}
+                <div class="sn-rv-compare-card" id="m7-b21ap-compare">
+                  <div class="sn-rv-compare-card__head">
+                    <div>
+                      <p class="eyebrow" style="margin:0;">CHOOSE YOUR 2-IN-1 INFLATOR</p>
+                      <h3>M7 vs. B21AP Quick Comparison</h3>
+                    </div>
+                    <a class="sn-btn sn-btn--secondary" href="/collections/jump-starters">Compare All Jump Starters →</a>
+                  </div>
+                  <div class="sn-rv-compare-grid">
+                    <div class="sn-m7-compare-thumbs">
+                      <figure>
+                        <img src="{{ 'suntneew-shop-white-m7.jpg' | asset_url }}" alt="SuntNeew M7 4000A Jump Starter with 150 PSI Air Compressor" width="240" height="240" loading="lazy" decoding="async">
+                        <figcaption>M7 · 12,000mAh</figcaption>
+                      </figure>
+                      <figure>
+                        <img src="{{ 'suntneew-shop-white-b21ap.jpg' | asset_url }}" alt="SuntNeew B21AP 5000A Jump Starter with 160 PSI Air Compressor" width="240" height="240" loading="lazy" decoding="async">
+                        <figcaption>B21AP · 20,000mAh</figcaption>
+                      </figure>
+                    </div>
+                    <div>
+                      <table class="sn-rv-compare-table">
+                        <thead>
+                          <tr><th>Model</th><th>Power</th><th>Engine Fit</th><th>Inflator &amp; USB</th><th>Weight &amp; Net</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr{% if cmp_handle_lc contains '-m7-' %} class="is-current"{% endif %}>
+                            <td><strong>M7</strong>{% if cmp_handle_lc contains '-m7-' %} <small>(Current)</small>{% endif %}</td>
+                            <td>4,000A Peak<br><small style="color:#6b7280;">12,000mAh</small></td>
+                            <td>8.0L Gas<br>5.0L Diesel</td>
+                            <td>150 PSI (19-cyl)<br><small style="color:#6b7280;">5V/2A USB-C In</small></td>
+                            <td><strong>$69.99</strong> <small>(w/ $20)</small><br><small style="color:#6b7280;">1.7 lb · Bag</small></td>
+                          </tr>
+                          <tr{% if cmp_handle_lc contains 'b21ap' %} class="is-current"{% endif %}>
+                            <td><strong>B21AP</strong>{% if cmp_handle_lc contains 'b21ap' %} <small>(Current)</small>{% endif %}</td>
+                            <td>5,000A Peak<br><small style="color:#6b7280;">20,000mAh</small></td>
+                            <td>9.0L Gas<br>6.0L Diesel</td>
+                            <td>160 PSI<br><small style="color:#6b7280;">PD 45W USB-C</small></td>
+                            <td><strong>$85.99</strong> <small>(w/ $24)</small><br><small style="color:#6b7280;">4.3 lb · Case</small></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="sn-rv-compare-actions">
+                        {%- if cmp_handle_lc contains '-m7-' -%}
+                          <a class="sn-btn sn-btn--secondary" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Need 5,000A &amp; PD 45W for heavy trucks? View B21AP →</a>
+                        {%- else -%}
+                          <a class="sn-btn sn-btn--secondary" href="/products/suntneew-m7-4000a-jump-starter-air-compressor">Want a lighter 1.7 lb glove-box kit? View M7 →</a>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               {%- endif -%}
             </div>
           </section>
@@ -1057,7 +1263,12 @@
               </ul>
               <p class="package-note">{{ section.settings.box_note | default: 'Package contents listed per unit.' | escape }}</p>
               {%- if section.settings.box_diagram_asset != blank -%}
-                {%- assign box_img_url = section.settings.box_diagram_asset | asset_url -%}
+                {%- assign raw_box_img = section.settings.box_diagram_asset | strip -%}
+                {%- if raw_box_img contains 'http://' or raw_box_img contains 'https://' -%}
+                  {%- assign box_img_url = raw_box_img -%}
+                {%- else -%}
+                  {%- assign box_img_url = raw_box_img | asset_url -%}
+                {%- endif -%}
                 <div class="sn-box-diagram-wrap">
                   <div class="image-module">
                     <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ box_img_url }}" data-zoom-title="{{ section.settings.model_code | escape }} — In the Box" aria-label="Enlarge {{ section.settings.model_code | escape }} kit diagram">
@@ -1126,7 +1337,11 @@
                     {%- assign d_title = dparts[0] | strip -%}
                     {%- assign d_asset = dparts[1] | strip -%}
                     {%- assign d_desc = dparts[2] | strip -%}
-                    {%- assign d_url = d_asset | asset_url -%}
+                    {%- if d_asset contains 'http://' or d_asset contains 'https://' -%}
+                      {%- assign d_url = d_asset -%}
+                    {%- else -%}
+                      {%- assign d_url = d_asset | asset_url -%}
+                    {%- endif -%}
                     <article class="sn-manual-card sn-manual-card--sub" id="compliance-doc-{{ cdoc_idx }}">
                       <div class="sn-manual-card__body">
                         <span class="sn-manual-card__meta">COMPLIANCE DOCUMENT · PDF</span>
@@ -1361,6 +1576,8 @@
     { "type": "text", "id": "support_url", "label": "Model support URL", "default": "/pages/support" },
     { "type": "text", "id": "support_card_sub", "label": "Support card subtitle", "default": "Help with setup, sizing and compliance docs." },
     { "type": "text", "id": "closing_heading", "label": "Closing banner heading", "default": "Ready for the road ahead." },
+    { "type": "text", "id": "prep_intro", "label": "Before-use prep intro" },
+    { "type": "textarea", "id": "prep_steps", "label": "Before-use prep steps (Title | Body per line)" },
     { "type": "text", "id": "specs_intro", "label": "Specs section intro" },
     { "type": "textarea", "id": "primary_specs", "label": "Primary specs (Label | Value)" },
     { "type": "textarea", "id": "more_specs", "label": "More specs (Label | Value)" },
