@@ -81,6 +81,8 @@
 
   assign fin_230ah = pr_230ah | minus: 9400
   assign fin_g24 = pr_g24 | minus: 6000
+  assign fin_g31 = pr_g31 | minus: 1000
+  assign fin_a20 = pr_a20 | minus: 1000
   assign fin_a3 = pr_a3 | minus: 4600
   assign fin_b21ap = pr_b21ap | minus: 2400
   assign fin_kp700 = pr_kp700 | minus: 1800
@@ -154,32 +156,32 @@
         <div class="sn-bf-hero-showcase__grid">
           <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="rv-batteries">
             <div class="sn-bf-hero-mini-card__img">
+              <span class="sn-bf-hero-mini-pill">43% OFF</span>
+              <img src="{{ img_g31 }}" alt="{{ p_g31.title | escape }}" width="240" height="180" loading="eager">
+            </div>
+            <div class="sn-bf-hero-mini-tag">G31: -$10 OFF (SN10)</div>
+            <div class="sn-bf-hero-mini-title">Group 31 100Ah Battery</div>
+            <div class="sn-bf-hero-mini-price"><strong>{{ fin_g31 | money }}</strong><span>({{ pr_g31 | money }} list)</span><del>{{ cmp_g31 | money }}</del></div>
+          </a>
+
+          <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="jump-starters">
+            <div class="sn-bf-hero-mini-card__img">
+              <span class="sn-bf-hero-mini-pill">40% OFF</span>
+              <img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="240" height="240" loading="eager">
+            </div>
+            <div class="sn-bf-hero-mini-tag">A20: -$10 OFF (SN10)</div>
+            <div class="sn-bf-hero-mini-title">A20 8,000mAh Jump Starter</div>
+            <div class="sn-bf-hero-mini-price"><strong>{{ fin_a20 | money }}</strong><span>({{ pr_a20 | money }} list)</span><del>{{ cmp_a20 | money }}</del></div>
+          </a>
+
+          <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="rv-batteries">
+            <div class="sn-bf-hero-mini-card__img">
               <span class="sn-bf-hero-mini-pill">34% OFF</span>
               <img src="{{ img_230ah }}" alt="{{ p_230ah.title | escape }}" width="240" height="180" loading="eager">
             </div>
             <div class="sn-bf-hero-mini-tag">230Ah: -$94/unit + Free U32</div>
             <div class="sn-bf-hero-mini-title">12.8V 230Ah RV Battery</div>
             <div class="sn-bf-hero-mini-price"><strong>{{ fin_230ah | money }}</strong><span>({{ pr_230ah | money }} list)</span><del>{{ cmp_230ah | money }}</del></div>
-          </a>
-
-          <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="rv-batteries">
-            <div class="sn-bf-hero-mini-card__img">
-              <span class="sn-bf-hero-mini-pill">34% OFF</span>
-              <img src="{{ img_g24 }}" alt="{{ p_g24.title | escape }}" width="240" height="180" loading="eager">
-            </div>
-            <div class="sn-bf-hero-mini-tag">G24: -$60/unit</div>
-            <div class="sn-bf-hero-mini-title">Group 24 100Ah Battery</div>
-            <div class="sn-bf-hero-mini-price"><strong>{{ fin_g24 | money }}</strong><span>({{ pr_g24 | money }} list)</span><del>{{ cmp_g24 | money }}</del></div>
-          </a>
-
-          <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="jump-starters">
-            <div class="sn-bf-hero-mini-card__img">
-              <span class="sn-bf-hero-mini-pill">35% OFF</span>
-              <img src="{{ img_a3 }}" alt="{{ p_a3.title | escape }}" width="240" height="240" loading="eager">
-            </div>
-            <div class="sn-bf-hero-mini-tag">A3: -$46 OFF (A3BF)</div>
-            <div class="sn-bf-hero-mini-title">A3 16,000mAh Jump Starter</div>
-            <div class="sn-bf-hero-mini-price"><strong>{{ fin_a3 | money }}</strong><span>({{ pr_a3 | money }} list)</span><del>{{ cmp_a3 | money }}</del></div>
           </a>
 
           <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="jump-starters">
