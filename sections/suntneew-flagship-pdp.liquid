@@ -651,6 +651,7 @@
                 assign rv_coupon_cents = 9400
               endif
             -%}
+            {%- render 'suntneew-bulk-picker', product: product, selected_variant: selected_variant -%}
             {%- if is_multi_variant_pack -%}
               <div class="sn-rv-pack-picker" data-sn-rv-pack-picker data-sn-pack-mode="multi-variant">
                 <p class="sn-rv-pack-picker__label">System configuration <span>· Select pack size</span></p>

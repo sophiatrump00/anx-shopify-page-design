@@ -40,11 +40,11 @@
     }
     {%- if is_poster_slide -%}
       #block-{{ block.id }} .content-over-media {
-        --content-over-media-height: clamp(420px, 125vw, 560px);
+        --content-over-media-height: clamp(540px, 184vw, 720px);
       }
       @media screen and (min-width: 700px) {
         #block-{{ block.id }} .content-over-media {
-          --content-over-media-height: clamp(500px, 50vw, 720px);
+          --content-over-media-height: clamp(460px, 52.33vw, 760px);
         }
       }
     {%- endif -%}
@@ -81,57 +81,109 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 78px;
-    background: linear-gradient(to top, rgba(11, 14, 24, 0.56) 0%, rgba(11, 14, 24, 0) 100%);
+    height: 86px;
+    background: linear-gradient(to top, rgba(4, 11, 31, 0.62) 0%, rgba(4, 11, 31, 0) 100%);
     pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__poster-cta-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 96px;
+    background: linear-gradient(to bottom, rgba(3, 10, 28, 0.52) 0%, rgba(3, 10, 28, 0) 100%);
+    pointer-events: none;
+  }
+
+  @keyframes snPosterShimmer {
+    0%, 58% {
+      transform: translateX(-160%) skewX(-22deg);
+    }
+    100% {
+      transform: translateX(340%) skewX(-22deg);
+    }
   }
 
   #shopify-section-{{ section.id }} .slideshow__poster-cta {
     position: absolute;
-    left: 16px;
-    bottom: 15px;
+    left: 18px;
+    bottom: 18px;
     z-index: 1;
     pointer-events: auto;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 42px;
-    max-width: calc(100% - 144px);
-    padding: 6px 8px 6px 16px;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    max-width: calc(100% - 148px);
+    padding: 8px 22px;
     border-radius: 999px;
-    background: var(--poster-cta-bg, #FFFFFF);
-    color: var(--poster-cta-color, #1B2433);
-    font-size: 13.5px;
+    background: linear-gradient(90deg, #A21CAF 0%, #6D28D9 32%, #2563EB 68%, #00B4FF 100%);
+    color: #FFFFFF;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
     line-height: 1.1;
     white-space: nowrap;
     text-decoration: none;
-    border: 2px solid rgba(255, 255, 255, 0.94);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(233, 84, 22, 0.35);
-    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    border: 2px solid rgba(165, 243, 252, 0.85);
+    box-shadow:
+      0 8px 24px rgba(3, 10, 28, 0.58),
+      0 0 18px rgba(162, 28, 175, 0.45),
+      0 0 22px rgba(0, 180, 255, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__poster-cta > span {
+    position: relative;
+    z-index: 1;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__poster-cta::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 44%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-160%) skewX(-22deg);
+    animation: snPosterShimmer 4.5s ease-in-out infinite;
+    pointer-events: none;
   }
 
   #shopify-section-{{ section.id }} .slideshow__poster-cta-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    background: #E95416;
+    width: 16px;
+    height: 16px;
+    background: transparent;
     color: #FFFFFF;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    transition: transform 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__poster-cta:active {
+    transform: scale(0.97);
   }
 
   #shopify-section-{{ section.id }} .slideshow__poster-cta:hover,
   #shopify-section-{{ section.id }} .slideshow__poster-cta:focus-visible,
   #shopify-section-{{ section.id }} .slideshow__slide--poster:hover .slideshow__poster-cta {
-    background: linear-gradient(135deg, #FF6A1A 0%, #E95416 100%);
+    background: linear-gradient(90deg, #C026D3 0%, #7C3AED 32%, #3B82F6 68%, #22D3EE 100%);
     color: #FFFFFF;
-    border-color: rgba(255, 220, 195, 0.95);
-    box-shadow: 0 14px 32px rgba(233, 84, 22, 0.52), 0 0 0 3px rgba(255, 255, 255, 0.35);
+    border-color: rgba(224, 242, 254, 0.98);
+    box-shadow:
+      0 12px 30px rgba(3, 10, 28, 0.65),
+      0 0 24px rgba(192, 38, 211, 0.62),
+      0 0 30px rgba(34, 211, 238, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
     transform: translateY(-2px);
     outline: none;
   }
@@ -139,9 +191,14 @@
   #shopify-section-{{ section.id }} .slideshow__poster-cta:hover .slideshow__poster-cta-icon,
   #shopify-section-{{ section.id }} .slideshow__poster-cta:focus-visible .slideshow__poster-cta-icon,
   #shopify-section-{{ section.id }} .slideshow__slide--poster:hover .slideshow__poster-cta-icon {
-    background: #FFFFFF;
-    color: #E95416;
-    transform: translateX(2px);
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .slideshow__poster-cta::after {
+      animation: none;
+      display: none;
+    }
   }
 
   @media screen and (min-width: 700px) {
@@ -150,20 +207,23 @@
     }
 
     #shopify-section-{{ section.id }} .slideshow__poster-cta {
-      left: 36%;
-      bottom: 11%;
+      left: 22.8%;
+      bottom: 10.5%;
       transform: translateX(-50%);
       max-width: none;
-      min-height: 48px;
-      padding: 7px 10px 7px 24px;
-      gap: 11px;
-      font-size: clamp(14px, 1.1vw, 16px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(233, 84, 22, 0.38);
+      min-height: 52px;
+      padding: 10px 30px;
+      gap: 10px;
+      font-size: clamp(16px, 1.35vw, 20px);
     }
 
     #shopify-section-{{ section.id }} .slideshow__poster-cta-icon {
-      width: 28px;
-      height: 28px;
+      width: 18px;
+      height: 18px;
+    }
+
+    #shopify-section-{{ section.id }} .slideshow__poster-cta:active {
+      transform: translateX(-50%) scale(0.97);
     }
 
     #shopify-section-{{ section.id }} .slideshow__poster-cta:hover,
@@ -249,7 +309,7 @@
                 {%- endif -%}
                 <img
                   src="{{ block.settings.image_asset | asset_url }}"
-                  alt="{{ block.settings.title | default: 'SuntNeew Black Friday Sale' | escape }}"
+                  alt="{{ block.settings.title | default: 'SuntNeew Cyber Monday Super Sale' | escape }}"
                   width="2800"
                   height="1000"
                   loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
@@ -289,7 +349,7 @@
               <a
                 class="slideshow__poster-link"
                 href="{{ block.settings.button_link }}"
-                aria-label="{{ block.settings.button_text | default: 'Shop Black Friday' | escape }}"
+                aria-label="{{ block.settings.button_text | default: 'Shop Cyber Week Deals' | escape }}"
               ></a>
             {%- endif -%}
 
@@ -298,11 +358,10 @@
                 <a
                   class="slideshow__poster-cta"
                   href="{{ block.settings.button_link }}"
-                  style="--poster-cta-bg: {{ block.settings.button_background | default: '#FFFFFF' }}; --poster-cta-color: {{ block.settings.button_text_color | default: '#1B2433' }};"
                 >
                   <span>{{ block.settings.button_text | escape }}</span>
                   <span class="slideshow__poster-cta-icon" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9"/><path d="M8.5 3.5L13 8l-4.5 4.5"/></svg>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5L10.5 8l-5 4.5"/></svg>
                   </span>
                 </a>
               </div>

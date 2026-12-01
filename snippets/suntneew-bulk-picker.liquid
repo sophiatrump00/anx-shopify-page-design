@@ -1,0 +1,158 @@
+{%- liquid
+  assign bp_handle = product.handle | default: '' | downcase | strip
+  assign bp_group = ''
+  assign bp_cat = ''
+  assign bp_max_qty = 20
+  assign bp_multi = false
+
+  case bp_handle
+    when 'suntneew-12-8v-230ah-lifepo4-rv-battery'
+      assign bp_group = 'A'
+      assign bp_cat = 'RV'
+      assign bp_max_qty = 20
+    when 'suntneew-a3-jump-starter-16000mah'
+      assign bp_group = 'A'
+      assign bp_cat = 'JS'
+      assign bp_max_qty = 50
+    when 'suntneew-m7-4000a-jump-starter-air-compressor'
+      assign bp_group = 'A'
+      assign bp_cat = 'JS'
+      assign bp_max_qty = 50
+    when 'suntneew-b21ap-5000a-jump-starter-air-compressor'
+      assign bp_group = 'A'
+      assign bp_cat = 'JS'
+      assign bp_max_qty = 50
+    when 'suntneew-oj02-obd2-jump-starter'
+      assign bp_group = 'A'
+      assign bp_cat = 'JS'
+      assign bp_max_qty = 50
+    when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24'
+      assign bp_group = 'B'
+      assign bp_cat = 'RV'
+      assign bp_max_qty = 20
+    when 'suntneew-a20-jump-starter-8000mah'
+      assign bp_group = 'B'
+      assign bp_cat = 'JS'
+      assign bp_max_qty = 50
+      assign bp_multi = true
+    when 'suntneew-kb700-fan-jump-starter-7-200mah'
+      assign bp_group = 'B'
+      assign bp_cat = 'JS'
+      assign bp_max_qty = 50
+    when 'suntneew-u32-portable-car-jump-starter-10-000mah'
+      assign bp_group = 'B'
+      assign bp_cat = 'JS'
+      assign bp_max_qty = 50
+    when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+      assign bp_group = 'C_G31'
+      assign bp_cat = 'RV'
+      assign bp_max_qty = 20
+      assign bp_multi = true
+    when 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+      assign bp_group = 'C'
+      assign bp_cat = 'RV'
+      assign bp_max_qty = 20
+    when 'suntneew-u23-portable-car-jump-starter-8-000mah'
+      assign bp_group = 'C'
+      assign bp_cat = 'JS'
+      assign bp_max_qty = 50
+  endcase
+  assign sn_promo_enabled = settings.sn_promo_enabled
+  if sn_promo_enabled == nil
+    assign sn_promo_enabled = true
+  endif
+  assign sn_promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign sn_promo_pct = settings.sn_promo_percent | default: 5 | plus: 0
+  assign sn_promo_min_cents = settings.sn_promo_min_subtotal | default: 45 | times: 100
+-%}
+
+{%- if bp_group != '' -%}
+  {{ 'suntneew-bulk-picker.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'suntneew-bulk-picker.js' | asset_url }}" defer></script>
+
+  <div
+    class="sn-bp-root"
+    data-sn-bulk-picker
+    data-handle="{{ bp_handle | escape }}"
+    data-group="{{ bp_group }}"
+    data-cat="{{ bp_cat }}"
+    data-max-qty="{{ bp_max_qty }}"
+    data-multi-variant="{% if bp_multi %}true{% else %}false{% endif %}"
+  >
+    <script type="application/json" data-sn-bulk-config>
+      {
+        "handle": {{ bp_handle | json }},
+        "group": {{ bp_group | json }},
+        "cat": {{ bp_cat | json }},
+        "maxQty": {{ bp_max_qty }},
+        "multiVariant": {{ bp_multi | json }},
+        "selectedVariantId": {{ selected_variant.id | append: '' | json }},
+        "currency": {{ cart.currency.iso_code | default: shop.currency | json }},
+        "promoEnabled": {{ sn_promo_enabled | json }},
+        "promoCode": {{ sn_promo_code | json }},
+        "promoPercent": {{ sn_promo_pct | json }},
+        "promoMinSubtotalCents": {{ sn_promo_min_cents | json }},
+        "variants": [
+          {%- for v in product.variants -%}
+            {
+              "id": {{ v.id | append: '' | json }},
+              "title": {{ v.title | json }},
+              "option1": {{ v.option1 | json }},
+              "option2": {{ v.option2 | json }},
+              "option3": {{ v.option3 | json }},
+              "priceCents": {{ v.price | default: 0 }},
+              "compareAtCents": {{ v.compare_at_price | default: 0 }},
+              "available": {{ v.available | json }},
+              "inventoryQuantity": {{ v.inventory_quantity | default: 0 }},
+              "inventoryPolicy": {{ v.inventory_policy | default: 'deny' | json }}
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+
+    <div class="sn-bp-head">
+      <p class="sn-bp-label">
+        {%- if bp_cat == 'RV' -%}
+          System Configuration &amp; Bulk Savings
+        {%- else -%}
+          Choose Quantity &amp; Bulk Savings
+        {%- endif -%}
+      </p>
+      <span class="sn-bp-unit-pill" data-sn-bp-unit-inline hidden></span>
+    </div>
+
+    <div class="sn-bp-grid" data-sn-bp-grid role="group" aria-label="Quantity and bulk tier selector"></div>
+
+    <div class="sn-bp-panel" data-sn-bp-panel hidden>
+      <div class="sn-bp-panel__top">
+        <label class="sn-bp-panel__label" for="sn-bp-qty-input">Enter quantity (5+ units)</label>
+        <div class="sn-bp-stepper">
+          <button type="button" data-sn-bp-minus aria-label="Decrease bulk quantity">−</button>
+          <input id="sn-bp-qty-input" data-sn-bp-input type="number" min="1" max="{{ bp_max_qty }}" step="1" value="5" inputmode="numeric" />
+          <button type="button" data-sn-bp-plus aria-label="Increase bulk quantity">+</button>
+        </div>
+      </div>
+
+      <div class="sn-bp-chips" data-sn-bp-chips></div>
+
+      <div class="sn-bp-amber" data-sn-bp-amber hidden>
+        Enter <strong>5+ units</strong> to unlock Bulk Savings — or choose <strong>1 / 2 / 4 Pack</strong> above.
+      </div>
+
+      <div class="sn-bp-savings" data-sn-bp-savings>
+        <div class="sn-bp-savings__left">
+          <div class="sn-bp-savings__unit">
+            <strong data-sn-bp-unit></strong><span>/ea</span>
+            <s data-sn-bp-orig></s>
+          </div>
+          <div class="sn-bp-savings__total" data-sn-bp-total></div>
+        </div>
+        <div class="sn-bp-savings__pill" data-sn-bp-save-pill></div>
+      </div>
+
+      <div class="sn-bp-nudge" data-sn-bp-nudge></div>
+      <div class="sn-bp-cap" data-sn-bp-cap></div>
+    </div>
+  </div>
+{%- endif -%}

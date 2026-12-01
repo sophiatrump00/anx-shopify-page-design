@@ -1,17 +1,20 @@
-/* SuntNeew Black Friday Deals Page (scoped strictly to .sn-bf-page) */
+/* SuntNeew Cyber Week Extended Page (Winter Cyber Night + Ice Slate + Brand Orange, scoped to .sn-bf-page) */
 .sn-bf-page {
-  --sn-bf-canvas: #F4F4F1;
+  --sn-bf-canvas: #F1F5FA;
   --sn-bf-white: #FFFFFF;
-  --sn-bf-soft-blue: #F2F7FD;
-  --sn-bf-warm-tint: #FFF6F0;
-  --sn-bf-cool-gray: #F6F8FA;
-  --sn-bf-navy: #182330;
-  --sn-bf-navy-2: #263D63;
+  --sn-bf-soft-blue: #EBF3FE;
+  --sn-bf-warm-tint: #EFF6FF;
+  --sn-bf-cool-gray: #F3F7FC;
+  --sn-bf-navy: #0F1C2E;
+  --sn-bf-navy-2: #1E3A5F;
   --sn-bf-muted: #526071;
   --sn-bf-orange: #E95416;
   --sn-bf-orange-dark: #C84300;
-  --sn-bf-orange-soft: #FFF2EA;
-  --sn-bf-orange-border: #FAD3BE;
+  --sn-bf-orange-soft: #EFF6FF;
+  --sn-bf-orange-border: #BFDBFE;
+  --sn-cw-frost: #7DD3FC;
+  --sn-cw-hero-bg-color: #091426;
+  --sn-cw-accent-glow: #FF7024;
   --sn-bf-red: #D92D20;
   --sn-bf-green: #059669;
   --sn-bf-green-bg: #ECFDF3;
@@ -398,10 +401,12 @@
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .sn-bf-hero-mini-card:hover {
   transform: translateY(-2px);
   border-color: var(--sn-bf-orange);
   box-shadow: var(--sn-bf-shadow-soft);
+}
 }
 
 .sn-bf-hero-mini-card__img {
@@ -544,10 +549,12 @@
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .sn-bf-flash-card:hover {
   transform: translateY(-3px);
   border-color: var(--sn-bf-orange);
   box-shadow: var(--sn-bf-shadow-card);
+}
 }
 
 .sn-bf-flash-card__stage {
@@ -801,10 +808,12 @@
   display: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .sn-bf-deal-card:hover {
   transform: translateY(-2px);
   border-color: var(--sn-bf-orange);
   box-shadow: var(--sn-bf-shadow-card);
+}
 }
 
 .sn-bf-deal-card__media {
@@ -1389,6 +1398,173 @@
   transform: translateX(-50%) translateY(0);
 }
 
+
+/* === Cyber Week Extended: Winter Night Cyber Tech Theme === */
+.sn-bf-page .sn-bf-anchor-bar {
+  background: rgba(11, 21, 38, 0.96);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.18);
+  box-shadow: 0 8px 24px rgba(4, 10, 22, 0.22);
+}
+
+.sn-bf-page .sn-bf-anchor-link {
+  color: #E2E8F0;
+}
+
+.sn-bf-page .sn-bf-anchor-link:hover,
+.sn-bf-page .sn-bf-anchor-link.is-active {
+  color: #FF7A2F;
+  border-bottom-color: #FF7A2F;
+}
+
+.sn-bf-page .sn-bf-hero {
+  background-color: var(--sn-cw-hero-bg-color, #091426);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.22);
+}
+
+.sn-bf-page .sn-bf-hero::before {
+  background: linear-gradient(95deg, rgba(8, 17, 34, 0.90) 0%, rgba(12, 26, 50, 0.76) 55%, rgba(12, 26, 50, 0.48) 100%);
+}
+
+.sn-bf-page .sn-bf-hero-eyebrow {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  color: #BAE6FD;
+}
+
+.sn-bf-page .sn-bf-hero-eyebrow .sn-bf-dot {
+  background: #38BDF8;
+  box-shadow: 0 0 8px #38BDF8;
+}
+
+.sn-bf-page .sn-bf-hero h1 {
+  color: #FFFFFF;
+}
+
+.sn-bf-page .sn-bf-hero h1 .sn-bf-orange-text {
+  color: #FF7A2F;
+}
+
+.sn-bf-page .sn-bf-hero__sub {
+  color: #CBD5E1;
+}
+
+.sn-bf-page .sn-bf-hero__sub strong {
+  color: #FFFFFF;
+}
+
+.sn-bf-page .sn-bf-hero__sub code {
+  background: rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+  border: 1px solid rgba(186, 230, 253, 0.28);
+}
+
+.sn-bf-page .sn-bf-countdown-label {
+  color: #7DD3FC;
+}
+
+.sn-bf-page .sn-bf-cd-box {
+  background: rgba(15, 29, 52, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.sn-bf-page .sn-bf-cd-val {
+  color: #FF7A2F;
+}
+
+.sn-bf-page .sn-bf-cd-unit {
+  color: #E2E8F0;
+}
+
+.sn-bf-page .sn-bf-countdown-tz {
+  color: #94A3B8;
+}
+
+.sn-bf-page .sn-bf-hero .sn-bf-btn-secondary {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(186, 230, 253, 0.55);
+  color: #FFFFFF;
+}
+
+.sn-bf-page .sn-bf-hero .sn-bf-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.sn-bf-page .sn-bf-hero-showcase {
+  background: rgba(13, 27, 50, 0.74);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+}
+
+.sn-bf-page .sn-bf-hero-showcase__head {
+  color: #F1F5F9;
+}
+
+.sn-bf-page .sn-bf-hero-mini-tag {
+  color: #0369A1;
+}
+
+.sn-bf-page .sn-bf-filter-tab.is-active,
+.sn-bf-page .sn-bf-coupon-tab.is-active {
+  background: #0F294A;
+  border-color: #0F294A;
+  color: #FFFFFF;
+}
+
+.sn-bf-page .sn-bf-deal-card__gift-pill {
+  background: #EFF6FF;
+  color: #0369A1;
+  border-color: #BAE6FD;
+}
+
+.sn-bf-page .sn-bf-badge-warm {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #0F294A;
+}
+
+.sn-bf-page .sn-bf-coupon-callout--warm,
+.sn-bf-page .sn-bf-code-bar--tiered {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #0F294A;
+}
+
+.sn-bf-page .sn-bf-voucher-code {
+  color: #0F294A;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+}
+
+.sn-bf-page .sn-bf-vip-section {
+  background-color: #0B1628;
+  border-top: 1px solid rgba(125, 211, 252, 0.22);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.22);
+}
+
+.sn-bf-page .sn-bf-vip-section::before {
+  background: linear-gradient(95deg, rgba(9, 20, 38, 0.88) 0%, rgba(11, 22, 40, 0.80) 60%, rgba(11, 22, 40, 0.72) 100%);
+}
+
+.sn-bf-page .sn-bf-vip-section .sn-bf-section-kicker {
+  color: #7DD3FC;
+}
+
+.sn-bf-page .sn-bf-vip-head h2 {
+  color: #FFFFFF;
+}
+
+.sn-bf-page .sn-bf-vip-head h2 span {
+  color: #FF7A2F;
+}
+
+.sn-bf-page .sn-bf-vip-section .sn-bf-section-desc {
+  color: #CBD5E1;
+}
+
 @media (max-width: 1100px) {
   .sn-bf-flash-grid,
   .sn-bf-catalog-grid,
@@ -1423,5 +1599,198 @@
   .sn-bf-anchor-bar .sn-bf-btn-primary {
     padding: 8px 14px;
     font-size: 12.5px;
+  }
+}
+
+/* === Option 2: Hard-Tech Conversion Micro-Interactions & Mobile UX Polish === */
+.sn-bf-page .sn-bf-hero::after,
+.sn-bf-page .sn-bf-vip-section::after {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 46% at 22% 28%, rgba(56, 189, 248, 0.16) 0%, transparent 72%),
+    radial-gradient(46% 42% at 82% 72%, rgba(255, 122, 47, 0.10) 0%, transparent 72%);
+  will-change: transform, opacity;
+  animation: snCwAurora 16s ease-in-out infinite alternate;
+}
+
+@keyframes snCwAurora {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.01);
+    opacity: 0.84;
+  }
+}
+
+.sn-bf-page .sn-bf-hero-eyebrow .sn-bf-dot {
+  position: relative;
+}
+
+.sn-bf-page .sn-bf-hero-eyebrow .sn-bf-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #38BDF8;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: snCwPulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes snCwPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  80%, 100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.sn-bf-page .sn-bf-hero .sn-bf-btn-primary,
+.sn-bf-page .sn-bf-vip-section .sn-bf-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sn-bf-page .sn-bf-hero .sn-bf-btn-primary::after,
+.sn-bf-page .sn-bf-vip-section .sn-bf-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.36) 50%, transparent 78%);
+  will-change: transform;
+  animation: snCwShimmer 4.6s ease-in-out infinite;
+}
+
+@keyframes snCwShimmer {
+  0%, 58% {
+    transform: translateX(-140%);
+  }
+  82%, 100% {
+    transform: translateX(140%);
+  }
+}
+
+.sn-bf-page .sn-bf-cd-box:last-child {
+  will-change: opacity, box-shadow;
+  animation: snCwSecGlow 2s ease-in-out infinite;
+}
+
+@keyframes snCwSecGlow {
+  0%, 100% {
+    border-color: rgba(125, 211, 252, 0.34);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  }
+  50% {
+    border-color: rgba(125, 211, 252, 0.72);
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.20);
+  }
+}
+
+/* Desktop Pointer Hover Glow vs Touch Feedback */
+@media (hover: hover) and (pointer: fine) {
+  .sn-bf-page .sn-bf-hero-mini-card:hover,
+  .sn-bf-page .sn-bf-flash-card:hover,
+  .sn-bf-page .sn-bf-deal-card:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 14px 34px rgba(15, 28, 46, 0.12), 0 0 0 1px rgba(56, 189, 248, 0.24);
+  }
+}
+
+.sn-bf-page .sn-bf-btn-primary,
+.sn-bf-page .sn-bf-btn-secondary,
+.sn-bf-page .sn-bf-btn-atc,
+.sn-bf-page .sn-bf-filter-tab,
+.sn-bf-page .sn-bf-coupon-tab,
+.sn-bf-page .sn-bf-pack-btn,
+.sn-bf-page .sn-bf-hero-mini-card,
+.sn-bf-page .sn-bf-copy-chip,
+.sn-bf-page .sn-bf-voucher-copy {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sn-bf-page .sn-bf-btn-primary:active:not(:disabled),
+.sn-bf-page .sn-bf-btn-secondary:active:not(:disabled),
+.sn-bf-page .sn-bf-btn-atc:active:not(:disabled),
+.sn-bf-page .sn-bf-filter-tab:active,
+.sn-bf-page .sn-bf-coupon-tab:active,
+.sn-bf-page .sn-bf-pack-btn:active,
+.sn-bf-page .sn-bf-hero-mini-card:active {
+  transform: scale(0.98);
+}
+
+/* Mobile Layout & Readability Refinements */
+@media (max-width: 680px) {
+  .sn-bf-page .sn-bf-hero::after,
+  .sn-bf-page .sn-bf-vip-section::after {
+    opacity: 0.72;
+  }
+
+  .sn-bf-page .sn-bf-anchor-links {
+    -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+    padding-right: 18px;
+  }
+
+  .sn-bf-page .sn-bf-countdown-boxes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    max-width: 340px;
+    gap: 8px;
+  }
+
+  .sn-bf-page .sn-bf-cd-box {
+    min-width: 0;
+    padding: 9px 6px;
+  }
+
+  .sn-bf-page .sn-bf-cd-val {
+    font-size: 22px;
+  }
+
+  .sn-bf-page .sn-bf-hero__ctas {
+    width: 100%;
+  }
+
+  .sn-bf-page .sn-bf-hero-showcase {
+    padding: 14px;
+  }
+
+  .sn-bf-page .sn-bf-hero-showcase__grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sn-bf-page .sn-bf-hero__ctas a {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-bf-page .sn-bf-hero::after,
+  .sn-bf-page .sn-bf-vip-section::after,
+  .sn-bf-page .sn-bf-hero-eyebrow .sn-bf-dot::after,
+  .sn-bf-page .sn-bf-hero .sn-bf-btn-primary::after,
+  .sn-bf-page .sn-bf-vip-section .sn-bf-btn-primary::after,
+  .sn-bf-page .sn-bf-cd-box:last-child {
+    animation: none !important;
   }
 }

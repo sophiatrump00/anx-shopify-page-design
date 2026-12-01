@@ -67,13 +67,17 @@
       let promoCode = '';
       try {
         const promoBar = document.querySelector('[data-sn-promo-bar]');
-        const dismissed = window.sessionStorage?.getItem('sn_bf_promo_dismissed') === '1';
+        const dismissed = window.sessionStorage?.getItem('sn_active_promo_dismissed') === '1';
         if (promoBar && !dismissed) {
-          const defaultCode = String(promoBar.dataset.snDefaultCode || '').trim().toUpperCase();
-          if (['U23BF', 'U32BF', 'KP700BF', 'A3BF', 'B21APBF', 'G24BF', '230AHBF'].includes(defaultCode)) {
-            promoCode = defaultCode;
-          } else {
-            promoCode = qty >= 2 ? 'SN175' : 'SN10';
+          const a20Code = String(promoBar.dataset.snA20FixedCode || '').trim().toUpperCase();
+          const cfgCode = String(promoBar.dataset.snPromoCode || '').trim().toUpperCase();
+          if (a20Code && qty >= 1 && qty < 5) {
+            promoCode = a20Code;
+          } else if (qty === 1 && cfgCode) {
+            const toggleBtn = promoBar.querySelector('[data-sn-coupon-toggle]');
+            if (toggleBtn && !toggleBtn.hidden) {
+              promoCode = cfgCode;
+            }
           }
         }
       } catch (_) {}

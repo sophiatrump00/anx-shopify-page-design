@@ -937,5 +937,39 @@
         "info": "180 x 180px .png recommended"
       }
     ]
+  },
+  {
+    "name": "SuntNeew Promo Coupon",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sn_promo_enabled",
+        "label": "Enable Sitewide Promo Coupon",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sn_promo_code",
+        "label": "Active Promo Code",
+        "default": "SN5",
+        "info": "Change code here for holidays/flash sales (no theme code edits needed)"
+      },
+      {
+        "type": "range",
+        "id": "sn_promo_percent",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "label": "Promo Discount Percentage",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "sn_promo_min_subtotal",
+        "label": "Minimum Order Subtotal (USD)",
+        "default": 45
+      }
+    ]
   }
 ]

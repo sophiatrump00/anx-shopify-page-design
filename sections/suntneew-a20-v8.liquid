@@ -65,7 +65,7 @@
       {%- assign rating = product.metafields.reviews.rating.value -%}{%- assign review_count = product.metafields.reviews.rating_count.value | default: 0 -%}{%- if rating != blank and review_count > 0 -%}<a class="rating-link" href="#reviews"><span class="stars" aria-label="{{ rating.rating }} out of {{ rating.scale_max }} stars">★★★★★</span><strong>{{ rating.rating | round: 1 }}</strong><span>{{ 'product.rating_count' | t: count: review_count }}</span></a>{%- endif -%}
       <div class="sn-pack-total" aria-live="polite" aria-atomic="true">
        <p class="sn-pack-total__label">Total price</p>
-       <div class="sn-pack-total__amounts"><strong id="total-price">{{ selected_variant.price | money }}</strong><del id="compare-price" hidden=""></del><span>USD</span></div>
+       <div class="sn-pack-total__amounts"><strong id="total-price">{{ selected_variant.price | money }}</strong><del id="compare-price" hidden=""></del><span class="sn-pdp-off-badge" id="discount-badge" hidden=""></span><span>USD</span></div>
        <p class="sn-pack-total__saving" id="total-saving" hidden=""></p>
       </div>
       <p class="product-tax">Taxes calculated at checkout.</p>
@@ -85,6 +85,7 @@
         <button type="button" data-colour="red" aria-pressed="{% if selected_variant.option2 == 'Orange' %}false{% else %}true{% endif %}" aria-label="Red"><span class="swatch-sample swatch-red"></span><span>Red</span></button>
         <button type="button" data-colour="orange" aria-pressed="{% if selected_variant.option2 == 'Orange' %}true{% else %}false{% endif %}" aria-label="Orange"><span class="swatch-sample swatch-orange"></span><span>Orange</span></button>
        </div></fieldset>
+       {%- render 'suntneew-bulk-picker', product: product, selected_variant: selected_variant -%}
        <fieldset class="pack-options"><legend>Pack: <span id="chosen-pack">1 unit</span></legend><div class="pack-choices" id="pack-choices">{%- for value in product.options_with_values[2].values -%}{%- unless value == 'Any quantity' -%}<label class="sn-pack-choice"><input type="radio" name="pack" value="{{ value | escape }}"{% if selected_variant.option3 == value %} checked{% endif %}><span class="sn-pack-choice__body"><strong>{{ value | escape }}</strong></span></label>{%- endunless -%}{%- endfor -%}</div></fieldset>
       </div>
       {% form 'product', product, is: 'product-form', id: product_form_id %}<p class="quantity-label"><label id="quantity-label" for="quantity">Number of units</label></p>

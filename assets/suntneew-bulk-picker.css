@@ -1,0 +1,361 @@
+/* SuntNeew 5+ Bulk Picker & Option 1 Dollar Savings UI */
+body.sn-has-bulk-picker .quantity-label,
+body.sn-has-bulk-picker .quantity-control,
+body.sn-has-bulk-picker [data-sn-rv-pack-picker],
+body.sn-has-bulk-picker .pack-options,
+body.sn-has-bulk-picker .quantity-summary {
+  display: none !important;
+}
+
+.sn-bp-root {
+  margin: 14px 0 16px;
+}
+
+.sn-bp-root [hidden] {
+  display: none !important;
+}
+
+.sn-bp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sn-bp-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.sn-bp-unit-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4B5563;
+  background: #F3F4F6;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sn-bp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sn-bp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 11px;
+  padding: 13px 10px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  min-width: 0;
+}
+
+.sn-bp-card:hover {
+  border-color: #9CA3AF;
+}
+
+.sn-bp-card.is-active {
+  border-color: #DE580D;
+  background: #FFF4ED;
+  box-shadow: 0 0 0 1px #DE580D;
+}
+
+.sn-bp-card--bulk {
+  border-style: dashed;
+  border-color: #9CA3AF;
+}
+
+.sn-bp-card--bulk.is-active {
+  border-style: solid;
+  border-color: #DE580D;
+  background: #FFF4ED;
+}
+
+.sn-bp-card__badge {
+  position: absolute;
+  top: -9px;
+  left: 8px;
+  background: #111827;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sn-bp-card__badge--orange {
+  background: #DE580D;
+}
+
+.sn-bp-card__title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111827;
+  margin-top: 2px;
+}
+
+.sn-bp-card__sub {
+  font-size: 11px;
+  color: #6B7280;
+  margin-top: 1px;
+}
+
+.sn-bp-card__price {
+  font-size: 14px;
+  font-weight: 800;
+  color: #111827;
+  margin-top: 7px;
+}
+
+.sn-bp-card__unit {
+  font-size: 11px;
+  color: #6B7280;
+  margin-top: 1px;
+}
+
+.sn-bp-card__bonus {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0F7B47;
+  background: #ECFDF3;
+  padding: 2px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.sn-bp-card__bonus--muted {
+  color: #374151;
+  background: #F3F4F6;
+}
+
+.sn-bp-panel {
+  margin-top: 11px;
+  background: #FAFAFA;
+  border: 1.5px solid #FDBA8C;
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.sn-bp-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sn-bp-panel__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.sn-bp-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 9px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.sn-bp-stepper button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: #F9FAFB;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sn-bp-stepper button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.sn-bp-stepper input {
+  width: 64px;
+  height: 36px;
+  border: none;
+  border-left: 1px solid #E5E7EB;
+  border-right: 1px solid #E5E7EB;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.sn-bp-stepper input::-webkit-outer-spin-button,
+.sn-bp-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.sn-bp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.sn-bp-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #D1D5DB;
+  background: #FFFFFF;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sn-bp-chip.is-active {
+  background: #111827;
+  border-color: #111827;
+  color: #FFFFFF;
+}
+
+.sn-bp-amber {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #FFFAEB;
+  border: 1px solid #FEDF89;
+  color: #B54708;
+  font-size: 12px;
+}
+
+.sn-bp-savings {
+  margin-top: 11px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #ECFDF3;
+  border: 1.5px solid #A6F4C5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sn-bp-savings__unit {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.sn-bp-savings__unit strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.sn-bp-savings__unit span {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.sn-bp-savings__unit s {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin-left: 4px;
+}
+
+.sn-bp-savings__total {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 2px;
+}
+
+.sn-bp-savings__pill {
+  background: #0F7B47;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sn-bp-nudge {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.sn-bp-cap {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #6B7280;
+  line-height: 1.45;
+}
+
+.sn-bp-cap a {
+  color: #111827;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.sn-bp-cap.is-at-cap {
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #FFFAEB;
+  border: 1px solid #FEDF89;
+  color: #B54708;
+}
+
+.sn-bp-cap.is-at-cap a {
+  color: #B54708;
+}
+
+@media (max-width: 767px) {
+  .sn-bp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+}
+
+.sn-coupon-bar [hidden],
+.sn-promo-bar [hidden] {
+  display: none !important;
+}
+
+.sn-promo-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  border: 1px solid #fedf89;
+  background: #fffaeb;
+  color: #9a3412;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sn-promo-info.is-volume {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #15803d;
+}

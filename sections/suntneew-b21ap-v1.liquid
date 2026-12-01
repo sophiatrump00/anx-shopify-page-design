@@ -229,6 +229,7 @@
           <button type="button" class="sn-highlights-toggle" id="highlights-toggle" aria-controls="product-highlights" aria-expanded="false">+ 2 more highlights ▾</button>
 
           {% form 'product', product, is: 'product-form', id: product_form_id %}
+            {%- render 'suntneew-bulk-picker', product: product, selected_variant: selected_variant -%}
             <p class="quantity-label"><label id="quantity-label" for="quantity">Number of units</label></p>
             <div class="purchase-row">
               <div class="quantity-control">

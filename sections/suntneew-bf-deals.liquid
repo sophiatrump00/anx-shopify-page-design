@@ -2,11 +2,18 @@
 <script src="{{ 'suntneew-bf-deals.js' | asset_url }}" defer></script>
 
 {%- liquid
+  assign promo_code = settings.sn_promo_code | default: 'CW7' | strip | upcase
+  assign promo_pct = settings.sn_promo_percent | default: 7 | plus: 0
+  assign promo_min_usd = settings.sn_promo_min_subtotal | default: 45 | plus: 0
+  assign promo_min_cents = promo_min_usd | times: 100
+  assign keep_mult = 100 | minus: promo_pct
+
   assign p_230ah = all_products['suntneew-12-8v-230ah-lifepo4-rv-battery']
   assign p_g24 = all_products['suntneew-12-8v-100ah-lifepo4-rv-battery-group-24']
   assign p_g31 = all_products['suntneew-12-8v-100ah-lifepo4-rv-battery-group-31']
   assign p_314ah = all_products['suntneew-12-8v-314ah-lifepo4-rv-battery']
   assign p_a3 = all_products['suntneew-a3-jump-starter-16000mah']
+  assign p_m7 = all_products['suntneew-m7-4000a-jump-starter-air-compressor']
   assign p_b21ap = all_products['suntneew-b21ap-5000a-jump-starter-air-compressor']
   assign p_a20 = all_products['suntneew-a20-jump-starter-8000mah']
   assign p_kp700 = all_products['suntneew-kb700-fan-jump-starter-7-200mah']
@@ -17,8 +24,15 @@
   assign v_230ah = p_230ah.selected_or_first_available_variant.id | default: 51847424966951
   assign v_g24 = p_g24.selected_or_first_available_variant.id | default: 51847424934183
   assign v_g31 = p_g31.selected_or_first_available_variant.id | default: 51847422509351
+  for v in p_g31.variants
+    if v.title contains '1 unit' and v.available
+      assign v_g31 = v.id
+      break
+    endif
+  endfor
   assign v_314ah = p_314ah.selected_or_first_available_variant.id | default: 51847424999719
   assign v_a3 = p_a3.selected_or_first_available_variant.id | default: 51847425130791
+  assign v_m7 = p_m7.selected_or_first_available_variant.id | default: 52739174793511
   assign v_b21ap = p_b21ap.selected_or_first_available_variant.id | default: 52692977418535
   assign v_a20 = p_a20.selected_or_first_available_variant.id | default: 51847425032487
   for v in p_a20.variants
@@ -42,6 +56,8 @@
   assign cmp_314ah = p_314ah.compare_at_price | default: 68999
   assign pr_a3 = p_a3.price | default: 9999
   assign cmp_a3 = p_a3.compare_at_price | default: 15499
+  assign pr_m7 = p_m7.price | default: 8999
+  assign cmp_m7 = p_m7.compare_at_price | default: 14999
   assign pr_b21ap = p_b21ap.price | default: 10999
   assign cmp_b21ap = p_b21ap.compare_at_price | default: 16999
   assign pr_a20 = p_a20.price | default: 3999
@@ -60,6 +76,7 @@
   assign img_g31 = 'sn-bf-front-g31.webp' | asset_url
   assign img_314ah = 'sn-bf-front-314ah.webp' | asset_url
   assign img_a3 = 'suntneew-shop-white-a3.jpg' | asset_url
+  assign img_m7 = 'suntneew-shop-white-m7.jpg' | asset_url
   assign img_b21ap = 'suntneew-shop-white-b21ap.jpg' | asset_url
   assign img_a20 = 'suntneew-shop-white-a20.jpg' | asset_url
   assign img_kp700 = 'suntneew-shop-white-kb700.jpg' | asset_url
@@ -72,6 +89,7 @@
   assign url_g31 = p_g31.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
   assign url_314ah = p_314ah.url | default: '/products/suntneew-12-8v-314ah-lifepo4-rv-battery'
   assign url_a3 = p_a3.url | default: '/products/suntneew-a3-jump-starter-16000mah'
+  assign url_m7 = p_m7.url | default: '/products/suntneew-m7-4000a-jump-starter-air-compressor'
   assign url_b21ap = p_b21ap.url | default: '/products/suntneew-b21ap-5000a-jump-starter-air-compressor'
   assign url_a20 = p_a20.url | default: '/products/suntneew-a20-jump-starter-8000mah'
   assign url_kp700 = p_kp700.url | default: '/products/suntneew-kb700-fan-jump-starter-7-200mah'
@@ -79,41 +97,61 @@
   assign url_u23 = p_u23.url | default: '/products/suntneew-u23-portable-car-jump-starter-8-000mah'
   assign url_oj02 = p_oj02.url | default: '/products/suntneew-oj02-obd2-jump-starter'
 
-  assign fin_230ah = pr_230ah | minus: 9400
-  assign fin_g24 = pr_g24 | minus: 6000
-  assign fin_g31 = pr_g31 | minus: 1000
-  assign fin_a20 = pr_a20 | minus: 1000
-  assign fin_a3 = pr_a3 | minus: 4600
-  assign fin_b21ap = pr_b21ap | minus: 2400
-  assign fin_kp700 = pr_kp700 | minus: 1800
-  assign fin_u32 = pr_u32 | minus: 1300
-  assign fin_u23 = pr_u23 | minus: 600
+  assign fin_230ah = pr_230ah | times: keep_mult | divided_by: 100.0 | round
+  assign save_230ah = pr_230ah | minus: fin_230ah
+  assign fin_g24 = pr_g24 | times: keep_mult | divided_by: 100.0 | round
+  assign save_g24 = pr_g24 | minus: fin_g24
+  assign fin_g31 = pr_g31 | times: keep_mult | divided_by: 100.0 | round
+  assign save_g31 = pr_g31 | minus: fin_g31
+  assign fin_314ah = pr_314ah | times: keep_mult | divided_by: 100.0 | round
+  assign save_314ah = pr_314ah | minus: fin_314ah
+  assign fin_a3 = pr_a3 | times: keep_mult | divided_by: 100.0 | round
+  assign save_a3 = pr_a3 | minus: fin_a3
+  assign fin_m7 = pr_m7 | times: keep_mult | divided_by: 100.0 | round
+  assign save_m7 = pr_m7 | minus: fin_m7
+  assign fin_b21ap = pr_b21ap | times: keep_mult | divided_by: 100.0 | round
+  assign save_b21ap = pr_b21ap | minus: fin_b21ap
+  assign fin_kp700 = pr_kp700 | times: keep_mult | divided_by: 100.0 | round
+  assign save_kp700 = pr_kp700 | minus: fin_kp700
+  assign fin_u32 = pr_u32 | times: keep_mult | divided_by: 100.0 | round
+  assign save_u32 = pr_u32 | minus: fin_u32
+  assign fin_oj02 = pr_oj02 | times: keep_mult | divided_by: 100.0 | round
+  assign save_oj02 = pr_oj02 | minus: fin_oj02
+  assign fin_a20 = pr_a20 | minus: 500
+  assign fin_u23_2pk_unit = pr_u23 | times: 92 | divided_by: 100.0 | round
+  assign fin_230ah_2pk_unit = pr_230ah | times: 92 | divided_by: 100.0 | round
+  assign fin_230ah_4pk_unit = pr_230ah | times: 89 | divided_by: 100.0 | round
+  assign fin_g24_2pk_unit = pr_g24 | times: 92 | divided_by: 100.0 | round
+  assign fin_g24_4pk_unit = pr_g24 | times: 89 | divided_by: 100.0 | round
+  assign fin_230ah_2pk = fin_230ah_2pk_unit | times: 2
+  assign fin_g24_2pk = fin_g24_2pk_unit | times: 2
+  assign fin_g24_4pk = fin_g24_4pk_unit | times: 4
 -%}
 
 <div
   class="sn-bf-page"
   data-sn-bf-root
-  style="--sn-bf-hero-bg: url('{{ 'sn-bf-hero-light-2026.webp' | asset_url }}'); --sn-bf-vip-bg: url('{{ 'sn-bf-vip-light-2026.webp' | asset_url }}');"
+  style="--sn-bf-hero-bg: url('{{ 'sn-cw-hero-bg-2026.webp' | asset_url }}'); --sn-bf-vip-bg: url('{{ 'sn-cw-bulk-bg-2026.webp' | asset_url }}');"
 >
   <!-- Sticky Light Anchor Nav -->
-  <nav class="sn-bf-anchor-bar" aria-label="Black Friday Sections">
+  <nav class="sn-bf-anchor-bar" aria-label="Cyber Week Extended Sections">
     <div class="sn-bf-anchor-bar__inner">
       <div class="sn-bf-anchor-links">
-        <a href="#flash-sale" class="sn-bf-anchor-link is-active" data-sn-bf-anchor="flash-sale">Flash Sale</a>
-        <a href="#black-friday-deals" class="sn-bf-anchor-link" data-sn-bf-anchor="black-friday-deals">Black Friday Deals</a>
-        <a href="#rv-bonus" class="sn-bf-anchor-link" data-sn-bf-anchor="rv-bonus">RV Bonus &amp; Free Gift</a>
+        <a href="#featured-deals" class="sn-bf-anchor-link is-active" data-sn-bf-anchor="featured-deals">Featured Deals</a>
+        <a href="#cyber-week-deals" class="sn-bf-anchor-link" data-sn-bf-anchor="cyber-week-deals">All Cyber Week Deals</a>
+        <a href="#bulk-savings" class="sn-bf-anchor-link" data-sn-bf-anchor="bulk-savings">Multi-Pack &amp; Bulk Savings</a>
         <a href="#coupon-guide" class="sn-bf-anchor-link" data-sn-bf-anchor="coupon-guide">Coupon Guide</a>
       </div>
-      <a href="#black-friday-deals" class="sn-bf-btn-primary">Shop Now</a>
+      <a href="#cyber-week-deals" class="sn-bf-btn-primary">Shop Now</a>
     </div>
   </nav>
 
-  <!-- Ended State Banner (auto-revealed after 2026-12-01T15:00:00+08:00) -->
+  <!-- Ended State Banner (auto-revealed after 2026-12-07T15:00:00+08:00) -->
   <section class="sn-bf-ended-banner" data-sn-bf-ended-banner hidden aria-live="polite">
     <div class="sn-bf-ended-banner__card">
-      <span class="sn-bf-ended-banner__badge">EVENT CLOSED · DEC 1, 2026</span>
-      <h2>Black Friday Sale Has Ended</h2>
-      <p>Our limited-time Black Friday event and Black Friday coupon codes ended on Dec 1, 2026 (2:00 AM EST / Nov 30, 11:00 PM PST). Explore our full RV Battery and Jump Starter lineups below.</p>
+      <span class="sn-bf-ended-banner__badge">EVENT CLOSED · DEC 7, 2026</span>
+      <h2>Cyber Week Extended Has Ended</h2>
+      <p>Our Cyber Week Extended {{ promo_code }} promotion ended on Dec 7, 2026 (2:00 AM EST / Dec 6, 11:00 PM PST). Shop our full RV Battery and Jump Starter collections with ongoing 5% OFF (<code>SN5</code>) and automatic multi-pack bulk savings up to 25% OFF.</p>
       <div class="sn-bf-ended-banner__actions">
         <a href="{{ routes.collections_url }}/rv-batteries" class="sn-bf-btn-primary">Shop RV Batteries</a>
         <a href="{{ routes.collections_url }}/jump-starters" class="sn-bf-btn-secondary">Shop Jump Starters</a>
@@ -125,157 +163,125 @@
   <section class="sn-bf-hero" id="top">
     <div class="sn-bf-container sn-bf-hero__grid">
       <div>
-        <div class="sn-bf-hero-eyebrow"><span class="sn-bf-dot"></span>BLACK FRIDAY EVENT · ENDS DEC 1</div>
-        <h1>Black Friday Sale — Save Up to <span class="sn-bf-orange-text">46% + $94 Instant Coupons</span></h1>
+        <div class="sn-bf-hero-eyebrow"><span class="sn-bf-dot"></span>CYBER WEEK EXTENDED · ENDS DEC 7</div>
+        <h1>Cyber Week Extended — Save Up to <span class="sn-bf-orange-text">46% + Extra {{ promo_pct }}% OFF ({{ promo_code }})</span></h1>
         <p class="sn-bf-hero__sub">
-          Verified Black Friday pricing on SuntNeew LiFePO4 RV Batteries and Portable Jump Starters. Instant coupons auto-apply at checkout — plus unlock a <strong>FREE U32 Jump Starter ($47.99 value)</strong> with qualifying RV battery orders.
+          Missed the rush? Cyber Week savings continue through Dec 7. Take an <strong>extra {{ promo_pct }}% OFF</strong> single-unit orders ${{ promo_min_usd }}+ with code <strong>{{ promo_code }}</strong>, grab the A20 Jump Starter for <strong>$34.99</strong> (<code>A20SAVE5</code>), or save <strong>up to 25% automatically</strong> on 2/4/5+ packs.
         </p>
 
         <div class="sn-bf-countdown-wrap">
-          <div class="sn-bf-countdown-label" data-cd-label>Sale Ends In</div>
+          <div class="sn-bf-countdown-label" data-cd-label>Cyber Week Ends In</div>
           <div class="sn-bf-countdown-boxes" role="timer" aria-live="polite">
             <div class="sn-bf-cd-box"><span class="sn-bf-cd-val" data-cd="days">00</span><span class="sn-bf-cd-unit">DAYS</span></div>
             <div class="sn-bf-cd-box"><span class="sn-bf-cd-val" data-cd="hours">00</span><span class="sn-bf-cd-unit">HRS</span></div>
             <div class="sn-bf-cd-box"><span class="sn-bf-cd-val" data-cd="mins">00</span><span class="sn-bf-cd-unit">MIN</span></div>
             <div class="sn-bf-cd-box"><span class="sn-bf-cd-val" data-cd="secs">00</span><span class="sn-bf-cd-unit">SEC</span></div>
           </div>
-          <div class="sn-bf-countdown-tz">Ends Dec 1, 2:00 AM EST · Nov 30, 11:00 PM PST</div>
+          <div class="sn-bf-countdown-tz">Ends Dec 7, 2:00 AM EST · Dec 6, 11:00 PM PST</div>
         </div>
 
         <div class="sn-bf-hero__ctas">
-          <a href="#flash-sale" class="sn-bf-btn-primary">Shop Flash Sale</a>
-          <a href="#rv-bonus" class="sn-bf-btn-secondary">Unlock Free U32 Gift</a>
+          <a href="#featured-deals" class="sn-bf-btn-primary">Shop Featured Deals</a>
+          <a href="#bulk-savings" class="sn-bf-btn-secondary">Explore 8%–25% Bulk Tiers</a>
         </div>
       </div>
 
       <div class="sn-bf-hero-showcase">
         <div class="sn-bf-hero-showcase__head">
-          <span>TOP BLACK FRIDAY HIGHLIGHTS</span>
+          <span>CYBER WEEK HIGHLIGHTS</span>
           <span>Auto-Applied in Cart</span>
         </div>
         <div class="sn-bf-hero-showcase__grid">
-          <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="rv-batteries">
-            <div class="sn-bf-hero-mini-card__img">
-              <span class="sn-bf-hero-mini-pill">43% OFF</span>
-              <img src="{{ img_g31 }}" alt="{{ p_g31.title | escape }}" width="240" height="180" loading="eager">
-            </div>
-            <div class="sn-bf-hero-mini-tag">G31: -$10 OFF (SN10)</div>
-            <div class="sn-bf-hero-mini-title">Group 31 100Ah Battery</div>
-            <div class="sn-bf-hero-mini-price"><strong>{{ fin_g31 | money }}</strong><span>({{ pr_g31 | money }} list)</span><del>{{ cmp_g31 | money }}</del></div>
-          </a>
-
-          <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="jump-starters">
+          <a href="#cyber-week-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="jump-starters">
             <div class="sn-bf-hero-mini-card__img">
               <span class="sn-bf-hero-mini-pill">40% OFF</span>
               <img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="240" height="240" loading="eager">
             </div>
-            <div class="sn-bf-hero-mini-tag">A20: -$10 OFF (SN10)</div>
+            <div class="sn-bf-hero-mini-tag">A20: -$5 OFF (A20SAVE5)</div>
             <div class="sn-bf-hero-mini-title">A20 8,000mAh Jump Starter</div>
             <div class="sn-bf-hero-mini-price"><strong>{{ fin_a20 | money }}</strong><span>({{ pr_a20 | money }} list)</span><del>{{ cmp_a20 | money }}</del></div>
           </a>
 
-          <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="rv-batteries">
+          <a href="#cyber-week-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="rv-batteries">
+            <div class="sn-bf-hero-mini-card__img">
+              <span class="sn-bf-hero-mini-pill">43% OFF</span>
+              <img src="{{ img_g31 }}" alt="{{ p_g31.title | escape }}" width="240" height="180" loading="eager">
+            </div>
+            <div class="sn-bf-hero-mini-tag">G31: {{ promo_pct }}% OFF ({{ promo_code }})</div>
+            <div class="sn-bf-hero-mini-title">Group 31 100Ah Battery</div>
+            <div class="sn-bf-hero-mini-price"><strong>{{ fin_g31 | money }}</strong><span>({{ pr_g31 | money }} list)</span><del>{{ cmp_g31 | money }}</del></div>
+          </a>
+
+          <a href="#cyber-week-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="jump-starters">
+            <div class="sn-bf-hero-mini-card__img">
+              <span class="sn-bf-hero-mini-pill">40% OFF</span>
+              <img src="{{ img_m7 }}" alt="{{ p_m7.title | escape }}" width="240" height="240" loading="eager">
+            </div>
+            <div class="sn-bf-hero-mini-tag">M7: {{ promo_pct }}% OFF ({{ promo_code }})</div>
+            <div class="sn-bf-hero-mini-title">M7 4000A + 150 PSI Inflator</div>
+            <div class="sn-bf-hero-mini-price"><strong>{{ fin_m7 | money }}</strong><span>({{ pr_m7 | money }} list)</span><del>{{ cmp_m7 | money }}</del></div>
+          </a>
+
+          <a href="#cyber-week-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="rv-batteries">
             <div class="sn-bf-hero-mini-card__img">
               <span class="sn-bf-hero-mini-pill">34% OFF</span>
               <img src="{{ img_230ah }}" alt="{{ p_230ah.title | escape }}" width="240" height="180" loading="eager">
             </div>
-            <div class="sn-bf-hero-mini-tag">230Ah: -$94/unit + Free U32</div>
+            <div class="sn-bf-hero-mini-tag">230Ah: {{ promo_pct }}% OFF · Bulk up to 25%</div>
             <div class="sn-bf-hero-mini-title">12.8V 230Ah RV Battery</div>
             <div class="sn-bf-hero-mini-price"><strong>{{ fin_230ah | money }}</strong><span>({{ pr_230ah | money }} list)</span><del>{{ cmp_230ah | money }}</del></div>
-          </a>
-
-          <a href="#black-friday-deals" class="sn-bf-hero-mini-card" data-sn-bf-jump-cat="jump-starters">
-            <div class="sn-bf-hero-mini-card__img">
-              <span class="sn-bf-hero-mini-pill">35% OFF</span>
-              <img src="{{ img_b21ap }}" alt="{{ p_b21ap.title | escape }}" width="240" height="240" loading="eager">
-            </div>
-            <div class="sn-bf-hero-mini-tag">B21AP: -$24 OFF</div>
-            <div class="sn-bf-hero-mini-title">B21AP 5000A + 160 PSI</div>
-            <div class="sn-bf-hero-mini-price"><strong>{{ fin_b21ap | money }}</strong><span>({{ pr_b21ap | money }} list)</span><del>{{ cmp_b21ap | money }}</del></div>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section: Flash Sale (4 Flagship Hero Cards) -->
-  <section class="sn-bf-section sn-bf-section--canvas" id="flash-sale">
+  <!-- Section: Featured Deals (4 Flagship Hero Cards) -->
+  <section class="sn-bf-section sn-bf-section--canvas" id="featured-deals">
     <div class="sn-bf-container">
       <div class="sn-bf-section-head">
         <div>
-          <span class="sn-bf-section-kicker">LIMITED-TIME DOORBUSTERS</span>
-          <h2 class="sn-bf-section-title">Black Friday Flash Sale</h2>
-          <p class="sn-bf-section-desc">Our top 4 flagship RV batteries and jump starters, marked down through Dec 1 with instant auto-applied coupon savings.</p>
+          <span class="sn-bf-section-kicker">EXTENDED THROUGH DEC 7</span>
+          <h2 class="sn-bf-section-title">Cyber Week Featured Deals</h2>
+          <p class="sn-bf-section-desc">Top RV batteries and winter-ready jump starters with extra {{ promo_pct }}% OFF ({{ promo_code }}) on single units and automatic 8%–25% OFF bulk tiers.</p>
         </div>
-        <a href="#black-friday-deals" class="sn-bf-btn-secondary">See All 11 Deals →</a>
+        <a href="#cyber-week-deals" class="sn-bf-btn-secondary">See All 12 Deals →</a>
       </div>
 
       <div class="sn-bf-flash-grid">
-        <!-- Flash 1: 230Ah -->
+        <!-- Featured 4: A20 -->
         <article class="sn-bf-flash-card">
           <div class="sn-bf-flash-card__stage">
             <div class="sn-bf-badge-row">
-              <span class="sn-bf-badge-off">34% OFF</span>
-              <span class="sn-bf-badge-warm">FREE U32 GIFT</span>
+              <span class="sn-bf-badge-off">40% OFF</span>
+              <span class="sn-bf-badge-warm">WINTER BESTSELLER</span>
             </div>
-            <a href="{{ url_230ah }}"><img src="{{ img_230ah }}" alt="{{ p_230ah.title | escape }}" width="400" height="300" loading="lazy"></a>
+            <a href="{{ url_a20 }}"><img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="320" height="320" loading="lazy"></a>
           </div>
           <div class="sn-bf-flash-card__body">
-            <h3 class="sn-bf-flash-card__title"><a href="{{ url_230ah }}">{{ p_230ah.title | default: 'SuntNeew 12.8V 230Ah LiFePO4 RV Battery' }}</a></h3>
+            <h3 class="sn-bf-flash-card__title"><a href="{{ url_a20 }}">{{ p_a20.title | default: 'SuntNeew A20 Portable Car Jump Starter' }}</a></h3>
             <div class="sn-bf-spec-strip">
-              <div class="sn-bf-spec-cell"><strong>2,944Wh</strong><span>Capacity</span></div>
-              <div class="sn-bf-spec-cell"><strong>2,560W</strong><span>Output</span></div>
-              <div class="sn-bf-spec-cell"><strong>20.6kg</strong><span>Weight</span></div>
-              <div class="sn-bf-spec-cell"><strong>5-Year</strong><span>Warranty</span></div>
+              <div class="sn-bf-spec-cell"><strong>8,000mAh</strong><span>Capacity</span></div>
+              <div class="sn-bf-spec-cell"><strong>1,500A</strong><span>Peak</span></div>
+              <div class="sn-bf-spec-cell"><strong>6L/3L</strong><span>Gas/Dsl</span></div>
+              <div class="sn-bf-spec-cell"><strong>Ultra-Light</strong><span>Compact</span></div>
             </div>
             <div class="sn-bf-price-block">
-              <span class="sn-bf-price-now">{{ pr_230ah | money }}</span>
-              <span class="sn-bf-price-compare">{{ cmp_230ah | money }}</span>
+              <span class="sn-bf-price-now">{{ pr_a20 | money }}</span>
+              <span class="sn-bf-price-compare">{{ cmp_a20 | money }}</span>
             </div>
-            <div class="sn-bf-coupon-callout">
-              <span>Code <code>230AHBF</code> (-$94/unit)</span>
-              <strong>Final {{ fin_230ah | money }}</strong>
+            <div class="sn-bf-coupon-callout sn-bf-coupon-callout--warm">
+              <span>Code <code>A20SAVE5</code> (-$5.00 through Dec 11)</span>
+              <strong>Final {{ fin_a20 | money }}</strong>
             </div>
             <div class="sn-bf-card-actions">
-              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="230ah" data-qty="1">Add to Cart</button>
-              <a class="sn-bf-btn-details" href="{{ url_230ah }}">View Details</a>
+              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="a20" data-qty="1">Add to Cart</button>
+              <a class="sn-bf-btn-details" href="{{ url_a20 }}">View Details</a>
             </div>
           </div>
         </article>
 
-        <!-- Flash 2: G24 -->
-        <article class="sn-bf-flash-card">
-          <div class="sn-bf-flash-card__stage">
-            <div class="sn-bf-badge-row">
-              <span class="sn-bf-badge-off">34% OFF</span>
-              <span class="sn-bf-badge-warm">-$60/UNIT</span>
-            </div>
-            <a href="{{ url_g24 }}"><img src="{{ img_g24 }}" alt="{{ p_g24.title | escape }}" width="400" height="300" loading="lazy"></a>
-          </div>
-          <div class="sn-bf-flash-card__body">
-            <h3 class="sn-bf-flash-card__title"><a href="{{ url_g24 }}">{{ p_g24.title | default: 'SuntNeew 12.8V 100Ah LiFePO4 RV Battery - Group 24' }}</a></h3>
-            <div class="sn-bf-spec-strip">
-              <div class="sn-bf-spec-cell"><strong>1,280Wh</strong><span>Capacity</span></div>
-              <div class="sn-bf-spec-cell"><strong>100A</strong><span>Cont.</span></div>
-              <div class="sn-bf-spec-cell"><strong>9.4kg</strong><span>Compact</span></div>
-              <div class="sn-bf-spec-cell"><strong>5-Year</strong><span>Warranty</span></div>
-            </div>
-            <div class="sn-bf-price-block">
-              <span class="sn-bf-price-now">{{ pr_g24 | money }}</span>
-              <span class="sn-bf-price-compare">{{ cmp_g24 | money }}</span>
-            </div>
-            <div class="sn-bf-coupon-callout">
-              <span>Code <code>G24BF</code> (-$60/unit)</span>
-              <strong>Final {{ fin_g24 | money }}</strong>
-            </div>
-            <div class="sn-bf-card-actions">
-              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="g24" data-qty="1">Add to Cart</button>
-              <a class="sn-bf-btn-details" href="{{ url_g24 }}">View Details</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Flash 3: G31 -->
+        <!-- Featured 3: G31 -->
         <article class="sn-bf-flash-card">
           <div class="sn-bf-flash-card__stage">
             <div class="sn-bf-badge-row">
@@ -296,9 +302,9 @@
               <span class="sn-bf-price-now">{{ pr_g31 | money }}</span>
               <span class="sn-bf-price-compare">{{ cmp_g31 | money }}</span>
             </div>
-            <div class="sn-bf-coupon-callout sn-bf-coupon-callout--warm">
-              <span>Extra <code>SN10</code> (-$10) / <code>SN175</code> (Qty 2+)</span>
-              <strong>{{ pr_g31 | money }}</strong>
+            <div class="sn-bf-coupon-callout">
+              <span>Code <code>{{ promo_code }}</code> (-{{ promo_pct }}% · Save {{ save_g31 | money }})</span>
+              <strong>Final {{ fin_g31 | money }}</strong>
             </div>
             <div class="sn-bf-card-actions">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="g31" data-qty="1">Add to Cart</button>
@@ -307,34 +313,66 @@
           </div>
         </article>
 
-        <!-- Flash 4: A3 -->
+        <!-- Featured 1: 230Ah -->
         <article class="sn-bf-flash-card">
           <div class="sn-bf-flash-card__stage">
             <div class="sn-bf-badge-row">
-              <span class="sn-bf-badge-off">35% OFF</span>
-              <span class="sn-bf-badge-warm">-$46 COUPON</span>
+              <span class="sn-bf-badge-off">34% OFF</span>
+              <span class="sn-bf-badge-warm">UP TO 25% BULK</span>
             </div>
-            <a href="{{ url_a3 }}"><img src="{{ img_a3 }}" alt="{{ p_a3.title | escape }}" width="320" height="320" loading="lazy"></a>
+            <a href="{{ url_230ah }}"><img src="{{ img_230ah }}" alt="{{ p_230ah.title | escape }}" width="400" height="300" loading="lazy"></a>
           </div>
           <div class="sn-bf-flash-card__body">
-            <h3 class="sn-bf-flash-card__title"><a href="{{ url_a3 }}">{{ p_a3.title | default: 'SuntNeew A3 Portable Car Jump Starter' }}</a></h3>
+            <h3 class="sn-bf-flash-card__title"><a href="{{ url_230ah }}">{{ p_230ah.title | default: 'SuntNeew 12.8V 230Ah LiFePO4 RV Battery' }}</a></h3>
             <div class="sn-bf-spec-strip">
-              <div class="sn-bf-spec-cell"><strong>16,000mAh</strong><span>Capacity</span></div>
-              <div class="sn-bf-spec-cell"><strong>4,000A</strong><span>Peak</span></div>
-              <div class="sn-bf-spec-cell"><strong>PD 60W</strong><span>USB-C</span></div>
-              <div class="sn-bf-spec-cell"><strong>8L/5.5L</strong><span>Gas/Dsl</span></div>
+              <div class="sn-bf-spec-cell"><strong>2,944Wh</strong><span>Capacity</span></div>
+              <div class="sn-bf-spec-cell"><strong>2,560W</strong><span>Output</span></div>
+              <div class="sn-bf-spec-cell"><strong>20.6kg</strong><span>Weight</span></div>
+              <div class="sn-bf-spec-cell"><strong>5-Year</strong><span>Warranty</span></div>
             </div>
             <div class="sn-bf-price-block">
-              <span class="sn-bf-price-now">{{ pr_a3 | money }}</span>
-              <span class="sn-bf-price-compare">{{ cmp_a3 | money }}</span>
+              <span class="sn-bf-price-now">{{ pr_230ah | money }}</span>
+              <span class="sn-bf-price-compare">{{ cmp_230ah | money }}</span>
             </div>
             <div class="sn-bf-coupon-callout">
-              <span>Code <code>A3BF</code> (-$46)</span>
-              <strong>Final {{ fin_a3 | money }}</strong>
+              <span>Code <code>{{ promo_code }}</code> (-{{ promo_pct }}% · Save {{ save_230ah | money }})</span>
+              <strong>Final {{ fin_230ah | money }}</strong>
             </div>
             <div class="sn-bf-card-actions">
-              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="a3" data-qty="1">Add to Cart</button>
-              <a class="sn-bf-btn-details" href="{{ url_a3 }}">View Details</a>
+              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="230ah" data-qty="1">Add to Cart</button>
+              <a class="sn-bf-btn-details" href="{{ url_230ah }}">View Details</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Featured 2: G24 -->
+        <article class="sn-bf-flash-card">
+          <div class="sn-bf-flash-card__stage">
+            <div class="sn-bf-badge-row">
+              <span class="sn-bf-badge-off">34% OFF</span>
+              <span class="sn-bf-badge-warm">8% / 11% PACKS</span>
+            </div>
+            <a href="{{ url_g24 }}"><img src="{{ img_g24 }}" alt="{{ p_g24.title | escape }}" width="400" height="300" loading="lazy"></a>
+          </div>
+          <div class="sn-bf-flash-card__body">
+            <h3 class="sn-bf-flash-card__title"><a href="{{ url_g24 }}">{{ p_g24.title | default: 'SuntNeew 12.8V 100Ah LiFePO4 RV Battery - Group 24' }}</a></h3>
+            <div class="sn-bf-spec-strip">
+              <div class="sn-bf-spec-cell"><strong>1,280Wh</strong><span>Capacity</span></div>
+              <div class="sn-bf-spec-cell"><strong>100A</strong><span>Cont.</span></div>
+              <div class="sn-bf-spec-cell"><strong>9.4kg</strong><span>Compact</span></div>
+              <div class="sn-bf-spec-cell"><strong>5-Year</strong><span>Warranty</span></div>
+            </div>
+            <div class="sn-bf-price-block">
+              <span class="sn-bf-price-now">{{ pr_g24 | money }}</span>
+              <span class="sn-bf-price-compare">{{ cmp_g24 | money }}</span>
+            </div>
+            <div class="sn-bf-coupon-callout">
+              <span>Code <code>{{ promo_code }}</code> (-{{ promo_pct }}% · Save {{ save_g24 | money }})</span>
+              <strong>Final {{ fin_g24 | money }}</strong>
+            </div>
+            <div class="sn-bf-card-actions">
+              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="g24" data-qty="1">Add to Cart</button>
+              <a class="sn-bf-btn-details" href="{{ url_g24 }}">View Details</a>
             </div>
           </div>
         </article>
@@ -342,101 +380,58 @@
     </div>
   </section>
 
-  <!-- Section: Black Friday Deals by Category (All 11 Active SKUs) -->
-  <section class="sn-bf-section sn-bf-section--white" id="black-friday-deals">
+  <!-- Section: Cyber Week Extended Deals by Category (All 12 Active SKUs) -->
+  <section class="sn-bf-section sn-bf-section--white" id="cyber-week-deals">
     <div class="sn-bf-container">
       <div class="sn-bf-section-head">
         <div>
-          <span class="sn-bf-section-kicker">FULL BLACK FRIDAY LINEUP</span>
-          <h2 class="sn-bf-section-title">Black Friday Deals by Category</h2>
-          <p class="sn-bf-section-desc">Compare every active SuntNeew SKU, copy or auto-apply instant coupons, and switch pack sizes on multi-unit RV battery deals.</p>
+          <span class="sn-bf-section-kicker">FULL CYBER WEEK LINEUP</span>
+          <h2 class="sn-bf-section-title">Cyber Week Deals by Category</h2>
+          <p class="sn-bf-section-desc">Compare all 12 SuntNeew SKUs, apply {{ promo_code }} ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) or A20SAVE5 (-$5 on A20), or select 2/4 Pack tiers for automatic bulk savings.</p>
         </div>
       </div>
 
       <div class="sn-bf-filter-tabs" role="tablist" aria-label="Deal Categories">
-        <button type="button" class="sn-bf-filter-tab is-active" data-sn-bf-cat-tab="all" role="tab" aria-selected="true">All Deals (11)</button>
+        <button type="button" class="sn-bf-filter-tab is-active" data-sn-bf-cat-tab="all" role="tab" aria-selected="true">All Deals (12)</button>
         <button type="button" class="sn-bf-filter-tab" data-sn-bf-cat-tab="rv-batteries" role="tab" aria-selected="false">RV Batteries (4)</button>
-        <button type="button" class="sn-bf-filter-tab" data-sn-bf-cat-tab="jump-starters" role="tab" aria-selected="false">Jump Starters (7)</button>
-        <button type="button" class="sn-bf-filter-tab" data-sn-bf-cat-tab="instant-coupons" role="tab" aria-selected="false">Instant Coupons (7)</button>
+        <button type="button" class="sn-bf-filter-tab" data-sn-bf-cat-tab="jump-starters" role="tab" aria-selected="false">Jump Starters (8)</button>
+        <button type="button" class="sn-bf-filter-tab" data-sn-bf-cat-tab="bulk-tiers" role="tab" aria-selected="false">Bulk Tiers (12)</button>
       </div>
 
       <div class="sn-bf-catalog-grid">
-        <!-- 1. 230Ah -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="rv-batteries" data-has-coupon="true">
+        <!-- 8. A20 -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
-            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">34% OFF</span></div>
-            <a href="{{ url_230ah }}"><img src="{{ img_230ah }}" alt="{{ p_230ah.title | escape }}" width="400" height="300" loading="lazy"></a>
-            <span class="sn-bf-deal-card__gift-pill" data-pack-gift>Unlocks FREE U32 ($47.99 value)</span>
+            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">40% OFF</span></div>
+            <a href="{{ url_a20 }}"><img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="320" height="320" loading="lazy"></a>
           </div>
           <div class="sn-bf-deal-card__body">
-            <div class="sn-bf-deal-card__cat">RV Battery</div>
-            <h3 class="sn-bf-deal-card__title"><a href="{{ url_230ah }}">{{ p_230ah.title | default: 'SuntNeew 12.8V 230Ah LiFePO4 RV Battery' }}</a></h3>
+            <div class="sn-bf-deal-card__cat">Jump Starter</div>
+            <h3 class="sn-bf-deal-card__title"><a href="{{ url_a20 }}">{{ p_a20.title | default: 'SuntNeew A20 Portable Car Jump Starter' }}</a></h3>
             <div class="sn-bf-deal-card__specs">
-              <span class="sn-bf-spec-chip">2,944Wh</span>
-              <span class="sn-bf-spec-chip">2,560W</span>
-              <span class="sn-bf-spec-chip">20.6kg</span>
-              <span class="sn-bf-spec-chip">5-Year</span>
-            </div>
-            <div class="sn-bf-pack-switcher" role="group" aria-label="230Ah Pack Size">
-              <button type="button" class="sn-bf-pack-btn is-active" data-sn-bf-pack-btn data-key="230ah" data-qty="1" data-coupon-off="94" data-code="230AHBF">1 Pack</button>
-              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="230ah" data-qty="2" data-coupon-off="94" data-code="230AHBF">2 Pack</button>
-              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="230ah" data-qty="4" data-coupon-off="94" data-code="230AHBF">4 Pack</button>
+              <span class="sn-bf-spec-chip">8,000mAh</span>
+              <span class="sn-bf-spec-chip">1,500A</span>
+              <span class="sn-bf-spec-chip">6L/3L</span>
+              <span class="sn-bf-spec-chip">Red/Org</span>
             </div>
             <div class="sn-bf-deal-card__prices">
-              <span class="now" data-pack-now>{{ fin_230ah | money }}</span>
-              <span class="was" data-pack-was>{{ cmp_230ah | money }}</span>
-              <span class="gmc-note" data-pack-gmc>Display price: {{ pr_230ah | money }} before auto-applied 230AHBF</span>
+              <span class="now">{{ fin_a20 | money }}</span>
+              <span class="was">{{ cmp_a20 | money }}</span>
+              <span class="gmc-note">List price: {{ pr_a20 | money }} · Extended through Dec 11</span>
             </div>
-            <div class="sn-bf-code-bar">
-              <span>Code <strong>230AHBF</strong> (-$94/unit) → <strong data-pack-code-final>{{ fin_230ah | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="230AHBF">Copy Code</button>
-            </div>
-            <div class="sn-bf-deal-card__footer">
-              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="230ah" data-qty="1">Add to Cart</button>
-              <a class="sn-bf-btn-details" href="{{ url_230ah }}">Details</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. G24 -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="rv-batteries" data-has-coupon="true">
-          <div class="sn-bf-deal-card__media">
-            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">34% OFF</span></div>
-            <a href="{{ url_g24 }}"><img src="{{ img_g24 }}" alt="{{ p_g24.title | escape }}" width="400" height="300" loading="lazy"></a>
-            <span class="sn-bf-deal-card__gift-pill" data-pack-gift>U32 for $29.99 (or FREE w/ 2+)</span>
-          </div>
-          <div class="sn-bf-deal-card__body">
-            <div class="sn-bf-deal-card__cat">RV Battery</div>
-            <h3 class="sn-bf-deal-card__title"><a href="{{ url_g24 }}">{{ p_g24.title | default: 'SuntNeew 12.8V 100Ah LiFePO4 RV Battery - Group 24' }}</a></h3>
-            <div class="sn-bf-deal-card__specs">
-              <span class="sn-bf-spec-chip">1,280Wh</span>
-              <span class="sn-bf-spec-chip">100A</span>
-              <span class="sn-bf-spec-chip">9.4kg</span>
-              <span class="sn-bf-spec-chip">5-Year</span>
-            </div>
-            <div class="sn-bf-pack-switcher" role="group" aria-label="Group 24 Pack Size">
-              <button type="button" class="sn-bf-pack-btn is-active" data-sn-bf-pack-btn data-key="g24" data-qty="1" data-coupon-off="60" data-code="G24BF">1 Pack</button>
-              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="g24" data-qty="2" data-coupon-off="60" data-code="G24BF">2 Pack</button>
-              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="g24" data-qty="4" data-coupon-off="60" data-code="G24BF">4 Pack</button>
-            </div>
-            <div class="sn-bf-deal-card__prices">
-              <span class="now" data-pack-now>{{ fin_g24 | money }}</span>
-              <span class="was" data-pack-was>{{ cmp_g24 | money }}</span>
-              <span class="gmc-note" data-pack-gmc>Display price: {{ pr_g24 | money }} before auto-applied G24BF</span>
-            </div>
-            <div class="sn-bf-code-bar">
-              <span>Code <strong>G24BF</strong> (-$60/unit) → <strong data-pack-code-final>{{ fin_g24 | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="G24BF">Copy Code</button>
+            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
+              <span>Code <strong>A20SAVE5</strong> (-$5) → <strong>{{ fin_a20 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="A20SAVE5">Copy Code</button>
             </div>
             <div class="sn-bf-deal-card__footer">
-              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="g24" data-qty="1">Add to Cart</button>
-              <a class="sn-bf-btn-details" href="{{ url_g24 }}">Details</a>
+              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="a20" data-qty="1">Add to Cart</button>
+              <a class="sn-bf-btn-details" href="{{ url_a20 }}">Details</a>
             </div>
           </div>
         </article>
 
         <!-- 3. G31 -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="rv-batteries" data-has-coupon="false">
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="rv-batteries" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
             <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">43% OFF</span></div>
             <a href="{{ url_g31 }}"><img src="{{ img_g31 }}" alt="{{ p_g31.title | escape }}" width="400" height="300" loading="lazy"></a>
@@ -451,13 +446,13 @@
               <span class="sn-bf-spec-chip">5-Year</span>
             </div>
             <div class="sn-bf-deal-card__prices">
-              <span class="now">{{ pr_g31 | money }}</span>
+              <span class="now">{{ fin_g31 | money }}</span>
               <span class="was">{{ cmp_g31 | money }}</span>
-              <span class="gmc-note">Display price · 2-Pack variant $349.99</span>
+              <span class="gmc-note">List price: {{ pr_g31 | money }} · 2-Pack $349.99 / 4-Pack $679.99</span>
             </div>
-            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
-              <span>Eligible: <strong>SN10</strong> (-$10) / <strong>SN175</strong> (Qty 2+)</span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="SN10">Copy SN10</button>
+            <div class="sn-bf-code-bar">
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_g31 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="g31" data-qty="1">Add to Cart</button>
@@ -466,8 +461,82 @@
           </div>
         </article>
 
+        <!-- 1. 230Ah -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="rv-batteries" data-has-bulk="true">
+          <div class="sn-bf-deal-card__media">
+            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">34% OFF</span></div>
+            <a href="{{ url_230ah }}"><img src="{{ img_230ah }}" alt="{{ p_230ah.title | escape }}" width="400" height="300" loading="lazy"></a>
+            <span class="sn-bf-deal-card__gift-pill" data-pack-gift>2+ Packs: 8%–25% Auto Bulk OFF</span>
+          </div>
+          <div class="sn-bf-deal-card__body">
+            <div class="sn-bf-deal-card__cat">RV Battery</div>
+            <h3 class="sn-bf-deal-card__title"><a href="{{ url_230ah }}">{{ p_230ah.title | default: 'SuntNeew 12.8V 230Ah LiFePO4 RV Battery' }}</a></h3>
+            <div class="sn-bf-deal-card__specs">
+              <span class="sn-bf-spec-chip">2,944Wh</span>
+              <span class="sn-bf-spec-chip">2,560W</span>
+              <span class="sn-bf-spec-chip">20.6kg</span>
+              <span class="sn-bf-spec-chip">5-Year</span>
+            </div>
+            <div class="sn-bf-pack-switcher" role="group" aria-label="230Ah Pack Size">
+              <button type="button" class="sn-bf-pack-btn is-active" data-sn-bf-pack-btn data-key="230ah" data-qty="1" data-pct="{{ promo_pct }}" data-mode="coupon">1 Pack</button>
+              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="230ah" data-qty="2" data-pct="8" data-mode="auto">2 Pack (8%)</button>
+              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="230ah" data-qty="4" data-pct="11" data-mode="auto">4 Pack (11%)</button>
+            </div>
+            <div class="sn-bf-deal-card__prices">
+              <span class="now" data-pack-now>{{ fin_230ah | money }}</span>
+              <span class="was" data-pack-was>{{ cmp_230ah | money }}</span>
+              <span class="gmc-note" data-pack-gmc>List price: {{ pr_230ah | money }} · {{ promo_pct }}% OFF w/ {{ promo_code }}</span>
+            </div>
+            <div class="sn-bf-code-bar">
+              <span data-pack-bar-label>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong data-pack-code-final>{{ fin_230ah | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
+            </div>
+            <div class="sn-bf-deal-card__footer">
+              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="230ah" data-qty="1">Add to Cart</button>
+              <a class="sn-bf-btn-details" href="{{ url_230ah }}">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. G24 -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="rv-batteries" data-has-bulk="true">
+          <div class="sn-bf-deal-card__media">
+            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">34% OFF</span></div>
+            <a href="{{ url_g24 }}"><img src="{{ img_g24 }}" alt="{{ p_g24.title | escape }}" width="400" height="300" loading="lazy"></a>
+            <span class="sn-bf-deal-card__gift-pill" data-pack-gift>2+ Packs: 8%–20% Auto Bulk OFF</span>
+          </div>
+          <div class="sn-bf-deal-card__body">
+            <div class="sn-bf-deal-card__cat">RV Battery</div>
+            <h3 class="sn-bf-deal-card__title"><a href="{{ url_g24 }}">{{ p_g24.title | default: 'SuntNeew 12.8V 100Ah LiFePO4 RV Battery - Group 24' }}</a></h3>
+            <div class="sn-bf-deal-card__specs">
+              <span class="sn-bf-spec-chip">1,280Wh</span>
+              <span class="sn-bf-spec-chip">100A</span>
+              <span class="sn-bf-spec-chip">9.4kg</span>
+              <span class="sn-bf-spec-chip">5-Year</span>
+            </div>
+            <div class="sn-bf-pack-switcher" role="group" aria-label="Group 24 Pack Size">
+              <button type="button" class="sn-bf-pack-btn is-active" data-sn-bf-pack-btn data-key="g24" data-qty="1" data-pct="{{ promo_pct }}" data-mode="coupon">1 Pack</button>
+              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="g24" data-qty="2" data-pct="8" data-mode="auto">2 Pack (8%)</button>
+              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="g24" data-qty="4" data-pct="11" data-mode="auto">4 Pack (11%)</button>
+            </div>
+            <div class="sn-bf-deal-card__prices">
+              <span class="now" data-pack-now>{{ fin_g24 | money }}</span>
+              <span class="was" data-pack-was>{{ cmp_g24 | money }}</span>
+              <span class="gmc-note" data-pack-gmc>List price: {{ pr_g24 | money }} · {{ promo_pct }}% OFF w/ {{ promo_code }}</span>
+            </div>
+            <div class="sn-bf-code-bar">
+              <span data-pack-bar-label>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong data-pack-code-final>{{ fin_g24 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
+            </div>
+            <div class="sn-bf-deal-card__footer">
+              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="g24" data-qty="1">Add to Cart</button>
+              <a class="sn-bf-btn-details" href="{{ url_g24 }}">Details</a>
+            </div>
+          </div>
+        </article>
+
         <!-- 4. 314Ah -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="rv-batteries" data-has-coupon="false">
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="rv-batteries" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
             <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">17% OFF</span></div>
             <a href="{{ url_314ah }}"><img src="{{ img_314ah }}" alt="{{ p_314ah.title | escape }}" width="400" height="300" loading="lazy"></a>
@@ -482,13 +551,13 @@
               <span class="sn-bf-spec-chip">5-Year</span>
             </div>
             <div class="sn-bf-deal-card__prices">
-              <span class="now">{{ pr_314ah | money }}</span>
+              <span class="now">{{ fin_314ah | money }}</span>
               <span class="was">{{ cmp_314ah | money }}</span>
-              <span class="gmc-note">Display price</span>
+              <span class="gmc-note">List price: {{ pr_314ah | money }} · 2pk 8% / 4pk 11% / 5+ up to 15%</span>
             </div>
-            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
-              <span>Eligible: <strong>SN10</strong> (-$10) / <strong>SN175</strong> (Qty 2+)</span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="SN10">Copy SN10</button>
+            <div class="sn-bf-code-bar">
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_314ah | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="314ah" data-qty="1">Add to Cart</button>
@@ -498,7 +567,7 @@
         </article>
 
         <!-- 5. A3 -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-coupon="true">
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
             <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">35% OFF</span></div>
             <a href="{{ url_a3 }}"><img src="{{ img_a3 }}" alt="{{ p_a3.title | escape }}" width="320" height="320" loading="lazy"></a>
@@ -515,11 +584,11 @@
             <div class="sn-bf-deal-card__prices">
               <span class="now">{{ fin_a3 | money }}</span>
               <span class="was">{{ cmp_a3 | money }}</span>
-              <span class="gmc-note">Display price: {{ pr_a3 | money }} before auto-applied A3BF</span>
+              <span class="gmc-note">List price: {{ pr_a3 | money }} · 5+ Bulk up to 25% OFF</span>
             </div>
             <div class="sn-bf-code-bar">
-              <span>Code <strong>A3BF</strong> (-$46) → <strong>{{ fin_a3 | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="A3BF">Copy Code</button>
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_a3 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="a3" data-qty="1">Add to Cart</button>
@@ -528,8 +597,39 @@
           </div>
         </article>
 
-        <!-- 6. B21AP -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-coupon="true">
+        <!-- 6. M7 -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
+          <div class="sn-bf-deal-card__media">
+            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">40% OFF</span></div>
+            <a href="{{ url_m7 }}"><img src="{{ img_m7 }}" alt="{{ p_m7.title | escape }}" width="320" height="320" loading="lazy"></a>
+          </div>
+          <div class="sn-bf-deal-card__body">
+            <div class="sn-bf-deal-card__cat">Jump Starter</div>
+            <h3 class="sn-bf-deal-card__title"><a href="{{ url_m7 }}">{{ p_m7.title | default: 'SuntNeew M7 4000A Jump Starter & Air Compressor' }}</a></h3>
+            <div class="sn-bf-deal-card__specs">
+              <span class="sn-bf-spec-chip">4,000A</span>
+              <span class="sn-bf-spec-chip">150 PSI</span>
+              <span class="sn-bf-spec-chip">19-Cyl</span>
+              <span class="sn-bf-spec-chip">LED Light</span>
+            </div>
+            <div class="sn-bf-deal-card__prices">
+              <span class="now">{{ fin_m7 | money }}</span>
+              <span class="was">{{ cmp_m7 | money }}</span>
+              <span class="gmc-note">List price: {{ pr_m7 | money }} · 5+ Bulk up to 25% OFF</span>
+            </div>
+            <div class="sn-bf-code-bar">
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_m7 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
+            </div>
+            <div class="sn-bf-deal-card__footer">
+              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="m7" data-qty="1">Add to Cart</button>
+              <a class="sn-bf-btn-details" href="{{ url_m7 }}">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. B21AP -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
             <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">35% OFF</span></div>
             <a href="{{ url_b21ap }}"><img src="{{ img_b21ap }}" alt="{{ p_b21ap.title | escape }}" width="320" height="320" loading="lazy"></a>
@@ -546,11 +646,11 @@
             <div class="sn-bf-deal-card__prices">
               <span class="now">{{ fin_b21ap | money }}</span>
               <span class="was">{{ cmp_b21ap | money }}</span>
-              <span class="gmc-note">Display price: {{ pr_b21ap | money }} before auto-applied B21APBF</span>
+              <span class="gmc-note">List price: {{ pr_b21ap | money }} · 5+ Bulk up to 25% OFF</span>
             </div>
             <div class="sn-bf-code-bar">
-              <span>Code <strong>B21APBF</strong> (-$24) → <strong>{{ fin_b21ap | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="B21APBF">Copy Code</button>
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_b21ap | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="b21ap" data-qty="1">Add to Cart</button>
@@ -559,39 +659,8 @@
           </div>
         </article>
 
-        <!-- 7. A20 -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-coupon="false">
-          <div class="sn-bf-deal-card__media">
-            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">40% OFF</span></div>
-            <a href="{{ url_a20 }}"><img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="320" height="320" loading="lazy"></a>
-          </div>
-          <div class="sn-bf-deal-card__body">
-            <div class="sn-bf-deal-card__cat">Jump Starter</div>
-            <h3 class="sn-bf-deal-card__title"><a href="{{ url_a20 }}">{{ p_a20.title | default: 'SuntNeew A20 Portable Car Jump Starter' }}</a></h3>
-            <div class="sn-bf-deal-card__specs">
-              <span class="sn-bf-spec-chip">8,000mAh</span>
-              <span class="sn-bf-spec-chip">1,500A</span>
-              <span class="sn-bf-spec-chip">6L/3L</span>
-              <span class="sn-bf-spec-chip">Red/Org</span>
-            </div>
-            <div class="sn-bf-deal-card__prices">
-              <span class="now">{{ pr_a20 | money }}</span>
-              <span class="was">{{ cmp_a20 | money }}</span>
-              <span class="gmc-note">Display price · 2-Pack variant $71.98</span>
-            </div>
-            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
-              <span>Eligible: <strong>SN10</strong> (-$10) / <strong>SN175</strong> (Qty 2+)</span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="SN10">Copy SN10</button>
-            </div>
-            <div class="sn-bf-deal-card__footer">
-              <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="a20" data-qty="1">Add to Cart</button>
-              <a class="sn-bf-btn-details" href="{{ url_a20 }}">Details</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 8. KP700 -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-coupon="true">
+        <!-- 9. KP700 -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
             <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">36% OFF</span></div>
             <a href="{{ url_kp700 }}"><img src="{{ img_kp700 }}" alt="{{ p_kp700.title | escape }}" width="320" height="320" loading="lazy"></a>
@@ -608,11 +677,11 @@
             <div class="sn-bf-deal-card__prices">
               <span class="now">{{ fin_kp700 | money }}</span>
               <span class="was">{{ cmp_kp700 | money }}</span>
-              <span class="gmc-note">Display price: {{ pr_kp700 | money }} before auto-applied KP700BF</span>
+              <span class="gmc-note">List price: {{ pr_kp700 | money }} · 5+ Bulk up to 20% OFF</span>
             </div>
             <div class="sn-bf-code-bar">
-              <span>Code <strong>KP700BF</strong> (-$18) → <strong>{{ fin_kp700 | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="KP700BF">Copy Code</button>
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_kp700 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="kp700" data-qty="1">Add to Cart</button>
@@ -621,8 +690,8 @@
           </div>
         </article>
 
-        <!-- 9. U32 -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-coupon="true">
+        <!-- 10. U32 -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
             <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">36% OFF</span></div>
             <a href="{{ url_u32 }}"><img src="{{ img_u32 }}" alt="{{ p_u32.title | escape }}" width="320" height="320" loading="lazy"></a>
@@ -633,17 +702,17 @@
             <div class="sn-bf-deal-card__specs">
               <span class="sn-bf-spec-chip">10,000mAh</span>
               <span class="sn-bf-spec-chip">2,000A</span>
-              <span class="sn-bf-spec-chip">Large LED</span>
-              <span class="sn-bf-spec-chip">6.5L/3.5L</span>
+              <span class="sn-bf-spec-chip">7L/5L</span>
+              <span class="sn-bf-spec-chip">LED Screen</span>
             </div>
             <div class="sn-bf-deal-card__prices">
               <span class="now">{{ fin_u32 | money }}</span>
               <span class="was">{{ cmp_u32 | money }}</span>
-              <span class="gmc-note">Display price: {{ pr_u32 | money }} before auto-applied U32BF</span>
+              <span class="gmc-note">List price: {{ pr_u32 | money }} · 5+ Bulk up to 20% OFF</span>
             </div>
             <div class="sn-bf-code-bar">
-              <span>Code <strong>U32BF</strong> (-$13) → <strong>{{ fin_u32 | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="U32BF">Copy Code</button>
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_u32 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="u32" data-qty="1">Add to Cart</button>
@@ -652,8 +721,8 @@
           </div>
         </article>
 
-        <!-- 10. U23 -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-coupon="true">
+        <!-- 11. U23 -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
             <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">46% OFF</span></div>
             <a href="{{ url_u23 }}"><img src="{{ img_u23 }}" alt="{{ p_u23.title | escape }}" width="320" height="320" loading="lazy"></a>
@@ -668,13 +737,13 @@
               <span class="sn-bf-spec-chip">6L/3L</span>
             </div>
             <div class="sn-bf-deal-card__prices">
-              <span class="now">{{ fin_u23 | money }}</span>
+              <span class="now">{{ pr_u23 | money }}</span>
               <span class="was">{{ cmp_u23 | money }}</span>
-              <span class="gmc-note">Display price: {{ pr_u23 | money }} before auto-applied U23BF</span>
+              <span class="gmc-note">2 Pack auto 8% OFF ({{ fin_u23_2pk_unit | money }}/ea) · 4 Pack 11% OFF</span>
             </div>
-            <div class="sn-bf-code-bar">
-              <span>Code <strong>U23BF</strong> (-$6) → <strong>{{ fin_u23 | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="U23BF">Copy Code</button>
+            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
+              <span>Orders ${{ promo_min_usd }}+ unlock <strong>{{ promo_pct }}% OFF ({{ promo_code }})</strong> · 2pk <strong>8% OFF</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="u23" data-qty="1">Add to Cart</button>
@@ -683,8 +752,8 @@
           </div>
         </article>
 
-        <!-- 11. OJ02 -->
-        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-coupon="false">
+        <!-- 12. OJ02 -->
+        <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
             <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">18% OFF</span></div>
             <a href="{{ url_oj02 }}"><img src="{{ img_oj02 }}" alt="{{ p_oj02.title | escape }}" width="320" height="320" loading="lazy"></a>
@@ -699,13 +768,13 @@
               <span class="sn-bf-spec-chip">6L/3L</span>
             </div>
             <div class="sn-bf-deal-card__prices">
-              <span class="now">{{ pr_oj02 | money }}</span>
+              <span class="now">{{ fin_oj02 | money }}</span>
               <span class="was">{{ cmp_oj02 | money }}</span>
-              <span class="gmc-note">Display price</span>
+              <span class="gmc-note">List price: {{ pr_oj02 | money }} · 5+ Bulk up to 25% OFF</span>
             </div>
-            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
-              <span>Eligible: <strong>SN10</strong> (-$10) / <strong>SN175</strong> (Qty 2+)</span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="SN10">Copy SN10</button>
+            <div class="sn-bf-code-bar">
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_oj02 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="oj02" data-qty="1">Add to Cart</button>
@@ -717,61 +786,61 @@
     </div>
   </section>
 
-  <!-- Section: RV Battery Multi-Pack & Free U32 Bonus -->
-  <section class="sn-bf-vip-section" id="rv-bonus">
+  <!-- Section: Multi-Pack & Bulk Tier Savings -->
+  <section class="sn-bf-vip-section" id="bulk-savings">
     <div class="sn-bf-container sn-bf-vip-inner">
       <div class="sn-bf-vip-head">
-        <span class="sn-bf-section-kicker">HIGH-VALUE RV BATTERY BUNDLE PERK</span>
-        <h2>Our Biggest Black Friday Bonus. Unlock a <span>FREE U32 Jump Starter</span> ($47.99 Value).</h2>
+        <span class="sn-bf-section-kicker">AUTOMATIC MULTI-PACK &amp; FLEET PRICING</span>
+        <h2>Upgrade to 2, 4, or 5+ Units — Save <span>8% to 25% Automatically</span></h2>
         <p class="sn-bf-section-desc">
-          Pair our Group 24 or 230Ah LiFePO4 RV batteries with the U32 10,000mAh Jump Starter. Per-unit battery coupons stack seamlessly with the cart-level RV Roadside Bonus.
+          Building a 24V/48V RV battery bank or outfitting multiple vehicles? Multi-pack and volume discounts apply automatically in your cart with zero coupon codes required.
         </p>
       </div>
 
       <div class="sn-bf-vip-tiers">
         <div class="sn-bf-vip-tier-card">
           <div class="sn-bf-vip-tier-top">
-            <span class="sn-bf-vip-badge">TIER 1 · 1× GROUP 24</span>
-            <span style="font-size:12.5px; color:var(--sn-bf-green); font-weight:700;">Code: G24BF + G24U32</span>
+            <span class="sn-bf-vip-badge">2 PACK &amp; 4 PACK AUTO-TIERS</span>
+            <span style="font-size:12.5px; color:var(--sn-bf-navy-2); font-weight:700;">No Code Needed</span>
           </div>
-          <h3>Buy 1× Group 24 → Get U32 for $29.99</h3>
+          <h3>2 Pack (8% OFF) &amp; 4 Pack (11% OFF) — Automatic</h3>
           <div class="sn-bf-vip-gift-row">
-            <img src="{{ img_u32 }}" alt="{{ p_u32.title | escape }}" width="160" height="160" loading="lazy">
+            <img src="{{ img_g24 }}" alt="{{ p_g24.title | escape }}" width="160" height="160" loading="lazy">
             <div class="sn-bf-vip-gift-meta">
-              <strong>SuntNeew U32 10,000mAh Jump Starter</strong>
-              <span>Display {{ pr_u32 | money }} · <del>{{ cmp_u32 | money }}</del> → <strong style="display:inline; color:var(--sn-bf-green);">$29.99</strong> (-$18.00 via G24U32)</span>
+              <strong>24V &amp; 48V RV System Ready</strong>
+              <span>Add 2 units for <strong>8% OFF</strong> or 4 units for <strong>11% OFF</strong> automatically at checkout (G31 2pk $349.99 / 4pk $679.99).</span>
             </div>
           </div>
           <div class="sn-bf-vip-math">
-            • 1× Group 24: {{ pr_g24 | money }} − $60.00 (<code>G24BF</code>) = <strong>$189.99</strong><br>
-            • 1× U32 Bonus: {{ pr_u32 | money }} − $18.00 (<code>G24U32</code>) = <strong>$29.99</strong><br>
-            • Combined Checkout Total: <strong>$219.98</strong> (Save $78.00 off display price)
+            • <strong>2× Group 24 (8% OFF):</strong> {{ fin_g24_2pk | money }} ({{ fin_g24_2pk_unit | money }}/unit)<br>
+            • <strong>4× Group 24 (11% OFF):</strong> {{ fin_g24_4pk | money }} ({{ fin_g24_4pk_unit | money }}/unit)
           </div>
           <div class="sn-bf-vip-btns">
-            <button type="button" class="sn-bf-btn-secondary" data-sn-bf-bundle="g24-1-u32">Add 1× G24 + $29.99 U32</button>
+            <button type="button" class="sn-bf-btn-secondary" data-sn-bf-bundle="g24-2pk">Add 2× G24 (8% OFF)</button>
+            <button type="button" class="sn-bf-btn-secondary" data-sn-bf-bundle="g24-4pk">Add 4× G24 (11% OFF)</button>
           </div>
         </div>
 
         <div class="sn-bf-vip-tier-card sn-bf-vip-tier-card--featured">
           <div class="sn-bf-vip-tier-top">
-            <span class="sn-bf-vip-badge">TIER 2 · 2× GROUP 24 OR 1× 230AH</span>
-            <span style="font-size:12.5px; color:var(--sn-bf-orange-dark); font-weight:700;">Code: *BF + RVU32FREE</span>
+            <span class="sn-bf-vip-badge">5+ / 10+ / 20+ BULK TIERS</span>
+            <span style="font-size:12.5px; color:var(--sn-bf-orange-dark); font-weight:700;">Up to 25% OFF Auto</span>
           </div>
-          <h3>Buy 2× Group 24 or 1× 230Ah → U32 is FREE ($0.00)</h3>
+          <h3>Fleet, Installer &amp; Off-Grid Volume Discounts</h3>
           <div class="sn-bf-vip-gift-row sn-bf-vip-gift-row--featured">
-            <img src="{{ img_u32 }}" alt="{{ p_u32.title | escape }}" width="160" height="160" loading="lazy">
+            <img src="{{ img_230ah }}" alt="{{ p_230ah.title | escape }}" width="160" height="160" loading="lazy">
             <div class="sn-bf-vip-gift-meta">
-              <strong>FREE SuntNeew U32 Jump Starter</strong>
-              <span>Value {{ pr_u32 | money }} (<del>{{ cmp_u32 | money }}</del>) → <strong style="display:inline; color:var(--sn-bf-green);">FREE ($0.00)</strong> (-$47.99 via RVU32FREE)</span>
+              <strong>230Ah · A3 · M7 · B21AP · OJ02 &amp; More</strong>
+              <span><strong>5–9 units:</strong> 13%–16% OFF · <strong>10–19 units:</strong> 15%–21% OFF · <strong>20+ units:</strong> up to <strong style="display:inline; color:var(--sn-bf-green);">25% OFF</strong></span>
             </div>
           </div>
           <div class="sn-bf-vip-math">
-            • <strong>2× Group 24 + U32:</strong> $499.98 − $120.00 (<code>G24BF</code>) − $47.99 (<code>RVU32FREE</code>) = <strong>$379.98</strong><br>
-            • <strong>1× 230Ah + U32:</strong> $559.99 − $94.00 (<code>230AHBF</code>) − $47.99 (<code>RVU32FREE</code>) = <strong>$465.99</strong>
+            • <strong>2× 230Ah (8% OFF):</strong> {{ fin_230ah_2pk | money }} ({{ fin_230ah_2pk_unit | money }}/unit)<br>
+            • <strong>5+ Units Bulk Picker:</strong> Open any product page to preview exact 5/10/20+ unit pricing live.
           </div>
           <div class="sn-bf-vip-btns">
-            <button type="button" class="sn-bf-btn-primary" data-sn-bf-bundle="g24-2-free">Add 2× G24 + FREE U32</button>
-            <button type="button" class="sn-bf-btn-secondary" data-sn-bf-bundle="230ah-1-free">Add 1× 230Ah + FREE U32</button>
+            <button type="button" class="sn-bf-btn-primary" data-sn-bf-bundle="230ah-2pk">Add 2× 230Ah (8% OFF)</button>
+            <a href="{{ url_230ah }}" class="sn-bf-btn-secondary">Open 230Ah Bulk Picker</a>
           </div>
         </div>
       </div>
@@ -784,8 +853,8 @@
       <div class="sn-bf-section-head">
         <div>
           <span class="sn-bf-section-kicker">INSTANT SAVINGS CENTER</span>
-          <h2 class="sn-bf-section-title">Instant Coupon Center &amp; Redeem Guide</h2>
-          <p class="sn-bf-section-desc">No hoops to jump through — copy any code below or simply click Add to Cart to have the best eligible code applied automatically.</p>
+          <h2 class="sn-bf-section-title">Cyber Week Coupon &amp; Bulk Savings Guide</h2>
+          <p class="sn-bf-section-desc">Everything applies seamlessly — use <code>{{ promo_code }}</code> on single units, <code>A20SAVE5</code> on A20, or add 2+ units to trigger automatic bulk tiers.</p>
         </div>
       </div>
 
@@ -793,127 +862,92 @@
         <div class="sn-bf-step-card">
           <div class="sn-bf-step-num">1</div>
           <div>
-            <h3>Pick Your Deal</h3>
-            <p>Choose any RV battery or jump starter at its Black Friday display price.</p>
+            <h3>Single Units ($45+)</h3>
+            <p>Code <code>{{ promo_code }}</code> takes {{ promo_pct }}% OFF single-unit RV batteries and jump starters through Dec 7.</p>
           </div>
         </div>
         <div class="sn-bf-step-card">
           <div class="sn-bf-step-num">2</div>
           <div>
-            <h3>Auto-Applied at Checkout</h3>
-            <p>Instant product coupons (up to $94 OFF) apply automatically in your cart drawer.</p>
+            <h3>A20 Special ($34.99)</h3>
+            <p><code>A20SAVE5</code> takes $5.00 OFF the A20 Jump Starter ($39.99 → $34.99) through Dec 11.</p>
           </div>
         </div>
         <div class="sn-bf-step-card">
           <div class="sn-bf-step-num">3</div>
           <div>
-            <h3>Stack Multi-Item Savings</h3>
-            <p>G24BF and 230AHBF apply per unit and stack with the U32 RV Bonus.</p>
+            <h3>2+ Packs &amp; 5+ Bulk</h3>
+            <p>Automatic 8% (2pk), 11% (4pk), and up to 25% OFF (5/10/20+ units) apply automatically — no code needed.</p>
           </div>
         </div>
       </div>
 
       <div class="sn-bf-coupon-tabs" role="tablist">
-        <button type="button" class="sn-bf-coupon-tab is-active" data-sn-bf-ctab="dedicated" role="tab" aria-selected="true">Instant Product Coupons (7)</button>
-        <button type="button" class="sn-bf-coupon-tab" data-sn-bf-ctab="tiered" role="tab" aria-selected="false">Sitewide Tiered Codes (SN10 &amp; SN175)</button>
+        <button type="button" class="sn-bf-coupon-tab is-active" data-sn-bf-ctab="codes" role="tab" aria-selected="true">Active Promo Codes (2)</button>
+        <button type="button" class="sn-bf-coupon-tab" data-sn-bf-ctab="bulk" role="tab" aria-selected="false">Automatic Bulk Tiers (8%–25%)</button>
       </div>
 
-      <div class="sn-bf-voucher-grid" data-sn-bf-cgrid="dedicated">
+      <div class="sn-bf-voucher-grid" data-sn-bf-cgrid="codes">
         <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$94</div>
-          <div class="sn-bf-voucher-sub">Per Unit (Auto-Applied)</div>
-          <div class="sn-bf-voucher-model">230Ah RV Battery</div>
-          <div class="sn-bf-voucher-final">Display {{ pr_230ah | money }} → Final {{ fin_230ah | money }}</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">230AHBF</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="230AHBF">Copy Code</button></div>
+          <div class="sn-bf-voucher-amount">{{ promo_pct }}% OFF</div>
+          <div class="sn-bf-voucher-sub">Orders ${{ promo_min_usd }}+ · Ends Dec 7</div>
+          <div class="sn-bf-voucher-model">All Eligible Single-Unit SKUs</div>
+          <div class="sn-bf-voucher-final">230Ah {{ fin_230ah | money }} · G24 {{ fin_g24 | money }} · G31 {{ fin_g31 | money }} · A3 {{ fin_a3 | money }}</div>
+          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">{{ promo_code }}</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="{{ promo_code }}">Copy Code</button></div>
         </div>
         <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$60</div>
-          <div class="sn-bf-voucher-sub">Per Unit (Auto-Applied)</div>
-          <div class="sn-bf-voucher-model">Group 24 RV Battery</div>
-          <div class="sn-bf-voucher-final">Display {{ pr_g24 | money }} → Final {{ fin_g24 | money }}</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">G24BF</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="G24BF">Copy Code</button></div>
-        </div>
-        <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$46</div>
-          <div class="sn-bf-voucher-sub">Per Order (Auto-Applied)</div>
-          <div class="sn-bf-voucher-model">A3 Jump Starter</div>
-          <div class="sn-bf-voucher-final">Display {{ pr_a3 | money }} → Final {{ fin_a3 | money }}</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">A3BF</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="A3BF">Copy Code</button></div>
-        </div>
-        <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$24</div>
-          <div class="sn-bf-voucher-sub">Per Order (Auto-Applied)</div>
-          <div class="sn-bf-voucher-model">B21AP + Air Compressor</div>
-          <div class="sn-bf-voucher-final">Display {{ pr_b21ap | money }} → Final {{ fin_b21ap | money }}</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">B21APBF</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="B21APBF">Copy Code</button></div>
-        </div>
-        <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$18</div>
-          <div class="sn-bf-voucher-sub">Per Order (Auto-Applied)</div>
-          <div class="sn-bf-voucher-model">KP700 Fan Jump Starter</div>
-          <div class="sn-bf-voucher-final">Display {{ pr_kp700 | money }} → Final {{ fin_kp700 | money }}</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">KP700BF</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="KP700BF">Copy Code</button></div>
-        </div>
-        <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$13</div>
-          <div class="sn-bf-voucher-sub">Per Order (Auto-Applied)</div>
-          <div class="sn-bf-voucher-model">U32 Jump Starter</div>
-          <div class="sn-bf-voucher-final">Display {{ pr_u32 | money }} → Final {{ fin_u32 | money }}</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">U32BF</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="U32BF">Copy Code</button></div>
-        </div>
-        <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$6</div>
-          <div class="sn-bf-voucher-sub">Per Order (Auto-Applied)</div>
-          <div class="sn-bf-voucher-model">U23 Jump Starter</div>
-          <div class="sn-bf-voucher-final">Display {{ pr_u23 | money }} → Final {{ fin_u23 | money }}</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">U23BF</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="U23BF">Copy Code</button></div>
+          <div class="sn-bf-voucher-amount">-$5.00</div>
+          <div class="sn-bf-voucher-sub">Per Order · Ends Dec 11</div>
+          <div class="sn-bf-voucher-model">A20 8,000mAh Jump Starter</div>
+          <div class="sn-bf-voucher-final">List {{ pr_a20 | money }} → Final {{ fin_a20 | money }}</div>
+          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">A20SAVE5</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="A20SAVE5">Copy Code</button></div>
         </div>
       </div>
 
-      <div class="sn-bf-voucher-grid" data-sn-bf-cgrid="tiered" hidden>
+      <div class="sn-bf-voucher-grid" data-sn-bf-cgrid="bulk" hidden>
         <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$10.00</div>
-          <div class="sn-bf-voucher-sub">Any 1+ Eligible Item</div>
-          <div class="sn-bf-voucher-model">G31 · 314Ah · A20 · OJ02</div>
-          <div class="sn-bf-voucher-final">Applies to non-*BF catalog items</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">SN10</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="SN10">Copy Code</button></div>
+          <div class="sn-bf-voucher-amount">8% OFF</div>
+          <div class="sn-bf-voucher-sub">2 Pack · Auto-Applied</div>
+          <div class="sn-bf-voucher-model">All Standard SKUs (excl. G31 $349.99)</div>
+          <div class="sn-bf-voucher-final">2× 230Ah {{ fin_230ah_2pk | money }} · 2× G24 {{ fin_g24_2pk | money }}</div>
+          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">AUTO 2-PACK</span><a href="{{ url_230ah }}" class="sn-bf-voucher-copy">View 230Ah</a></div>
         </div>
         <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$17.50</div>
-          <div class="sn-bf-voucher-sub">Qty 2+ Eligible Items</div>
-          <div class="sn-bf-voucher-model">G31 · 314Ah · A20 · OJ02</div>
-          <div class="sn-bf-voucher-final">Upgrades SN10 when qty ≥ 2</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">SN175</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="SN175">Copy Code</button></div>
+          <div class="sn-bf-voucher-amount">11% OFF</div>
+          <div class="sn-bf-voucher-sub">4 Pack · Auto-Applied</div>
+          <div class="sn-bf-voucher-model">All Standard SKUs (excl. G31 $679.99)</div>
+          <div class="sn-bf-voucher-final">4× G24 {{ fin_g24_4pk | money }} · 4× 230Ah {{ fin_230ah_4pk_unit | money }}/ea</div>
+          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">AUTO 4-PACK</span><a href="{{ url_g24 }}" class="sn-bf-voucher-copy">View G24</a></div>
         </div>
         <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$18.00</div>
-          <div class="sn-bf-voucher-sub">Order Bonus (U32 = $29.99)</div>
-          <div class="sn-bf-voucher-model">With 1× Group 24 Battery</div>
-          <div class="sn-bf-voucher-final">Stacks with G24BF (-$60/unit)</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">G24U32</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="G24U32">Copy Code</button></div>
+          <div class="sn-bf-voucher-amount">16–25%</div>
+          <div class="sn-bf-voucher-sub">5 / 10 / 20+ Units · Group A</div>
+          <div class="sn-bf-voucher-model">230Ah · A3 · M7 · B21AP · OJ02</div>
+          <div class="sn-bf-voucher-final">5+ (16%) · 10+ (21%) · 20+ (25% OFF)</div>
+          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">AUTO BULK</span><a href="{{ url_a3 }}" class="sn-bf-voucher-copy">View A3</a></div>
         </div>
         <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$47.99</div>
-          <div class="sn-bf-voucher-sub">Order Bonus (FREE U32)</div>
-          <div class="sn-bf-voucher-model">With 2× G24 or 1× 230Ah</div>
-          <div class="sn-bf-voucher-final">Stacks with G24BF / 230AHBF</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">RVU32FREE</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="RVU32FREE">Copy Code</button></div>
+          <div class="sn-bf-voucher-amount">14–20%</div>
+          <div class="sn-bf-voucher-sub">5 / 10 / 20+ Units · Group B/C</div>
+          <div class="sn-bf-voucher-model">G24 · KP700 · U32 · 314Ah · U23 · G31</div>
+          <div class="sn-bf-voucher-final">Group B up to 20% · C up to 15% · G31 up to 11%</div>
+          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">AUTO BULK</span><a href="{{ url_g31 }}" class="sn-bf-voucher-copy">View G31</a></div>
         </div>
       </div>
 
       <div class="sn-bf-coupon-rule-note">
-        <strong>Important Stacking &amp; Expiration Rules:</strong> All Black Friday codes expire <strong>Dec 1, 2026 (2:00 AM EST / Nov 30, 11:00 PM PST)</strong>. <code>SN10</code> (-$10) and <code>SN175</code> (-$17.50 on Qty 2+) apply to <strong>G31, 314Ah, A20, and OJ02</strong> only and do not stack with dedicated <code>*BF</code> codes.
+        <strong>Discount Rules:</strong> Code <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) ends <strong>Dec 7, 2026 (2:00 AM EST / Dec 6, 11:00 PM PST)</strong>. <code>A20SAVE5</code> (-$5 on A20) runs through Dec 11. Automatic multi-pack and 5+ bulk discounts take the highest eligible savings automatically and do not double-stack with <code>{{ promo_code }}</code> or <code>A20SAVE5</code>.
       </div>
     </div>
   </section>
 
-  <!-- Section: Trust Strip & Black Friday FAQ -->
+  <!-- Section: Trust Strip & Cyber Week FAQ -->
   <section class="sn-bf-section sn-bf-section--canvas" id="trust-faq">
     <div class="sn-bf-container">
       <div class="sn-bf-section-head">
         <div>
           <span class="sn-bf-section-kicker">BUY WITH CONFIDENCE</span>
-          <h2 class="sn-bf-section-title">Delivery, Warranty &amp; Black Friday FAQ</h2>
+          <h2 class="sn-bf-section-title">Delivery, Warranty &amp; Cyber Week FAQ</h2>
         </div>
       </div>
 
@@ -951,20 +985,20 @@
       <div class="sn-bf-faq-list">
         <div class="sn-bf-faq-item is-open">
           <button type="button" class="sn-bf-faq-q" data-sn-bf-faq-btn aria-expanded="true">
-            <span>Do I need to manually type the Black Friday coupon codes at checkout?</span>
+            <span>Do I need to manually type {{ promo_code }} or A20SAVE5 at checkout?</span>
             <span>+</span>
           </button>
           <div class="sn-bf-faq-a">
-            No. When you add eligible items to your cart on SuntNeew, the corresponding Black Friday coupon (such as <code>230AHBF</code>, <code>G24BF</code>, <code>A3BF</code>, or <code>RVU32FREE</code>) is automatically applied in your cart drawer and carried to checkout. You can also copy any code here if you prefer entering it manually.
+            No. When you add an eligible single-unit item to your cart on SuntNeew, <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) or <code>A20SAVE5</code> (-$5 on A20) is automatically applied in your cart drawer and carried to checkout. You can also copy the code here if you prefer entering it manually.
           </div>
         </div>
         <div class="sn-bf-faq-item">
           <button type="button" class="sn-bf-faq-q" data-sn-bf-faq-btn aria-expanded="false">
-            <span>How does the FREE U32 Jump Starter unlock work with RV batteries?</span>
+            <span>How do the 2 Pack, 4 Pack, and 5+ Bulk discounts work?</span>
             <span>+</span>
           </button>
           <div class="sn-bf-faq-a">
-            Add 1× Group 24 (<code>$189.99</code> after <code>G24BF</code>) to unlock the U32 Jump Starter for <strong>$29.99</strong> (<code>G24U32</code>, saving $18.00). Add 2× Group 24 or 1× 230Ah RV Battery to unlock the U32 Jump Starter completely <strong>FREE ($0.00)</strong> via <code>RVU32FREE</code> (-$47.99).
+            Multi-pack and bulk discounts apply automatically at checkout when you add 2+ identical units: <strong>2 Pack = 8% OFF</strong>, <strong>4 Pack = 11% OFF</strong>, and <strong>5 / 10 / 20+ units = up to 25% OFF</strong> (Group 31 uses fixed pack pricing $349.99 / $679.99 plus 10.5% / 11% on 5+ / 10+ units). Because bulk tiers already beat single-unit coupons, Shopify automatically gives you the larger savings without double-stacking.
           </div>
         </div>
         <div class="sn-bf-faq-item">
@@ -978,20 +1012,11 @@
         </div>
         <div class="sn-bf-faq-item">
           <button type="button" class="sn-bf-faq-q" data-sn-bf-faq-btn aria-expanded="false">
-            <span>Can I stack SN10 or SN175 with dedicated *BF coupons like G24BF or A3BF?</span>
+            <span>When does Cyber Week Extended end?</span>
             <span>+</span>
           </button>
           <div class="sn-bf-faq-a">
-            No. <code>SN10</code> (-$10) and <code>SN175</code> (-$17.50 on 2+ items) apply exclusively to Group 31, 314Ah, A20, and OJ02. Dedicated Black Friday product codes (<code>U23BF</code>, <code>U32BF</code>, <code>KP700BF</code>, <code>A3BF</code>, <code>B21APBF</code>, <code>G24BF</code>, <code>230AHBF</code>) can combine with each other, and <code>G24BF</code> / <code>230AHBF</code> apply per unit and stack with <code>G24U32</code> / <code>RVU32FREE</code>.
-          </div>
-        </div>
-        <div class="sn-bf-faq-item">
-          <button type="button" class="sn-bf-faq-q" data-sn-bf-faq-btn aria-expanded="false">
-            <span>When does the Black Friday Sale end?</span>
-            <span>+</span>
-          </button>
-          <div class="sn-bf-faq-a">
-            All Black Friday pricing and Black Friday coupon codes end strictly on <strong>December 1, 2026 at 2:00 AM EST</strong> (November 30, 11:00 PM PST).
+            Cyber Week Extended and code <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF) end on <strong>December 7, 2026 at 2:00 AM EST</strong> (December 6, 11:00 PM PST). Code <code>A20SAVE5</code> runs through December 11, 2026 at 2:00 AM EST.
           </div>
         </div>
       </div>
@@ -1002,13 +1027,17 @@
 
   <script type="application/json" data-sn-bf-config>
   {
-    "endsAt": {{ section.settings.ends_at | default: '2026-12-01T15:00:00+08:00' | json }},
+    "endsAt": {{ section.settings.ends_at | default: '2026-12-07T15:00:00+08:00' | json }},
+    "promoCode": {{ promo_code | json }},
+    "promoPercent": {{ promo_pct | json }},
+    "promoMinCents": {{ promo_min_cents | json }},
     "variants": {
       "230ah": {{ v_230ah | json }},
       "g24": {{ v_g24 | json }},
       "g31": {{ v_g31 | json }},
       "314ah": {{ v_314ah | json }},
       "a3": {{ v_a3 | json }},
+      "m7": {{ v_m7 | json }},
       "b21ap": {{ v_b21ap | json }},
       "a20": {{ v_a20 | json }},
       "kp700": {{ v_kp700 | json }},
@@ -1026,18 +1055,18 @@
 
 {% schema %}
 {
-  "name": "Black Friday Deals",
+  "name": "Cyber Week Extended Deals",
   "settings": [
     {
       "type": "text",
       "id": "ends_at",
       "label": "Event end time (ISO-8601 with timezone)",
-      "default": "2026-12-01T15:00:00+08:00"
+      "default": "2026-12-07T15:00:00+08:00"
     }
   ],
   "presets": [
     {
-      "name": "Black Friday Deals"
+      "name": "Cyber Week Extended Deals"
     }
   ]
 }
