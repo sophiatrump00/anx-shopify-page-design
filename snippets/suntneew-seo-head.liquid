@@ -103,7 +103,12 @@
     endcase
   endif
 
-  assign seo_title = seo_title | strip
+  assign seo_title = seo_title | replace: 'Suntneew_EU', 'SuntNeew Europe' | strip
+  if request.page_type == 'index'
+    if seo_title == blank or seo_title == 'SuntNeew Europe' or seo_title == 'SuntNeew'
+      assign seo_title = 'SuntNeew Europe — Jump Starters, RV LiFePO4 & Home Storage'
+    endif
+  endif
   if seo_title == blank
     assign seo_title = seo_default_title
   endif

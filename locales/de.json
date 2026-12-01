@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "404": {
+    "general": {
+      "title": "Seite nicht gefunden",
+      "continue_shopping": "Weiter einkaufen"
+    }
+  },
   "general": {
     "page": "Seite {{ page }}",
     "home": "Home",
@@ -382,12 +388,6 @@
     "discount": {
       "label": "Rabattcode",
       "error": "Bitte einen gültigen Rabattcode eingeben"
-    }
-  },
-  "404": {
-    "general": {
-      "title": "Seite nicht gefunden",
-      "continue_shopping": "Weiter einkaufen"
     }
   },
   "search": {
@@ -1197,6 +1197,20 @@
       "out_of_stock": "Ausverkauft",
       "total": "Gesamt",
       "max_note": "Max. {{ max }} Stück pro Online-Bestellung"
+    },
+    "home": {
+      "tab_all": "Alle Bestseller",
+      "tab_jump": "Starthilfen",
+      "tab_rv": "Wohnmobil LiFePO4",
+      "tab_home": "Heimspeicher",
+      "view_details": "Details ansehen",
+      "add_to_cart": "In den Warenkorb",
+      "added": "Hinzugefügt",
+      "view_cart": "Warenkorb",
+      "freight_quote": "Fracht anfragen",
+      "with_code": "mit Code",
+      "vat_short": "inkl. MwSt.",
+      "sold_out": "Ausverkauft"
     }
   }
 }

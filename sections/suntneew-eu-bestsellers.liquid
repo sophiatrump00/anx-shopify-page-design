@@ -1,0 +1,489 @@
+{%- liquid
+  assign sec_id = 'sn-eu-bs-' | append: section.id
+  assign promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign promo_pct = settings.sn_promo_percent | default: 5 | plus: 0
+  assign promo_min_cents = settings.sn_promo_min_subtotal | default: 45 | times: 100
+  assign t_all = 'suntneew_eu.home.tab_all' | t
+  assign t_jump = 'suntneew_eu.home.tab_jump' | t
+  assign t_rv = 'suntneew_eu.home.tab_rv' | t
+  assign t_home = 'suntneew_eu.home.tab_home' | t
+  assign t_details = 'suntneew_eu.home.view_details' | t
+  assign t_atc = 'suntneew_eu.home.add_to_cart' | t
+  assign t_added = 'suntneew_eu.home.added' | t
+  assign t_view_cart = 'suntneew_eu.home.view_cart' | t
+  assign t_quote = 'suntneew_eu.home.freight_quote' | t
+  assign t_with_code = 'suntneew_eu.home.with_code' | t
+  assign t_vat = 'suntneew_eu.home.vat_short' | t
+  assign t_sold = 'suntneew_eu.home.sold_out' | t
+-%}
+
+<style>
+  #{{ sec_id }} {
+    padding: 40px 20px 44px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  #{{ sec_id }} .sn-eb__wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  #{{ sec_id }} .sn-eb__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  #{{ sec_id }} .sn-eb__eyebrow {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ea580c;
+  }
+  #{{ sec_id }} .sn-eb__title {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.15;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  #{{ sec_id }} .sn-eb__sub {
+    margin: 0;
+    font-size: 15px;
+    color: #475569;
+    max-width: 620px;
+  }
+  #{{ sec_id }} .sn-eb__tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #{{ sec_id }} .sn-eb__tab {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  #{{ sec_id }} .sn-eb__tab.is-active,
+  #{{ sec_id }} .sn-eb__tab:hover {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+  #{{ sec_id }} .sn-eb__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 1100px) {
+    #{{ sec_id }} .sn-eb__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 620px) {
+    #{{ sec_id }} {
+      padding: 28px 14px 32px;
+    }
+    #{{ sec_id }} .sn-eb__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+  #{{ sec_id }} .sn-eb__card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  #{{ sec_id }} .sn-eb__card:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  }
+  #{{ sec_id }} .sn-eb__card[hidden] {
+    display: none;
+  }
+  #{{ sec_id }} .sn-eb__media {
+    position: relative;
+    display: block;
+    background: #ffffff;
+    border-radius: 10px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  #{{ sec_id }} .sn-eb__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    transition: transform 0.22s ease;
+  }
+  #{{ sec_id }} .sn-eb__card:hover .sn-eb__media img {
+    transform: scale(1.03);
+  }
+  #{{ sec_id }} .sn-eb__badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #ffffff;
+  }
+  #{{ sec_id }} .sn-eb__badge--orange {
+    background: #ea580c;
+  }
+  #{{ sec_id }} .sn-eb__badge--navy {
+    background: #1d4ed8;
+  }
+  #{{ sec_id }} .sn-eb__name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  #{{ sec_id }} .sn-eb__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+  #{{ sec_id }} .sn-eb__name a:hover {
+    text-decoration: underline;
+  }
+  #{{ sec_id }} .sn-eb__specs {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    color: #475569;
+  }
+  #{{ sec_id }} .sn-eb__specs li::before {
+    content: "• ";
+    color: #ea580c;
+    font-weight: 700;
+  }
+  #{{ sec_id }} .sn-eb__price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  #{{ sec_id }} .sn-eb__price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  #{{ sec_id }} .sn-eb__compare {
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  #{{ sec_id }} .sn-eb__vat {
+    font-size: 11px;
+    color: #64748b;
+  }
+  #{{ sec_id }} .sn-eb__promo-hint {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+  #{{ sec_id }} .sn-eb__promo-hint--freight {
+    color: #9a3412;
+    background: #fff7ed;
+    border-color: #fed7aa;
+  }
+  #{{ sec_id }} .sn-eb__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: auto;
+  }
+  @media (max-width: 620px) {
+    #{{ sec_id }} .sn-eb__actions {
+      grid-template-columns: 1fr;
+    }
+  }
+  #{{ sec_id }} .sn-eb__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  #{{ sec_id }} .sn-eb__btn--primary {
+    background: #0f172a;
+    color: #ffffff;
+  }
+  #{{ sec_id }} .sn-eb__btn--primary:hover {
+    background: #ea580c;
+  }
+  #{{ sec_id }} .sn-eb__btn--primary[disabled] {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+  #{{ sec_id }} .sn-eb__btn--ghost {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #e2e8f0;
+  }
+  #{{ sec_id }} .sn-eb__btn--ghost:hover {
+    background: #e2e8f0;
+  }
+  #{{ sec_id }} .sn-eb__feedback {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    color: #15803d;
+  }
+  #{{ sec_id }} .sn-eb__feedback a {
+    color: #0f172a;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+</style>
+
+<section id="{{ sec_id }}" class="sn-eb" data-sn-eu-bestsellers>
+  <div id="eu-bestsellers" class="sn-eb__wrap">
+    <div class="sn-eb__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="sn-eb__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="sn-eb__title">{{ section.settings.heading | default: 'Bestsellers' | escape }}</h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="sn-eb__sub">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+      <div class="sn-eb__tabs" role="tablist" aria-label="Filter bestsellers by category">
+        <button type="button" class="sn-eb__tab is-active" role="tab" aria-selected="true" data-eb-filter="all">{{ t_all }}</button>
+        <button type="button" class="sn-eb__tab" role="tab" aria-selected="false" data-eb-filter="jump">{{ t_jump }}</button>
+        <button type="button" class="sn-eb__tab" role="tab" aria-selected="false" data-eb-filter="rv">{{ t_rv }}</button>
+        <button type="button" class="sn-eb__tab" role="tab" aria-selected="false" data-eb-filter="home">{{ t_home }}</button>
+      </div>
+    </div>
+
+    <div class="sn-eb__grid">
+      {%- for block in section.blocks -%}
+        {%- assign p = all_products[block.settings.product_handle] -%}
+        {%- if p == blank -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        {%- assign net_cents = v.price -%}
+        {%- assign show_sn5 = false -%}
+        {%- if v.price >= promo_min_cents and promo_pct > 0 -%}
+          {%- unless block.settings.is_freight -%}
+            {%- assign show_sn5 = true -%}
+            {%- assign disc_cents = v.price | times: promo_pct | divided_by: 100.0 | round -%}
+            {%- assign net_cents = v.price | minus: disc_cents -%}
+          {%- endunless -%}
+        {%- endif -%}
+        <article class="sn-eb__card" data-eb-cat="{{ block.settings.category | escape }}" {{ block.shopify_attributes }}>
+          <div>
+            <a class="sn-eb__media" href="{{ p.url }}">
+              {%- if block.settings.badge != blank -%}
+                <span class="sn-eb__badge{% if block.settings.badge_tone == 'orange' %} sn-eb__badge--orange{% elsif block.settings.badge_tone == 'navy' %} sn-eb__badge--navy{% endif %}">{{ block.settings.badge | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.image_asset != blank -%}
+                <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.display_title | default: p.title | escape }}" width="600" height="600" loading="lazy" decoding="async">
+              {%- elsif p.featured_image -%}
+                <img src="{{ p.featured_image | image_url: width: 600 }}" alt="{{ block.settings.display_title | default: p.title | escape }}" width="600" height="600" loading="lazy" decoding="async">
+              {%- endif -%}
+            </a>
+            <h3 class="sn-eb__name"><a href="{{ p.url }}">{{ block.settings.display_title | default: p.title | escape }}</a></h3>
+            <ul class="sn-eb__specs">
+              {%- if block.settings.spec_1 != blank -%}<li>{{ block.settings.spec_1 | escape }}</li>{%- endif -%}
+              {%- if block.settings.spec_2 != blank -%}<li>{{ block.settings.spec_2 | escape }}</li>{%- endif -%}
+              {%- if block.settings.spec_3 != blank -%}<li>{{ block.settings.spec_3 | escape }}</li>{%- endif -%}
+            </ul>
+          </div>
+
+          <div>
+            <div class="sn-eb__price-row">
+              <span class="sn-eb__price">{{ v.price | money }}</span>
+              {%- if v.compare_at_price > v.price -%}
+                <del class="sn-eb__compare">{{ v.compare_at_price | money }}</del>
+              {%- endif -%}
+              <span class="sn-eb__vat">{{ t_vat }}</span>
+            </div>
+            {%- if show_sn5 -%}
+              <p class="sn-eb__promo-hint">{{ net_cents | money }} {{ t_with_code }} {{ promo_code }} (-{{ promo_pct }}%)</p>
+            {%- elsif block.settings.is_freight and block.settings.freight_note != blank -%}
+              <p class="sn-eb__promo-hint sn-eb__promo-hint--freight">{{ block.settings.freight_note | escape }}</p>
+            {%- endif -%}
+            <div class="sn-eb__actions">
+              <a class="sn-eb__btn sn-eb__btn--ghost" href="{{ p.url }}">{{ t_details }}</a>
+              {%- if block.settings.is_freight -%}
+                <a class="sn-eb__btn sn-eb__btn--primary" href="/pages/contact-us">{{ t_quote }}</a>
+              {%- else -%}
+                <button
+                  type="button"
+                  class="sn-eb__btn sn-eb__btn--primary"
+                  data-eb-atc="{{ v.id }}"
+                  data-eb-added="{{ t_added | escape }}"
+                  data-eb-cart="{{ t_view_cart | escape }}"
+                  data-eb-cart-url="{{ routes.cart_url }}"
+                  {% unless v.available %}disabled{% endunless %}
+                >
+                  {%- if v.available -%}{{ t_atc }}{%- else -%}{{ t_sold }}{%- endif -%}
+                </button>
+              {%- endif -%}
+            </div>
+            <p class="sn-eb__feedback" data-eb-feedback hidden></p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById({{ sec_id | json }});
+    if (!root) return;
+    const tabs = [...root.querySelectorAll('[data-eb-filter]')];
+    const cards = [...root.querySelectorAll('[data-eb-cat]')];
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.ebFilter;
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        cards.forEach((c) => {
+          c.hidden = filter !== 'all' && c.dataset.ebCat !== filter;
+        });
+      });
+    });
+
+    root.querySelectorAll('[data-eb-atc]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (btn.disabled) return;
+        const vid = btn.dataset.ebAtc;
+        const card = btn.closest('.sn-eb__card');
+        const fb = card?.querySelector('[data-eb-feedback]');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        try {
+          const res = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ items: [{ id: Number(vid), quantity: 1 }] }),
+          });
+          if (!res.ok) throw new Error('ATC failed');
+          await res.json();
+          btn.textContent = btn.dataset.ebAdded || 'Added';
+          if (fb) {
+            fb.hidden = false;
+            fb.innerHTML = '';
+            const span = document.createElement('span');
+            span.textContent = (btn.dataset.ebAdded || 'Added') + ' · ';
+            const link = document.createElement('a');
+            link.href = btn.dataset.ebCartUrl || '/cart';
+            link.textContent = btn.dataset.ebCart || 'View Cart';
+            fb.append(span, link);
+          }
+          document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
+        } catch (err) {
+          if (fb) {
+            fb.hidden = false;
+            fb.textContent = 'Please try from product page';
+          }
+        } finally {
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }, 1400);
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "SuntNeew EU Bestsellers",
+  "tag": "section",
+  "class": "sn-eu-bestsellers-section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "TOP PICKS FROM GERMANY WAREHOUSE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our Bestsellers" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "VAT-inclusive EUR prices. Use code SN5 on single-unit orders €45+ for an extra 5% OFF." }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category tab",
+          "default": "jump",
+          "options": [
+            { "value": "jump", "label": "Jump Starters" },
+            { "value": "rv", "label": "RV Batteries" },
+            { "value": "home", "label": "Home Energy Storage" }
+          ]
+        },
+        { "type": "product", "id": "product_handle", "label": "Product" },
+        { "type": "text", "id": "display_title", "label": "Short display title (optional)" },
+        { "type": "text", "id": "image_asset", "label": "Bundled asset filename (optional)" },
+        { "type": "text", "id": "badge", "label": "Badge" },
+        {
+          "type": "select",
+          "id": "badge_tone",
+          "label": "Badge style",
+          "default": "dark",
+          "options": [
+            { "value": "dark", "label": "Dark" },
+            { "value": "orange", "label": "Orange" },
+            { "value": "navy", "label": "Navy" }
+          ]
+        },
+        { "type": "text", "id": "spec_1", "label": "Spec bullet 1" },
+        { "type": "text", "id": "spec_2", "label": "Spec bullet 2" },
+        { "type": "text", "id": "spec_3", "label": "Spec bullet 3" },
+        { "type": "checkbox", "id": "is_freight", "label": "Oversized freight (>31.5 kg)", "default": false },
+        { "type": "text", "id": "freight_note", "label": "Freight note" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "SuntNeew EU Bestsellers" }
+  ]
+}
+{% endschema %}

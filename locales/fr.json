@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "404": {
+    "general": {
+      "title": "Page non trouvée",
+      "continue_shopping": "Explorer nos produits"
+    }
+  },
   "general": {
     "page": "Page {{ page }}",
     "home": "Accueil",
@@ -382,12 +388,6 @@
     "discount": {
       "label": "Code de réduction",
       "error": "Saisissez un code de réduction valide"
-    }
-  },
-  "404": {
-    "general": {
-      "title": "Page non trouvée",
-      "continue_shopping": "Explorer nos produits"
     }
   },
   "search": {
@@ -1197,6 +1197,20 @@
       "out_of_stock": "Rupture de stock",
       "total": "Total",
       "max_note": "Max {{ max }} unités par commande en ligne"
+    },
+    "home": {
+      "tab_all": "Meilleures ventes",
+      "tab_jump": "Boosters 12V",
+      "tab_rv": "Batteries RV",
+      "tab_home": "Stockage Maison",
+      "view_details": "Voir détails",
+      "add_to_cart": "Ajouter au panier",
+      "added": "Ajouté",
+      "view_cart": "Voir le panier",
+      "freight_quote": "Devis fret",
+      "with_code": "avec code",
+      "vat_short": "TVA incluse",
+      "sold_out": "Épuisé"
     }
   }
 }

@@ -12,25 +12,25 @@
     "main_slideshow": {
       "type": "slideshow",
       "blocks": {
-        "home_slide": {
+        "promo_slide": {
           "type": "image",
           "settings": {
-            "image_asset": "suntneew-hero-home-light-desktop.webp",
-            "mobile_image_asset": "suntneew-home-hero-v3.webp",
+            "image_asset": "suntneew-hero-a20-desktop.webp",
+            "mobile_image_asset": "suntneew-hero-a20-mobile.webp",
             "content_max_width": 560,
-            "mobile_text_position": "place-self-start text-start",
-            "desktop_text_position": "sm:place-self-start sm:text-start",
-            "subheading": "HOME ENERGY STORAGE",
-            "title": "Reliable LiFePO4 backup for home.",
-            "heading_tag": "h2",
-            "button_text": "Shop Home Energy",
-            "button_link": "shopify://collections/home-energy-storage",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
+            "subheading": "GERMANY WAREHOUSE · VAT INCLUDED · CODE SN5 (5% OFF)",
+            "title": "Roadside & RV Power. Direct from Germany.",
+            "heading_tag": "h1",
+            "button_text": "Shop Bestsellers",
+            "button_link": "#eu-bestsellers",
             "text_color": "#FFFFFF",
             "button_background": "#FFFFFF",
-            "button_text_color": "#1B2433",
-            "overlay_color": "#0B0E18",
-            "overlay_opacity": 25,
-            "background": "#0B0E18"
+            "button_text_color": "#0F172A",
+            "overlay_color": "#0B1120",
+            "overlay_opacity": 38,
+            "background": "#0F172A"
           }
         },
         "rv_slide": {
@@ -40,69 +40,119 @@
             "mobile_image_asset": "suntneew-rv-overland-hero-mobile-v1.webp",
             "content_max_width": 560,
             "mobile_text_position": "place-self-start text-start",
-            "desktop_text_position": "sm:place-self-start sm:text-start",
-            "subheading": "RV BATTERIES",
-            "title": "RV power built for the road ahead.",
-            "heading_tag": "h1",
-            "button_text": "Explore RV series",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
+            "subheading": "RV LIFEPO4 SERIES · FROM €319.99",
+            "title": "Bluetooth LiFePO4 built for European campers.",
+            "heading_tag": "h2",
+            "button_text": "Explore RV Batteries",
             "button_link": "shopify://collections/rv-batteries",
             "text_color": "#FFFFFF",
             "button_background": "#FFFFFF",
-            "button_text_color": "#1B2433",
-            "overlay_color": "#172033",
-            "overlay_opacity": 28,
-            "background": "#26384E"
+            "button_text_color": "#0F172A",
+            "overlay_color": "#0F172A",
+            "overlay_opacity": 34,
+            "background": "#1E293B"
           }
         },
-        "jump_slide": {
+        "home_slide": {
           "type": "image",
           "settings": {
-            "image_asset": "suntneew-hero-a20-desktop.webp",
-            "mobile_image_asset": "suntneew-hero-a20-mobile.webp",
+            "image_asset": "suntneew-hero-home-light-desktop.webp",
+            "mobile_image_asset": "suntneew-home-hero-v3.webp",
             "content_max_width": 560,
-            "mobile_text_position": "place-self-end-start text-start",
+            "mobile_text_position": "place-self-start text-start",
             "desktop_text_position": "sm:place-self-center-start sm:text-start",
-            "subheading": "JUMP STARTERS",
-            "title": "Start ready. Keep moving.",
+            "subheading": "HOME ENERGY STORAGE · 5.12–15.36 KWH",
+            "title": "Modular LFP backup for home & solar.",
             "heading_tag": "h2",
-            "button_text": "Shop A20 Jump Starter",
-            "button_link": "shopify://products/suntneew-a20-jump-starter-8000mah",
+            "button_text": "Shop Home Energy",
+            "button_link": "shopify://collections/home-energy-storage",
             "text_color": "#FFFFFF",
             "button_background": "#FFFFFF",
-            "button_text_color": "#1B2433",
-            "overlay_color": "#101621",
-            "overlay_opacity": 35,
-            "background": "#121721"
+            "button_text_color": "#0F172A",
+            "overlay_color": "#0B1120",
+            "overlay_opacity": 30,
+            "background": "#0F172A"
           }
         }
       },
-      "block_order": ["home_slide", "rv_slide", "jump_slide"],
+      "block_order": [
+        "promo_slide",
+        "rv_slide",
+        "home_slide"
+      ],
       "settings": {
         "full_width": true,
-        "allow_transparent_header": true,
+        "allow_transparent_header": false,
         "show_initial_transition": false,
-        "image_size": "lg",
+        "image_size": "sm",
         "controls_type": "numbers",
         "transition_type": "fade_with_text",
         "autoplay": true,
-        "cycle_speed": 7,
-        "background": "#F7FAFF"
+        "cycle_speed": 6,
+        "background": "#0F172A"
+      }
+    },
+    "eu_trust_strip": {
+      "type": "suntneew-trust-strip",
+      "blocks": {
+        "de_warehouse": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Germany Warehouse · 2–5 Days",
+            "text": "Free parcel shipping to DE, AT, NL, BE, FR, IT & ES"
+          }
+        },
+        "vat_included": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
+            "title": "VAT Included · EUR Pricing",
+            "text": "Code SN5 saves 5% on single-unit orders €45+"
+          }
+        },
+        "compliance": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "CE · RoHS · UN38.3 Verified",
+            "text": "Multilingual EN / FR / DE manuals & safety files"
+          }
+        },
+        "withdrawal_warranty": {
+          "type": "item",
+          "settings": {
+            "icon": "headset",
+            "title": "14-Day EU Return & Warranty",
+            "text": "Up to 5-year warranty & direct info@suntneew.com support"
+          }
+        }
+      },
+      "block_order": [
+        "de_warehouse",
+        "vat_included",
+        "compliance",
+        "withdrawal_warranty"
+      ],
+      "settings": {
+        "accessibility_label": "SuntNeew Europe delivery and warranty highlights"
       }
     },
     "ways_to_power": {
       "type": "suntneew-path-grid",
       "blocks": {
-        "home_energy": {
+        "jump": {
           "type": "path",
           "settings": {
-            "fallback_asset": "suntneew-use-home-energy.webp",
-            "image_alt": "SuntNeew Home Energy Storage battery system",
-            "eyebrow": "HOME ENERGY STORAGE",
-            "product_label": "",
-            "title": "Whole-home LFP backup.",
-            "text": "",
-            "link_label": "Shop Home Energy",
-            "link": "shopify://collections/home-energy-storage"
+            "fallback_asset": "suntneew-use-jump.webp",
+            "image_alt": "SuntNeew portable 12V jump starter connected under the hood",
+            "eyebrow": "JUMP STARTERS · 9 MODELS",
+            "product_label": "From €62.99 · Free EU Parcel",
+            "title": "Instant 12V rescue & inflators.",
+            "text": "1,000A–5,000A starters plus 150/160 PSI tire inflators & OBD2.",
+            "link_label": "Shop Jump Starters",
+            "link": "shopify://collections/jump-starters"
           }
         },
         "rv": {
@@ -110,183 +160,343 @@
           "settings": {
             "fallback_asset": "suntneew-rv-230ah-feature-lifestyle-desktop.webp",
             "mobile_fallback_asset": "suntneew-rv-230ah-feature-lifestyle-mobile.webp",
-            "image_alt": "RV campsite powered by a SuntNeew battery",
-            "eyebrow": "RV BATTERIES",
-            "product_label": "",
-            "title": "Off-grid LiFePO4 power.",
-            "text": "",
+            "image_alt": "RV campsite powered by a SuntNeew LiFePO4 battery",
+            "eyebrow": "RV LIFEPO4 · 4 MODELS",
+            "product_label": "From €319.99 · Bluetooth 5.0",
+            "title": "Off-grid camper & solar banks.",
+            "text": "Group 24, Group 31, 230Ah & 314Ah with low-temp BMS.",
             "link_label": "Shop RV Batteries",
             "link": "shopify://collections/rv-batteries"
           }
         },
-        "jump": {
+        "home_energy": {
           "type": "path",
           "settings": {
-            "fallback_asset": "suntneew-use-jump.webp",
-            "image_alt": "SuntNeew jump starter connected to a vehicle battery",
-            "eyebrow": "JUMP STARTERS",
-            "product_label": "",
-            "title": "Instant roadside rescue.",
-            "text": "",
-            "link_label": "Shop Jump Starters",
-            "link": "shopify://collections/jump-starters"
+            "fallback_asset": "suntneew-use-home-energy.webp",
+            "image_alt": "SuntNeew Home Energy Storage battery system",
+            "eyebrow": "HOME STORAGE · 3 MODELS",
+            "product_label": "From €1,599 · Freight Quote",
+            "title": "Whole-home LFP energy reserve.",
+            "text": "5.12 kWh to 15.36 kWh LV & HV residential storage (>31.5 kg freight).",
+            "link_label": "Explore Home Storage",
+            "link": "shopify://collections/home-energy-storage"
           }
         }
       },
-      "block_order": ["home_energy", "rv", "jump"],
+      "block_order": [
+        "jump",
+        "rv",
+        "home_energy"
+      ],
       "settings": {
         "anchor_id": "ways-to-power",
-        "eyebrow": "POWER FOR REAL LIFE",
-        "heading": "Built for home and the road.",
+        "eyebrow": "THREE CORE PRODUCT LINES",
+        "heading": "Choose by application.",
         "body": "",
         "columns": 3,
-        "card_height": 480,
+        "card_height": 320,
         "dark_background": false,
         "link_label": "",
         "link_url": ""
       }
     },
-    "power_planner_entry": {
-      "type": "suntneew-calculator-entry",
-      "settings": {
-        "anchor_id": "power-planner-entry",
-        "eyebrow": "HELP ME CHOOSE",
-        "heading": "A clearer route to the right power system.",
-        "body": "Tell us whether you are powering an RV or starting a vehicle. Get a product starting point in a few steps.",
-        "button_label": "Open Power Planner",
-        "link": "shopify://pages/power-calculator"
-      }
-    },
-    "rv_proof": {
-      "type": "suntneew-rv-hotspots",
+    "eu_bestsellers": {
+      "type": "suntneew-eu-bestsellers",
       "blocks": {
-        "cycle_life": {
-          "type": "feature",
+        "c2": {
+          "type": "product_card",
           "settings": {
-            "x_position": 53,
-            "y_position": 72,
-            "title": "Long-life LiFePO4 power",
-            "text": "<p>Rated for 4,000+ cycles at 100% DoD, 6,000 cycles at 80% DoD and 15,000 cycles at 60% DoD under the stated reference conditions.</p>"
+            "category": "jump",
+            "product_handle": "suntneew-c2-jump-starter-air-compressor",
+            "display_title": "SuntNeew C2 · 4000A + 150 PSI Inflator",
+            "image_asset": "suntneew-jump-card-c2.webp",
+            "badge": "2-in-1 Bestseller",
+            "badge_tone": "orange",
+            "spec_1": "4,000A peak · 12,000mAh / 44.4Wh",
+            "spec_2": "150 PSI 22-cyl auto-stop compressor",
+            "spec_3": "Up to 8.0L Gas / 5.0L Diesel + EVA case",
+            "is_freight": false,
+            "freight_note": ""
           }
         },
-        "bluetooth": {
-          "type": "feature",
+        "a20": {
+          "type": "product_card",
           "settings": {
-            "x_position": 46,
-            "y_position": 48,
-            "title": "Bluetooth 5.0 monitoring",
-            "text": "<p>Check state of charge, voltage, current and battery temperature from a compatible phone before changing loads or charging sources.</p>"
+            "category": "jump",
+            "product_handle": "suntneew-a20-jump-starter-8000mah",
+            "display_title": "SuntNeew A20 · 8,000–16,000mAh Starter",
+            "image_asset": "suntneew-shop-white-a20.webp",
+            "badge": "Best Value",
+            "badge_tone": "orange",
+            "spec_1": "8k / 12k / 16k mAh · Red & Orange",
+            "spec_2": "1,500A–4,000A peak · 12V vehicles",
+            "spec_3": "Ultra-compact glove-box carry size",
+            "is_freight": false,
+            "freight_note": ""
           }
         },
-        "temperature": {
-          "type": "feature",
+        "m7": {
+          "type": "product_card",
           "settings": {
-            "x_position": 77,
-            "y_position": 48,
-            "title": "Built-in BMS protection",
-            "text": "<p>Low-temperature charging protection stops charging below 0°C and resumes above 5°C. The BMS also covers overcharge, over-discharge, over-current, short-circuit and over-temperature protection.</p>"
+            "category": "jump",
+            "product_handle": "suntneew-m7-4000a-jump-starter-air-compressor",
+            "display_title": "SuntNeew M7 · 4000A + 150 PSI Compact",
+            "image_asset": "suntneew-shop-white-m7.webp",
+            "badge": "Compact 4-in-1",
+            "badge_tone": "dark",
+            "spec_1": "4,000A peak · 12,000mAh · 0.76 kg",
+            "spec_2": "19-cyl 150 PSI inflator · 4 presets",
+            "spec_3": "Up to 8.0L Gas / 5.0L Diesel",
+            "is_freight": false,
+            "freight_note": ""
+          }
+        },
+        "b21ap": {
+          "type": "product_card",
+          "settings": {
+            "category": "jump",
+            "product_handle": "suntneew-b21ap-5000a-jump-starter-air-compressor",
+            "display_title": "SuntNeew B21AP · 5000A + 160 PSI + PD 45W",
+            "image_asset": "suntneew-shop-white-b21ap.webp",
+            "badge": "5000A Flagship",
+            "badge_tone": "navy",
+            "spec_1": "5,000A peak · 20,000mAh / 74Wh",
+            "spec_2": "160 PSI auto-stop · two-way PD 45W",
+            "spec_3": "Up to 9.0L Gas / 6.0L Diesel + EVA case",
+            "is_freight": false,
+            "freight_note": ""
+          }
+        },
+        "g31": {
+          "type": "product_card",
+          "settings": {
+            "category": "rv",
+            "product_handle": "suntneew-12-8v-100ah-lifepo4-rv-battery-group-31",
+            "display_title": "SuntNeew Group 31 · 12.8V 100Ah LiFePO4",
+            "image_asset": "suntneew-shop-white-g31.webp",
+            "badge": "IP65 · Bluetooth",
+            "badge_tone": "navy",
+            "spec_1": "1,280Wh · 100A BMS · 4,000+ cycles",
+            "spec_2": "Bluetooth 5.0 + 0°C low-temp cutoff",
+            "spec_3": "339 × 185 × 218 mm · 9.6 kg",
+            "is_freight": false,
+            "freight_note": ""
+          }
+        },
+        "g24": {
+          "type": "product_card",
+          "settings": {
+            "category": "rv",
+            "product_handle": "suntneew-12-8v-100ah-lifepo4-rv-battery-group-24",
+            "display_title": "SuntNeew Group 24 · 12.8V 100Ah Compact",
+            "image_asset": "suntneew-shop-white-g24.webp",
+            "badge": "Tight Bay Fit",
+            "badge_tone": "dark",
+            "spec_1": "1,280Wh · 100A continuous · 4S4P",
+            "spec_2": "Compact Group 24 tray (260×170×212 mm)",
+            "spec_3": "Bluetooth 5.0 + 0°C low-temp protection",
+            "is_freight": false,
+            "freight_note": ""
+          }
+        },
+        "rv230": {
+          "type": "product_card",
+          "settings": {
+            "category": "rv",
+            "product_handle": "suntneew-12-8v-230ah-lifepo4-rv-battery",
+            "display_title": "SuntNeew 230Ah · 12.8V High-Output LiFePO4",
+            "image_asset": "suntneew-shop-white-230ah.webp",
+            "badge": "200A · 2,944Wh",
+            "badge_tone": "orange",
+            "spec_1": "2,944Wh energy · 200A / 2,560W output",
+            "spec_2": "Bluetooth 5.0 + 0°C low-temp BMS",
+            "spec_3": "20.6 kg · 4S4P expandable",
+            "is_freight": false,
+            "freight_note": ""
+          }
+        },
+        "wl5a": {
+          "type": "product_card",
+          "settings": {
+            "category": "home",
+            "product_handle": "suntneew-wl5a-5-12-kwh-low-voltage-home-battery",
+            "display_title": "SuntNeew WL5A · 5.12 kWh Home Battery",
+            "image_asset": "",
+            "badge": "Home ESS",
+            "badge_tone": "navy",
+            "spec_1": "51.2V 100Ah LV LiFePO4 (5.12 kWh)",
+            "spec_2": "Wall/rack modular residential backup",
+            "spec_3": ">31.5 kg · Separate freight quote",
+            "is_freight": true,
+            "freight_note": "Bulky item (>31.5 kg) · Freight quote confirmed before dispatch"
           }
         }
       },
-      "block_order": ["cycle_life", "bluetooth", "temperature"],
+      "block_order": [
+        "c2",
+        "a20",
+        "m7",
+        "b21ap",
+        "g31",
+        "g24",
+        "rv230",
+        "wl5a"
+      ],
       "settings": {
-        "anchor_id": "rv-long-life-power",
-        "desktop_background_asset": "suntneew-rv-tech-bg-desktop.webp",
-        "mobile_background_asset": "suntneew-rv-tech-bg-mobile.webp",
-        "product_asset": "suntneew-rv-g31-cutout.webp",
-        "product_alt": "SuntNeew Group 31 100Ah LiFePO4 RV battery",
-        "eyebrow": "LONG-LIFE SMART RV POWER",
-        "heading": "Power you can see. Protection you can trust.",
-        "body": "Built for RV living with long cycle life, Bluetooth 5.0 monitoring, built-in BMS protection and low-temperature charge protection.",
-        "stat_1": "4,000+ @ 100% DoD",
-        "stat_2": "Bluetooth 5.0 Monitoring",
-        "stat_3": "Low-Temperature Charge Protection",
-        "stat_4": "-4 to 140 degrees F Discharge",
-        "footnote": "G31 cycle-life references from approved product data: 4,000+ cycles at 100% DoD, 6,000 cycles at 80% DoD and 15,000 cycles at 60% DoD. Actual cycle life varies with depth of discharge, charge/discharge rate, temperature and use.",
-        "button_label": "Explore RV series",
-        "button_link": "shopify://collections/rv-batteries"
+        "eyebrow": "BESTSELLERS · DIRECT FROM GERMANY WAREHOUSE",
+        "heading": "Top EU Picks Ready to Ship",
+        "subtitle": "VAT-inclusive EUR prices. Single-unit orders €45+ unlock 5% OFF with code SN5; multi-unit packs auto-discount at checkout."
       }
     },
-    "jump_proof": {
-      "type": "suntneew-proof",
+    "eu_exploded_slot": {
+      "type": "suntneew-eu-exploded-slot",
       "settings": {
-        "anchor_id": "roadside-readiness",
-        "white_background": true,
-        "reverse_layout": true,
-        "before_desktop_asset": "suntneew-proof-jump-before-desktop.webp",
-        "after_desktop_asset": "suntneew-proof-jump-after-desktop.webp",
-        "before_mobile_asset": "suntneew-proof-jump-before-mobile.webp",
-        "after_mobile_asset": "suntneew-proof-jump-after-mobile.webp",
-        "before_alt": "SuntNeew jump starter connected in an engine bay",
-        "after_alt": "SuntNeew jump starter product visual",
-        "eyebrow": "ROADSIDE POWER, WITHIN REACH",
-        "heading": "Start with the vehicle you drive.",
-        "body": "Use the supported vehicle and engine information on the product page, then choose the carrying size and emergency functions you will actually use.",
-        "point_1": "Match the stated vehicle and engine coverage before purchase",
-        "point_2": "Follow the model-specific connection and status guidance",
-        "point_3": "Compare charging ports and emergency-light functions by model",
-        "primary_label": "Explore jump starters",
-        "primary_link": "shopify://collections/jump-starters",
-        "secondary_label": "",
-        "secondary_link": ""
+        "enabled": false,
+        "eyebrow": "INSIDE THE ENGINEERING",
+        "heading": "Interactive Product Cutaway",
+        "intro": "Reserved Screen 3 slot for the interactive LiTime-style product model cutaway showcase.",
+        "model_code": "G31",
+        "model_asset": ""
       }
     },
-    "confidence_grid": {
-      "type": "suntneew-confidence-grid",
+    "eu_proof_bar": {
+      "type": "suntneew-eu-proof-bar",
       "blocks": {
-        "warranty": {"type":"item","settings":{"icon":"warranty","title":"5-Year Limited Warranty","text":"Limited product warranty coverage for eligible defects, subject to the model-specific warranty terms."}},
-        "delivery": {"type":"item","settings":{"icon":"delivery","title":"Fast EU Warehouse Delivery","text":"Products stocked in our Germany warehouse ship directly across supported EU countries."}},
-        "shipping": {"type":"item","settings":{"icon":"shipping","title":"Free EU Shipping","text":"Free standard shipping (2–5 business days transit after dispatch) across supported EU destinations."}},
-        "returns": {"type":"item","settings":{"icon":"returns","title":"14-Day EU Withdrawal","text":"EU consumers enjoy a statutory 14-day right of withdrawal from delivery under our return policy."}}
+        "vid_tractor": {
+          "type": "video_card",
+          "settings": {
+            "tag": "Cold Crank · 1:16",
+            "title": "A20 Cold Tractor Jump-Start",
+            "desc": "Unedited dead-battery start demonstration from field testing.",
+            "poster_asset": "sn-pdp-a20-02-tractor-poster.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/237aaa203faf4c91b82e2b4c24b17b57/237aaa203faf4c91b82e2b4c24b17b57.HD-1080p-2.5Mbps-102565746.mp4"
+          }
+        },
+        "vid_car": {
+          "type": "video_card",
+          "settings": {
+            "tag": "12V Car Start · 0:12",
+            "title": "Instant Passenger Car Rescue",
+            "desc": "Smart clamp safety check and crank sequence in seconds.",
+            "poster_asset": "sn-pdp-a20-01-start-poster.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/f6670ef3c7bc4e61b9f1469a3033fd8e/f6670ef3c7bc4e61b9f1469a3033fd8e.HD-1080p-2.5Mbps-102565745.mp4"
+          }
+        },
+        "vid_a3": {
+          "type": "video_card",
+          "settings": {
+            "tag": "4,000A + PD60W",
+            "title": "A3 Engine & Charging Walkthrough",
+            "desc": "High-output 12V engine support paired with fast USB-C PD 60W.",
+            "poster_asset": "sn-pdp-a3-vid01-poster.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/e8ba8675abae4d4799ebaac44e26b8fc/e8ba8675abae4d4799ebaac44e26b8fc.HD-1080p-2.5Mbps-102646522.mp4"
+          }
+        }
       },
-      "block_order": ["warranty", "delivery", "shipping", "returns"],
+      "block_order": [
+        "vid_tractor",
+        "vid_car",
+        "vid_a3"
+      ],
       "settings": {
-        "eyebrow": "BUY WITH CONFIDENCE",
-        "heading": "Buy with confidence. Power with confidence.",
-        "body": "Model-matched documents, clear policies and technical support help you make a practical purchase decision.",
-        "product_asset": "suntneew-product-a20.webp",
-        "product_alt": "SuntNeew A20 Portable Car Jump Starter",
-        "product_title": "Model-matched documents",
-        "product_text": "Review the exact model, product label, document type and destination before relying on a record.",
-        "product_link_label": "Open document center",
-        "product_link": "shopify://pages/technology",
-        "guidance_title": "Lifetime Technical Support",
-        "guidance_text": "Get product selection, setup guidance and troubleshooting support throughout product ownership.",
-        "guidance_link_label": "Contact support",
-        "guidance_link": "shopify://pages/contact-us"
+        "video_eyebrow": "REAL-WORLD TESTS & GERMANY WAREHOUSE PROOF",
+        "video_heading": "Field-Tested Power. Fulfilled from Germany.",
+        "video_subtitle": "Every unit ships from Pangu Teknihall Germany Warehouse with transparent European documentation.",
+        "warehouse_eyebrow": "EU FULFILLMENT",
+        "warehouse_heading": "Germany Warehouse · 4-Step Delivery Guarantee",
+        "step1_title": "01 · Stocked in Germany",
+        "step1_text": "Dispatched locally from our Herford, Germany warehouse — zero extra import customs.",
+        "step2_title": "02 · 1–2 Business Days Dispatch",
+        "step2_text": "Parcel orders ship Mon–Fri with live tracking via DHL, DPD, or GLS.",
+        "step3_title": "03 · 2–5 Days Core EU Transit",
+        "step3_text": "Free standard parcel shipping across DE, AT, NL, BE, FR, IT & ES.",
+        "step4_title": "04 · 14-Day Return & Warranty",
+        "step4_text": "Statutory 14-day EU right of withdrawal + 2 to 5 year model warranty via info@suntneew.com.",
+        "payment_label": "Supported EU payment methods:",
+        "docs_eyebrow": "COMPLIANCE & MANUALS",
+        "docs_heading": "Multilingual PDFs & EU Compliance Hub",
+        "doc_link1_label": "Manuals & Certifications (CE / RoHS / UN38.3 / EN-FR-DE PDF)",
+        "doc_link2_label": "EU Shipping Policy (Parcel vs. >31.5 kg Freight)",
+        "doc_link3_label": "14-Day EU Withdrawal & Return Policy",
+        "doc_link4_label": "Product Support Center & Direct Contact"
       }
     },
     "faq": {
       "type": "faq",
       "blocks": {
-        "faq_rv": {"type":"item","settings":{"title":"Where can I find the RV battery products?","content":"<p>The RV battery range is live now. Choose from four active products in the RV Batteries collection, then open the model page to check physical fit, operating limits, specifications and support details.</p>"}},
-        "faq_output": {"type":"item","settings":{"title":"Does more Ah always mean more output?","content":"<p>No. Stored energy and continuous output are different constraints. Compare both values, alongside system voltage, cables, fuse requirements and intended load.</p>"}},
-        "faq_jump": {"type":"item","settings":{"title":"Which jump starter should I choose?","content":"<p>Start with the supported vehicle and engine range listed on the product page, then compare portability, capacity, ports and emergency-light features.</p>"}},
-        "faq_docs": {"type":"item","settings":{"title":"Where can I find model documents and test information?","content":"<p>Open the document center and match the exact model code on your product label. Contact Support if you need destination-specific technical documentation.</p>"}}
+        "faq_vat": {
+          "type": "item",
+          "settings": {
+            "title": "Are EUR prices VAT-inclusive? Can I get a VAT invoice?",
+            "content": "<p>Yes. All displayed EUR prices include EU VAT (tax-inclusive pricing). Contact info@suntneew.com with your order number if you need an itemized VAT invoice.</p>"
+          }
+        },
+        "faq_shipping": {
+          "type": "item",
+          "settings": {
+            "title": "Which EU countries do you ship to from the Germany warehouse?",
+            "content": "<p>We currently ship to Germany (DE), Austria (AT), Netherlands (NL), Belgium (BE), France (FR), Italy (IT), and Spain (ES) from our Pangu Teknihall Germany Warehouse. Parcel orders (13 Jump Starter &amp; RV models) ship free with 1–2 business days handling + 2–5 business days transit.</p>"
+          }
+        },
+        "faq_freight": {
+          "type": "item",
+          "settings": {
+            "title": "How does shipping work for Home Energy Storage (WL5A / WL10B / VH)?",
+            "content": "<p>Home energy storage systems exceed 31.5 kg and follow dangerous-goods (UN3480) freight handling. They have a dedicated freight profile separate from free parcel shipping—our team confirms pallet freight cost and delivery schedule via email before dispatch.</p>"
+          }
+        },
+        "faq_returns": {
+          "type": "item",
+          "settings": {
+            "title": "What is your EU return and cancellation policy?",
+            "content": "<p>EU consumers enjoy a statutory 14-day right of withdrawal from delivery (Widerrufsrecht). Please contact info@suntneew.com before returning an item so we can provide the German warehouse return instructions.</p>"
+          }
+        },
+        "faq_warranty": {
+          "type": "item",
+          "settings": {
+            "title": "How long is the warranty and how do I use code SN5?",
+            "content": "<p>Jump starters and RV batteries include 2 to 5 years of model-specific manufacturer warranty (check each product page). Single-unit orders €45+ can toggle code SN5 on the product page for 5% OFF (cannot stack with automatic 2/4/5+ bulk discounts).</p>"
+          }
+        }
       },
-      "block_order": ["faq_rv", "faq_output", "faq_jump", "faq_docs"],
+      "block_order": [
+        "faq_vat",
+        "faq_shipping",
+        "faq_freight",
+        "faq_returns",
+        "faq_warranty"
+      ],
       "settings": {
         "full_width": false,
-        "subheading": "SUPPORT",
-        "title": "Questions before you choose?",
-        "content": "<p>Use these starting points, then check the selected product page or request model-specific technical guidance.</p>",
+        "subheading": "EU BUYER FAQ",
+        "title": "Key answers before you order.",
+        "content": "<p>Clear EU shipping, VAT pricing, oversized freight, and warranty answers.</p>",
         "team_avatar_width": 120,
-        "support_hours": "Technical guidance for product selection and setup.",
-        "answer_time": "Contact Support for product-specific guidance.",
-        "button_text": "Contact support",
+        "support_hours": "Mon–Fri EU email support via info@suntneew.com.",
+        "answer_time": "Dispatched from Germany warehouse.",
+        "button_text": "Contact Support",
         "button_url": "shopify://pages/contact-us",
         "text_position": "start",
-        "background": "#F6F8FA",
+        "background": "#F8FAFC",
         "background_gradient": "",
-        "text_color": "#1B2433",
-        "heading_color": "#1B2433",
+        "text_color": "#0F172A",
+        "heading_color": "#0F172A",
         "heading_gradient": "",
-        "button_background": "#263D63",
+        "button_background": "#0F172A",
         "button_text_color": "#FFFFFF",
-        "accordion_background": "#F2F7FD",
-        "accordion_text_color": "#1B2433"
+        "accordion_background": "#FFFFFF",
+        "accordion_text_color": "#0F172A"
       }
     }
   },
-  "order": ["main_slideshow", "ways_to_power", "power_planner_entry", "rv_proof", "jump_proof", "confidence_grid", "faq"]
+  "order": [
+    "main_slideshow",
+    "eu_trust_strip",
+    "ways_to_power",
+    "eu_bestsellers",
+    "eu_exploded_slot",
+    "eu_proof_bar",
+    "faq"
+  ]
 }

@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "404": {
+    "general": {
+      "title": "Página no encontrada",
+      "continue_shopping": "Seguir comprando"
+    }
+  },
   "general": {
     "page": "Página {{ page }}",
     "home": "Inicio",
@@ -382,12 +388,6 @@
     "discount": {
       "label": "Código de descuento",
       "error": "Introduce un código de descuento válido"
-    }
-  },
-  "404": {
-    "general": {
-      "title": "Página no encontrada",
-      "continue_shopping": "Seguir comprando"
     }
   },
   "search": {
@@ -1197,6 +1197,20 @@
       "out_of_stock": "Agotado",
       "total": "Total",
       "max_note": "Máx. {{ max }} unidades por pedido online"
+    },
+    "home": {
+      "tab_all": "Más vendidos",
+      "tab_jump": "Arrancadores",
+      "tab_rv": "Baterías RV",
+      "tab_home": "Energía Hogar",
+      "view_details": "Ver detalles",
+      "add_to_cart": "Añadir al carrito",
+      "added": "Añadido",
+      "view_cart": "Ver carrito",
+      "freight_quote": "Solicitar porte",
+      "with_code": "con código",
+      "vat_short": "IVA incluido",
+      "sold_out": "Agotado"
     }
   }
 }

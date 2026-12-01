@@ -1,0 +1,95 @@
+{%- if section.settings.enabled -%}
+  {%- assign slot_id = 'sn-eu-exploded-' | append: section.id -%}
+  <style>
+    #{{ slot_id }} {
+      padding: 48px 20px;
+      background: #0b1120;
+      color: #f8fafc;
+    }
+    #{{ slot_id }} .sn-ex__wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    #{{ slot_id }} .sn-ex__eyebrow {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f97316;
+    }
+    #{{ slot_id }} .sn-ex__title {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      color: #ffffff;
+    }
+    #{{ slot_id }} .sn-ex__intro {
+      margin: 0 0 24px;
+      color: #cbd5e1;
+      max-width: 680px;
+    }
+    #{{ slot_id }} .sn-ex__stage {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid #1e293b;
+      background: radial-gradient(circle at 50% 45%, #172554 0%, #0b1120 75%);
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+    }
+    #{{ slot_id }} .sn-ex__stage img {
+      max-width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+    }
+  </style>
+  <section id="{{ slot_id }}" class="sn-eu-exploded">
+    <div class="sn-ex__wrap">
+      {%- if section.settings.eyebrow != blank -%}<p class="sn-ex__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="sn-ex__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.intro != blank -%}<p class="sn-ex__intro">{{ section.settings.intro | escape }}</p>{%- endif -%}
+      <div class="sn-ex__stage" data-exploded-model="{{ section.settings.model_code | escape }}">
+        {%- if section.settings.model_asset != blank -%}
+          <img src="{{ section.settings.model_asset | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy" decoding="async">
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- else -%}
+<!-- SuntNeew EU Screen 3: Exploded Model Slot (reserved, disabled) -->
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EU Exploded Model Slot",
+  "tag": "section",
+  "class": "sn-eu-exploded-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Enable exploded model showcase", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "INSIDE THE ENGINEERING" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Interactive Product Cutaway" },
+    { "type": "textarea", "id": "intro", "label": "Intro text" },
+    { "type": "text", "id": "model_code", "label": "Model code", "default": "G31" },
+    { "type": "text", "id": "model_asset", "label": "Interactive model/image asset filename" }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Component hotspot",
+      "settings": [
+        { "type": "range", "id": "x_pos", "label": "X %", "min": 5, "max": 95, "step": 1, "default": 50 },
+        { "type": "range", "id": "y_pos", "label": "Y %", "min": 5, "max": 95, "step": 1, "default": 50 },
+        { "type": "text", "id": "title", "label": "Component name" },
+        { "type": "textarea", "id": "detail", "label": "Detail description" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "EU Exploded Model Slot" }
+  ]
+}
+{% endschema %}

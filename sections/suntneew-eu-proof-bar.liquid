@@ -1,0 +1,404 @@
+{%- assign proof_id = 'sn-eu-proof-' | append: section.id -%}
+
+<style>
+  #{{ proof_id }} {
+    padding: 40px 20px;
+    background: #ffffff;
+  }
+  #{{ proof_id }} .sn-ep__wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  #{{ proof_id }} .sn-ep__eyebrow {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ea580c;
+  }
+  #{{ proof_id }} .sn-ep__title {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 700;
+    color: #0f172a;
+  }
+  #{{ proof_id }} .sn-ep__sub {
+    margin: 0;
+    font-size: 14.5px;
+    color: #475569;
+  }
+  #{{ proof_id }} .sn-ep__vids {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 820px) {
+    #{{ proof_id }} .sn-ep__vids {
+      grid-template-columns: 1fr;
+    }
+  }
+  #{{ proof_id }} .sn-ep__vcard {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+  }
+  #{{ proof_id }} .sn-ep__vbtn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0f172a;
+    aspect-ratio: 16 / 9;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  #{{ proof_id }} .sn-ep__vbtn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.92;
+  }
+  #{{ proof_id }} .sn-ep__play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    border: 2px solid #ffffff;
+  }
+  #{{ proof_id }} .sn-ep__vbody {
+    padding: 12px 14px 14px;
+  }
+  #{{ proof_id }} .sn-ep__vtag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ea580c;
+    text-transform: uppercase;
+  }
+  #{{ proof_id }} .sn-ep__vbody h3 {
+    margin: 4px 0;
+    font-size: 15px;
+    color: #0f172a;
+  }
+  #{{ proof_id }} .sn-ep__vbody p {
+    margin: 0;
+    font-size: 13px;
+    color: #475569;
+  }
+  #{{ proof_id }} .sn-ep__cols {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 900px) {
+    #{{ proof_id }} .sn-ep__cols {
+      grid-template-columns: 1fr;
+    }
+  }
+  #{{ proof_id }} .sn-ep__panel {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    background: #f8fafc;
+  }
+  #{{ proof_id }} .sn-ep__panel h3 {
+    margin: 4px 0 12px;
+    font-size: 18px;
+    color: #0f172a;
+  }
+  #{{ proof_id }} .sn-ep__steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) {
+    #{{ proof_id }} .sn-ep__steps {
+      grid-template-columns: 1fr;
+    }
+  }
+  #{{ proof_id }} .sn-ep__step {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  #{{ proof_id }} .sn-ep__step strong {
+    display: block;
+    font-size: 13px;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  #{{ proof_id }} .sn-ep__step span {
+    font-size: 12.5px;
+    color: #475569;
+    line-height: 1.45;
+  }
+  #{{ proof_id }} .sn-ep__pay {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    color: #475569;
+  }
+  #{{ proof_id }} .sn-ep__chip {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  #{{ proof_id }} .sn-ep__docs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #{{ proof_id }} .sn-ep__doc-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 14px;
+    text-decoration: none;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  #{{ proof_id }} .sn-ep__doc-link:hover {
+    border-color: #0f172a;
+  }
+  #{{ proof_id }} .sn-ep__dialog {
+    border: 0;
+    border-radius: 14px;
+    padding: 0;
+    max-width: 820px;
+    width: calc(100vw - 32px);
+    background: #0f172a;
+    color: #ffffff;
+  }
+  #{{ proof_id }} .sn-ep__dialog::backdrop {
+    background: rgba(15, 23, 42, 0.72);
+  }
+  #{{ proof_id }} .sn-ep__dhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #1e293b;
+  }
+  #{{ proof_id }} .sn-ep__dclose {
+    border: 0;
+    background: #1e293b;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  #{{ proof_id }} .sn-ep__dvideo {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    background: #000000;
+  }
+</style>
+
+<section id="{{ proof_id }}" class="sn-eu-proof">
+  <div class="sn-ep__wrap">
+    <div>
+      <p class="sn-ep__eyebrow">{{ section.settings.video_eyebrow | default: 'FIELD TESTS & COMPLIANCE' | escape }}</p>
+      <h2 class="sn-ep__title">{{ section.settings.video_heading | default: 'Real-World Tests & Germany Warehouse Fulfillment' | escape }}</h2>
+      {%- if section.settings.video_subtitle != blank -%}
+        <p class="sn-ep__sub">{{ section.settings.video_subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- assign video_blocks = section.blocks | where: 'type', 'video_card' -%}
+    {%- if video_blocks.size > 0 -%}
+      <div class="sn-ep__vids">
+        {%- for vb in video_blocks -%}
+          <article class="sn-ep__vcard" {{ vb.shopify_attributes }}>
+            <button
+              type="button"
+              class="sn-ep__vbtn"
+              data-ep-video="{{ vb.settings.video_url | escape }}"
+              data-ep-title="{{ vb.settings.title | escape }}"
+              aria-label="Play {{ vb.settings.title | escape }}"
+            >
+              {%- if vb.settings.poster_asset != blank -%}
+                <img src="{{ vb.settings.poster_asset | asset_url }}" alt="{{ vb.settings.title | escape }}" width="640" height="360" loading="lazy" decoding="async">
+              {%- endif -%}
+              <span class="sn-ep__play" aria-hidden="true">▶</span>
+            </button>
+            <div class="sn-ep__vbody">
+              {%- if vb.settings.tag != blank -%}<span class="sn-ep__vtag">{{ vb.settings.tag | escape }}</span>{%- endif -%}
+              <h3>{{ vb.settings.title | escape }}</h3>
+              {%- if vb.settings.desc != blank -%}<p>{{ vb.settings.desc | escape }}</p>{%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="sn-ep__cols">
+      <div class="sn-ep__panel">
+        <p class="sn-ep__eyebrow">{{ section.settings.warehouse_eyebrow | default: 'EU FULFILLMENT' | escape }}</p>
+        <h3>{{ section.settings.warehouse_heading | default: 'Germany Warehouse · 4-Step Delivery Guarantee' | escape }}</h3>
+        <div class="sn-ep__steps">
+          <div class="sn-ep__step">
+            <strong>{{ section.settings.step1_title | escape }}</strong>
+            <span>{{ section.settings.step1_text | escape }}</span>
+          </div>
+          <div class="sn-ep__step">
+            <strong>{{ section.settings.step2_title | escape }}</strong>
+            <span>{{ section.settings.step2_text | escape }}</span>
+          </div>
+          <div class="sn-ep__step">
+            <strong>{{ section.settings.step3_title | escape }}</strong>
+            <span>{{ section.settings.step3_text | escape }}</span>
+          </div>
+          <div class="sn-ep__step">
+            <strong>{{ section.settings.step4_title | escape }}</strong>
+            <span>{{ section.settings.step4_text | escape }}</span>
+          </div>
+        </div>
+        <div class="sn-ep__pay">
+          <span>{{ section.settings.payment_label | default: 'Accepted EU payments:' | escape }}</span>
+          <span class="sn-ep__chip">PayPal (EUR)</span>
+          <span class="sn-ep__chip">Klarna</span>
+          <span class="sn-ep__chip">Visa / Mastercard</span>
+          <span class="sn-ep__chip">SEPA / iDEAL</span>
+        </div>
+      </div>
+
+      <div class="sn-ep__panel">
+        <p class="sn-ep__eyebrow">{{ section.settings.docs_eyebrow | default: 'SAFETY & MANUALS' | escape }}</p>
+        <h3>{{ section.settings.docs_heading | default: 'Verified EU Documentation & Support' | escape }}</h3>
+        <div class="sn-ep__docs">
+          <a class="sn-ep__doc-link" href="/pages/manuals-certifications"><span>{{ section.settings.doc_link1_label | escape }}</span><span>↗</span></a>
+          <a class="sn-ep__doc-link" href="/pages/shipping-policy"><span>{{ section.settings.doc_link2_label | escape }}</span><span>↗</span></a>
+          <a class="sn-ep__doc-link" href="/pages/return-policy"><span>{{ section.settings.doc_link3_label | escape }}</span><span>↗</span></a>
+          <a class="sn-ep__doc-link" href="/pages/support"><span>{{ section.settings.doc_link4_label | escape }}</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}
+        <div class="sn-ep__reviews" {{ block.shopify_attributes }}>{% render block %}</div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <dialog class="sn-ep__dialog" data-ep-dialog>
+    <div class="sn-ep__dhead">
+      <strong data-ep-dtitle></strong>
+      <button type="button" class="sn-ep__dclose" data-ep-close aria-label="Close video">×</button>
+    </div>
+    <video class="sn-ep__dvideo" controls playsinline preload="none" data-ep-player></video>
+  </dialog>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById({{ proof_id | json }});
+    if (!root) return;
+    const dlg = root.querySelector('[data-ep-dialog]');
+    const player = root.querySelector('[data-ep-player]');
+    const titleEl = root.querySelector('[data-ep-dtitle]');
+    const closeBtn = root.querySelector('[data-ep-close]');
+    if (!dlg || !player) return;
+
+    const closeModal = () => {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      if (dlg.open) dlg.close();
+    };
+
+    root.querySelectorAll('[data-ep-video]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (titleEl) titleEl.textContent = btn.dataset.epTitle || '';
+        player.src = btn.dataset.epVideo;
+        dlg.showModal();
+        player.play().catch(() => {});
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) closeModal();
+    });
+    dlg.addEventListener('close', () => {
+      player.pause();
+      player.removeAttribute('src');
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "SuntNeew EU Proof Bar",
+  "tag": "section",
+  "class": "sn-eu-proof-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "video_eyebrow", "label": "Section eyebrow", "default": "FIELD TESTS & EU COMPLIANCE" },
+    { "type": "text", "id": "video_heading", "label": "Section heading", "default": "Real-World Tests & Germany Warehouse Fulfillment" },
+    { "type": "textarea", "id": "video_subtitle", "label": "Subtitle", "default": "Tested on 12V vehicles and RV systems, dispatched from Germany with multilingual documentation." },
+    { "type": "text", "id": "warehouse_eyebrow", "label": "Warehouse eyebrow", "default": "EU FULFILLMENT" },
+    { "type": "text", "id": "warehouse_heading", "label": "Warehouse heading", "default": "Germany Warehouse · 4-Step Delivery Guarantee" },
+    { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "01 · Stocked in Germany" },
+    { "type": "text", "id": "step1_text", "label": "Step 1 text", "default": "Dispatched locally from Pangu Teknihall Germany Warehouse — no cross-border customs delays." },
+    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "02 · 1–2 Business Days Dispatch" },
+    { "type": "text", "id": "step2_text", "label": "Step 2 text", "default": "Orders ship Monday–Friday via DHL / DPD / GLS with tracking link by email." },
+    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "03 · 2–5 Days Core EU Transit" },
+    { "type": "text", "id": "step3_text", "label": "Step 3 text", "default": "Free standard parcel shipping to DE, AT, NL, BE, FR, IT, ES." },
+    { "type": "text", "id": "step4_title", "label": "Step 4 title", "default": "04 · 14-Day Return & Warranty" },
+    { "type": "text", "id": "step4_text", "label": "Step 4 text", "default": "Statutory 14-day EU withdrawal right + 2 to 5 year model warranty via info@suntneew.com." },
+    { "type": "text", "id": "payment_label", "label": "Payment label", "default": "Checkout options (once active):" },
+    { "type": "text", "id": "docs_eyebrow", "label": "Docs eyebrow", "default": "SAFETY & MANUALS" },
+    { "type": "text", "id": "docs_heading", "label": "Docs heading", "default": "CE, RoHS, UN38.3 & Multilingual Manuals" },
+    { "type": "text", "id": "doc_link1_label", "label": "Doc link 1", "default": "Manuals & Certifications (CE / RoHS / UN38.3 / EN-FR-DE PDF)" },
+    { "type": "text", "id": "doc_link2_label", "label": "Doc link 2", "default": "EU Shipping Policy (Parcel vs. >31.5 kg Freight)" },
+    { "type": "text", "id": "doc_link3_label", "label": "Doc link 3", "default": "14-Day EU Withdrawal & Return Policy" },
+    { "type": "text", "id": "doc_link4_label", "label": "Doc link 4", "default": "Product Support Hub & Direct Contact" }
+  ],
+  "blocks": [
+    {
+      "type": "video_card",
+      "name": "Field test video",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "12V Field Test" },
+        { "type": "text", "id": "title", "label": "Title", "default": "A20 Cold Tractor Jump-Start (1:16)" },
+        { "type": "text", "id": "desc", "label": "Description", "default": "Unedited cold crank test on a depleted 12V battery." },
+        { "type": "text", "id": "poster_asset", "label": "Poster asset filename" },
+        { "type": "url", "id": "video_url", "label": "MP4 URL" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    { "name": "SuntNeew EU Proof Bar" }
+  ]
+}
+{% endschema %}

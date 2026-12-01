@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "404": {
+    "general": {
+      "title": "Page not found",
+      "continue_shopping": "Continue shopping"
+    }
+  },
   "general": {
     "page": "Page {{ page }}",
     "home": "Home",
@@ -382,12 +388,6 @@
     "discount": {
       "label": "Discount code",
       "error": "Enter a valid discount code"
-    }
-  },
-  "404": {
-    "general": {
-      "title": "Page not found",
-      "continue_shopping": "Continue shopping"
     }
   },
   "search": {
@@ -1212,6 +1212,20 @@
       "out_of_stock": "Out of stock",
       "total": "Total",
       "max_note": "Max {{ max }} units per online order"
+    },
+    "home": {
+      "tab_all": "All Bestsellers",
+      "tab_jump": "Jump Starters",
+      "tab_rv": "RV LiFePO4",
+      "tab_home": "Home Energy",
+      "view_details": "View Details",
+      "add_to_cart": "Add to Cart",
+      "added": "Added",
+      "view_cart": "View Cart",
+      "freight_quote": "Freight Quote",
+      "with_code": "with code",
+      "vat_short": "incl. VAT",
+      "sold_out": "Sold Out"
     }
   }
 }
