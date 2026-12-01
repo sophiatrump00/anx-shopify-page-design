@@ -62,6 +62,9 @@
         assign is_toggle_initial = true
       endif
     -%}
+    {%- capture promo_i18n_json -%}
+      {"applied":{{ t_applied | json }},"coupon":{{ t_coupon | json }},"apply":{{ t_apply | json }},"save":{{ t_save | json }},"off":{{ t_off | json }},"couponApplied":{{ t_coupon_applied | json }},"applyCoupon":{{ t_apply_coupon | json }},"volumeBeats":{{ t_volume_beats | json }},"unlockMsg":{{ t_unlock_msg | json }},"singleUnitNote":{{ t_single_unit_note | json }}}
+    {%- endcapture -%}
     <div
       class="sn-coupon-bar"
       data-sn-promo-bar
@@ -74,7 +77,7 @@
       data-sn-promo-min-cents="{{ min_subtotal_cents }}"
       data-sn-promo-min-eur="{{ promo_min_eur }}"
       data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
-      data-sn-i18n="{{ '{"applied":' | append: t_applied | json | append: ',"coupon":' | append: t_coupon | json | append: ',"apply":' | append: t_apply | json | append: ',"save":' | append: t_save | json | append: ',"off":' | append: t_off | json | append: ',"couponApplied":' | append: t_coupon_applied | json | append: ',"applyCoupon":' | append: t_apply_coupon | json | append: ',"volumeBeats":' | append: t_volume_beats | json | append: ',"unlockMsg":' | append: t_unlock_msg | json | append: ',"singleUnitNote":' | append: t_single_unit_note | json | append: '}' | escape }}"
+      data-sn-i18n="{{ promo_i18n_json | strip | escape }}"
     >
       <button
         type="button"

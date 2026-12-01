@@ -9,9 +9,11 @@
  assign selected_variant = product.selected_or_first_available_variant
  if product.selected_variant == blank
   for candidate in product.variants
-   if candidate.option1 == '8000mAh' and candidate.option2 == 'Red' and (candidate.option3 == blank or candidate.option3 == '1 unit') and candidate.available
-    assign selected_variant = candidate
-    break
+   if candidate.option1 == '8000mAh' and candidate.option2 == 'Red' and candidate.available
+    if candidate.option3 == blank or candidate.option3 == '1 unit'
+     assign selected_variant = candidate
+     break
+    endif
    endif
   endfor
  endif
