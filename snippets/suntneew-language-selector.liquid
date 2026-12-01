@@ -1,6 +1,6 @@
 {%- comment -%}
-  One language selector that uses a country flag as the visual trigger.
-  Changes language only; the shop continues to use USD checkout.
+  European store language selector (EN / DE / FR / ES / IT) using country flags.
+  Changes language only; checkout uses native EUR.
 {%- endcomment -%}
 
 {%- capture localization_form_id -%}suntneew-language-form-{{ popover_vertical_position }}-{{ section.id }}{%- endcapture -%}
@@ -9,25 +9,12 @@
 
 {%- capture current_flag_code -%}
   {%- case localization.language.iso_code -%}
-    {%- when 'en', 'en-US', 'en-GB', 'en-CA', 'en-AU' -%}US
-    {%- when 'zh', 'zh-CN', 'zh-Hans' -%}CN
-    {%- when 'zh-TW', 'zh-Hant' -%}TW
-    {%- when 'de', 'de-DE' -%}DE
+    {%- when 'en', 'en-GB', 'en-IE', 'en-US' -%}GB
+    {%- when 'de', 'de-DE', 'de-AT', 'de-CH' -%}DE
+    {%- when 'fr', 'fr-FR', 'fr-BE' -%}FR
     {%- when 'es', 'es-ES' -%}ES
-    {%- when 'fr', 'fr-FR' -%}FR
     {%- when 'it', 'it-IT' -%}IT
-    {%- when 'ja', 'ja-JP' -%}JP
-    {%- when 'ko', 'ko-KR' -%}KR
-    {%- when 'pt-BR' -%}BR
-    {%- when 'pt', 'pt-PT' -%}PT
-    {%- when 'nl', 'nl-NL' -%}NL
-    {%- when 'pl', 'pl-PL' -%}PL
-    {%- when 'sv', 'sv-SE' -%}SE
-    {%- when 'da', 'da-DK' -%}DK
-    {%- when 'fi', 'fi-FI' -%}FI
-    {%- when 'no', 'nb-NO', 'nn-NO' -%}NO
-    {%- when 'ar', 'ar-SA' -%}SA
-    {%- else -%}{{ localization.country.iso_code }}
+    {%- else -%}EUROPE
   {%- endcase -%}
 {%- endcapture -%}
 
@@ -60,27 +47,16 @@
       <x-listbox class="popover-listbox popover-listbox--sm suntneew-language-selector__list" role="listbox">
         {%- for language in localization.available_languages -%}
           {%- assign language_prefix = language.iso_code | downcase | slice: 0, 2 -%}
-          {%- assign supported_languages = 'en,de,es,fr,it,pt,ja,ar' | split: ',' -%}
+          {%- assign supported_languages = 'en,de,fr,es,it' | split: ',' -%}
           {%- if supported_languages contains language_prefix -%}
             {%- capture language_flag_code -%}
               {%- case language.iso_code -%}
-                {%- when 'en', 'en-US', 'en-GB', 'en-CA', 'en-AU' -%}US
-                {%- when 'de', 'de-DE' -%}DE
+                {%- when 'en', 'en-GB', 'en-IE', 'en-US' -%}GB
+                {%- when 'de', 'de-DE', 'de-AT', 'de-CH' -%}DE
+                {%- when 'fr', 'fr-FR', 'fr-BE' -%}FR
                 {%- when 'es', 'es-ES' -%}ES
-                {%- when 'fr', 'fr-FR' -%}FR
                 {%- when 'it', 'it-IT' -%}IT
-                {%- when 'ja', 'ja-JP' -%}JP
-                {%- when 'ko', 'ko-KR' -%}KR
-                {%- when 'pt-BR' -%}BR
-                {%- when 'pt', 'pt-PT' -%}PT
-                {%- when 'nl', 'nl-NL' -%}NL
-                {%- when 'pl', 'pl-PL' -%}PL
-                {%- when 'sv', 'sv-SE' -%}SE
-                {%- when 'da', 'da-DK' -%}DK
-                {%- when 'fi', 'fi-FI' -%}FI
-                {%- when 'no', 'nb-NO', 'nn-NO' -%}NO
-                {%- when 'ar', 'ar-SA' -%}SA
-                {%- else -%}{{ localization.country.iso_code }}
+                {%- else -%}EUROPE
               {%- endcase -%}
             {%- endcapture -%}
 
@@ -102,6 +78,5 @@
         {%- endfor -%}
       </x-listbox>
     {%- endform -%}
-
   </x-popover>
 </div>

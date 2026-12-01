@@ -46,9 +46,9 @@
   <input type="hidden" name="quantity" value="1">
 {% endform %}</div>
 <buy-buttons form="{{ product_form_id }}"><button class="product-buy" id="hero-buy" type="submit" form="{{ product_form_id }}" data-a3-cart-submit="" {% unless a3_variant.available %}disabled{% endunless %}>{% if a3_variant.available %}Buy A3{% else %}{{ 'product.general.sold_out_button' | t }}{% endif %}</button></buy-buttons><ul class="purchase-assurances">
-<li><a href="/pages/shipping-policy" target="_blank" rel="noopener"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 4v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>U.S. warehouse · free shipping</a></li>
-<li><a href="/pages/return-policy" target="_blank" rel="noopener"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 4 10l4 4M4 10h10a5 5 0 1 1 0 10"></path></svg>30-day returns*</a></li>
-<li><a href="#support-certificates"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H4zM17 12h3v7h-3zM20 19c0 2-3 2-6 2"></path></svg>Product support</a></li>
+<li><a href="/pages/shipping-policy" target="_blank" rel="noopener"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 4v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>{{ 'suntneew_eu.free_eu_shipping' | t }}</a></li>
+<li><a href="/pages/return-policy" target="_blank" rel="noopener"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 4 10l4 4M4 10h10a5 5 0 1 1 0 10"></path></svg>{{ 'suntneew_eu.returns_14d' | t }}</a></li>
+<li><a href="#support-certificates"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H4zM17 12h3v7h-3zM20 19c0 2-3 2-6 2"></path></svg>{{ 'suntneew_eu.product_support' | t }}</a></li>
 </ul>
 <div class="payment-line">
 <span>Checkout with</span><span class="payment-badge">PayPal</span><span class="payment-badge">Oceanpayment</span><a class="text-link" href="#payments">Payment details</a>
@@ -244,14 +244,14 @@
 <div class="service-list">
 <div class="service-row">
 <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 4v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><div>
-<strong>U.S. warehouse delivery. U.S. free shipping.</strong><p>Free Standard shipping from our U.S. warehouses to the contiguous 48 states and Washington, DC. Order processing: 2 business days. Transit after dispatch: 2–5 business days (Monday–Friday).</p>
-<a class="text-link" href="/pages/shipping-policy" target="_blank" rel="noopener">Shipping &amp; delivery ↗</a>
+<strong>{{ 'suntneew_eu.free_eu_shipping' | t }}</strong><p>{{ 'suntneew_eu.eu_shipping_detail' | t }}</p>
+<a class="text-link" href="/pages/shipping-policy" target="_blank" rel="noopener">{{ 'suntneew_eu.shipping_policy_link' | t }}</a>
 </div>
 </div>
 <div class="service-row">
 <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 4 10l4 4M4 10h10a5 5 0 1 1 0 10"></path></svg><div>
-<strong>Request a return within 30 days of delivery.</strong><p>Contact us for approval and the correct return instructions before sending anything back.</p>
-<a class="text-link" href="/pages/return-policy" target="_blank" rel="noopener">Return conditions ↗</a>
+<strong>{{ 'suntneew_eu.returns_14d' | t }}</strong><p>{{ 'suntneew_eu.returns_14d_detail' | t }}</p>
+<a class="text-link" href="/pages/return-policy" target="_blank" rel="noopener">{{ 'suntneew_eu.return_policy_link' | t }}</a>
 </div>
 </div>
 <div class="service-row">

@@ -141,37 +141,37 @@
               <details name="b21ap-assurance" data-assurance-key="1">
                 <summary>
                   <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M4 7h16v12H4z"></path><path d="m4 10 8 4 8-4M8 5h8"></path></svg>
-                  <span><strong>30-Day Returns</strong><small>Request an eligible return within 30 days after delivery.</small></span>
+                  <span><strong>{{ 'suntneew_eu.returns_14d' | t }}</strong><small>{{ 'suntneew_eu.returns_14d_sub' | t }}</small></span>
                   <span class="assurance-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="assurance-panel">
-                  <div class="assurance-panel-heading"><strong>30-Day Returns</strong><button type="button" class="assurance-close" aria-label="Close 30-Day Returns details">×</button></div>
-                  <p>Contact us for approval and an RMA before shipping. Return eligibility and shipping terms follow the return policy.</p>
-                  <a href="/pages/return-policy" target="_blank" rel="noopener">Read the return policy ↗</a>
+                  <div class="assurance-panel-heading"><strong>{{ 'suntneew_eu.returns_14d' | t }}</strong><button type="button" class="assurance-close" aria-label="Close {{ 'suntneew_eu.returns_14d' | t | escape }} details">×</button></div>
+                  <p>{{ 'suntneew_eu.returns_14d_detail' | t }}</p>
+                  <a href="/pages/return-policy" target="_blank" rel="noopener">{{ 'suntneew_eu.return_policy_link' | t }}</a>
                 </div>
               </details>
               <details name="b21ap-assurance" data-assurance-key="2">
                 <summary>
                   <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
-                  <span><strong>U.S. Warehouse Delivery</strong><small>Stocked B21AP kits ship domestically.</small></span>
+                  <span><strong>{{ 'suntneew_eu.free_eu_shipping' | t }}</strong><small>{{ 'suntneew_eu.eu_shipping_sub' | t }}</small></span>
                   <span class="assurance-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="assurance-panel">
-                  <div class="assurance-panel-heading"><strong>U.S. Warehouse Delivery</strong><button type="button" class="assurance-close" aria-label="Close U.S. Warehouse Delivery details">×</button></div>
-                  <p>Allow 2 business days for processing, plus an estimated 2–5 business days in transit after dispatch (Monday–Friday, excluding holidays).</p>
-                  <a href="/pages/shipping-policy" target="_blank" rel="noopener">Review shipping details ↗</a>
+                  <div class="assurance-panel-heading"><strong>{{ 'suntneew_eu.free_eu_shipping' | t }}</strong><button type="button" class="assurance-close" aria-label="Close {{ 'suntneew_eu.free_eu_shipping' | t | escape }} details">×</button></div>
+                  <p>{{ 'suntneew_eu.eu_shipping_detail' | t }}</p>
+                  <a href="/pages/shipping-policy" target="_blank" rel="noopener">{{ 'suntneew_eu.shipping_policy_link' | t }}</a>
                 </div>
               </details>
               <details name="b21ap-assurance" data-assurance-key="3">
                 <summary>
                   <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 12h18M12 3v18M6 6l12 12M18 6 6 18"></path></svg>
-                  <span><strong>Free U.S. Shipping</strong><small>Standard shipping to the contiguous 48 states and DC.</small></span>
+                  <span><strong>{{ 'suntneew_eu.vat_included' | t }}</strong><small>{{ 'suntneew_eu.buynow_shipping' | t }}</small></span>
                   <span class="assurance-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="assurance-panel">
-                  <div class="assurance-panel-heading"><strong>Free U.S. Shipping</strong><button type="button" class="assurance-close" aria-label="Close Free U.S. Shipping details">×</button></div>
-                  <p>Alaska, Hawaii, Puerto Rico, other U.S. territories, military addresses and destinations outside the U.S. are excluded.</p>
-                  <a href="/pages/shipping-policy" target="_blank" rel="noopener">See eligibility ↗</a>
+                  <div class="assurance-panel-heading"><strong>{{ 'suntneew_eu.vat_included' | t }}</strong><button type="button" class="assurance-close" aria-label="Close VAT details">×</button></div>
+                  <p>{{ 'suntneew_eu.eu_shipping_detail' | t }}</p>
+                  <a href="/pages/shipping-policy" target="_blank" rel="noopener">{{ 'suntneew_eu.shipping_policy_link' | t }}</a>
                 </div>
               </details>
               <details name="b21ap-assurance" data-assurance-key="4">
@@ -204,7 +204,7 @@
           {%- endif -%}
 
           <div class="sn-pack-total" aria-live="polite" aria-atomic="true">
-            <p class="sn-pack-total__label">Total price</p>
+            <p class="sn-pack-total__label">{{ 'suntneew_eu.total_price' | t }}</p>
             <div class="sn-pack-total__amounts">
               <strong id="total-price">{{ unit_price_cents | money }}</strong>
               <del id="compare-price"{% unless has_saving %} hidden{% endunless %}>{% if has_saving %}{{ compare_price_cents | money }}{% endif %}</del>
@@ -213,7 +213,7 @@
             </div>
             <p class="sn-pack-total__saving" id="total-saving" hidden></p>
           </div>
-          <p class="product-tax">Taxes calculated at checkout.</p>
+          <p class="product-tax">{{ 'suntneew_eu.vat_included' | t }}</p>
 
           {%- render 'suntneew-promo-bar', context: 'pdp' -%}
 
@@ -229,6 +229,7 @@
           <button type="button" class="sn-highlights-toggle" id="highlights-toggle" aria-controls="product-highlights" aria-expanded="false">+ 2 more highlights ▾</button>
 
           {% form 'product', product, is: 'product-form', id: product_form_id %}
+            {%- render 'suntneew-bulk-picker', product: product, selected_variant: selected_variant -%}
             <p class="quantity-label"><label id="quantity-label" for="quantity">Number of units</label></p>
             <div class="purchase-row">
               <div class="quantity-control">
@@ -243,7 +244,7 @@
             <button type="button" class="buy-now"{% unless selected_variant.available %} disabled{% endunless %} data-suntneew-buy-now>Buy now</button>
             <input type="hidden" name="id" id="selected-variant" value="{{ selected_variant.id }}"{% unless selected_variant.available %} disabled{% endunless %}>
           {% endform %}
-          <ul class="sn-buynow-trust" aria-label="Direct checkout guarantees"><li>Free US Shipping (KY/CA · 2–5d)</li><li>30-Day Returns (RMA)</li><li><a href="#support">2-Year Warranty</a></li></ul>
+          <ul class="sn-buynow-trust" aria-label="Direct checkout guarantees"><li>{{ 'suntneew_eu.buynow_shipping' | t }}</li><li>{{ 'suntneew_eu.buynow_returns' | t }}</li><li><a href="#support">2-Year Warranty</a></li></ul>
 
           <div class="cart-feedback-bar">
             <p class="cart-feedback" role="status" aria-live="polite" hidden></p>
@@ -258,7 +259,7 @@
           <a class="fit-help" href="#specs">Check specifications &amp; compatibility →</a>
 
           <div class="purchase-trust" aria-label="Payment and purchase support">
-            <p class="payment-title">Accepted at checkout · Free U.S. 48-state shipping</p>
+            <p class="payment-title">{{ 'suntneew_eu.payment_shipping_note' | t }}</p>
             <ul class="payment-icons" aria-label="Accepted payment methods">
               {%- for type in shop.enabled_payment_types -%}
                 {%- unless type == 'generic' -%}
@@ -277,12 +278,12 @@
       </section>
 
       <nav class="product-nav content" role="tablist" aria-label="Product sections">
-        <a id="b21ap-tab-features" class="active" href="#features" role="tab" aria-selected="true" aria-controls="b21ap-panel-features" data-pdp-tab="features">Features</a>
-        <a id="b21ap-tab-specs" href="#specs" role="tab" aria-selected="false" aria-controls="b21ap-panel-specs" tabindex="-1" data-pdp-tab="specs">Specs</a>
-        <a id="b21ap-tab-box" href="#box" role="tab" aria-selected="false" aria-controls="b21ap-panel-box" tabindex="-1" data-pdp-tab="box">In the box</a>
-        <a id="b21ap-tab-manuals" href="#manuals" role="tab" aria-selected="false" aria-controls="b21ap-panel-manuals" tabindex="-1" data-pdp-tab="manuals">Manual <span class="nav-badge">PDF</span></a>
-        <a id="b21ap-tab-reviews" href="#reviews" role="tab" aria-selected="false" aria-controls="b21ap-panel-reviews" tabindex="-1" data-pdp-tab="reviews"><span class="nav-star" aria-hidden="true">★</span> Reviews{% if review_count > 0 %} <span class="nav-count">({{ review_count }})</span>{% endif %}</a>
-        <a id="b21ap-tab-faq" href="#faq" role="tab" aria-selected="false" aria-controls="b21ap-panel-faq" tabindex="-1" data-pdp-tab="faq">FAQ</a>
+        <a id="b21ap-tab-features" class="active" href="#features" role="tab" aria-selected="true" aria-controls="b21ap-panel-features" data-pdp-tab="features">{{ 'suntneew_eu.tabs.features' | t }}</a>
+        <a id="b21ap-tab-specs" href="#specs" role="tab" aria-selected="false" aria-controls="b21ap-panel-specs" tabindex="-1" data-pdp-tab="specs">{{ 'suntneew_eu.tabs.specs' | t }}</a>
+        <a id="b21ap-tab-box" href="#box" role="tab" aria-selected="false" aria-controls="b21ap-panel-box" tabindex="-1" data-pdp-tab="box">{{ 'suntneew_eu.tabs.box' | t }}</a>
+        <a id="b21ap-tab-manuals" href="#manuals" role="tab" aria-selected="false" aria-controls="b21ap-panel-manuals" tabindex="-1" data-pdp-tab="manuals">{{ 'suntneew_eu.tabs.manuals' | t }} <span class="nav-badge">PDF</span></a>
+        <a id="b21ap-tab-reviews" href="#reviews" role="tab" aria-selected="false" aria-controls="b21ap-panel-reviews" tabindex="-1" data-pdp-tab="reviews"><span class="nav-star" aria-hidden="true">★</span> {{ 'suntneew_eu.tabs.reviews' | t }}{% if review_count > 0 %} <span class="nav-count">({{ review_count }})</span>{% endif %}</a>
+        <a id="b21ap-tab-faq" href="#faq" role="tab" aria-selected="false" aria-controls="b21ap-panel-faq" tabindex="-1" data-pdp-tab="faq">{{ 'suntneew_eu.tabs.faq' | t }}</a>
       </nav>
 
       <div class="pdp-tab-panels" id="pdp-tab-panels">
@@ -497,8 +498,8 @@
                 <a class="text-link" href="/pages/warranty" target="_blank" rel="noopener">Warranty &amp; service details ↗</a>
               </div>
               <div class="support-links">
-                <a href="/pages/shipping-policy" target="_blank" rel="noopener"><span><strong>Free U.S. standard shipping.</strong><small>To the contiguous 48 states and Washington, DC.</small></span><span class="link-arrow">↗</span></a>
-                <a href="/pages/return-policy" target="_blank" rel="noopener"><span><strong>30 days to request a return.</strong><small>Contact us for approval before returning eligible items.</small></span><span class="link-arrow">↗</span></a>
+                <a href="/pages/shipping-policy" target="_blank" rel="noopener"><span><strong>{{ 'suntneew_eu.free_eu_shipping' | t }}</strong><small>{{ 'suntneew_eu.eu_shipping_sub' | t }}</small></span><span class="link-arrow">↗</span></a>
+                <a href="/pages/return-policy" target="_blank" rel="noopener"><span><strong>{{ 'suntneew_eu.returns_14d' | t }}</strong><small>{{ 'suntneew_eu.returns_14d_sub' | t }}</small></span><span class="link-arrow">↗</span></a>
                 <a href="/pages/support-b21ap" target="_blank" rel="noopener"><span><strong>Questions now. Support later.</strong><small>Help with setup, inflation presets and safety alerts.</small></span><span class="link-arrow">↗</span></a>
                 <a href="/pages/contact-us" target="_blank" rel="noopener"><strong>Talk to SuntNeew</strong><span class="link-arrow">↗</span></a>
               </div>

@@ -12,24 +12,24 @@
     "main_slideshow": {
       "type": "slideshow",
       "blocks": {
-        "bf_slide": {
+        "home_slide": {
           "type": "image",
           "settings": {
-            "image_asset": "suntneew-hero-bf-desktop-v1.webp",
-            "mobile_image_asset": "suntneew-hero-bf-mobile-v1.webp",
+            "image_asset": "suntneew-hero-home-light-desktop.webp",
+            "mobile_image_asset": "suntneew-home-hero-v3.webp",
             "content_max_width": 560,
             "mobile_text_position": "place-self-start text-start",
             "desktop_text_position": "sm:place-self-start sm:text-start",
-            "subheading": "",
-            "title": "",
+            "subheading": "HOME ENERGY STORAGE",
+            "title": "Reliable LiFePO4 backup for home.",
             "heading_tag": "h2",
-            "button_text": "Shop Black Friday",
-            "button_link": "shopify://pages/member-drops",
+            "button_text": "Shop Home Energy",
+            "button_link": "shopify://collections/home-energy-storage",
             "text_color": "#FFFFFF",
             "button_background": "#FFFFFF",
             "button_text_color": "#1B2433",
             "overlay_color": "#0B0E18",
-            "overlay_opacity": 0,
+            "overlay_opacity": 25,
             "background": "#0B0E18"
           }
         },
@@ -76,7 +76,7 @@
           }
         }
       },
-      "block_order": ["bf_slide", "rv_slide", "jump_slide"],
+      "block_order": ["home_slide", "rv_slide", "jump_slide"],
       "settings": {
         "full_width": true,
         "allow_transparent_header": true,
@@ -92,6 +92,19 @@
     "ways_to_power": {
       "type": "suntneew-path-grid",
       "blocks": {
+        "home_energy": {
+          "type": "path",
+          "settings": {
+            "fallback_asset": "suntneew-use-home-energy.webp",
+            "image_alt": "SuntNeew Home Energy Storage battery system",
+            "eyebrow": "HOME ENERGY STORAGE",
+            "product_label": "",
+            "title": "Whole-home LFP backup.",
+            "text": "",
+            "link_label": "Shop Home Energy",
+            "link": "shopify://collections/home-energy-storage"
+          }
+        },
         "rv": {
           "type": "path",
           "settings": {
@@ -120,13 +133,13 @@
           }
         }
       },
-      "block_order": ["rv", "jump"],
+      "block_order": ["home_energy", "rv", "jump"],
       "settings": {
         "anchor_id": "ways-to-power",
         "eyebrow": "POWER FOR REAL LIFE",
-        "heading": "Built for the road.",
+        "heading": "Built for home and the road.",
         "body": "",
-        "columns": 2,
+        "columns": 3,
         "card_height": 480,
         "dark_background": false,
         "link_label": "",
@@ -222,9 +235,9 @@
       "type": "suntneew-confidence-grid",
       "blocks": {
         "warranty": {"type":"item","settings":{"icon":"warranty","title":"5-Year Limited Warranty","text":"Limited product warranty coverage for eligible defects, subject to the model-specific warranty terms."}},
-        "delivery": {"type":"item","settings":{"icon":"delivery","title":"Fast U.S. Local Delivery","text":"Products stocked in U.S. warehouses ship domestically for faster delivery."}},
-        "shipping": {"type":"item","settings":{"icon":"shipping","title":"Free U.S. Shipping","text":"Free standard shipping on eligible orders within the contiguous United States."}},
-        "returns": {"type":"item","settings":{"icon":"returns","title":"30-Day Returns","text":"Request eligible returns within 30 days after delivery under our return policy."}}
+        "delivery": {"type":"item","settings":{"icon":"delivery","title":"Fast EU Warehouse Delivery","text":"Products stocked in our Germany warehouse ship directly across supported EU countries."}},
+        "shipping": {"type":"item","settings":{"icon":"shipping","title":"Free EU Shipping","text":"Free standard shipping (2–5 business days transit after dispatch) across supported EU destinations."}},
+        "returns": {"type":"item","settings":{"icon":"returns","title":"14-Day EU Withdrawal","text":"EU consumers enjoy a statutory 14-day right of withdrawal from delivery under our return policy."}}
       },
       "block_order": ["warranty", "delivery", "shipping", "returns"],
       "settings": {

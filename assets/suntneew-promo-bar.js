@@ -1,105 +1,71 @@
 (() => {
   'use strict';
 
-  const SESSION_KEY = 'sn_bf_promo_code';
-  const DISMISSED_KEY = 'sn_bf_promo_dismissed';
-  const ALLOWED_CODES = new Set([
-    'SN10',
-    'SN175',
-    'U23BF',
-    'U32BF',
-    'KP700BF',
-    'A3BF',
-    'M7LAUNCH',
-    'B21APBF',
-    'G24BF',
-    '230AHBF',
-    'G24U32',
-    'RVU32FREE',
-  ]);
-  const DEDICATED_COUPONS = new Map([
-    ['suntneew-u23-portable-car-jump-starter-8-000mah', { code: 'U23BF', amount: 6 }],
-    ['suntneew-u32-portable-car-jump-starter-10-000mah', { code: 'U32BF', amount: 13 }],
-    ['suntneew-kb700-fan-jump-starter-7-200mah', { code: 'KP700BF', amount: 18 }],
-    ['suntneew-a3-jump-starter-16000mah', { code: 'A3BF', amount: 46 }],
-    ['suntneew-m7-4000a-jump-starter-air-compressor', { code: 'M7LAUNCH', amount: 20 }],
-    ['suntneew-b21ap-5000a-jump-starter-air-compressor', { code: 'B21APBF', amount: 24 }],
-    ['suntneew-12-8v-100ah-lifepo4-rv-battery-group-24', { code: 'G24BF', amount: 60 }],
-    ['suntneew-12-8v-230ah-lifepo4-rv-battery', { code: '230AHBF', amount: 94 }],
-    ['suntneew-12-8v-100ah-lifepo4-rv-battery-group-31', { code: 'SN10', amount: 10 }],
-  ]);
-
-  const RV_BONUS_BATTERY_HANDLES = new Set([
-    'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24',
-    'suntneew-12-8v-230ah-lifepo4-rv-battery',
-  ]);
-  const U32_HANDLE = 'suntneew-u32-portable-car-jump-starter-10-000mah';
+  const SESSION_KEY = 'sn_active_promo_code';
+  const DISMISSED_KEY = 'sn_active_promo_dismissed';
 
   let autoSyncInFlight = false;
   let lastAutoSyncSignature = '';
   let drawerSafetyTimer = 0;
 
-  function extractItemHandle(item) {
-    const direct = String(item?.handle || '').trim().toLowerCase();
-    if (direct) return direct;
-    const url = String(item?.url || '');
-    const m = url.match(/\/products\/([^/?#]+)/i);
-    return m ? m[1].toLowerCase() : '';
+  function getBarMeta(bar) {
+    const targetBar = bar || document.querySelector('[data-sn-promo-bar]');
+    const currency = targetBar?.dataset.snCurrency || window.Shopify?.currency?.active || 'EUR';
+    const locale = targetBar?.dataset.snLocale || document.documentElement.lang || 'en';
+    let i18n = {};
+    try {
+      if (targetBar?.dataset.snI18n) i18n = JSON.parse(targetBar.dataset.snI18n);
+    } catch {
+      i18n = {};
+    }
+    return { currency, locale, i18n };
   }
 
-  function pickOptimalCartCode(cart) {
-    const items = Array.isArray(cart?.items) ? cart.items : [];
-    const hasRvBonusBattery = items.some((item) =>
-      RV_BONUS_BATTERY_HANDLES.has(extractItemHandle(item))
-    );
-    const dedicatedCodes = [];
-    let dedicatedTotal = 0;
-    let snQty = 0;
-    let rvSubtotalCents = 0;
-    let hasU32 = false;
-
-    for (const item of items) {
-      const h = extractItemHandle(item);
-      const q = Math.max(0, Number(item?.quantity || 0));
-      if (RV_BONUS_BATTERY_HANDLES.has(h)) {
-        const lineCents = Number(
-          item?.original_line_price ?? Number(item?.original_price ?? item?.price ?? 0) * q
-        );
-        rvSubtotalCents += Math.max(0, lineCents);
-      } else if (h === U32_HANDLE) {
-        hasU32 = true;
-      }
-
-      const spec = DEDICATED_COUPONS.get(h);
-      if (spec) {
-        if (hasRvBonusBattery && spec.code === 'U32BF') {
-          continue;
-        }
-        if (!dedicatedCodes.includes(spec.code)) {
-          dedicatedCodes.push(spec.code);
-          dedicatedTotal += spec.amount;
-        }
-      } else {
-        snQty += q;
-      }
+  const fmtMoney = (cents, bar) => {
+    const { currency, locale } = getBarMeta(bar);
+    try {
+      return new Intl.NumberFormat(locale === 'en' ? 'en-IE' : locale, {
+        style: 'currency',
+        currency,
+      }).format(Math.max(0, Number(cents) || 0) / 100);
+    } catch {
+      return `€${(Math.max(0, Number(cents) || 0) / 100).toFixed(2)}`;
     }
+  };
 
-    if (hasRvBonusBattery && hasU32) {
-      const bonusCode = rvSubtotalCents >= 37500 ? 'RVU32FREE' : 'G24U32';
-      if (!dedicatedCodes.includes(bonusCode)) {
-        dedicatedCodes.push(bonusCode);
-        dedicatedTotal += bonusCode === 'RVU32FREE' ? 47.99 : 18;
+  function getConfiguredPromo(bar) {
+    const targetBar = bar || document.querySelector('[data-sn-promo-bar]');
+    if (targetBar && targetBar.dataset.snPromoCode) {
+      return {
+        code: String(targetBar.dataset.snPromoCode || 'SN5').trim().toUpperCase(),
+        pct: Math.max(0, Number(targetBar.dataset.snPromoPercent || 5)),
+        minCents: Math.max(0, Number(targetBar.dataset.snPromoMinCents || 4500)),
+        minEur: Math.max(0, Number(targetBar.dataset.snPromoMinEur || 45)),
+      };
+    }
+    try {
+      const bulkCfgRaw = document.querySelector('[data-sn-bulk-config]')?.textContent;
+      if (bulkCfgRaw) {
+        const cfg = JSON.parse(bulkCfgRaw);
+        const minCents = Math.max(0, Number(cfg.promoMinSubtotalCents ?? 4500));
+        return {
+          code: String(cfg.promoCode || 'SN5').trim().toUpperCase(),
+          pct: Math.max(0, Number(cfg.promoPercent ?? 5)),
+          minCents,
+          minEur: Math.round(minCents / 100),
+        };
       }
+    } catch {
+      // Ignore config parse fallback
     }
+    return { code: 'SN5', pct: 5, minCents: 4500, minEur: 45 };
+  }
 
-    const legacyCode = snQty >= 2 ? 'SN175' : snQty > 0 ? 'SN10' : '';
-    const legacyAmount = snQty >= 2 ? 17.5 : snQty > 0 ? 10 : 0;
-
-    if (dedicatedCodes.length > 0 && dedicatedTotal >= legacyAmount) {
-      return dedicatedCodes.join(',');
-    }
-    if (legacyCode) return legacyCode;
-    return 'SN10';
+  function isConfiguredCode(code) {
+    const clean = String(code || '').trim().toUpperCase();
+    if (!clean) return false;
+    const cfg = getConfiguredPromo();
+    return clean === cfg.code;
   }
 
   function parseCodeSet(raw) {
@@ -107,7 +73,7 @@
       String(raw || '')
         .split(',')
         .map((c) => c.trim().toUpperCase())
-        .filter((c) => ALLOWED_CODES.has(c))
+        .filter((c) => isConfiguredCode(c))
     );
   }
 
@@ -121,13 +87,10 @@
 
   function safeSetSession(key, value) {
     try {
-      if (value === '') {
-        window.sessionStorage.removeItem(key);
-      } else {
-        window.sessionStorage.setItem(key, value);
-      }
+      if (value === '') window.sessionStorage.removeItem(key);
+      else window.sessionStorage.setItem(key, value);
     } catch {
-      // Ignore storage failures in restricted contexts.
+      // Ignore storage errors
     }
   }
 
@@ -137,7 +100,7 @@
         navigator.clipboard.writeText(code).catch(() => {});
       }
     } catch {
-      // Ignore clipboard failures.
+      // Ignore clipboard failures
     }
   }
 
@@ -156,10 +119,38 @@
     return parseCodeSet(safeGetSession(SESSION_KEY));
   }
 
+  function getCurrentVariantPriceCents() {
+    const selectedId = String(document.getElementById('selected-variant')?.value || '');
+    try {
+      const bulkCfgRaw = document.querySelector('[data-sn-bulk-config]')?.textContent;
+      if (bulkCfgRaw) {
+        const cfg = JSON.parse(bulkCfgRaw);
+        const m = (cfg.variants || []).find((v) => String(v.id) === selectedId) || (cfg.variants || [])[0];
+        if (m && Number(m.priceCents) > 0) return Number(m.priceCents);
+      }
+    } catch {
+      // Fall through
+    }
+    try {
+      const raw = document.querySelector('[data-flagship-variant]')?.textContent;
+      if (raw) {
+        const data = JSON.parse(raw);
+        const m = Array.isArray(data?.variants)
+          ? data.variants.find((v) => String(v.id) === selectedId) || data.variants[0]
+          : null;
+        if (m && Number(m.priceCents) > 0) return Number(m.priceCents);
+      }
+    } catch {
+      // Ignore
+    }
+    return 0;
+  }
+
   function setToggleVisual(btn, isApplied) {
-    const code = String(btn.dataset.snCouponToggle || '').trim().toUpperCase();
     const bar = btn.closest('[data-sn-promo-bar]');
-    const dollars = String(bar?.dataset.snCouponOff || '').trim();
+    const cfg = getConfiguredPromo(bar);
+    const { i18n } = getBarMeta(bar);
+    const code = String(btn.dataset.snCouponToggle || cfg.code || '').trim().toUpperCase();
 
     btn.classList.toggle('is-applied', isApplied);
     btn.setAttribute('aria-checked', isApplied ? 'true' : 'false');
@@ -168,20 +159,37 @@
     if (checkEl) checkEl.textContent = isApplied ? '✓' : '';
 
     const tagEl = btn.querySelector('[data-sn-coupon-tag]');
-    if (tagEl) tagEl.textContent = isApplied ? 'Applied' : 'Coupon';
+    if (tagEl) tagEl.textContent = isApplied ? (i18n.applied || 'Applied') : (i18n.coupon || 'Coupon');
 
-    const perUnit = bar?.dataset.snCouponPerUnit === 'true';
-    const unitSuffix = perUnit ? '/unit' : '';
+    const priceCents = Number(bar?.dataset.snLastTotalCents || getCurrentVariantPriceCents() || 0);
+    const saveCents = priceCents > 0 ? Math.round((priceCents * cfg.pct) / 100) : 0;
+    const finalCents = Math.max(0, priceCents - saveCents);
+
     const leadEl = btn.querySelector('[data-sn-coupon-lead]');
-    if (leadEl && dollars) {
+    if (leadEl) {
+      const saveWord = i18n.save || 'Save';
+      const offWord = i18n.off || 'OFF';
+      const appliedWord = i18n.couponApplied || 'coupon applied';
+      const applyWord = i18n.applyCoupon || 'Apply';
+      const savePart = saveCents > 0 ? ` (${saveWord} ${fmtMoney(saveCents, bar)})` : '';
       leadEl.textContent = isApplied
-        ? `$${dollars}${unitSuffix} coupon applied`
-        : `Apply $${dollars}${unitSuffix} coupon`;
+        ? `${cfg.pct}% ${offWord} ${appliedWord}${savePart}`
+        : `${applyWord} ${cfg.pct}% ${offWord}${savePart}`;
+    }
+
+    const finalEl = btn.querySelector('[data-sn-coupon-final]');
+    if (finalEl && priceCents > 0) {
+      finalEl.textContent = fmtMoney(finalCents, bar);
     }
 
     const codeDeskEl = btn.querySelector('[data-sn-coupon-code]');
     if (codeDeskEl && code) {
       codeDeskEl.textContent = isApplied ? `(${code})` : code;
+    }
+
+    const codeMobEl = btn.querySelector('.sn-coupon-toggle__code-mob');
+    if (codeMobEl && code) {
+      codeMobEl.textContent = ` · ${code}`;
     }
   }
 
@@ -189,20 +197,19 @@
     const activeCodes = resolveActiveCodeSet(preferredRaw);
 
     document.querySelectorAll('[data-sn-promo-apply]').forEach((btn) => {
+      const bar = btn.closest('[data-sn-promo-bar]');
+      const { i18n } = getBarMeta(bar);
       const btnCode = String(btn.dataset.snPromoApply || '').trim().toUpperCase();
       const isMatch = activeCodes.has(btnCode);
       btn.classList.toggle('is-applied', isMatch);
       btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       const cta = btn.querySelector('[data-sn-promo-cta]');
-      if (cta) {
-        cta.textContent = isMatch ? '✓ Applied' : 'Apply';
-      }
+      if (cta) cta.textContent = isMatch ? `✓ ${i18n.applied || 'Applied'}` : (i18n.apply || 'Apply');
     });
 
     document.querySelectorAll('[data-sn-coupon-toggle]').forEach((btn) => {
       const code = String(btn.dataset.snCouponToggle || '').trim().toUpperCase();
-      const isMatch = activeCodes.has(code);
-      setToggleVisual(btn, isMatch);
+      setToggleVisual(btn, activeCodes.has(code));
     });
   }
 
@@ -216,38 +223,54 @@
     });
   }
 
-  function syncPackHint() {
-    const packHints = document.querySelectorAll('[data-sn-pack-hint]');
-    if (!packHints.length) return;
+  function updatePdpBarDisplay(totalCents, totalUnits = 1) {
+    document.querySelectorAll('[data-sn-promo-bar][data-sn-context="pdp"]').forEach((bar) => {
+      const cfg = getConfiguredPromo(bar);
+      const { i18n } = getBarMeta(bar);
+      const toggleBtn = bar.querySelector('[data-sn-coupon-toggle]');
+      const infoEl = bar.querySelector('[data-sn-promo-info]');
+      const activeCents = Number(totalCents || bar.dataset.snLastTotalCents || getCurrentVariantPriceCents() || 0);
+      if (activeCents > 0) bar.dataset.snLastTotalCents = String(activeCents);
 
-    const checkedPack = document.querySelector('#pack-choices input[name="pack"]:checked');
-    const packValue = String(
-      checkedPack?.value || document.getElementById('chosen-pack')?.textContent || ''
-    ).trim();
-    const isMultiUnitPack = /\b([2-9]|\d{2,})\s*units?\b/i.test(packValue);
-
-    const qtyInput = document.querySelector('form[action*="/cart/add"] input[name="quantity"], #quantity');
-    const qty = Math.max(1, Math.floor(Number(qtyInput?.value || 1)));
-
-    const showHint = isMultiUnitPack && qty < 2;
-    packHints.forEach((el) => {
-      if (showHint) {
-        el.textContent =
-          'Pack savings included · Extra $10 OFF (SN10) auto-applies at checkout (SN175 requires cart qty 2+).';
-        el.hidden = false;
-      } else {
-        el.textContent = '';
-        el.hidden = true;
+      if (totalUnits >= 2) {
+        if (toggleBtn) toggleBtn.hidden = true;
+        if (infoEl) {
+          infoEl.hidden = false;
+          infoEl.classList.add('is-volume');
+          infoEl.textContent = `✓ ${i18n.volumeBeats || `Volume savings active — beats ${cfg.pct}% coupon (auto-applied at checkout)`}`;
+        }
+        return;
       }
+
+      if (activeCents > 0 && activeCents < cfg.minCents) {
+        if (toggleBtn) toggleBtn.hidden = true;
+        if (infoEl) {
+          infoEl.hidden = false;
+          infoEl.classList.remove('is-volume');
+          infoEl.textContent = i18n.unlockMsg || `Orders €${cfg.minEur}+ unlock ${cfg.pct}% OFF (${cfg.code}) · Choose 2+ Pack below`;
+        }
+        return;
+      }
+
+      if (toggleBtn) {
+        toggleBtn.hidden = false;
+        toggleBtn.dataset.snCouponToggle = cfg.code;
+      }
+      if (infoEl) {
+        infoEl.hidden = true;
+        infoEl.classList.remove('is-volume');
+        infoEl.textContent = '';
+      }
+      syncAppliedUI();
     });
   }
 
   async function postDiscountToCart(codeExpr) {
     const root = getRoot();
-    const isMultiCode = String(codeExpr || '').includes(',');
-    const firstCode = String(codeExpr || '').split(',')[0].trim();
+    const cleanCode = String(codeExpr || '').trim();
+    const firstCode = cleanCode.split(',')[0].trim();
     const cookieReq =
-      !isMultiCode && firstCode
+      firstCode && !cleanCode.includes(',')
         ? fetch(`${root}discount/${encodeURIComponent(firstCode)}`, {
             method: 'GET',
             credentials: 'same-origin',
@@ -259,7 +282,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
-      body: JSON.stringify({ discount: codeExpr }),
+      body: JSON.stringify({ discount: cleanCode }),
     })
       .then(async (res) => ({
         ok: res.ok,
@@ -271,7 +294,7 @@
     return cartResult;
   }
 
-  function triggerCartDrawerRefresh(expectedCodeExpr = '') {
+  function triggerCartDrawerRefresh(expectedCode = '') {
     document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
     if (drawerSafetyTimer) window.clearTimeout(drawerSafetyTimer);
     drawerSafetyTimer = window.setTimeout(() => {
@@ -280,7 +303,7 @@
       const rendered = parseCodeSet(
         drawer.querySelector('[data-sn-promo-bar]')?.dataset.snCartAppliedCode || ''
       );
-      const expected = parseCodeSet(expectedCodeExpr);
+      const expected = parseCodeSet(expectedCode);
       const synced = expected.size > 0 && [...expected].every((c) => rendered.has(c));
       if (!synced) {
         document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
@@ -288,42 +311,42 @@
     }, 380);
   }
 
-  async function toggleDedicatedCoupon(btn) {
-    const code = String(btn.dataset.snCouponToggle || '').trim().toUpperCase();
-    if (!ALLOWED_CODES.has(code)) return;
+  async function togglePromoCoupon(btn) {
+    const bar = btn.closest('[data-sn-promo-bar]');
+    const cfg = getConfiguredPromo(bar);
+    const code = String(btn.dataset.snCouponToggle || cfg.code || '').trim().toUpperCase();
+    if (!code) return;
 
     const currentlyApplied = btn.getAttribute('aria-checked') === 'true';
     const nextApplied = !currentlyApplied;
-    const bar = btn.closest('[data-sn-promo-bar]');
 
     if (!nextApplied) {
       const remaining = [...parseCodeSet(safeGetSession(SESSION_KEY))].filter((c) => c !== code);
       safeSetSession(SESSION_KEY, remaining.join(','));
       setToggleVisual(btn, false);
       setStatus(bar, '');
+      await postDiscountToCart(remaining.join(','));
       return;
     }
 
     safeSetSession(DISMISSED_KEY, '');
     copyCodeSilently(code);
-
-    const merged = new Set([...parseCodeSet(safeGetSession(SESSION_KEY)), code]);
-    const codeExpr = [...merged].join(',');
-    safeSetSession(SESSION_KEY, codeExpr);
+    safeSetSession(SESSION_KEY, code);
     setToggleVisual(btn, true);
 
-    const cartResult = await postDiscountToCart(codeExpr);
+    const cartResult = await postDiscountToCart(code);
     if (cartResult.ok && Number(cartResult.data?.item_count || 0) > 0) {
-      triggerCartDrawerRefresh(codeExpr);
+      triggerCartDrawerRefresh(code);
     }
     setStatus(bar, '');
   }
 
   async function applyPromoCode(btn) {
-    const code = String(btn.dataset.snPromoApply || '').trim().toUpperCase();
-    if (!ALLOWED_CODES.has(code)) return;
-
     const bar = btn.closest('[data-sn-promo-bar]');
+    const cfg = getConfiguredPromo(bar);
+    const { i18n } = getBarMeta(bar);
+    const code = String(btn.dataset.snPromoApply || cfg.code || '').trim().toUpperCase();
+    if (!code) return;
 
     safeSetSession(DISMISSED_KEY, '');
     copyCodeSilently(code);
@@ -338,21 +361,16 @@
       cartData.discount_codes.some(
         (d) => String(d.code || '').trim().toUpperCase() === code && d.applicable === false
       );
-    const needsMoreItems = code === 'SN175' && itemCount < 2;
 
-    if (needsMoreItems) {
-      setStatus(
-        bar,
-        '✓ SN175 saved — add qty 2+ to cart for $17.50 OFF (single item or 2-pack/4-pack auto-uses $10 OFF SN10 at checkout).'
-      );
+    if (!cartResult.ok || hasInapplicable || itemCount <= 0) {
+      if (hasInapplicable) {
+        setStatus(
+          bar,
+          i18n.singleUnitNote || `Code ${code} applies to single-unit orders €${cfg.minEur}+ (larger pack savings auto-apply instead).`
+        );
+      }
       return;
     }
-
-    if (bar?.dataset.snPromoGroup !== 'coupon') {
-      setStatus(bar, `✓ ${code} applied — discount will show automatically at checkout.`);
-    }
-
-    if (!cartResult.ok || hasInapplicable || itemCount <= 0) return;
 
     if (btn.closest('cart-drawer')) {
       triggerCartDrawerRefresh(code);
@@ -369,18 +387,18 @@
 
   async function ensureOptimalCartDiscount(options = {}) {
     if (autoSyncInFlight) return;
-    if (!document.querySelector('[data-sn-promo-bar]')) return;
+    const bar = document.querySelector('[data-sn-promo-bar]');
+    if (!bar) return;
     if (safeGetSession(DISMISSED_KEY) === '1') return;
+
+    const cfg = getConfiguredPromo(bar);
+    if (!cfg.code) return;
 
     autoSyncInFlight = true;
     try {
       const root = getRoot();
-      const res = await fetch(`${root}cart.js`, {
-        method: 'GET',
-        credentials: 'same-origin',
-      }).catch(() => null);
+      const res = await fetch(`${root}cart.js`, { method: 'GET', credentials: 'same-origin' }).catch(() => null);
       if (!res || !res.ok) return;
-
       const cart = await res.json().catch(() => null);
       if (!cart) return;
 
@@ -393,50 +411,52 @@
       const existingCodes = Array.isArray(cart.discount_codes) ? cart.discount_codes : [];
       const hasCustomApplicableCode = existingCodes.some((d) => {
         const c = String(d?.code || '').trim().toUpperCase();
-        return Boolean(c && !ALLOWED_CODES.has(c) && d.applicable !== false);
+        return Boolean(c && !isConfiguredCode(c) && d.applicable !== false);
       });
       if (hasCustomApplicableCode) return;
 
-      const targetCodeExpr = pickOptimalCartCode(cart);
-      const targetSet = parseCodeSet(targetCodeExpr);
-      const existingApplicableSet = new Set(
-        existingCodes
-          .filter((d) => d && d.applicable !== false)
-          .map((d) => String(d.code || '').trim().toUpperCase())
+      const items = Array.isArray(cart.items) ? cart.items : [];
+      const hasSingleEligibleItem = items.some(
+        (item) =>
+          Number(item?.quantity || 0) === 1 &&
+          Number(item?.original_price ?? item?.price ?? 0) >= cfg.minCents
       );
+      const cartTotal = Number(cart.original_total_price ?? cart.total_price ?? 0);
 
-      const allApplied =
-        targetSet.size > 0 &&
-        [...targetSet].every((c) => existingApplicableSet.has(c)) &&
-        existingApplicableSet.size === targetSet.size;
+      let targetCode = '';
+      if (hasSingleEligibleItem && cartTotal >= cfg.minCents) {
+        targetCode = cfg.code;
+      }
+      if (!targetCode) return;
 
-      const sig = `${itemCount}:${targetCodeExpr}`;
-      if (allApplied) {
-        safeSetSession(SESSION_KEY, targetCodeExpr);
-        syncAppliedUI(targetCodeExpr);
+      const alreadyApplied = existingCodes.some(
+        (d) => String(d?.code || '').trim().toUpperCase() === targetCode && d.applicable !== false
+      );
+      const sig = `${itemCount}:${cartTotal}:${targetCode}`;
+      if (alreadyApplied) {
+        safeSetSession(SESSION_KEY, targetCode);
+        syncAppliedUI(targetCode);
         lastAutoSyncSignature = sig;
         return;
       }
-
       if (!options.force && lastAutoSyncSignature === sig) return;
       lastAutoSyncSignature = sig;
 
-      const updateResult = await postDiscountToCart(targetCodeExpr);
+      const updateResult = await postDiscountToCart(targetCode);
       if (!updateResult || !updateResult.ok) return;
 
-      safeSetSession(SESSION_KEY, targetCodeExpr);
-      syncAppliedUI(targetCodeExpr);
+      safeSetSession(SESSION_KEY, targetCode);
+      syncAppliedUI(targetCode);
 
       const drawer = document.getElementById('cart-drawer');
       if (drawer && (drawer.open || options.refreshDrawer)) {
-        triggerCartDrawerRefresh(targetCodeExpr);
+        triggerCartDrawerRefresh(targetCode);
       }
 
       if (window.themeVariables?.settings?.pageType === 'cart') {
         const cartBar = document.querySelector('[data-sn-promo-bar][data-sn-context="cart"]');
         const rendered = parseCodeSet(cartBar?.dataset.snCartAppliedCode || '');
-        const synced = [...targetSet].some((c) => rendered.has(c));
-        if (!synced) {
+        if (!rendered.has(targetCode)) {
           window.location.reload();
         }
       }
@@ -445,62 +465,12 @@
     }
   }
 
-  async function addRvBonusU32(btn) {
-    const variantId = Number(btn.dataset.snU32BonusAdd || 0);
-    if (!variantId || btn.disabled || btn.getAttribute('aria-busy') === 'true') return;
-
-    btn.setAttribute('aria-busy', 'true');
-    btn.disabled = true;
-    const prevText = btn.textContent;
-    btn.textContent = 'Adding...';
-
-    try {
-      const root = getRoot();
-      const addRes = await fetch(`${root}cart/add.js`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify({ items: [{ id: variantId, quantity: 1 }] }),
-      });
-      if (!addRes.ok) {
-        btn.textContent = prevText;
-        btn.disabled = false;
-        btn.removeAttribute('aria-busy');
-        return;
-      }
-
-      lastAutoSyncSignature = '';
-      await ensureOptimalCartDiscount({ refreshDrawer: true, force: true });
-
-      const drawer = document.getElementById('cart-drawer');
-      if (drawer && drawer.open) {
-        document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
-      }
-      if (window.themeVariables?.settings?.pageType === 'cart') {
-        window.location.reload();
-      }
-    } catch {
-      btn.textContent = prevText;
-      btn.disabled = false;
-      btn.removeAttribute('aria-busy');
-    }
-  }
-
   document.addEventListener('click', (event) => {
-    const bonusBtn =
-      event.target && event.target.closest ? event.target.closest('[data-sn-u32-bonus-add]') : null;
-    if (bonusBtn) {
-      void addRvBonusU32(bonusBtn);
-      return;
-    }
-
     const removeBtn =
-      event.target && event.target.closest
-        ? event.target.closest('cart-discount-remove-button')
-        : null;
+      event.target && event.target.closest ? event.target.closest('cart-discount-remove-button') : null;
     if (removeBtn) {
       const removedCode = String(removeBtn.getAttribute('discount-code') || '').trim().toUpperCase();
-      if (ALLOWED_CODES.has(removedCode)) {
+      if (isConfiguredCode(removedCode)) {
         safeSetSession(DISMISSED_KEY, '1');
         safeSetSession(SESSION_KEY, '');
       }
@@ -510,51 +480,30 @@
     const toggleBtn =
       event.target && event.target.closest ? event.target.closest('[data-sn-coupon-toggle]') : null;
     if (toggleBtn) {
-      void toggleDedicatedCoupon(toggleBtn);
+      void togglePromoCoupon(toggleBtn);
       return;
     }
 
     const target =
       event.target && event.target.closest ? event.target.closest('[data-sn-promo-apply]') : null;
-    if (!target) return;
-    void applyPromoCode(target);
-  });
-
-  document.addEventListener('change', (event) => {
-    const t = event.target;
-    if (!t) return;
-    if (t.name === 'pack' || t.name === 'quantity' || t.id === 'quantity') {
-      window.setTimeout(syncPackHint, 20);
+    if (target) {
+      void applyPromoCode(target);
     }
   });
 
   function scheduleSync(checkCart = false, force = false) {
     window.setTimeout(() => {
       syncAppliedUI();
-      syncPackHint();
       if (checkCart) {
         void ensureOptimalCartDiscount({ refreshDrawer: true, force });
       }
     }, 60);
   }
 
-  function syncInitialVariantCouponPrice() {
-    const selectedId = document.getElementById('selected-variant')?.value;
-    const raw = document.querySelector('[data-flagship-variant]')?.textContent;
-    if (!selectedId || !raw) return;
-    try {
-      const data = JSON.parse(raw);
-      const match = Array.isArray(data?.variants)
-        ? data.variants.find((v) => String(v.id) === String(selectedId))
-        : null;
-      if (match?.priceCents) syncCouponFinalPrice(match.priceCents);
-    } catch (_) {}
-  }
-
   function init() {
+    const unitCents = getCurrentVariantPriceCents();
+    updatePdpBarDisplay(unitCents, 1);
     syncAppliedUI();
-    syncInitialVariantCouponPrice();
-    syncPackHint();
     if (window.themeVariables?.settings?.pageType === 'cart') {
       void ensureOptimalCartDiscount();
     }
@@ -566,24 +515,19 @@
     init();
   }
 
-  function syncCouponFinalPrice(priceCents) {
-    const price = Number(priceCents || 0);
-    if (!Number.isFinite(price) || price <= 0) return;
-    document.querySelectorAll('[data-sn-promo-bar][data-sn-promo-group="coupon"]').forEach((bar) => {
-      if (bar.dataset.snCouponPerUnit === 'true') return;
-      const offCents = Number(bar.dataset.snCouponCents || Number(bar.dataset.snCouponOff || 0) * 100);
-      const finalEl = bar.querySelector('[data-sn-coupon-final]');
-      if (!finalEl || !Number.isFinite(offCents)) return;
-      const finalDollars = Math.max(0, price - offCents) / 100;
-      finalEl.textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(finalDollars);
-    });
-  }
-
   document.addEventListener('sn:variant-change', (event) => {
-    syncCouponFinalPrice(event?.detail?.priceCents);
+    const priceCents = Number(event?.detail?.priceCents || 0);
+    if (priceCents > 0) updatePdpBarDisplay(priceCents, 1);
   });
+
+  document.addEventListener('suntneew:bulk-change', (event) => {
+    const detail = event?.detail || {};
+    const totalUnits = Math.max(1, Number(detail.totalUnits ?? detail.qty ?? 1));
+    const activeCents = Number(detail.total || detail.unitPrice || getCurrentVariantPriceCents() || 0);
+    updatePdpBarDisplay(activeCents, totalUnits);
+  });
+
   document.addEventListener('variant:add', () => scheduleSync(true, true));
-  document.addEventListener('variant:change', () => window.setTimeout(syncPackHint, 20));
   document.addEventListener('cart:refresh', () => scheduleSync(false, false));
   document.addEventListener('cart:change', () => scheduleSync(true, true));
 

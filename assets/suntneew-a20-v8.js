@@ -285,8 +285,8 @@ selection=JSON.parse(root.querySelector('[data-a20-assets]').textContent);render
 'use strict';
 // Pack totals use the current Shopify variant price and the number of packs.
 const A20Sales = (() => {
- const packSize = pack => pack === 'Any quantity' ? 1 : Math.max(1, Number.parseInt(pack, 10) || 1);
- const findVariant = (variants, capacity, colour, pack) => variants.find(v => v.capacity === capacity && v.colour === colour && v.pack === pack);
+ const packSize = pack => (!pack || pack === 'Any quantity') ? 1 : Math.max(1, Number.parseInt(pack, 10) || 1);
+ const findVariant = (variants, capacity, colour, pack) => variants.find(v => v.capacity === capacity && v.colour === colour && (!v.pack || v.pack === pack));
  function quantity(value) {
   const parsed = Math.floor(Number(value));
   return Number.isSafeInteger(parsed) && parsed >= 1 ? parsed : 1;
@@ -591,10 +591,10 @@ const A20Sales = (() => {
  const el = id => root.querySelector('#'+id);
  let stickyFeedbackTimer;
  const query = new URLSearchParams(location.search);
- // Merchant-confirmed unavailable capacities; 8000mAh follows live Shopify availability.
- const outOfStockCapacities = new Set(['12000mAh', '16000mAh']);
+ // EU catalog stocks 8000mAh (Red/Orange) + 12000mAh/16000mAh (Orange) from live Shopify inventory.
+ const outOfStockCapacities = new Set();
  let data, capacity = '8000mAh', colour = query.get('colour') === 'orange' ? 'orange' : 'red', pack = '1 unit', count = 1;
- const money = cents => new Intl.NumberFormat('en-US', {style:'currency', currency:data.currency}).format(cents / 100);
+ const money = cents => new Intl.NumberFormat(document.documentElement.lang || 'en', {style:'currency', currency:data.currency}).format(cents / 100);
  const capacityLabel = value => `${Number.parseInt(value, 10).toLocaleString('en-US')}mAh`;
  const variant = () => A20Sales.findVariant(data.variants, capacity, colour, pack);
  function persist() {
@@ -647,9 +647,17 @@ const A20Sales = (() => {
   root.dispatchEvent(new CustomEvent('a20:sale-update', {detail:{capacity, colour, pack, count, variant:current, pricing}}));
  }
  function renderPacks() {
-  el('chosen-pack').textContent = pack;
+  if (el('chosen-pack')) el('chosen-pack').textContent = pack;
+  const packOpt = data.options.find(o => o.name === 'Pack');
+  const packFieldset = el('pack-choices')?.closest('fieldset');
+  if (!packOpt) {
+   if (packFieldset) packFieldset.hidden = true;
+   el('pack-choices')?.replaceChildren();
+   return;
+  }
+  if (packFieldset) packFieldset.hidden = false;
   const fragment = document.createDocumentFragment();
-  for (const option of data.options.find(o => o.name === 'Pack').values.filter(v => v !== 'Any quantity')) {
+  for (const option of packOpt.values.filter(v => v !== 'Any quantity')) {
    const current = A20Sales.findVariant(data.variants, capacity, colour, option), pricing = A20Sales.line(current);
    const label = document.createElement('label');
    label.className = 'sn-pack-choice';
@@ -705,15 +713,15 @@ const A20Sales = (() => {
   const requestedByVariant = query.get('variant') ? data.variants.find(v => v.id === query.get('variant')) : null;
   const requested = requestedByVariant || data.variants.find(v => v.id === snapshot.selectedId);
   const capacityValues = data.options.find(o => o.name === 'Capacity').values;
-  if (requestedByVariant) { ({capacity, colour, pack} = requestedByVariant); if (pack === 'Any quantity') pack = '1 unit'; }
+  if (requestedByVariant) { ({capacity, colour, pack} = requestedByVariant); if (!pack || pack === 'Any quantity') pack = '1 unit'; }
   else {
-   if (requested) { ({capacity, colour, pack} = requested); if (pack === 'Any quantity') pack = '1 unit'; }
+   if (requested) { ({capacity, colour, pack} = requested); if (!pack || pack === 'Any quantity') pack = '1 unit'; }
    if (query.get('colour') === 'red' || query.get('colour') === 'orange') colour = query.get('colour');
    if (capacityValues.includes(query.get('capacity'))) capacity = query.get('capacity');
    const requestedPack = {'1':'1 unit','2':'2 units','4':'4 units'}[query.get('pack')];
    if (requestedPack) pack = requestedPack;
    if (!variant()) {
-    const fallbackVariant = data.variants.find(v => v.capacity === capacity && v.pack === pack);
+    const fallbackVariant = data.variants.find(v => v.capacity === capacity && (!v.pack || v.pack === pack)) || data.variants.find(v => v.capacity === capacity);
     colour = fallbackVariant ? fallbackVariant.colour : 'red';
    }
   }
@@ -730,7 +738,10 @@ const A20Sales = (() => {
    if (!data.variants.some(v => v.capacity === value && v.available)) {const sold = document.createElement('small'); sold.textContent = outOfStockCapacities.has(value) ? 'Out of stock' : 'Sold out'; body.append(sold);}
    input.addEventListener('change', () => {
     if(busy())return;capacity = value; count = 1;
-    if (!variant()) colour = data.variants.find(v => v.capacity === capacity && v.pack === pack).colour;
+    if (!variant()) {
+     const fallback = data.variants.find(v => v.capacity === capacity && (!v.pack || v.pack === pack)) || data.variants.find(v => v.capacity === capacity);
+     if (fallback) colour = fallback.colour;
+    }
     root.dispatchEvent(new CustomEvent('a20:colour', {detail:{colour}})); renderOptions();
    });
    label.append(input, body); el('capacity-choices').append(label);
