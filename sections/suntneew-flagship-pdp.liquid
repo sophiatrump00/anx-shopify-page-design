@@ -1196,11 +1196,11 @@
                   <div class="sn-rv-compare-grid">
                     <div class="sn-m7-compare-thumbs">
                       <figure>
-                        <img src="{{ 'suntneew-shop-white-m7.jpg' | asset_url }}" alt="SuntNeew M7 4000A Jump Starter with 150 PSI Air Compressor" width="240" height="240" loading="lazy" decoding="async">
+                        <img src="{{ 'suntneew-shop-white-m7.webp' | asset_url }}" alt="SuntNeew M7 4000A Jump Starter with 150 PSI Air Compressor" width="240" height="240" loading="lazy" decoding="async">
                         <figcaption>M7 · 12,000mAh</figcaption>
                       </figure>
                       <figure>
-                        <img src="{{ 'suntneew-shop-white-b21ap.jpg' | asset_url }}" alt="SuntNeew B21AP 5000A Jump Starter with 160 PSI Air Compressor" width="240" height="240" loading="lazy" decoding="async">
+                        <img src="{{ 'suntneew-shop-white-b21ap.webp' | asset_url }}" alt="SuntNeew B21AP 5000A Jump Starter with 160 PSI Air Compressor" width="240" height="240" loading="lazy" decoding="async">
                         <figcaption>B21AP · 20,000mAh</figcaption>
                       </figure>
                     </div>
@@ -1294,7 +1294,11 @@
             <div>
               <div class="sn-manual-cards">
                 {%- if section.settings.manual_en_asset != blank -%}
-                  {%- assign men_url = section.settings.manual_en_asset | asset_url -%}
+                  {%- if section.settings.manual_en_asset contains 'http://' or section.settings.manual_en_asset contains 'https://' -%}
+                    {%- assign men_url = section.settings.manual_en_asset -%}
+                  {%- else -%}
+                    {%- assign men_url = section.settings.manual_en_asset | asset_url -%}
+                  {%- endif -%}
                   <article class="sn-manual-card">
                     <div class="sn-manual-card__doc" aria-hidden="true"><span class="sn-manual-card__badge">PDF</span><span class="sn-manual-card__code">{{ section.settings.model_code | escape }}</span></div>
                     <div class="sn-manual-card__body">
@@ -1310,7 +1314,11 @@
                 {%- endif -%}
 
                 {%- if section.settings.manual_multi_asset != blank -%}
-                  {%- assign mm_url = section.settings.manual_multi_asset | asset_url -%}
+                  {%- if section.settings.manual_multi_asset contains 'http://' or section.settings.manual_multi_asset contains 'https://' -%}
+                    {%- assign mm_url = section.settings.manual_multi_asset -%}
+                  {%- else -%}
+                    {%- assign mm_url = section.settings.manual_multi_asset | asset_url -%}
+                  {%- endif -%}
                   <article class="sn-manual-card">
                     <div class="sn-manual-card__doc" aria-hidden="true"><span class="sn-manual-card__badge">PDF</span><span class="sn-manual-card__code">EN/FR/DE</span></div>
                     <div class="sn-manual-card__body">

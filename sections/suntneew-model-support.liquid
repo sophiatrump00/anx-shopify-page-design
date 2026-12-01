@@ -39,10 +39,15 @@
               </div>
             </li>
             {%- if block.settings.manual_asset != blank -%}
+              {%- if block.settings.manual_asset contains 'http://' or block.settings.manual_asset contains 'https://' -%}
+                {%- assign model_manual_url = block.settings.manual_asset -%}
+              {%- else -%}
+                {%- assign model_manual_url = block.settings.manual_asset | asset_url -%}
+              {%- endif -%}
               <li class="sn-tech-center__resource">
                 <span class="sn-tech-center__resource-index">02</span>
                 <div>
-                  <a href="{{ block.settings.manual_asset | asset_url }}" target="_blank" rel="noopener">
+                  <a href="{{ model_manual_url }}" target="_blank" rel="noopener">
                     <strong>{{ block.settings.manual_label }}</strong>
                     <p>{{ 'suntneew_auto.s6de62ea9eeaf' | t }}</p>
                   </a>
@@ -81,7 +86,7 @@
         {"type":"textarea","id":"description","label":"Description","default":"Compact 12V jump starter guidance for checking fit, connection and storage before an emergency start."},
         {"type":"textarea","id":"specs","label":"Verified summary","default":"8,000mAh / 29.6Wh / 700A start / 1,500A peak"},
         {"type":"text","id":"manual_label","label":"Manual label","default":"Open U23 user manual"},
-        {"type":"text","id":"manual_asset","label":"Manual asset filename","default":"suntneew-u23-user-manual-en-fr-de.pdf"},
+        {"type":"text","id":"manual_asset","label":"Manual asset filename","default":"https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u23-user-manual-en-fr-de.pdf?v=1796096287"},
         {"type":"text","id":"product_handle","label":"Product handle","default":"suntneew-u23-portable-car-jump-starter-8-000mah"},
         {"type":"text","id":"product_link_label","label":"Product link label","default":"Open U23 product page"}
       ]
@@ -93,7 +98,7 @@
       "name": "SuntNeew model support",
       "blocks": [
         {"type":"model"},
-        {"type":"model","settings":{"model":"U32","title":"U32 roadside guide","description":"Large-display 12V jump starter guidance for checking fit, connection and storage before an emergency start.","specs":"10,000mAh / 37Wh / 1,000A start / 2,000A peak","manual_label":"Open U32 user manual","manual_asset":"suntneew-u32-user-manual-en-fr-de.pdf","product_handle":"suntneew-u32-portable-car-jump-starter-10-000mah","product_link_label":"Open U32 product page"}}
+        {"type":"model","settings":{"model":"U32","title":"U32 roadside guide","description":"Large-display 12V jump starter guidance for checking fit, connection and storage before an emergency start.","specs":"10,000mAh / 37Wh / 1,000A start / 2,000A peak","manual_label":"Open U32 user manual","manual_asset":"https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-user-manual-en-fr-de.pdf?v=1796096317","product_handle":"suntneew-u32-portable-car-jump-starter-10-000mah","product_link_label":"Open U32 product page"}}
       ]
     }
   ]

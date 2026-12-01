@@ -221,7 +221,7 @@
         "product": {
           "type": "feature",
           "settings": {
-            "image_asset": "suntneew-wl5a-main-v4.png",
+            "image_asset": "suntneew-wl5a-main-v4.webp",
             "image_alt": "SuntNeew WL5A 5.12kWh home battery",
             "eyebrow": "Compact low voltage",
             "heading": "5.12kWh in a wall or floor-mounted enclosure",
@@ -232,7 +232,7 @@
         "front": {
           "type": "feature",
           "settings": {
-            "image_asset": "suntneew-wl5a-gallery-01-v4.png",
+            "image_asset": "suntneew-wl5a-gallery-01-v4.webp",
             "image_alt": "SuntNeew WL5A home battery front product view",
             "eyebrow": "Product at a glance",
             "heading": "A clean enclosure designed around a compact energy footprint",
@@ -243,7 +243,7 @@
         "rear": {
           "type": "feature",
           "settings": {
-            "image_asset": "suntneew-wl5a-gallery-04-v2.jpg",
+            "image_asset": "suntneew-wl5a-gallery-04-v2.webp",
             "image_alt": "SuntNeew WL5A rear mounting and connection detail",
             "eyebrow": "Installation-aware design",
             "heading": "Review mounting and connection details before the install",
@@ -437,7 +437,7 @@
           "settings": {
             "label": "View SuntNeew specification sheet",
             "link": "",
-            "asset_name": "suntneew-wl5a-spec-v2.jpg",
+            "asset_name": "suntneew-wl5a-spec-v2.webp",
             "variant_match": ""
           }
         }
@@ -524,34 +524,6 @@
         "heading": "Frequently asked questions"
       }
     },
-    "judge_me_reviews": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_widget_homewl5a": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_homewl5a"
-      ],
-      "settings": {
-        "full_width": true,
-        "remove_vertical_spacing": true,
-        "remove_horizontal_spacing": true,
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "pdp_tab_panel": "reviews",
-        "pdp_eyebrow": "CUSTOMER REVIEWS",
-        "pdp_heading": "Customer Reviews"
-      }
-    },
     "preorder_review": {
       "type": "suntneew-preorder-review",
       "settings": {
@@ -566,7 +538,6 @@
     "anchor_nav",
     "features",
     "details",
-    "faq",
-    "judge_me_reviews"
+    "faq"
   ]
 }

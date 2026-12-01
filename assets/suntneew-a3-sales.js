@@ -37,7 +37,7 @@
     });
     all('[data-gallery-pick]').forEach((a) => a.addEventListener('click', () => {
       const suffix = String(a.dataset.galleryPick).padStart(2, '0');
-      const button = thumbnails.find((b) => b.dataset.gallerySrc.includes(`gallery-${suffix}.jpg`));
+      const button = thumbnails.find((b) => b.dataset.gallerySrc.includes(`gallery-${suffix}.`));
       if (button) selectImage(button);
     }));
     all('[data-open-gallery]').forEach((b) => b.addEventListener('click', () => {

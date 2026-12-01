@@ -117,7 +117,7 @@
     "member": {{ drop_customer | json }}, "accountsEnabled": {{ shop.customer_accounts_enabled | json }},
     "currency": {{ cart.currency.iso_code | default: shop.currency | json }}, "locale": {{ request.locale.iso_code | json }},
     "designMode": {{ request.design_mode | json }}, "previewState": {{ section.settings.preview_state | json }},
-    "demoImage": {{ 'suntneew-drops-demo-a3.png' | asset_url | json }},
+    "demoImage": {{ 'suntneew-drops-demo-a3.webp' | asset_url | json }},
     "showCompare": {{ section.settings.show_compare | json }}, "savingsDisplay": {{ section.settings.savings_display | json }},
     "showNext": {{ section.settings.show_next | json }},
     "binding": {% render 'suntneew-drop-binding-data', section: section %},

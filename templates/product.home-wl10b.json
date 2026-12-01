@@ -221,7 +221,7 @@
         "product": {
           "type": "feature",
           "settings": {
-            "image_asset": "suntneew-wl10b-main-v4.png",
+            "image_asset": "suntneew-wl10b-main-v4.webp",
             "image_alt": "SuntNeew WL10B 10.24kWh home battery",
             "eyebrow": "Higher-capacity low voltage",
             "heading": "10.24kWh in one 51.2V enclosure",
@@ -232,7 +232,7 @@
         "front": {
           "type": "feature",
           "settings": {
-            "image_asset": "suntneew-wl10b-gallery-01-v4.png",
+            "image_asset": "suntneew-wl10b-gallery-01-v4.webp",
             "image_alt": "SuntNeew WL10B home battery product view",
             "eyebrow": "Product at a glance",
             "heading": "A taller enclosure for the higher-capacity configuration",
@@ -243,7 +243,7 @@
         "rear": {
           "type": "feature",
           "settings": {
-            "image_asset": "suntneew-wl10b-gallery-07-v2.jpg",
+            "image_asset": "suntneew-wl10b-gallery-07-v2.webp",
             "image_alt": "SuntNeew WL10B rear connection detail",
             "eyebrow": "Connection detail",
             "heading": "Review the system interfaces before installation",
@@ -437,7 +437,7 @@
           "settings": {
             "label": "View SuntNeew specification sheet",
             "link": "",
-            "asset_name": "suntneew-wl10b-spec-v2.jpg",
+            "asset_name": "suntneew-wl10b-spec-v2.webp",
             "variant_match": ""
           }
         }
@@ -524,34 +524,6 @@
         "heading": "Frequently asked questions"
       }
     },
-    "judge_me_reviews": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_widget_homewl10b": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_homewl10b"
-      ],
-      "settings": {
-        "full_width": true,
-        "remove_vertical_spacing": true,
-        "remove_horizontal_spacing": true,
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "pdp_tab_panel": "reviews",
-        "pdp_eyebrow": "CUSTOMER REVIEWS",
-        "pdp_heading": "Customer Reviews"
-      }
-    },
     "preorder_review": {
       "type": "suntneew-preorder-review",
       "settings": {
@@ -566,7 +538,6 @@
     "anchor_nav",
     "features",
     "details",
-    "faq",
-    "judge_me_reviews"
+    "faq"
   ]
 }

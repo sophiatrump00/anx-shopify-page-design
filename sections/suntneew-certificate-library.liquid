@@ -90,7 +90,11 @@
                       {%- if document.settings.public_copy_ready -%}
                         {%- assign document_url = document.settings.link -%}
                         {%- if document.settings.asset_name != blank -%}
-                          {%- assign document_url = document.settings.asset_name | asset_url -%}
+                          {%- if document.settings.asset_name contains 'http://' or document.settings.asset_name contains 'https://' -%}
+                            {%- assign document_url = document.settings.asset_name -%}
+                          {%- else -%}
+                            {%- assign document_url = document.settings.asset_name | asset_url -%}
+                          {%- endif -%}
                         {%- endif -%}
                         {%- if document_url != blank -%}
                           {%- assign document_index = document_index | plus: 1 -%}

@@ -23,8 +23,8 @@
             {%- assign tile_asset = blank -%}
             {%- if block.settings.image == blank -%}
               {%- case shop_collection.handle -%}
-                {%- when 'rv-batteries' -%}{%- assign tile_asset = 'suntneew-shop-white-g31.jpg' -%}
-                {%- when 'jump-starters' -%}{%- assign tile_asset = 'suntneew-shop-white-kb700.jpg' -%}
+                {%- when 'rv-batteries' -%}{%- assign tile_asset = 'suntneew-shop-white-g31.webp' -%}
+                {%- when 'jump-starters' -%}{%- assign tile_asset = 'suntneew-shop-white-kb700.webp' -%}
               {%- endcase -%}
             {%- endif -%}
             <a class="sn-shop-nav__tile" href="{{ shop_collection.url }}" {{ block.shopify_attributes }}>

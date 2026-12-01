@@ -1,47 +1,4 @@
 {%- comment -%}
-  SuntNeew analytics head — third-party site analytics loaders.
-
-  Ahrefs Web Analytics: privacy-friendly, cookie-less traffic analytics for the
-  Ahrefs project "Suntneew" (project id 10320461). The data-key is the project's
-  web_analytics_data_key. Loaded async so it never blocks rendering.
-  Ahrefs verifies installation by finding this exact script tag in <head>.
-
-  Microsoft Clarity: full-site heatmaps, scroll depth, and session recordings for
-  the Clarity project "suntneew-US" (project id zec5egsg7g, suntneew.com).
-  Loaded async; records non-PII page context tags and dynamic storefront events
-  (variant switch, add to cart, cart/drawer open, errors) across all layouts.
+  SuntNeew_EU analytics head — placeholder for EU store (`bxm1dg-wx.myshopify.com`, `eu.suntneew.com`) tracking.
+  US store (`suntneew.com`) Ahrefs and Microsoft Clarity loaders have been removed for strict US/EU isolation.
 {%- endcomment -%}
-<script src="https://analytics.ahrefs.com/analytics.js" data-key="77c14Zcpth1DeytOOBqUeA" async></script>
-<script type="text/javascript">
-  (function(c,l,a,r,i,t,y){
-    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", "zec5egsg7g");
-  try {
-    window.clarity("set", "page_type", {{ request.page_type | json }});
-    {%- if template.suffix != blank -%}
-      window.clarity("set", "template_suffix", {{ template.suffix | json }});
-    {%- endif -%}
-    {%- if product -%}
-      window.clarity("set", "product_handle", {{ product.handle | json }});
-    {%- endif -%}
-    {%- if collection -%}
-      window.clarity("set", "collection_handle", {{ collection.handle | json }});
-    {%- endif -%}
-    document.addEventListener("variant:change", function() { try { window.clarity("event", "variant_change"); } catch (_) {} }, { passive: true });
-    document.addEventListener("variant:add", function() { try { window.clarity("event", "add_to_cart"); } catch (_) {} }, { passive: true });
-    document.addEventListener("dialog:after-show", function() { try { window.clarity("event", "drawer_or_dialog_open"); } catch (_) {} }, { passive: true });
-    document.addEventListener("cart:error", function() { try { window.clarity("event", "cart_error"); } catch (_) {} }, { passive: true });
-    document.addEventListener("a20:colour", function() { try { window.clarity("event", "a20_colour_switch"); } catch (_) {} }, { passive: true });
-    document.addEventListener("suntneew:buy-now", function() { try { window.clarity("event", "buy_now_click"); } catch (_) {} }, { passive: true });
-    var sp = new URLSearchParams(window.location.search || "");
-    var medium = (sp.get("utm_medium") || "").toLowerCase();
-    var isPaidGoogle = !!(sp.get("gclid") || sp.get("gad_source") || sp.get("wbraid") || sp.get("gbraid") || medium === "cpc" || medium === "ppc" || medium === "paid");
-    window.clarity("set", "traffic_bucket", isPaidGoogle ? "google_paid" : "organic_or_direct");
-    var ua = navigator.userAgent || "";
-    var isIpadDisguise = (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || /iPad/i.test(ua);
-    var isMobileTouch = !isIpadDisguise && (/Mobi|Android|iPhone|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && window.innerWidth <= 767));
-    window.clarity("set", "device_hint", isIpadDisguise ? "ipad_touch" : (isMobileTouch ? "mobile_touch" : "desktop_pointer"));
-  } catch (_) {}
-</script>

@@ -57,7 +57,12 @@
                       {%- if block.settings.link != blank -%}
                         <a href="{{ block.settings.link }}" target="_blank" rel="noopener" {% if block.settings.variant_match != blank %}data-variant-match="{{ block.settings.variant_match | escape }}"{% endif %}>{{ block.settings.label }} <span aria-hidden="true">↗</span></a>
                       {%- elsif block.settings.asset_name != blank -%}
-                        <a href="{{ block.settings.asset_name | asset_url }}" target="_blank" rel="noopener" {% if block.settings.variant_match != blank %}data-variant-match="{{ block.settings.variant_match | escape }}"{% endif %}>{{ block.settings.label }} <span aria-hidden="true">↗</span></a>
+                        {%- if block.settings.asset_name contains 'http://' or block.settings.asset_name contains 'https://' -%}
+                          {%- assign qr_doc_url = block.settings.asset_name -%}
+                        {%- else -%}
+                          {%- assign qr_doc_url = block.settings.asset_name | asset_url -%}
+                        {%- endif -%}
+                        <a href="{{ qr_doc_url }}" target="_blank" rel="noopener" {% if block.settings.variant_match != blank %}data-variant-match="{{ block.settings.variant_match | escape }}"{% endif %}>{{ block.settings.label }} <span aria-hidden="true">↗</span></a>
                       {%- endif -%}
                     {%- endif -%}
                   {%- endfor -%}
