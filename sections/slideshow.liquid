@@ -376,9 +376,15 @@
                 {%- endif -%}
 
                 {%- if block.settings.title != blank -%}
-                  <p class="{{ block.settings.heading_tag }}" data-sequence="heading">
-                    {%- render 'styled-text', content: block.settings.title, apparition_effect: true -%}
-                  </p>
+                  {%- if block.settings.heading_tag == 'h1' -%}
+                    <h1 class="{{ block.settings.heading_tag }}" data-sequence="heading">
+                      {%- render 'styled-text', content: block.settings.title, apparition_effect: true -%}
+                    </h1>
+                  {%- else -%}
+                    <p class="{{ block.settings.heading_tag }}" data-sequence="heading">
+                      {%- render 'styled-text', content: block.settings.title, apparition_effect: true -%}
+                    </p>
+                  {%- endif -%}
                 {%- endif -%}
 
                 {%- if block.settings.button_text != blank -%}
