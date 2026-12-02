@@ -1004,14 +1004,30 @@
         <!-- TAB 1: FEATURES -->
         <div class="pdp-tab-panel" id="flagship-panel-features" role="tabpanel" aria-labelledby="{% if section.settings.enable_3d_teardown %}flagship-tab-3d{% else %}flagship-tab-features{% endif %}" data-tab-panel="features">
           {%- if section.settings.enable_3d_teardown -%}
+            {%- assign td_sku = section.settings.teardown_3d_sku | default: '230ah' | downcase | strip -%}
+            {%- case td_sku -%}
+              {%- when '314ah' -%}
+                {%- assign td_label_file = 'suntneew-314ah-front-label.png' -%}
+                {%- assign td_chunk_0 = 'suntneew-230ah-m00.txt' -%}
+                {%- assign td_chunk_1 = 'suntneew-230ah-m01.txt' -%}
+                {%- assign td_chunk_2 = 'suntneew-230ah-m02.txt' -%}
+                {%- assign td_chunk_3 = 'suntneew-230ah-m03.txt' -%}
+              {%- else -%}
+                {%- assign td_label_file = 'suntneew-230ah-front-label.png' -%}
+                {%- assign td_chunk_0 = 'suntneew-230ah-m00.txt' -%}
+                {%- assign td_chunk_1 = 'suntneew-230ah-m01.txt' -%}
+                {%- assign td_chunk_2 = 'suntneew-230ah-m02.txt' -%}
+                {%- assign td_chunk_3 = 'suntneew-230ah-m03.txt' -%}
+            {%- endcase -%}
             <section class="sn-3d-teardown-section" id="{{ teardown_anchor }}" aria-label="Interactive 3D internal architecture">
               <div id="sn-230ah-3d-mount" class="sn-3d-mount-shell"
-                data-module-url="{{ 'suntneew-230ah-3d.min.js' | asset_url }}"
-                data-chunk-0="{{ 'suntneew-230ah-m00.txt' | asset_url }}"
-                data-chunk-1="{{ 'suntneew-230ah-m01.txt' | asset_url }}"
-                data-chunk-2="{{ 'suntneew-230ah-m02.txt' | asset_url }}"
-                data-chunk-3="{{ 'suntneew-230ah-m03.txt' | asset_url }}"
-                data-label-url="{{ 'suntneew-230ah-front-label.png' | asset_url }}"
+                data-sku="{{ td_sku | escape }}"
+                data-module-url="{{ 'suntneew-battery-3d.min.js' | asset_url }}"
+                data-chunk-0="{{ td_chunk_0 | asset_url }}"
+                data-chunk-1="{{ td_chunk_1 | asset_url }}"
+                data-chunk-2="{{ td_chunk_2 | asset_url }}"
+                data-chunk-3="{{ td_chunk_3 | asset_url }}"
+                data-label-url="{{ td_label_file | asset_url }}"
                 data-draco-js-url="{{ 'draco_wasm_wrapper.js' | asset_url }}"
                 data-draco-wasm-txt-url="{{ 'draco_decoder_wasm.txt' | asset_url }}">
                 <div class="sn-3d-skeleton">Loading Interactive 3D Architecture…</div>
@@ -1030,6 +1046,7 @@
                     const mod = await import(toAbs(el.dataset.moduleUrl));
                     if (typeof mod.mountSuntNeew3D === 'function') {
                       await mod.mountSuntNeew3D('explorer', el, {
+                        sku: el.dataset.sku || '230ah',
                         theme: 'us-dark',
                         locale: 'en-US',
                         ringMode: 'single',
@@ -1777,6 +1794,12 @@
     { "type": "text", "id": "features_heading", "label": "Features intro heading", "default": "Built for real trips." },
     { "type": "text", "id": "features_lead", "label": "Features intro lead" },
     { "type": "checkbox", "id": "enable_3d_teardown", "label": "Enable interactive 3D internal teardown", "default": false },
+    { "type": "select", "id": "teardown_3d_sku", "label": "3D teardown battery SKU", "default": "230ah", "options": [
+      { "value": "230ah", "label": "12.8V 230Ah (ESS-LFP12230B)" },
+      { "value": "314ah", "label": "12.8V 314Ah (ESS-LFP12314B)" },
+      { "value": "g31", "label": "Group 31 100Ah (ESS-LFP12100BG31)" },
+      { "value": "g24", "label": "Group 24 100Ah (ESS-LFP12100BG24)" }
+    ] },
     { "type": "text", "id": "teardown_3d_anchor_id", "label": "3D teardown anchor ID", "default": "internal-architecture" },
     { "type": "range", "id": "cases_after_index", "label": "Insert REAL-WORLD TESTS after feature #", "min": 0, "max": 12, "step": 1, "default": 2 },
     { "type": "text", "id": "cases_sub", "label": "Real-world tests subtitle", "default": "Unedited creator tests and hands-on owner clips." },
