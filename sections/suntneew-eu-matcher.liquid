@@ -1,0 +1,550 @@
+{%- assign sec_id = 'sn-eu-matcher-' | append: section.id -%}
+<style>
+  #{{ sec_id }} {
+    background: #ffffff;
+    color: #111315;
+    padding: 108px 24px;
+  }
+  #{{ sec_id }} .sn-em__wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  #{{ sec_id }} .sn-em__mono {
+    margin: 0 0 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #666b73;
+  }
+  #{{ sec_id }} .sn-em__head {
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+  #{{ sec_id }} .sn-em__h2 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-em__sub {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #666b73;
+  }
+  #{{ sec_id }} .sn-em__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 48px;
+    align-items: start;
+  }
+  #{{ sec_id }} .sn-em__step-label {
+    margin: 0 0 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #666b73;
+  }
+  #{{ sec_id }} .sn-em__apps {
+    border-top: 1px solid #e5e7eb;
+    margin-bottom: 36px;
+  }
+  #{{ sec_id }} .sn-em__app {
+    width: 100%;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 18px 4px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    color: #666b73;
+    transition: color 0.16s ease, padding-left 0.16s ease;
+  }
+  #{{ sec_id }} .sn-em__app:hover {
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-em__app.is-active {
+    color: #111315;
+    padding-left: 10px;
+  }
+  #{{ sec_id }} .sn-em__app-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  #{{ sec_id }} .sn-em__app-idx {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #9ca3af;
+  }
+  #{{ sec_id }} .sn-em__app.is-active .sn-em__app-idx {
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-em__app-name {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  #{{ sec_id }} .sn-em__app-arrow {
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+  #{{ sec_id }} .sn-em__app.is-active .sn-em__app-arrow {
+    opacity: 1;
+  }
+  #{{ sec_id }} .sn-em__priorities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #{{ sec_id }} .sn-em__prio {
+    appearance: none;
+    background: #f5f5f7;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 16px 18px;
+    text-align: left;
+    cursor: pointer;
+    color: #4b5563;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  #{{ sec_id }} .sn-em__prio:hover {
+    color: #111315;
+    border-color: #d1d5db;
+  }
+  #{{ sec_id }} .sn-em__prio.is-active {
+    background: #111315;
+    color: #ffffff;
+    border-color: #111315;
+  }
+  #{{ sec_id }} .sn-em__prio-tag {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 4px;
+  }
+  #{{ sec_id }} .sn-em__prio-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* Recommendation panel */
+  #{{ sec_id }} .sn-em__result {
+    background: #f5f5f7;
+    border-radius: 2px;
+    padding: 36px;
+  }
+  #{{ sec_id }} .sn-em__panel[hidden] {
+    display: none;
+  }
+  #{{ sec_id }} .sn-em__panel-top {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  #{{ sec_id }} .sn-em__thumb {
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+  }
+  #{{ sec_id }} .sn-em__thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    display: block;
+  }
+  #{{ sec_id }} .sn-em__match-mono {
+    margin: 0 0 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #666b73;
+  }
+  #{{ sec_id }} .sn-em__match-title {
+    margin: 0 0 10px;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-em__match-price {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-em__match-vat {
+    font-size: 12px;
+    font-weight: 400;
+    color: #666b73;
+    margin-left: 6px;
+  }
+  #{{ sec_id }} .sn-em__specs {
+    margin: 0 0 28px;
+  }
+  #{{ sec_id }} .sn-em__spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  #{{ sec_id }} .sn-em__spec-k {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #666b73;
+    white-space: nowrap;
+  }
+  #{{ sec_id }} .sn-em__spec-v {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #111315;
+    text-align: right;
+  }
+  #{{ sec_id }} .sn-em__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+  }
+  #{{ sec_id }} .sn-em__btn {
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 2px;
+    background: #111315;
+    color: #ffffff;
+    border: 0;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.16s ease;
+  }
+  #{{ sec_id }} .sn-em__btn:hover {
+    background: #2b3036;
+  }
+  #{{ sec_id }} .sn-em__btn[disabled] {
+    background: #cbd5e1;
+    color: #4b5563;
+    cursor: not-allowed;
+  }
+  #{{ sec_id }} .sn-em__detail-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111315;
+    text-decoration: none;
+    border-bottom: 1px solid #111315;
+    padding-bottom: 2px;
+  }
+  @media (max-width: 960px) {
+    #{{ sec_id }} {
+      padding: 72px 16px;
+    }
+    #{{ sec_id }} .sn-em__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  @media (max-width: 600px) {
+    #{{ sec_id }} .sn-em__priorities {
+      grid-template-columns: 1fr;
+    }
+    #{{ sec_id }} .sn-em__result {
+      padding: 24px 18px;
+    }
+    #{{ sec_id }} .sn-em__panel-top {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    #{{ sec_id }} .sn-em__thumb {
+      max-width: 160px;
+    }
+    #{{ sec_id }} .sn-em__spec-row {
+      flex-direction: column;
+      gap: 4px;
+    }
+    #{{ sec_id }} .sn-em__spec-v {
+      text-align: left;
+    }
+  }
+</style>
+
+<section id="{{ sec_id }}" class="sn-em" data-eu-matcher>
+  <div id="eu-matcher" class="sn-em__wrap">
+    <div class="sn-em__head">
+      <p class="sn-em__mono">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="sn-em__h2">{{ section.settings.heading | escape }}</h2>
+      <p class="sn-em__sub">{{ section.settings.subtitle | escape }}</p>
+    </div>
+
+    <div class="sn-em__grid">
+      <div>
+        <p class="sn-em__step-label">{{ section.settings.step1_label | escape }}</p>
+        <div class="sn-em__apps" role="tablist" aria-label="Vehicle or power scenario">
+          <button type="button" class="sn-em__app is-active" data-em-app="car">
+            <span class="sn-em__app-left">
+              <span class="sn-em__app-idx">01</span>
+              <span class="sn-em__app-name">Daily Car &amp; City SUV</span>
+            </span>
+            <span class="sn-em__app-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="sn-em__app" data-em-app="diesel">
+            <span class="sn-em__app-left">
+              <span class="sn-em__app-idx">02</span>
+              <span class="sn-em__app-name">Heavy Diesel, Van &amp; Tire Care</span>
+            </span>
+            <span class="sn-em__app-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="sn-em__app" data-em-app="rv">
+            <span class="sn-em__app-left">
+              <span class="sn-em__app-idx">03</span>
+              <span class="sn-em__app-name">Campervan &amp; RV Off-Grid (12.8V)</span>
+            </span>
+            <span class="sn-em__app-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="sn-em__app" data-em-app="home">
+            <span class="sn-em__app-left">
+              <span class="sn-em__app-idx">04</span>
+              <span class="sn-em__app-name">Residential Home &amp; Solar Backup</span>
+            </span>
+            <span class="sn-em__app-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <p class="sn-em__step-label">{{ section.settings.step2_label | escape }}</p>
+        <div class="sn-em__priorities">
+          <button type="button" class="sn-em__prio is-active" data-em-prio="a">
+            <span class="sn-em__prio-tag" data-em-prio-tag-a>Priority A</span>
+            <span class="sn-em__prio-title" data-em-prio-title-a>Glovebox Compact Starter</span>
+          </button>
+          <button type="button" class="sn-em__prio" data-em-prio="b">
+            <span class="sn-em__prio-tag" data-em-prio-tag-b>Priority B</span>
+            <span class="sn-em__prio-title" data-em-prio-title-b>Starter + 150 PSI Inflator</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sn-em__result">
+        {%- for block in section.blocks -%}
+          {%- assign p = all_products[block.settings.product_handle] -%}
+          {%- if p == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign v = p.selected_or_first_available_variant -%}
+          <div
+            class="sn-em__panel"
+            data-em-match="{{ block.settings.match_key | escape }}"
+            {% unless forloop.first %}hidden{% endunless %}
+            {{ block.shopify_attributes }}
+          >
+            <div class="sn-em__panel-top">
+              <div class="sn-em__thumb">
+                {%- if block.settings.image_asset != blank -%}
+                  <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.display_title | default: p.title | escape }}" width="420" height="420" loading="lazy" decoding="async">
+                {%- elsif p.featured_image -%}
+                  <img src="{{ p.featured_image | image_url: width: 420 }}" alt="{{ block.settings.display_title | default: p.title | escape }}" width="420" height="420" loading="lazy" decoding="async">
+                {%- endif -%}
+              </div>
+              <div>
+                <p class="sn-em__match-mono">{{ block.settings.mono_badge | escape }}</p>
+                <h3 class="sn-em__match-title">{{ block.settings.display_title | default: p.title | escape }}</h3>
+                <p class="sn-em__match-price">
+                  {{ v.price | money }}
+                  <span class="sn-em__match-vat">incl. EU VAT</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="sn-em__specs">
+              <div class="sn-em__spec-row">
+                <span class="sn-em__spec-k">Capacity / Rating</span>
+                <span class="sn-em__spec-v">{{ block.settings.spec_rating | escape }}</span>
+              </div>
+              <div class="sn-em__spec-row">
+                <span class="sn-em__spec-k">Engine / Fit Boundary</span>
+                <span class="sn-em__spec-v">{{ block.settings.spec_fit | escape }}</span>
+              </div>
+              <div class="sn-em__spec-row">
+                <span class="sn-em__spec-k">Dispatch Profile</span>
+                <span class="sn-em__spec-v">{{ block.settings.spec_dispatch | escape }}</span>
+              </div>
+            </div>
+
+            <div class="sn-em__ctas">
+              {%- if block.settings.is_freight -%}
+                <a class="sn-em__btn" href="/pages/contact-us">Request Freight Quote</a>
+              {%- else -%}
+                <button
+                  type="button"
+                  class="sn-em__btn"
+                  data-em-atc="{{ v.id }}"
+                  {% unless v.available %}disabled{% endunless %}
+                >
+                  {%- if v.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+                </button>
+              {%- endif -%}
+              <a class="sn-em__detail-link" href="{{ p.url }}">Full Specifications →</a>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById({{ sec_id | json }});
+    if (!root) return;
+
+    const LABELS = {
+      car: {
+        a: { tag: 'Option 01', title: 'Glovebox Compact Starter', key: 'car_a' },
+        b: { tag: 'Option 02', title: 'Starter + 150 PSI Inflator', key: 'car_b' },
+      },
+      diesel: {
+        a: { tag: 'Option 01', title: '4,000A Balanced + Auto-Stop Air', key: 'diesel_a' },
+        b: { tag: 'Option 02', title: '5,000A Flagship + PD 45W', key: 'diesel_b' },
+      },
+      rv: {
+        a: { tag: 'Option 01', title: 'Standard Group 31 (100Ah · IP65)', key: 'rv_a' },
+        b: { tag: 'Option 02', title: 'High-Output Inverter (230Ah)', key: 'rv_b' },
+      },
+      home: {
+        a: { tag: 'Option 01', title: '5.12 kWh Modular LV Unit', key: 'home_a' },
+        b: { tag: 'Option 02', title: '10.24 kWh Whole-Home LV Bank', key: 'home_b' },
+      },
+    };
+
+    let activeApp = 'car';
+    let activePrio = 'a';
+
+    const appBtns = [...root.querySelectorAll('[data-em-app]')];
+    const prioBtns = [...root.querySelectorAll('[data-em-prio]')];
+    const panels = [...root.querySelectorAll('[data-em-match]')];
+    const tagA = root.querySelector('[data-em-prio-tag-a]');
+    const titleA = root.querySelector('[data-em-prio-title-a]');
+    const tagB = root.querySelector('[data-em-prio-tag-b]');
+    const titleB = root.querySelector('[data-em-prio-title-b]');
+
+    const render = () => {
+      const cfg = LABELS[activeApp] || LABELS.car;
+      if (tagA) tagA.textContent = cfg.a.tag;
+      if (titleA) titleA.textContent = cfg.a.title;
+      if (tagB) tagB.textContent = cfg.b.tag;
+      if (titleB) titleB.textContent = cfg.b.title;
+
+      const targetKey = cfg[activePrio]?.key || 'car_a';
+      appBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.emApp === activeApp));
+      prioBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.emPrio === activePrio));
+      panels.forEach((p) => {
+        p.hidden = p.dataset.emMatch !== targetKey;
+      });
+    };
+
+    appBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeApp = btn.dataset.emApp || 'car';
+        activePrio = 'a';
+        render();
+      });
+    });
+    prioBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePrio = btn.dataset.emPrio || 'a';
+        render();
+      });
+    });
+
+    root.querySelectorAll('[data-em-atc]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const vid = btn.dataset.emAtc;
+        if (!vid || btn.disabled) return;
+        const original = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '...';
+        try {
+          const res = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: [{ id: Number(vid), quantity: 1 }] }),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          btn.textContent = 'Added · View Cart';
+          document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
+          window.setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = original;
+          }, 1800);
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = original;
+        }
+      });
+    });
+
+    render();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "EU Precision Matcher",
+  "tag": "section",
+  "class": "sn-eu-matcher-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Mono eyebrow", "default": "04 / PRECISION MATCHER" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Find the right capacity in 3 seconds." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Select your application and sizing priority. Oversized residential systems automatically route to pallet freight review rather than standard parcel shipping." },
+    { "type": "text", "id": "step1_label", "label": "Step 1 label", "default": "01 · SELECT APPLICATION" },
+    { "type": "text", "id": "step2_label", "label": "Step 2 label", "default": "02 · SIZING PRIORITY" }
+  ],
+  "blocks": [
+    {
+      "type": "recommendation",
+      "name": "Matched specification",
+      "settings": [
+        { "type": "text", "id": "match_key", "label": "Match key (car_a, car_b, diesel_a, diesel_b, rv_a, rv_b, home_a, home_b)" },
+        { "type": "text", "id": "mono_badge", "label": "Mono header" },
+        { "type": "text", "id": "product_handle", "label": "Product handle" },
+        { "type": "text", "id": "display_title", "label": "Display title" },
+        { "type": "text", "id": "image_asset", "label": "White-bg asset filename" },
+        { "type": "text", "id": "spec_rating", "label": "Rating row" },
+        { "type": "text", "id": "spec_fit", "label": "Fit / Engine row" },
+        { "type": "text", "id": "spec_dispatch", "label": "Dispatch profile row" },
+        { "type": "checkbox", "id": "is_freight", "label": "Oversized freight (>31.5 kg)", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "EU Precision Matcher" }
+  ]
+}
+{% endschema %}

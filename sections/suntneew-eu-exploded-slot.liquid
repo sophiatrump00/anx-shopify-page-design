@@ -1,63 +1,270 @@
-{%- if section.settings.enabled -%}
+{%- liquid
+  assign show_section = false
+  if section.settings.enabled and section.settings.demo_preview_mode
+    assign show_section = true
+  endif
+-%}
+{%- if show_section -%}
   {%- assign slot_id = 'sn-eu-exploded-' | append: section.id -%}
+  {%- assign stage_asset = section.settings.model_asset | default: 'suntneew-rv-tech-bg-desktop.webp' -%}
   <style>
     #{{ slot_id }} {
-      padding: 48px 20px;
-      background: #0b1120;
-      color: #f8fafc;
+      background: #0e1013;
+      color: #ffffff;
+      padding: 108px 24px;
     }
     #{{ slot_id }} .sn-ex__wrap {
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
     }
-    #{{ slot_id }} .sn-ex__eyebrow {
-      margin: 0 0 6px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    #{{ slot_id }} .sn-ex__topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #f97316;
+      color: rgba(255, 255, 255, 0.56);
     }
-    #{{ slot_id }} .sn-ex__title {
-      margin: 0 0 10px;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 700;
+    #{{ slot_id }} .sn-ex__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 48px;
+      align-items: stretch;
+    }
+    #{{ slot_id }} .sn-ex__h2 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 3.4vw, 44px);
+      line-height: 1.06;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       color: #ffffff;
     }
     #{{ slot_id }} .sn-ex__intro {
-      margin: 0 0 24px;
-      color: #cbd5e1;
-      max-width: 680px;
+      margin: 0 0 36px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #9ca3af;
+      max-width: 440px;
+    }
+    #{{ slot_id }} .sn-ex__layers {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    #{{ slot_id }} .sn-ex__layer {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 0;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.52);
+      transition: color 0.18s ease;
+    }
+    #{{ slot_id }} .sn-ex__layer.is-active,
+    #{{ slot_id }} .sn-ex__layer:hover {
+      color: #ffffff;
+    }
+    #{{ slot_id }} .sn-ex__layer-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding-top: 3px;
+    }
+    #{{ slot_id }} .sn-ex__layer-title {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    #{{ slot_id }} .sn-ex__layer-detail {
+      display: block;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #9ca3af;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.2s ease, max-height 0.2s ease;
+    }
+    #{{ slot_id }} .sn-ex__layer.is-active .sn-ex__layer-detail {
+      max-height: 80px;
+      opacity: 1;
     }
     #{{ slot_id }} .sn-ex__stage {
       position: relative;
-      border-radius: 16px;
-      border: 1px solid #1e293b;
-      background: radial-gradient(circle at 50% 45%, #172554 0%, #0b1120 75%);
-      min-height: 360px;
-      display: grid;
-      place-items: center;
+      min-height: 460px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0b0d10;
       overflow: hidden;
-      padding: 24px;
+      display: flex;
+      align-items: flex-end;
     }
     #{{ slot_id }} .sn-ex__stage img {
-      max-width: 100%;
-      max-height: 460px;
-      object-fit: contain;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      display: block;
+    }
+    #{{ slot_id }} .sn-ex__stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(14, 16, 19, 0.55) 0%, rgba(14, 16, 19, 0.08) 45%, rgba(14, 16, 19, 0.25) 100%);
+      pointer-events: none;
+    }
+    #{{ slot_id }} .sn-ex__pin {
+      position: absolute;
+      z-index: 3;
+      width: 30px;
+      height: 30px;
+      margin: -15px 0 0 -15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: rgba(14, 16, 19, 0.85);
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    #{{ slot_id }} .sn-ex__pin.is-active {
+      background: #ffffff;
+      color: #111315;
+      border-color: #ffffff;
+      transform: scale(1.14);
+    }
+    #{{ slot_id }} .sn-ex__readout {
+      position: relative;
+      z-index: 3;
+      margin: 20px;
+      padding: 14px 18px;
+      border-radius: 2px;
+      background: rgba(14, 16, 19, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      max-width: 340px;
+    }
+    #{{ slot_id }} .sn-ex__readout-code {
+      margin: 0 0 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+    #{{ slot_id }} .sn-ex__readout-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #ffffff;
+    }
+    @media (max-width: 960px) {
+      #{{ slot_id }} {
+        padding: 72px 16px;
+      }
+      #{{ slot_id }} .sn-ex__grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      #{{ slot_id }} .sn-ex__stage {
+        min-height: 360px;
+      }
     }
   </style>
-  <section id="{{ slot_id }}" class="sn-eu-exploded">
+
+  <section id="{{ slot_id }}" class="sn-eu-exploded" data-eu-exploded>
     <div class="sn-ex__wrap">
-      {%- if section.settings.eyebrow != blank -%}<p class="sn-ex__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
-      {%- if section.settings.heading != blank -%}<h2 class="sn-ex__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
-      {%- if section.settings.intro != blank -%}<p class="sn-ex__intro">{{ section.settings.intro | escape }}</p>{%- endif -%}
-      <div class="sn-ex__stage" data-exploded-model="{{ section.settings.model_code | escape }}">
-        {%- if section.settings.model_asset != blank -%}
-          <img src="{{ section.settings.model_asset | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy" decoding="async">
-        {%- endif -%}
+      <div class="sn-ex__topbar">
+        <span>{{ section.settings.eyebrow | escape }}</span>
+        <span>{{ section.settings.stage_meta | escape }}</span>
+      </div>
+
+      <div class="sn-ex__grid">
+        <div>
+          <h2 class="sn-ex__h2">{{ section.settings.heading | escape }}</h2>
+          <p class="sn-ex__intro">{{ section.settings.intro | escape }}</p>
+
+          <div class="sn-ex__layers" role="tablist" aria-label="Internal layers">
+            {%- for block in section.blocks -%}
+              <button
+                type="button"
+                class="sn-ex__layer{% if forloop.first %} is-active{% endif %}"
+                data-ex-layer="{{ forloop.index0 }}"
+                data-ex-code="{{ block.settings.code | escape }}"
+                data-ex-readout="{{ block.settings.detail | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                <span class="sn-ex__layer-num">{{ block.settings.code | escape }}</span>
+                <span>
+                  <span class="sn-ex__layer-title">{{ block.settings.title | escape }}</span>
+                  <span class="sn-ex__layer-detail">{{ block.settings.detail | escape }}</span>
+                </span>
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <div class="sn-ex__stage" data-exploded-model="{{ section.settings.model_code | escape }}">
+          <img src="{{ stage_asset | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1440" height="720" loading="lazy" decoding="async">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="sn-ex__pin{% if forloop.first %} is-active{% endif %}"
+              style="left: {{ block.settings.x_pos }}%; top: {{ block.settings.y_pos }}%;"
+              aria-label="{{ block.settings.title | escape }}"
+              data-ex-pin="{{ forloop.index0 }}"
+            >{{ block.settings.code | escape }}</button>
+          {%- endfor -%}
+          <div class="sn-ex__readout">
+            <p class="sn-ex__readout-code" data-ex-active-code>{{ section.blocks.first.settings.code | default: '01' | escape }} · {{ section.settings.model_code | escape }}</p>
+            <p class="sn-ex__readout-text" data-ex-active-text>{{ section.blocks.first.settings.detail | default: 'Screen 3 reserved architectural stage — ready for interactive 3D cutaway module.' | escape }}</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
+  <script>
+    (() => {
+      const root = document.getElementById({{ slot_id | json }});
+      if (!root) return;
+      const layers = [...root.querySelectorAll('[data-ex-layer]')];
+      const pins = [...root.querySelectorAll('[data-ex-pin]')];
+      const codeEl = root.querySelector('[data-ex-active-code]');
+      const textEl = root.querySelector('[data-ex-active-text]');
+      const modelCode = {{ section.settings.model_code | json }};
+
+      const activate = (idx) => {
+        layers.forEach((l, i) => l.classList.toggle('is-active', i === idx));
+        pins.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+        const activeLayer = layers[idx];
+        if (activeLayer && codeEl && textEl) {
+          codeEl.textContent = (activeLayer.dataset.exCode || '01') + ' · ' + modelCode;
+          textEl.textContent = activeLayer.dataset.exReadout || '';
+        }
+      };
+
+      layers.forEach((l, i) => l.addEventListener('click', () => activate(i)));
+      pins.forEach((p, i) => p.addEventListener('click', () => activate(i)));
+    })();
+  </script>
 {%- else -%}
 <!-- SuntNeew EU Screen 3: Exploded Model Slot (reserved, disabled) -->
 {%- endif -%}
@@ -67,24 +274,27 @@
   "name": "EU Exploded Model Slot",
   "tag": "section",
   "class": "sn-eu-exploded-section",
-  "max_blocks": 8,
+  "max_blocks": 6,
   "settings": [
-    { "type": "checkbox", "id": "enabled", "label": "Enable exploded model showcase", "default": false },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "INSIDE THE ENGINEERING" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Interactive Product Cutaway" },
-    { "type": "textarea", "id": "intro", "label": "Intro text" },
-    { "type": "text", "id": "model_code", "label": "Model code", "default": "G31" },
-    { "type": "text", "id": "model_asset", "label": "Interactive model/image asset filename" }
+    { "type": "checkbox", "id": "enabled", "label": "Enable exploded showcase", "default": true },
+    { "type": "checkbox", "id": "demo_preview_mode", "label": "Show architectural demo stage", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Left mono label", "default": "03 / INTERNAL ARCHITECTURE" },
+    { "type": "text", "id": "stage_meta", "label": "Right mono label", "default": "SCREEN 3 SLOT · READY FOR FULL 3D CUTAWAY" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Built to be inspected." },
+    { "type": "textarea", "id": "intro", "label": "Intro text", "default": "Reserved architectural stage for the upcoming interactive cutaway module. Inspect the core engineering layers below." },
+    { "type": "text", "id": "model_code", "label": "Model code", "default": "GROUP 31 · 100AH" },
+    { "type": "text", "id": "model_asset", "label": "Dark studio stage asset filename", "default": "suntneew-rv-tech-bg-desktop.webp" }
   ],
   "blocks": [
     {
-      "type": "hotspot",
-      "name": "Component hotspot",
+      "type": "layer",
+      "name": "Architecture layer",
       "settings": [
-        { "type": "range", "id": "x_pos", "label": "X %", "min": 5, "max": 95, "step": 1, "default": 50 },
-        { "type": "range", "id": "y_pos", "label": "Y %", "min": 5, "max": 95, "step": 1, "default": 50 },
-        { "type": "text", "id": "title", "label": "Component name" },
-        { "type": "textarea", "id": "detail", "label": "Detail description" }
+        { "type": "text", "id": "code", "label": "Layer code", "default": "01" },
+        { "type": "text", "id": "title", "label": "Layer title" },
+        { "type": "textarea", "id": "detail", "label": "Layer detail" },
+        { "type": "range", "id": "x_pos", "label": "Pin X %", "min": 10, "max": 92, "step": 1, "default": 68 },
+        { "type": "range", "id": "y_pos", "label": "Pin Y %", "min": 15, "max": 85, "step": 1, "default": 50 }
       ]
     }
   ],

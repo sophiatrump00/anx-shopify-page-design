@@ -1,0 +1,470 @@
+{%- liquid
+  assign sec_id = 'sn-eu-gallery-' | append: section.id
+-%}
+<style>
+  #{{ sec_id }} {
+    background: #ffffff;
+    color: #111315;
+    padding: 96px 24px 108px;
+  }
+  #{{ sec_id }} .sn-eg__wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  #{{ sec_id }} .sn-eg__mono {
+    margin: 0 0 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #666b73;
+  }
+  #{{ sec_id }} .sn-eg__h2 {
+    margin: 0;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-eg__triptych {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  #{{ sec_id }} .sn-eg__disc {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  #{{ sec_id }} .sn-eg__disc-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #f5f5f7;
+    margin-bottom: 16px;
+  }
+  #{{ sec_id }} .sn-eg__disc-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+  }
+  #{{ sec_id }} .sn-eg__disc:hover .sn-eg__disc-media img {
+    transform: scale(1.03);
+  }
+  #{{ sec_id }} .sn-eg__disc-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #{{ sec_id }} .sn-eg__disc-title {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-eg__disc-price {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: #666b73;
+    white-space: nowrap;
+  }
+  #{{ sec_id }} .sn-eg__disc-sub {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #666b73;
+  }
+
+  /* Shelf (Nomad borderless gallery tiles) */
+  #{{ sec_id }} .sn-eg__shelf {
+    margin-top: 104px;
+    padding-top: 72px;
+    border-top: 1px solid #e5e7eb;
+  }
+  #{{ sec_id }} .sn-eg__shelf-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  #{{ sec_id }} .sn-eg__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  #{{ sec_id }} .sn-eg__tab {
+    appearance: none;
+    position: relative;
+    background: transparent;
+    border: 0;
+    padding: 0 0 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #666b73;
+    cursor: pointer;
+    transition: color 0.16s ease;
+  }
+  #{{ sec_id }} .sn-eg__tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background: #111315;
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+  }
+  #{{ sec_id }} .sn-eg__tab.is-active {
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-eg__tab.is-active::after {
+    transform: scaleX(1);
+  }
+  #{{ sec_id }} .sn-eg__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+  #{{ sec_id }} .sn-eg__card[hidden] {
+    display: none;
+  }
+  #{{ sec_id }} .sn-eg__tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #f5f5f7;
+    border-radius: 2px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    margin-bottom: 14px;
+  }
+  #{{ sec_id }} .sn-eg__tile a {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  #{{ sec_id }} .sn-eg__tile img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.38s ease;
+  }
+  #{{ sec_id }} .sn-eg__card:hover .sn-eg__tile img {
+    transform: scale(1.03);
+  }
+  #{{ sec_id }} .sn-eg__hover-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  #{{ sec_id }} .sn-eg__card:hover .sn-eg__hover-bar,
+  #{{ sec_id }} .sn-eg__card:focus-within .sn-eg__hover-bar {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  #{{ sec_id }} .sn-eg__btn {
+    width: 100%;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    background: #111315;
+    color: #ffffff;
+    border: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.16s ease;
+  }
+  #{{ sec_id }} .sn-eg__btn:hover {
+    background: #2b3036;
+  }
+  #{{ sec_id }} .sn-eg__btn[disabled] {
+    background: #d1d5db;
+    color: #4b5563;
+    cursor: not-allowed;
+  }
+  #{{ sec_id }} .sn-eg__name {
+    margin: 0 0 4px;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-eg__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+  #{{ sec_id }} .sn-eg__name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #{{ sec_id }} .sn-eg__spec {
+    margin: 0 0 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #666b73;
+  }
+  #{{ sec_id }} .sn-eg__price-line {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  #{{ sec_id }} .sn-eg__price {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #111315;
+  }
+  #{{ sec_id }} .sn-eg__vat {
+    font-size: 11.5px;
+    color: #8b9098;
+  }
+  @media (hover: none) {
+    #{{ sec_id }} .sn-eg__hover-bar {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (max-width: 1080px) {
+    #{{ sec_id }} .sn-eg__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767px) {
+    #{{ sec_id }} {
+      padding: 64px 16px 72px;
+    }
+    #{{ sec_id }} .sn-eg__triptych {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    #{{ sec_id }} .sn-eg__shelf {
+      margin-top: 64px;
+      padding-top: 48px;
+    }
+    #{{ sec_id }} .sn-eg__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    #{{ sec_id }} .sn-eg__hover-bar {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<section id="{{ sec_id }}" class="sn-eg" data-eu-gallery-shelf>
+  <div class="sn-eg__wrap">
+    {%- if section.settings.triptych_mono != blank -%}
+      <p class="sn-eg__mono">{{ section.settings.triptych_mono | escape }}</p>
+    {%- endif -%}
+    <h2 class="sn-eg__h2">{{ section.settings.triptych_heading | default: 'Three disciplines of stored power.' | escape }}</h2>
+
+    <div class="sn-eg__triptych">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'discipline' -%}{%- continue -%}{%- endif -%}
+        <a class="sn-eg__disc" href="{{ block.settings.link | default: '/collections/all' }}" {{ block.shopify_attributes }}>
+          <div class="sn-eg__disc-media">
+            {%- if block.settings.image_asset != blank -%}
+              <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="900" height="675" loading="lazy" decoding="async">
+            {%- endif -%}
+          </div>
+          <div class="sn-eg__disc-meta">
+            <h3 class="sn-eg__disc-title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.price_note != blank -%}
+              <span class="sn-eg__disc-price">{{ block.settings.price_note | escape }}</span>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.subtitle != blank -%}
+            <p class="sn-eg__disc-sub">{{ block.settings.subtitle | escape }}</p>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+
+    <div id="eu-bestsellers" class="sn-eg__shelf">
+      <div class="sn-eg__shelf-head">
+        <div>
+          {%- if section.settings.shelf_mono != blank -%}
+            <p class="sn-eg__mono">{{ section.settings.shelf_mono | escape }}</p>
+          {%- endif -%}
+          <h2 class="sn-eg__h2">{{ section.settings.shelf_heading | default: 'Ready to dispatch.' | escape }}</h2>
+        </div>
+        <div class="sn-eg__tabs" role="tablist" aria-label="Filter by system">
+          <button type="button" class="sn-eg__tab is-active" role="tab" aria-selected="true" data-eg-filter="all">All</button>
+          <button type="button" class="sn-eg__tab" role="tab" aria-selected="false" data-eg-filter="jump">Jump Starters</button>
+          <button type="button" class="sn-eg__tab" role="tab" aria-selected="false" data-eg-filter="rv">RV LiFePO4</button>
+          <button type="button" class="sn-eg__tab" role="tab" aria-selected="false" data-eg-filter="home">Home Energy</button>
+        </div>
+      </div>
+
+      <div class="sn-eg__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'product_tile' -%}{%- continue -%}{%- endif -%}
+          {%- assign p = all_products[block.settings.product_handle] -%}
+          {%- if p == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign v = p.selected_or_first_available_variant -%}
+          <article class="sn-eg__card" data-eg-cat="{{ block.settings.category | escape }}" {{ block.shopify_attributes }}>
+            <div class="sn-eg__tile">
+              <a href="{{ p.url }}" aria-label="{{ block.settings.display_title | default: p.title | escape }}">
+                {%- if block.settings.image_asset != blank -%}
+                  <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.display_title | default: p.title | escape }}" width="600" height="600" loading="lazy" decoding="async">
+                {%- elsif p.featured_image -%}
+                  <img src="{{ p.featured_image | image_url: width: 600 }}" alt="{{ block.settings.display_title | default: p.title | escape }}" width="600" height="600" loading="lazy" decoding="async">
+                {%- endif -%}
+              </a>
+              <div class="sn-eg__hover-bar">
+                {%- if block.settings.is_freight -%}
+                  <a class="sn-eg__btn" href="/pages/contact-us">Request Freight Quote</a>
+                {%- else -%}
+                  <button
+                    type="button"
+                    class="sn-eg__btn"
+                    data-eb-atc="{{ v.id }}"
+                    data-eg-added="Added · View Cart"
+                    data-eg-cart-url="{{ routes.cart_url }}"
+                    {% unless v.available %}disabled{% endunless %}
+                  >
+                    {%- if v.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+                  </button>
+                {%- endif -%}
+              </div>
+            </div>
+            <h3 class="sn-eg__name"><a href="{{ p.url }}">{{ block.settings.display_title | default: p.title | escape }}</a></h3>
+            <p class="sn-eg__spec">{{ block.settings.short_spec | escape }}</p>
+            <p class="sn-eg__price-line">
+              <span class="sn-eg__price">{{ v.price | money }}</span>
+              <span class="sn-eg__vat">incl. VAT</span>
+            </p>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById({{ sec_id | json }});
+    if (!root) return;
+    const tabs = [...root.querySelectorAll('[data-eg-filter]')];
+    const cards = [...root.querySelectorAll('[data-eg-cat]')];
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.egFilter;
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        cards.forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.egCat !== filter;
+        });
+      });
+    });
+
+    root.querySelectorAll('[data-eb-atc]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const vid = btn.dataset.ebAtc;
+        if (!vid || btn.disabled) return;
+        const original = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '...';
+        try {
+          const res = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: [{ id: Number(vid), quantity: 1 }] }),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          btn.textContent = btn.dataset.egAdded || 'Added';
+          document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
+          window.setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = original;
+          }, 1800);
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = original;
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "EU Gallery & Shelf",
+  "tag": "section",
+  "class": "sn-eu-gallery-shelf-section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "triptych_mono", "label": "Portfolio mono label", "default": "PORTFOLIO · 03 SYSTEMS" },
+    { "type": "text", "id": "triptych_heading", "label": "Portfolio heading", "default": "Three disciplines of stored power." },
+    { "type": "text", "id": "shelf_mono", "label": "Shelf mono label", "default": "CURATED LINEUP · GERMANY STOCK" },
+    { "type": "text", "id": "shelf_heading", "label": "Shelf heading", "default": "Ready to dispatch." }
+  ],
+  "blocks": [
+    {
+      "type": "discipline",
+      "name": "Product line card",
+      "settings": [
+        { "type": "text", "id": "image_asset", "label": "Lifestyle image asset" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "price_note", "label": "Price note" },
+        { "type": "text", "id": "subtitle", "label": "Short subtitle" },
+        { "type": "url", "id": "link", "label": "Collection link" }
+      ]
+    },
+    {
+      "type": "product_tile",
+      "name": "Product tile",
+      "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Filter tab",
+          "options": [
+            { "value": "jump", "label": "Jump Starters" },
+            { "value": "rv", "label": "RV LiFePO4" },
+            { "value": "home", "label": "Home Energy" }
+          ],
+          "default": "jump"
+        },
+        { "type": "text", "id": "product_handle", "label": "Product handle" },
+        { "type": "text", "id": "display_title", "label": "Minimal product title" },
+        { "type": "text", "id": "short_spec", "label": "Single-line core spec" },
+        { "type": "text", "id": "image_asset", "label": "White-bg asset filename" },
+        { "type": "checkbox", "id": "is_freight", "label": "Oversized freight (>31.5 kg)", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "EU Gallery & Shelf" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,381 @@
+{%- assign sec_id = 'sn-eu-hero-' | append: section.id -%}
+<style>
+  #{{ sec_id }} {
+    position: relative;
+    background: #0e1013;
+    color: #ffffff;
+    overflow: hidden;
+  }
+  #{{ sec_id }} .sn-eh__viewport {
+    position: relative;
+    min-height: clamp(540px, 78vh, 760px);
+    width: 100%;
+  }
+  #{{ sec_id }} .sn-eh__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+    display: flex;
+    align-items: center;
+  }
+  #{{ sec_id }} .sn-eh__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+  #{{ sec_id }} .sn-eh__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  #{{ sec_id }} .sn-eh__bg--mobile {
+    display: none;
+  }
+  #{{ sec_id }} .sn-eh__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(14, 16, 19, 0.88) 0%,
+      rgba(14, 16, 19, 0.62) 44%,
+      rgba(14, 16, 19, 0.14) 100%
+    );
+    z-index: 1;
+  }
+  #{{ sec_id }} .sn-eh__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 72px 24px 104px;
+  }
+  #{{ sec_id }} .sn-eh__copy {
+    max-width: 580px;
+  }
+  #{{ sec_id }} .sn-eh__mono {
+    margin: 0 0 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  #{{ sec_id }} .sn-eh__title {
+    margin: 0 0 16px;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.04;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+  #{{ sec_id }} .sn-eh__sub {
+    margin: 0 0 32px;
+    font-size: clamp(15px, 1.35vw, 17px);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 480px;
+  }
+  #{{ sec_id }} .sn-eh__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+  }
+  #{{ sec_id }} .sn-eh__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 2px;
+    background: #ffffff;
+    color: #111315;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  #{{ sec_id }} .sn-eh__cta:hover {
+    background: #e5e7eb;
+  }
+  #{{ sec_id }} .sn-eh__link {
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    padding-bottom: 3px;
+    transition: border-color 0.18s ease, opacity 0.18s ease;
+  }
+  #{{ sec_id }} .sn-eh__link:hover {
+    border-bottom-color: #ffffff;
+    opacity: 0.9;
+  }
+  #{{ sec_id }} .sn-eh__nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(14, 16, 19, 0.56);
+    backdrop-filter: blur(8px);
+  }
+  #{{ sec_id }} .sn-eh__nav-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #{{ sec_id }} .sn-eh__tab {
+    appearance: none;
+    position: relative;
+    background: transparent;
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px 18px 16px 0;
+    text-align: left;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.54);
+    transition: color 0.18s ease;
+  }
+  #{{ sec_id }} .sn-eh__tab:not(:first-child) {
+    padding-left: 18px;
+  }
+  #{{ sec_id }} .sn-eh__tab:last-child {
+    border-right: 0;
+  }
+  #{{ sec_id }} .sn-eh__tab::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 2px;
+    background: #ffffff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  #{{ sec_id }} .sn-eh__tab.is-active {
+    color: #ffffff;
+  }
+  #{{ sec_id }} .sn-eh__tab.is-active::before {
+    transform: scaleX(1);
+  }
+  #{{ sec_id }} .sn-eh__tab-idx {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    opacity: 0.72;
+  }
+  #{{ sec_id }} .sn-eh__tab-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (max-width: 767px) {
+    #{{ sec_id }} .sn-eh__viewport {
+      min-height: 560px;
+    }
+    #{{ sec_id }} .sn-eh__bg--desktop {
+      display: none;
+    }
+    #{{ sec_id }} .sn-eh__bg--mobile {
+      display: block;
+    }
+    #{{ sec_id }} .sn-eh__scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(14, 16, 19, 0.25) 0%,
+        rgba(14, 16, 19, 0.76) 55%,
+        rgba(14, 16, 19, 0.92) 100%
+      );
+    }
+    #{{ sec_id }} .sn-eh__slide {
+      align-items: flex-end;
+    }
+    #{{ sec_id }} .sn-eh__inner {
+      padding: 40px 20px 88px;
+    }
+    #{{ sec_id }} .sn-eh__nav-inner {
+      padding: 0 12px;
+    }
+    #{{ sec_id }} .sn-eh__tab {
+      padding: 12px 8px;
+    }
+    #{{ sec_id }} .sn-eh__tab:not(:first-child) {
+      padding-left: 8px;
+    }
+    #{{ sec_id }} .sn-eh__tab-label {
+      font-size: 11.5px;
+    }
+  }
+</style>
+
+<section id="{{ sec_id }}" class="sn-eh" data-eu-editorial-hero>
+  <div class="sn-eh__viewport">
+    {%- for block in section.blocks -%}
+      {%- assign is_first = forloop.first -%}
+      <article class="sn-eh__slide{% if is_first %} is-active{% endif %}" data-eh-slide="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image_asset != blank -%}
+          <img
+            class="sn-eh__bg sn-eh__bg--desktop"
+            src="{{ block.settings.image_asset | asset_url }}"
+            alt="{{ block.settings.title | escape }}"
+            width="1920"
+            height="900"
+            {% if is_first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            decoding="async"
+          >
+        {%- endif -%}
+        {%- assign mob_asset = block.settings.mobile_image_asset | default: block.settings.image_asset -%}
+        {%- if mob_asset != blank -%}
+          <img
+            class="sn-eh__bg sn-eh__bg--mobile"
+            src="{{ mob_asset | asset_url }}"
+            alt="{{ block.settings.title | escape }}"
+            width="900"
+            height="1125"
+            {% if is_first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            decoding="async"
+          >
+        {%- endif -%}
+        <div class="sn-eh__scrim" aria-hidden="true"></div>
+        <div class="sn-eh__inner">
+          <div class="sn-eh__copy">
+            {%- if block.settings.mono_label != blank -%}
+              <p class="sn-eh__mono">{{ block.settings.mono_label | escape }}</p>
+            {%- endif -%}
+            {%- if is_first -%}
+              <h1 class="sn-eh__title">{{ block.settings.title | escape }}</h1>
+            {%- else -%}
+              <h2 class="sn-eh__title">{{ block.settings.title | escape }}</h2>
+            {%- endif -%}
+            {%- if block.settings.subtitle != blank -%}
+              <p class="sn-eh__sub">{{ block.settings.subtitle | escape }}</p>
+            {%- endif -%}
+            <div class="sn-eh__actions">
+              {%- if block.settings.cta_label != blank -%}
+                <a class="sn-eh__cta" href="{{ block.settings.cta_link | default: '/collections/all' }}">{{ block.settings.cta_label | escape }}</a>
+              {%- endif -%}
+              {%- if block.settings.secondary_label != blank -%}
+                <a class="sn-eh__link" href="{{ block.settings.secondary_link | default: '#eu-matcher' }}">{{ block.settings.secondary_label | escape }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="sn-eh__nav" role="tablist" aria-label="Featured systems">
+      <div class="sn-eh__nav-inner">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="sn-eh__tab{% if forloop.first %} is-active{% endif %}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-eh-tab="{{ forloop.index0 }}"
+          >
+            <span class="sn-eh__tab-idx">{{ block.settings.nav_code | escape }}</span>
+            <span class="sn-eh__tab-label">{{ block.settings.nav_label | escape }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById({{ sec_id | json }});
+    if (!root) return;
+    const slides = [...root.querySelectorAll('[data-eh-slide]')];
+    const tabs = [...root.querySelectorAll('[data-eh-tab]')];
+    if (slides.length < 2) return;
+
+    let current = 0;
+    let timer = null;
+
+    const show = (idx) => {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      tabs.forEach((t, i) => {
+        const active = i === current;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    const start = () => {
+      stop();
+      timer = window.setInterval(() => show(current + 1), 7000);
+    };
+    const stop = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => {
+        show(i);
+        start();
+      });
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "EU Editorial Hero",
+  "tag": "section",
+  "class": "sn-eu-editorial-hero-section",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Hero slide",
+      "settings": [
+        { "type": "text", "id": "nav_code", "label": "Index code", "default": "01" },
+        { "type": "text", "id": "nav_label", "label": "Index label", "default": "Jump Starters" },
+        { "type": "text", "id": "image_asset", "label": "Desktop image asset" },
+        { "type": "text", "id": "mobile_image_asset", "label": "Mobile image asset" },
+        { "type": "text", "id": "mono_label", "label": "Mono eyebrow" },
+        { "type": "text", "id": "title", "label": "Headline" },
+        { "type": "textarea", "id": "subtitle", "label": "Subtitle" },
+        { "type": "text", "id": "cta_label", "label": "Primary CTA label", "default": "Explore" },
+        { "type": "url", "id": "cta_link", "label": "Primary CTA link" },
+        { "type": "text", "id": "secondary_label", "label": "Secondary link label" },
+        { "type": "url", "id": "secondary_link", "label": "Secondary link URL" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "EU Editorial Hero" }
+  ]
+}
+{% endschema %}
