@@ -1364,15 +1364,15 @@
 
       <!-- Collapsible Side-by-Side Spec Compare Table -->
       <section class="sn-jg-compare-box" id="jump-compare" data-jg-shelf="compare">
-        <button type="button" class="sn-jg-compare-toggle" aria-expanded="false" aria-controls="jump-compare-panel" data-jg-compare-toggle>
+        <button type="button" class="sn-jg-compare-toggle" aria-expanded="true" aria-controls="jump-compare-panel" data-jg-compare-toggle>
           <span>
             <span class="sn-jg-compare-toggle__eyebrow">SPEC MATRIX</span>
             <span class="sn-jg-compare-toggle__title">{{ section.settings.compare_heading | escape }}</span>
           </span>
-          <span class="sn-jg-compare-toggle__pill" data-jg-compare-label>Show Table &#9662;</span>
+          <span class="sn-jg-compare-toggle__pill" data-jg-compare-label>Hide Table &#9652;</span>
         </button>
 
-        <div id="jump-compare-panel" hidden data-jg-compare-panel>
+        <div id="jump-compare-panel" data-jg-compare-panel>
           <div class="sn-jg-table-wrap">
             <table class="sn-jg-table">
               <thead>
@@ -1398,7 +1398,7 @@
                   {%- endif -%}
                   {%- assign row_variant = family_product.selected_or_first_available_variant -%}
                   <tr>
-                    <td><strong>{{ block.settings.model_code | default: block.settings.title | escape }}</strong></td>
+                    <td><a href="{{ family_url }}" style="color:inherit;text-decoration:none;"><strong>{{ block.settings.model_code | default: block.settings.title | escape }}</strong></a></td>
                     <td>
                       {%- if row_variant.price != blank -%}
                         {%- if row_variant.compare_at_price > row_variant.price -%}
@@ -1415,7 +1415,7 @@
                     <td>{{ block.settings.spec_capacity | escape }}</td>
                     <td>{{ block.settings.spec_fit | escape }}</td>
                     <td>{{ block.settings.spec_highlight | escape }}</td>
-                    <td><a class="sn-jg-table__link" href="{{ family_url }}">View</a></td>
+                    <td><a class="sn-jg-table__link" href="{{ family_url }}">Shop {{ block.settings.model_code | escape }}</a></td>
                   </tr>
                 {%- endfor -%}
               </tbody>
@@ -1424,6 +1424,17 @@
           {%- if section.settings.table_note != blank -%}
             <p class="sn-jg-footnote">{{ section.settings.table_note | escape }}</p>
           {%- endif -%}
+        </div>
+      </section>
+
+      <section class="sn-jg-compare-box" aria-label="Engine Sizing and Roadside Safety Guides" style="margin-top:20px;padding:18px 20px;">
+        <span class="sn-jg-compare-toggle__eyebrow">JUMP STARTER SIZING &amp; SAFETY GUIDES</span>
+        <h2 style="margin:4px 0 12px;font-size:16px;font-weight:800;color:var(--jg-ink);">Engine Sizing &amp; Roadside Safety Guides</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="sn-jg-nav__item" href="/blogs/news/what-size-jump-starter-engine-displacement-guide">What Size Jump Starter Do You Need?</a>
+          <a class="sn-jg-nav__item" href="/pages/how-to-use-a-jump-starter">How to Use a Jump Starter Safely</a>
+          <a class="sn-jg-nav__item" href="/blogs/news/how-to-jump-start-car-safely-step-by-step">Clamp Order &amp; Signal SOP</a>
+          <a class="sn-jg-nav__item" href="/pages/power-calculator">12V Jump Starter Finder</a>
         </div>
       </section>
     </div>

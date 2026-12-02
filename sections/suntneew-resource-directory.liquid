@@ -16,6 +16,15 @@
       <p>{{ section.settings.intro }}</p>
     </header>
 
+    <div class="sn-resource-directory__shop-strip" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px;padding:16px 20px;border:1px solid rgb(23 35 49 / .14);border-radius:12px;background:#fff;">
+      <strong style="font-size:15px;color:#172331;">Comparing models before buying?</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="sn-support__button" style="min-height:40px;padding:0 16px;font-size:13px;" href="{{ collections['rv-batteries'].url | default: '/collections/rv-batteries' }}">Shop 12V RV Batteries</a>
+        <a class="sn-support__button" style="min-height:40px;padding:0 16px;font-size:13px;" href="{{ collections['jump-starters'].url | default: '/collections/jump-starters' }}">Shop 12V Jump Starters</a>
+        <a class="sn-support__text-link" style="display:inline-flex;align-items:center;min-height:40px;padding:0 8px;font-size:13px;" href="{{ pages['power-calculator'].url | default: '/pages/power-calculator' }}">Use Power Planner <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
     <div class="sn-resource-directory__tools" role="search" aria-label="{{ section.settings.search_region_label | escape }}">
       <div class="sn-resource-directory__search">
         <label for="{{ section.id }}-search">{{ section.settings.search_label }}</label>
@@ -40,6 +49,33 @@
             assign resource_fallback = '/pages/' | append: block.settings.page_handle
             assign resource_url = pages[block.settings.page_handle].url | default: resource_fallback
             assign searchable_text = block.settings.model | append: ' ' | append: block.settings.title | append: ' ' | append: block.settings.family
+            assign shop_product_url = ''
+            case block.settings.page_handle
+              when 'support-kb700'
+                assign shop_product_url = '/products/suntneew-kb700-fan-jump-starter-7-200mah'
+              when 'support-u23'
+                assign shop_product_url = '/products/suntneew-u23-portable-car-jump-starter-8-000mah'
+              when 'support-u32'
+                assign shop_product_url = '/products/suntneew-u32-portable-car-jump-starter-10-000mah'
+              when 'support-oj02'
+                assign shop_product_url = '/products/suntneew-oj02-obd2-jump-starter'
+              when 'support-a20'
+                assign shop_product_url = '/products/suntneew-a20-jump-starter-8000mah'
+              when 'support-a3'
+                assign shop_product_url = '/products/suntneew-a3-jump-starter-16000mah'
+              when 'support-m7'
+                assign shop_product_url = '/products/suntneew-m7-4000a-jump-starter-air-compressor'
+              when 'support-b21ap'
+                assign shop_product_url = '/products/suntneew-b21ap-5000a-jump-starter-air-compressor'
+              when 'support-rv-g31'
+                assign shop_product_url = '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+              when 'support-rv-g24'
+                assign shop_product_url = '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24'
+              when 'support-rv-230ah'
+                assign shop_product_url = '/products/suntneew-12-8v-230ah-lifepo4-rv-battery'
+              when 'support-rv-314ah'
+                assign shop_product_url = '/products/suntneew-12-8v-314ah-lifepo4-rv-battery'
+            endcase
           -%}
           <article class="sn-resource-directory__card" data-resource-card data-resource-category="{{ block.settings.category }}" data-resource-query="{{ searchable_text | escape }}" {{ block.shopify_attributes }}>
             <a class="sn-resource-directory__media" href="{{ resource_url }}" aria-label="{{ block.settings.cta_label | escape }}: {{ block.settings.title | escape }}">
@@ -57,7 +93,12 @@
                 <li>{{ block.settings.pdf_label }}</li>
                 <li>{{ block.settings.certifications_label }}</li>
               </ul>
-              <a class="sn-support__text-link" href="{{ resource_url }}">{{ block.settings.cta_label }} <span aria-hidden="true">&rarr;</span></a>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+                <a class="sn-support__text-link" href="{{ resource_url }}">{{ block.settings.cta_label }} <span aria-hidden="true">&rarr;</span></a>
+                {%- if shop_product_url != blank -%}
+                  <a class="sn-support__text-link" style="color:#e95416;" href="{{ shop_product_url }}">Shop Product <span aria-hidden="true">&rarr;</span></a>
+                {%- endif -%}
+              </div>
             </div>
           </article>
         {%- endif -%}

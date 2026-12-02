@@ -97,3 +97,39 @@ test('German-only 10 kWh landing page noindexes untranslated fallback URLs', asy
   });
   assert.doesNotMatch(german, /<meta name="robots" content="noindex,follow">/);
 });
+
+test('US homepage and power-calculator render upgraded SEO title and meta description', async () => {
+  const homeHtml = await engine.renderFile('suntneew-seo-head', {
+    page_title: 'suntneew | Power for Life on the Road and Beyond',
+    page_description: 'Reliable power for life on the road and beyond',
+    current_page: 1,
+    request: { page_type: 'index', path: '/', locale: { iso_code: 'en' } },
+  });
+  assert.match(homeHtml, /<title>SuntNeew \| 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters<\/title>/);
+  const homeDesc = homeHtml.match(/name="description" content="([^"]*)"/)[1];
+  assert.equal(homeDesc.length, 153);
+
+  const calcFallbackHtml = await engine.renderFile('suntneew-seo-head', {
+    page_title: 'SuntNeew Power Planner',
+    page_description: '',
+    current_page: 1,
+    request: { page_type: 'page', path: '/pages/power-calculator', locale: { iso_code: 'en' } },
+    page: { handle: 'power-calculator', metafields: { global: {} } },
+  });
+  assert.match(calcFallbackHtml, /<title>RV Battery Size &amp; Watt-Hour Calculator \| SuntNeew Power Planner<\/title>/);
+
+  const calcCustomTitle = 'RV Battery Size &amp; Watt-Hour Calculator | SuntNeew Power Planner';
+  const calcCustomDesc = 'Calculate RV daily watt-hours, inverter draw, and ideal 12V LiFePO4 battery capacity (100Ah, 230Ah, 314Ah). Free tool for campers & off-grid systems.';
+  const calcCustomHtml = await engine.renderFile('suntneew-seo-head', {
+    page_title: 'RV Battery Size & Watt-Hour Calculator | SuntNeew Power Planner',
+    page_description: calcCustomDesc,
+    current_page: 1,
+    request: { page_type: 'page', path: '/pages/power-calculator', locale: { iso_code: 'en' } },
+    page: {
+      handle: 'power-calculator',
+      metafields: { global: { title_tag: 'RV Battery Size & Watt-Hour Calculator | SuntNeew Power Planner', description_tag: calcCustomDesc } },
+    },
+  });
+  assert.ok(calcCustomHtml.includes(`<title>${calcCustomTitle}</title>`));
+  assert.equal(calcCustomHtml.match(/name="description" content="([^"]*)"/)[1], calcCustomDesc.replace(/&/g, '&amp;'));
+});

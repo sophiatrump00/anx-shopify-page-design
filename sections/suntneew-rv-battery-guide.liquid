@@ -1251,15 +1251,15 @@
 
       <!-- Collapsible Side-by-Side Spec Matrix -->
       <section class="sn-rvg-compare-box" id="rv-compare" data-rvg-shelf="compare">
-        <button type="button" class="sn-rvg-compare-toggle" aria-expanded="false" aria-controls="rv-compare-panel" data-rvg-compare-toggle>
+        <button type="button" class="sn-rvg-compare-toggle" aria-expanded="true" aria-controls="rv-compare-panel" data-rvg-compare-toggle>
           <span>
             <span class="sn-rvg-compare-toggle__eyebrow">SPEC MATRIX</span>
             <span class="sn-rvg-compare-toggle__title">{{ section.settings.compare_heading | escape }}</span>
           </span>
-          <span class="sn-rvg-compare-toggle__pill" data-rvg-compare-label>Show Table &#9662;</span>
+          <span class="sn-rvg-compare-toggle__pill" data-rvg-compare-label>Hide Table &#9652;</span>
         </button>
 
-        <div id="rv-compare-panel" hidden data-rvg-compare-panel>
+        <div id="rv-compare-panel" data-rvg-compare-panel>
           <div class="sn-rvg-table-wrap">
             <table class="sn-rvg-table">
               <thead>
@@ -1285,7 +1285,7 @@
                   {%- endif -%}
                   {%- assign row_variant = family_product.selected_or_first_available_variant -%}
                   <tr>
-                    <td><strong>{{ block.settings.title | default: block.settings.model_code | escape }}</strong></td>
+                    <td><a href="{{ family_url }}" style="color:inherit;text-decoration:none;"><strong>{{ block.settings.title | default: block.settings.model_code | escape }}</strong></a></td>
                     <td>
                       {%- if row_variant.price != blank -%}
                         {%- if row_variant.compare_at_price > row_variant.price -%}
@@ -1303,7 +1303,7 @@
                     <td>{{ block.settings.spec_dimensions | escape }}</td>
                     <td>{{ block.settings.spec_weight | escape }}</td>
                     <td>{{ block.settings.spec_protection | escape }}</td>
-                    <td><a class="sn-rvg-table__link" href="{{ family_url }}">View</a></td>
+                    <td><a class="sn-rvg-table__link" href="{{ family_url }}">Shop {{ block.settings.model_code | escape }}</a></td>
                   </tr>
                 {%- endfor -%}
               </tbody>
@@ -1312,6 +1312,17 @@
           {%- if section.settings.table_note != blank -%}
             <p class="sn-rvg-footnote">{{ section.settings.table_note | escape }}</p>
           {%- endif -%}
+        </div>
+      </section>
+
+      <section class="sn-rvg-compare-box" aria-label="Sizing Tools and Fitment Guides" style="margin-top:20px;padding:18px 20px;">
+        <span class="sn-rvg-compare-toggle__eyebrow">RV SIZING TOOLS &amp; FITMENT GUIDES</span>
+        <h2 style="margin:4px 0 12px;font-size:16px;font-weight:800;color:var(--rvg-ink);">Sizing Tools &amp; Fitment Guides</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="sn-rvg-nav__item" href="/pages/power-calculator">Calculate Your RV Battery Size — Power Planner</a>
+          <a class="sn-rvg-nav__item" href="/pages/rv-lithium-battery-buying-guide">RV Lithium Battery Buying Guide</a>
+          <a class="sn-rvg-nav__item" href="/blogs/news/group-31-dimensions-terminal-fitment-guide">Group 31 Dimensions &amp; M8 Terminal Guide</a>
+          <a class="sn-rvg-nav__item" href="/blogs/news/how-much-battery-for-weekend-away">Weekend RV Load Audit: 100Ah vs 230Ah</a>
         </div>
       </section>
     </div>

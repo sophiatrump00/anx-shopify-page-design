@@ -5,11 +5,18 @@
   assign seo_indexable = true
   assign seo_description_key = ''
   assign seo_path = request.path | downcase
+  assign index_curated_seo = false
   assign seo_title_suffix = ' | SuntNeew Portable Power'
   assign seo_default_title = 'SuntNeew | Dependable Portable Power'
   assign seo_default_description = 'Explore SuntNeew RV batteries, portable jump starters and home energy storage for dependable power on the road and at home.'
 
-  if request.page_type == 'cart'
+  if request.page_type == 'index' and request.locale.iso_code == 'en'
+    assign index_curated_seo = true
+    if seo_title == blank or seo_title contains 'suntneew |'
+      assign seo_title = 'SuntNeew | 12V LiFePO4 RV Batteries & Portable Car Jump Starters'
+    endif
+    assign seo_description = 'Shop SuntNeew 12V LiFePO4 RV batteries (Group 24, Group 31, 230Ah, 314Ah) and 12V portable jump starters with air compressors. Free 48-state US shipping.'
+  elsif request.page_type == 'cart'
     assign seo_title = 'Your SuntNeew Cart | Review Your Order'
     assign seo_description = 'Review the SuntNeew products in your cart and complete your order securely.'
     assign seo_robots = 'noindex,follow'
@@ -70,8 +77,12 @@
   elsif request.page_type == 'page'
     case page.handle
       when 'power-calculator'
-        assign seo_title = 'Power Calculator & Product Finder | SuntNeew'
-        assign seo_description = 'Use the SuntNeew Power Calculator to match RV, vehicle and home backup needs with a practical product starting point.'
+        if page.metafields.global.title_tag == blank
+          assign seo_title = 'RV Battery Size & Watt-Hour Calculator | SuntNeew Power Planner'
+        endif
+        if page.metafields.global.description_tag == blank
+          assign seo_description = 'Calculate RV daily watt-hours, inverter draw, and ideal 12V LiFePO4 battery capacity (100Ah, 230Ah, 314Ah). Free tool for campers & off-grid systems.'
+        endif
       when 'technology'
         assign seo_description = 'Explore SuntNeew product documentation, model-specific manuals, safety resources and compliance information.'
       when 'about-us'
@@ -131,7 +142,9 @@
       assign explicit_description = article.metafields.global.description_tag
   endcase
 
-  if explicit_description != blank and page_description != blank
+  if index_curated_seo
+    assign explicit_description = seo_description
+  elsif explicit_description != blank and page_description != blank
     assign seo_description = page_description | strip_html | strip_newlines | strip
   elsif seo_description_key != blank
     assign seo_translation_key = 'suntneew_seo.' | append: seo_description_key

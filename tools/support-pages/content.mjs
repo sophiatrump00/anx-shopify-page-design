@@ -563,8 +563,8 @@ PRODUCTS.push(
     heading: 'C2 Support & Manuals',
     intro:
       'Read the mobile-friendly user manual online, review the complete operational guide for 12V jump-starting and tire inflation, or browse model-matched safety and compliance specifications.',
-    productUrl: '',
-    productLabel: '',
+    productUrl: '/collections/jump-starters',
+    productLabel: 'Shop 12V Jump Starters',
     resourceNavLabel: 'C2 manuals and compliance',
     manualAsset: 'suntneew-c2-user-manual-en-fr-de.pdf',
     pdfCardEyebrow: 'ENGLISH · FRANÇAIS · DEUTSCH',
@@ -662,8 +662,8 @@ PRODUCTS.push(
     heading: 'M7 Support & Manuals',
     intro:
       'Read the mobile-friendly user manual online, explore operational steps for 12V emergency vehicle starting and high-flow tire inflation, or review model-matched safety and compliance specifications.',
-    productUrl: '',
-    productLabel: '',
+    productUrl: '/products/suntneew-m7-4000a-jump-starter-air-compressor',
+    productLabel: 'Shop M7 Jump Starter',
     resourceNavLabel: 'M7 manuals and compliance',
     manualAsset: 'suntneew-m7-user-manual-en-fr-de.pdf',
     pdfCardEyebrow: 'ENGLISH · FRANÇAIS · DEUTSCH',
@@ -761,8 +761,8 @@ PRODUCTS.push(
     heading: 'B21AP Support & Manuals',
     intro:
       'Read the mobile-friendly user manual online, follow step-by-step instructions for heavy-duty 12V vehicle jump starting and 160 PSI high-pressure inflation, or review model-matched safety and compliance records.',
-    productUrl: '',
-    productLabel: '',
+    productUrl: '/products/suntneew-b21ap-5000a-jump-starter-air-compressor',
+    productLabel: 'Shop B21AP Jump Starter',
     resourceNavLabel: 'B21AP manuals and compliance',
     manualAsset: 'suntneew-b21ap-user-manual-en-fr-de.pdf',
     pdfCardEyebrow: 'ENGLISH · FRANÇAIS · DEUTSCH',
@@ -1089,8 +1089,8 @@ function homeProduct(spec) {
     heading: `${spec.shortName} Support & Documents`,
     intro:
       'Review the published configuration data, installation prerequisites and the document status for this model. The model-matched installation manual is published as soon as the support pack is released.',
-    productUrl: spec.productUrl,
-    productLabel: `View ${spec.shortName} product`,
+    productUrl: '',
+    productLabel: '',
     resourceNavLabel: `${spec.shortName} product information`,
     manualAsset: '',
     pdfCardEyebrow: '',
