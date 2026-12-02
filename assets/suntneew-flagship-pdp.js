@@ -511,11 +511,9 @@
   const navTabs = [...root.querySelectorAll('.product-nav [data-pdp-tab]')];
   const tabPanels = [...root.querySelectorAll('.pdp-tab-panel[data-tab-panel]')];
   const panelsContainer = root.querySelector('.pdp-tab-panels');
+  let manualSpyLockUntil = 0;
 
-  const activateTab = (tabId, { scroll = false, updateHash = false } = {}) => {
-    const activeTab = navTabs.find((t) => t.dataset.pdpTab === tabId);
-    if (!activeTab) return false;
-    root.querySelectorAll('video').forEach((v) => { if (!v.paused) v.pause(); });
+  const setActiveNavPill = (activeTab) => {
     navTabs.forEach((tab) => {
       const isCurrent = tab === activeTab;
       tab.classList.toggle('active', isCurrent);
@@ -524,14 +522,40 @@
       if (isCurrent) tab.setAttribute('aria-current', 'location');
       else tab.removeAttribute('aria-current');
     });
+  };
+
+  const activateTab = (tabId, { scroll = false, updateHash = false } = {}) => {
+    const activeTab = navTabs.find((t) => t.dataset.pdpTab === tabId);
+    if (!activeTab) return false;
+    const panelId = activeTab.dataset.tabTarget || tabId;
+    root.querySelectorAll('video').forEach((v) => { if (!v.paused) v.pause(); });
+    setActiveNavPill(activeTab);
     tabPanels.forEach((panel) => {
-      panel.hidden = panel.dataset.tabPanel !== tabId;
+      panel.hidden = panel.dataset.tabPanel !== panelId;
     });
     if (nav && nav.offsetHeight > 0) root.style.setProperty('--nav-offset', `${nav.offsetHeight}px`);
-    if (updateHash && window.location.hash !== `#${tabId}`) {
-      history.pushState(null, '', `#${tabId}`);
+    const targetHash = activeTab.dataset.scrollTarget ? `#${activeTab.dataset.scrollTarget}` : `#${tabId}`;
+    if (updateHash && window.location.hash !== targetHash) {
+      history.pushState(null, '', targetHash);
     }
-    if (scroll) panelsContainer?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (scroll) {
+      const scrollTargetId = activeTab.dataset.scrollTarget;
+      const scrollTargetEl = scrollTargetId ? document.getElementById(scrollTargetId) : null;
+      if (scrollTargetEl) {
+        manualSpyLockUntil = Date.now() + 1200;
+        const navH = nav ? nav.offsetHeight : 0;
+        const pad = scrollTargetId === 'features' ? 12 : 0;
+        const top = Math.max(0, scrollTargetEl.getBoundingClientRect().top + window.scrollY - navH - pad);
+        window.scrollTo({ top, behavior: 'smooth' });
+      } else if (panelsContainer) {
+        const navH = nav ? nav.offsetHeight : 0;
+        const top = Math.max(0, panelsContainer.getBoundingClientRect().top + window.scrollY - navH);
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+    if (panelId === 'features' && root.querySelector('#sn-230ah-3d-mount')) {
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+    }
     updateSticky();
     return true;
   };
@@ -553,9 +577,9 @@
 
   const navigateToAnchor = (id, { updateHash = true } = {}) => {
     if (!id) return false;
-    const matchingTab = navTabs.find((t) => t.dataset.pdpTab === id);
+    const matchingTab = navTabs.find((t) => t.dataset.pdpTab === id || t.dataset.scrollTarget === id);
     if (matchingTab) {
-      activateTab(id, { scroll: true, updateHash });
+      activateTab(matchingTab.dataset.pdpTab, { scroll: true, updateHash });
       return true;
     }
     const targetEl = document.getElementById(id);
@@ -568,11 +592,15 @@
       history.pushState(null, '', `#${id}`);
     }
     requestAnimationFrame(() => {
-      targetEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
       if (targetEl.classList.contains('sn-manual-card')) {
+        targetEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
         root.querySelectorAll('.sn-manual-card.is-doc-highlight').forEach((c) => c.classList.remove('is-doc-highlight'));
         targetEl.classList.add('is-doc-highlight');
         setTimeout(() => targetEl.classList.remove('is-doc-highlight'), 2200);
+      } else {
+        const navH = nav ? nav.offsetHeight : 0;
+        const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - navH - 12);
+        window.scrollTo({ top, behavior: 'smooth' });
       }
     });
     return true;
@@ -590,14 +618,40 @@
   const syncHash = () => {
     const id = window.location.hash.replace('#', '');
     if (!id) return;
-    if (navTabs.some((t) => t.dataset.pdpTab === id)) {
-      activateTab(id, { scroll: false, updateHash: false });
+    const matchingTab = navTabs.find((t) => t.dataset.pdpTab === id || t.dataset.scrollTarget === id);
+    if (matchingTab) {
+      activateTab(matchingTab.dataset.pdpTab, { scroll: false, updateHash: false });
+      const targetEl = matchingTab.dataset.scrollTarget
+        ? document.getElementById(matchingTab.dataset.scrollTarget)
+        : panelsContainer;
+      if (targetEl) {
+        requestAnimationFrame(() => {
+          const navH = nav ? nav.offsetHeight : 0;
+          const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - navH);
+          window.scrollTo({ top, behavior: 'auto' });
+        });
+      }
     } else {
       navigateToAnchor(id, { updateHash: false });
     }
   };
   window.addEventListener('hashchange', syncHash);
   syncHash();
+
+  const tab3d = navTabs.find((t) => t.dataset.pdpTab === '3d');
+  const tabFeatures = navTabs.find((t) => t.dataset.pdpTab === 'features');
+  const featuresPanel = root.querySelector('#flagship-panel-features');
+  const featuresIntro = document.getElementById('features');
+  if (tab3d && tabFeatures && featuresPanel && featuresIntro) {
+    window.addEventListener('scroll', () => {
+      if (Date.now() < manualSpyLockUntil || featuresPanel.hidden) return;
+      const navH = nav ? nav.offsetHeight : 62;
+      const desiredTab = featuresIntro.getBoundingClientRect().top <= navH + 40 ? tabFeatures : tab3d;
+      if (!desiredTab.classList.contains('active')) {
+        setActiveNavPill(desiredTab);
+      }
+    }, { passive: true });
+  }
 
   /* 8. Categorized FAQ Filter */
   const faqFilterBtns = [...root.querySelectorAll('[data-faq-filter]')];
