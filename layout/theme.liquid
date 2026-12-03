@@ -41,8 +41,8 @@
     {%- unless settings.text_font.system? -%}
       {{ settings.text_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
     {%- endunless -%}
-    {%- if request.page_type == 'product' and template.suffix == 'rv-g31' -%}
-      <link rel="preload" as="image" href="{{ 'sn-g31-selected-g01.webp' | asset_url }}" fetchpriority="high">
+    {%- if request.page_type == 'product' and product.featured_media != blank -%}
+      <link rel="preload" as="image" href="{{ product.featured_media | image_url: width: 960 }}" imagesrcset="{{ product.featured_media | image_url: width: 480 }} 480w, {{ product.featured_media | image_url: width: 720 }} 720w, {{ product.featured_media | image_url: width: 960 }} 960w, {{ product.featured_media | image_url: width: 1200 }} 1200w" imagesizes="(max-width: 767px) 92vw, 560px" fetchpriority="high">
     {%- endif -%}
 
     {%- render 'social-meta-tags' -%}

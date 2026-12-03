@@ -605,16 +605,20 @@
                 {%- if gallery_images.size > 0 -%}
                   {%- for media in gallery_images -%}
                     {%- assign slide_label = media.alt | default: product.title -%}
-                    {%- assign slide_src = media | image_url: width: 1200 -%}
+                    {%- assign slide_src = media | image_url: width: 960 -%}
+                    {%- assign slide_src_480 = media | image_url: width: 480 -%}
+                    {%- assign slide_src_720 = media | image_url: width: 720 -%}
+                    {%- assign slide_src_1200 = media | image_url: width: 1200 -%}
+                    {%- assign slide_srcset = slide_src_480 | append: ' 480w, ' | append: slide_src_720 | append: ' 720w, ' | append: slide_src | append: ' 960w, ' | append: slide_src_1200 | append: ' 1200w' -%}
                     {%- assign slide_zoom_src = media | image_url: width: 2000 -%}
                     <article class="feature-card" id="feature-gallery-{{ forloop.index }}">
                       <h3 class="card-title"><span class="card-number">{{ forloop.index }}</span>{{ slide_label | escape }}</h3>
                       <div class="image-module">
                         <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ slide_zoom_src }}" data-zoom-title="{{ slide_label | escape }}" data-zoom-gallery-index="{{ forloop.index0 }}" aria-label="Enlarge image {{ forloop.index }}: {{ slide_label | escape }}">
                           {%- if forloop.first -%}
-                            <img src="{{ slide_src }}" width="1000" height="1000" alt="{{ media.alt | default: product.title | escape }}" loading="eager" fetchpriority="high" decoding="async" draggable="false">
+                            <img src="{{ slide_src }}" srcset="{{ slide_srcset }}" sizes="(max-width: 767px) 92vw, 560px" width="1000" height="1000" alt="{{ media.alt | default: product.title | escape }}" loading="eager" fetchpriority="high" decoding="async" draggable="false">
                           {%- else -%}
-                            <img src="{{ slide_src }}" width="1000" height="1000" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" decoding="async" draggable="false">
+                            <img src="{{ slide_src }}" srcset="{{ slide_srcset }}" sizes="(max-width: 767px) 92vw, 560px" width="1000" height="1000" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" decoding="async" draggable="false">
                           {%- endif -%}
                           <span class="zoom-label" aria-hidden="true"></span>
                         </button>
@@ -1055,7 +1059,7 @@
                 data-label-url="{{ td_label_file | asset_url }}"
                 data-draco-js-url="{{ 'draco_wasm_wrapper.js' | asset_url }}"
                 data-draco-wasm-txt-url="{{ 'draco_decoder_wasm.txt' | asset_url }}">
-                <div class="sn-3d-skeleton">Loading Interactive 3D Architecture…</div>
+                <div class="sn-3d-skeleton">Interactive 3D Architecture · Scroll near or click to load</div>
               </div>
             </section>
             <script>
@@ -1093,16 +1097,40 @@
                     console.error('[SuntNeew 3D]', err);
                   }
                 };
-                if ('IntersectionObserver' in window) {
-                  const io = new IntersectionObserver((entries) => {
-                    if (entries.some((e) => e.isIntersecting)) {
-                      io.disconnect();
-                      boot();
-                    }
-                  }, { rootMargin: '500px 0px' });
-                  io.observe(el);
+                el.addEventListener('pointerdown', boot, { once: true, passive: true });
+                el.addEventListener('click', boot, { once: true, passive: true });
+                const armObserver = () => {
+                  const hash = (window.location.hash || '').toLowerCase();
+                  if (hash.includes('3d')) {
+                    boot();
+                    return;
+                  }
+                  document.querySelectorAll('#flagship-tab-3d, a[href*="#internal-3d"], a[href*="#314ah-3d"], a[href*="#g31-3d"], a[href*="#g24-3d"]').forEach((trigger) => {
+                    trigger.addEventListener('click', boot, { once: true, passive: true });
+                  });
+                  if ('IntersectionObserver' in window) {
+                    const io = new IntersectionObserver((entries) => {
+                      if (entries.some((e) => e.isIntersecting)) {
+                        io.disconnect();
+                        boot();
+                      }
+                    }, { rootMargin: '180px 0px' });
+                    io.observe(el);
+                  } else {
+                    boot();
+                  }
+                };
+                const scheduleArm = () => {
+                  if ('requestIdleCallback' in window) {
+                    window.requestIdleCallback(armObserver, { timeout: 900 });
+                  } else {
+                    setTimeout(armObserver, 250);
+                  }
+                };
+                if (document.readyState === 'complete') {
+                  scheduleArm();
                 } else {
-                  boot();
+                  window.addEventListener('load', scheduleArm, { once: true });
                 }
               })();
             </script>
@@ -1144,16 +1172,22 @@
                   {%- endif -%}
                   {%- if block.settings.image_asset != blank -%}
                     {%- assign raw_f_img = block.settings.image_asset | strip -%}
-                    {%- if raw_f_img contains 'http://' or raw_f_img contains 'https://' -%}
-                      {%- assign f_img_url = raw_f_img -%}
-                    {%- else -%}
-                      {%- assign f_img_url = raw_f_img | asset_url -%}
-                    {%- endif -%}
+                    {%- assign f_alt = block.settings.image_alt | default: block.settings.heading -%}
                     <div class="image-module">
-                      <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ f_img_url }}" data-zoom-title="{{ block.settings.heading | default: block.settings.image_alt | escape }}" aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
-                        <img src="{{ f_img_url }}" alt="{{ block.settings.image_alt | default: block.settings.heading | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
-                        <span class="zoom-label" aria-hidden="true"></span>
-                      </button>
+                      {%- if raw_f_img contains 'http://' or raw_f_img contains 'https://' -%}
+                        {%- assign f_img_url = raw_f_img -%}
+                        <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ f_img_url }}" data-zoom-title="{{ block.settings.heading | default: block.settings.image_alt | escape }}" aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
+                          <img src="{{ f_img_url }}" alt="{{ f_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                          <span class="zoom-label" aria-hidden="true"></span>
+                        </button>
+                      {%- else -%}
+                        {%- capture f_zoom_url -%}{%- render 'suntneew-asset-url', asset_name: raw_f_img -%}{%- endcapture -%}
+                        {%- assign f_zoom_url = f_zoom_url | strip -%}
+                        <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ f_zoom_url }}" data-zoom-title="{{ block.settings.heading | default: block.settings.image_alt | escape }}" aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
+                          {%- render 'suntneew-asset-image', asset_name: raw_f_img, alt: f_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
+                          <span class="zoom-label" aria-hidden="true"></span>
+                        </button>
+                      {%- endif -%}
                     </div>
                   {%- endif -%}
                   {%- if block.settings.support_text != blank -%}
@@ -1182,49 +1216,61 @@
                     </div>
                     <div class="pair-track" id="pair-{{ forloop.index }}" tabindex="0" role="region" aria-label="{{ block.settings.heading | escape }}">
                       {%- assign raw_img1 = block.settings.img1_asset | strip -%}
-                      {%- if raw_img1 contains 'http://' or raw_img1 contains 'https://' -%}
-                        {%- assign img1_url = raw_img1 -%}
-                      {%- else -%}
-                        {%- assign img1_url = raw_img1 | asset_url -%}
-                      {%- endif -%}
+                      {%- assign img1_alt = block.settings.img1_alt | default: block.settings.tab1_label -%}
                       <article class="feature-card" id="pair-{{ forloop.index }}-a">
                         <h3 class="card-title"><span class="card-number">01</span>{{ block.settings.tab1_label | escape }}</h3>
                         <div class="image-module">
-                          <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img1_url }}" data-zoom-title="{{ block.settings.tab1_label | escape }}" aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
-                            <img src="{{ img1_url }}" alt="{{ block.settings.img1_alt | default: block.settings.tab1_label | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
-                            <span class="zoom-label" aria-hidden="true"></span>
-                          </button>
+                          {%- if raw_img1 contains 'http://' or raw_img1 contains 'https://' -%}
+                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img1 }}" data-zoom-title="{{ block.settings.tab1_label | escape }}" aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
+                              <img src="{{ raw_img1 }}" alt="{{ img1_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                              <span class="zoom-label" aria-hidden="true"></span>
+                            </button>
+                          {%- else -%}
+                            {%- capture img1_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img1 -%}{%- endcapture -%}
+                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img1_zoom | strip }}" data-zoom-title="{{ block.settings.tab1_label | escape }}" aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
+                              {%- render 'suntneew-asset-image', asset_name: raw_img1, alt: img1_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
+                              <span class="zoom-label" aria-hidden="true"></span>
+                            </button>
+                          {%- endif -%}
                         </div>
                       </article>
                       {%- assign raw_img2 = block.settings.img2_asset | strip -%}
-                      {%- if raw_img2 contains 'http://' or raw_img2 contains 'https://' -%}
-                        {%- assign img2_url = raw_img2 -%}
-                      {%- else -%}
-                        {%- assign img2_url = raw_img2 | asset_url -%}
-                      {%- endif -%}
+                      {%- assign img2_alt = block.settings.img2_alt | default: block.settings.tab2_label -%}
                       <article class="feature-card" id="pair-{{ forloop.index }}-b">
                         <h3 class="card-title"><span class="card-number">02</span>{{ block.settings.tab2_label | escape }}</h3>
                         <div class="image-module">
-                          <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img2_url }}" data-zoom-title="{{ block.settings.tab2_label | escape }}" aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
-                            <img src="{{ img2_url }}" alt="{{ block.settings.img2_alt | default: block.settings.tab2_label | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
-                            <span class="zoom-label" aria-hidden="true"></span>
-                          </button>
+                          {%- if raw_img2 contains 'http://' or raw_img2 contains 'https://' -%}
+                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img2 }}" data-zoom-title="{{ block.settings.tab2_label | escape }}" aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
+                              <img src="{{ raw_img2 }}" alt="{{ img2_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                              <span class="zoom-label" aria-hidden="true"></span>
+                            </button>
+                          {%- else -%}
+                            {%- capture img2_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img2 -%}{%- endcapture -%}
+                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img2_zoom | strip }}" data-zoom-title="{{ block.settings.tab2_label | escape }}" aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
+                              {%- render 'suntneew-asset-image', asset_name: raw_img2, alt: img2_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
+                              <span class="zoom-label" aria-hidden="true"></span>
+                            </button>
+                          {%- endif -%}
                         </div>
                       </article>
                       {%- if pair_count == 3 -%}
                         {%- assign raw_img3 = block.settings.img3_asset | strip -%}
-                        {%- if raw_img3 contains 'http://' or raw_img3 contains 'https://' -%}
-                          {%- assign img3_url = raw_img3 -%}
-                        {%- else -%}
-                          {%- assign img3_url = raw_img3 | asset_url -%}
-                        {%- endif -%}
+                        {%- assign img3_alt = block.settings.img3_alt | default: block.settings.tab3_label -%}
                         <article class="feature-card" id="pair-{{ forloop.index }}-c">
                           <h3 class="card-title"><span class="card-number">03</span>{{ block.settings.tab3_label | escape }}</h3>
                           <div class="image-module">
-                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img3_url }}" data-zoom-title="{{ block.settings.tab3_label | escape }}" aria-label="Enlarge {{ block.settings.tab3_label | escape }} image">
-                              <img src="{{ img3_url }}" alt="{{ block.settings.img3_alt | default: block.settings.tab3_label | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
-                              <span class="zoom-label" aria-hidden="true"></span>
-                            </button>
+                            {%- if raw_img3 contains 'http://' or raw_img3 contains 'https://' -%}
+                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img3 }}" data-zoom-title="{{ block.settings.tab3_label | escape }}" aria-label="Enlarge {{ block.settings.tab3_label | escape }} image">
+                                <img src="{{ raw_img3 }}" alt="{{ img3_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                                <span class="zoom-label" aria-hidden="true"></span>
+                              </button>
+                            {%- else -%}
+                              {%- capture img3_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img3 -%}{%- endcapture -%}
+                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img3_zoom | strip }}" data-zoom-title="{{ block.settings.tab3_label | escape }}" aria-label="Enlarge {{ block.settings.tab3_label | escape }} image">
+                                {%- render 'suntneew-asset-image', asset_name: raw_img3, alt: img3_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
+                                <span class="zoom-label" aria-hidden="true"></span>
+                              </button>
+                            {%- endif -%}
                           </div>
                         </article>
                       {%- endif -%}
@@ -1497,7 +1543,7 @@
                           <tr{% if cmp_handle_lc contains 'group-31' %} class="is-current"{% endif %}>
                             <td><strong>Group 31</strong>{% if cmp_handle_lc contains 'group-31' %} <small>(Current)</small>{% endif %}</td>
                             <td>13.34 × 7.28 × 8.58 in<br><small style="color:#6b7280;">339 × 185 × 218 mm</small></td>
-                            <td>21.2 lb</td>
+                            <td>21.1 lb</td>
                             <td>12.8V 100Ah</td>
                             <td>$179.00 <small>(w/ $10)</small></td>
                           </tr>

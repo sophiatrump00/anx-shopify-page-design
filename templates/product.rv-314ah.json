@@ -82,10 +82,10 @@
           "type": "feature_single",
           "settings": {
             "eyebrow": "SCALE A MATCHED BANK",
-            "heading": "Build up to 4S4P when the system design calls for it.",
-            "body": "Use matched 314Ah batteries with the same model, state of charge and installation plan. The documented 4S4P layout reaches 16 batteries and 64.3kWh rated energy; design conductors, over-current protection and restraint together.",
+            "heading": "Build up to 4P4S when the system design calls for it.",
+            "body": "Use matched 314Ah batteries with the same model, state of charge and installation plan. The documented 4P4S layout reaches 16 batteries and 64.3kWh rated energy; design conductors, over-current protection and restraint together.",
             "image_asset": "suntneew-rv-314ah-feature-expansion-4s4p-output.png",
-            "image_alt": "Sixteen matched SuntNeew 314Ah LiFePO4 batteries arranged in a 4S4P RV energy bank",
+            "image_alt": "Sixteen matched SuntNeew 314Ah LiFePO4 batteries arranged in a 4P4S RV energy bank",
             "support_text": ""
           }
         },
@@ -145,6 +145,17 @@
             "question": "What conditions apply to the 8,000-cycle reference?",
             "answer": "<p>The 314Ah cycle-life reference is at least 8,000 cycles at 70% state of health (SOH), from the approved test condition of 0.5C charge and discharge to the 70% SOH end-of-test point. Actual cycle life varies with depth of discharge, charge and discharge rate, temperature and operating conditions.</p>"
           }
+        },
+        "feat_8g": {
+          "type": "feature_single",
+          "settings": {
+            "eyebrow": "8G · 12H VIBRATION ENDURANCE",
+            "heading": "Locks 57 lb of high-density cells tight across backcountry washboards.",
+            "body": "Four corner brackets, dual tension straps, FR-4 epoxy barriers, and full-perimeter EVA cushions immobilize the 314Ah cell stack — proven through a 12-hour 7–200Hz logarithmic sweep at up to 8G peak acceleration (3h per X/Y/Z axis).",
+            "image_asset": "suntneew-rv-314ah-feature-8g-vibration.jpg",
+            "image_alt": "SuntNeew 12.8V 314Ah LiFePO4 battery showing 8G 12h 3-axis 7–200Hz vibration test endurance",
+            "support_text": "Tested 3 hours per X, Y, and Z axis (12h total) across a 7–200Hz logarithmic sweep at 8G peak acceleration."
+          }
         }
       },
       "block_order": [
@@ -154,6 +165,7 @@
         "feat_04",
         "feat_05",
         "feat_06",
+        "feat_8g",
         "feat_07",
         "judge_me_reviews",
         "faq_01",
@@ -170,9 +182,9 @@
         "hero_eyebrow": "12.8V 314Ah · 4,019.2Wh · LONG-STAY RV RESERVE",
         "spec_line": "4,019.2Wh · 157A / 2,010W Continuous · Bluetooth 5.0 · 26 kg",
         "sticky_subtitle": "12.8V 314Ah · 4,019.2Wh",
-        "fit_note": "High-capacity 4kWh-class deep-cycle house battery (522 × 268 × 222 mm, 26 kg). Match tray support and confirm continuous loads fit 157A / 2,010W.",
-        "headline_sub": "Keep 4,019.2Wh of calm 12.8V reserve in one 522 × 268 × 222 mm enclosure—built for multi-day overcast boondocking, remote work, and quiet camp nights.",
-        "highlights_lines": "4,019.2Wh reserve in one 12.8V unit | Cuts down multi-battery parallel wiring while giving multi-day runtime between sun or shore hookups.\nFits the 230Ah bay at 522 × 268 × 222 mm | Maximizes stored kWh per square inch when you prioritize runtime over weight.\nRated 157A (2,010W) continuous output | Ideal for 12V compressors, Starlink, workstations, lighting, and balanced AC inverters.\nBluetooth 5.0 state-of-charge visibility | Monitor live SOC, current draw, temperature, and voltage from inside the coach.\n4S4P expansion ready | Combine matched units for larger cabin or overland banks according to the manual guidelines.",
+        "fit_note": "High-capacity 4kWh-class deep-cycle house battery (522 × 268 × 222 mm / 20.55 × 10.55 × 8.72 in, 26 kg / 57.32 lb). Match tray support and confirm continuous loads fit 157A / 2,010W.",
+        "headline_sub": "Keep 4,019.2Wh of calm 12.8V reserve in one 522 × 268 × 222 mm (20.55 × 10.55 × 8.72 in) enclosure — built for multi-day boondocking, remote work, and quiet camp nights.",
+        "highlights_lines": "4,019.2Wh reserve in one 12.8V unit | Cuts down multi-battery parallel wiring while giving ≥8,000 cycles @ 70% SOH between sun or shore hookups.\nFits the 230Ah bay at 522 × 268 × 222 mm | Exact 20.55 × 10.55 × 8.72 in footprint (57.32 lb / 26 kg) maximizes stored kWh per square inch.\n157A (2,010W) BMS · 20+ Smart Protections | 200A-class JBD platform calibrated with 160A±5A over-current guard (7–13s), <0.9 ms short cutoff, and 0°C cold-charge cutoff.\n8G · 12h 3-Axis Vibration-Tested Core | Corner brackets, dual tension straps, FR-4 epoxy barriers, and EVA damping verified through 12 hours of 7–200Hz 8G vibration testing.\nBluetooth 5.0 & 4P4S Expansion Ready | Monitor live SOC, current, and cell temps on your phone and expand matched batteries up to 4P4S (64.3 kWh).",
         "gallery_video_url": "",
         "gallery_video_poster_asset": "",
         "gallery_video_label": "Official Film",
@@ -197,9 +209,9 @@
         "support_url": "/pages/support",
         "support_card_sub": "Tray reinforcement, 157A inverter matching, and compliance PDFs.",
         "closing_heading": "4,019.2Wh single-box reserve. Ready for longer stays.",
-        "specs_intro": "Published 314Ah capacity, 4,019.2Wh energy, 157A / 2,010W BMS ceiling, 26 kg mechanical plan, and 4S4P guidelines.",
+        "specs_intro": "Published 314Ah capacity, 4,019.2Wh energy, 157A / 2,010W BMS ceiling, 26 kg mechanical plan, and 4P4S guidelines.",
         "primary_specs": "Cell chemistry | LiFePO4\nRated voltage | 12.8V\nRated capacity | 314Ah\nRated energy | 4,019.2Wh\nMaximum continuous output power | 2,010W\nCycle-life reference at 70% SOH | At least 8,000 cycles",
-        "more_specs": "Model | ESS-LFP12314B\nCharge method | CC/CV\nCharge voltage | 14.4V +/- 0.2V\nRecommended charge current | 63A (0.2C)\nMaximum continuous charge current | 157A\nMaximum continuous discharge current | 157A\nBMS protection current | 200A protection threshold; not a continuous operating rating\nWireless monitoring | Bluetooth 5.0\nLow-temperature charging protection | Stops below 0C; resumes above 5C\nDimensions (L × W × H) | 522 × 268 × 222 mm\nWeight | 26kg\nHousing material | ABS\nRecommended terminal torque | 12 to 14 N.m\nTemperature range | Charge 0 to 55C; discharge -20 to 60C; storage -10 to 50C",
+        "more_specs": "Model | ESS-LFP12314B\nCharge method | CC/CV\nCharge voltage | 14.4V +/- 0.2V\nRecommended charge current | 63A (0.2C)\nMaximum continuous charge current | 157A (0.5C)\nMaximum continuous discharge current | 157A (2,010W continuous)\nBMS protection | 20+ smart protections · 160A±5A over-current guard (7–13s) on 200A-class BMS platform (<0.9 ms short cutoff, 0°C low-temp charge cutoff)\nMechanical vibration | 8G peak · 12h 3-axis (3h per X/Y/Z axis, 7–200Hz log sweep)\nWireless monitoring | Bluetooth 5.0\nLow-temperature charging protection | Stops below 0C; resumes above 5C\nSeries / parallel expansion | Up to 4S or 4P; up to 16 matched batteries in 4P4S (64.3 kWh)\nDimensions (L × W × H) | 522 × 268 × 222 mm (20.55 × 10.55 × 8.72 in)\nWeight | 26 kg (57.32 lb)\nHousing material | ABS\nRecommended terminal torque | 12 to 14 N.m\nTemperature range | Charge 0 to 55C; discharge -20 to 60C; storage -10 to 50C",
         "box_tab_label": "Before installation",
         "box_heading": "Before installation",
         "box_intro": "Because the 314Ah enclosure weighs 26 kg, confirm tray mounting, restraint strap, and M8 terminal clearance before delivery.",

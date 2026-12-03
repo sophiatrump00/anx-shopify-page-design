@@ -891,7 +891,7 @@ function rvProduct(spec) {
       {
         title: 'Product overview',
         body: `<p>The ${spec.shortName} is a 12.8V LiFePO4 battery with an integrated Bluetooth 5.0 battery management system for real-time monitoring in the mobile app.</p>
-<p><strong>Model:</strong> ${model}<br><strong>Rated capacity:</strong> ${spec.capacity}<br><strong>Energy:</strong> ${spec.energy}<br><strong>Charge voltage:</strong> 14.4V ± 0.2V<br><strong>Recommended charge current:</strong> ${spec.recommendCharge}<br><strong>Max continuous charge current:</strong> ${spec.maxCharge}<br><strong>Max continuous discharge current:</strong> ${spec.maxDischarge}<br><strong>Max continuous output power:</strong> ${spec.maxPower}<br><strong>Cycle life:</strong> ${spec.cycleLife} cycles<br><strong>Dimensions:</strong> ${spec.dimensions}<br><strong>Terminal bolts:</strong> ${spec.terminal}<br><strong>Housing:</strong> ABS<br><strong>FCC ID:</strong> ${spec.fccId}</p>
+<p><strong>Model:</strong> ${model}<br><strong>Rated capacity:</strong> ${spec.capacity}<br><strong>Energy:</strong> ${spec.energy}<br><strong>Charge voltage:</strong> 14.4V ± 0.2V<br><strong>Recommended charge current:</strong> ${spec.recommendCharge}<br><strong>Max continuous charge current:</strong> ${spec.maxCharge}<br><strong>Max continuous discharge current:</strong> ${spec.maxDischarge}<br><strong>Max continuous output power:</strong> ${spec.maxPower}<br><strong>BMS protections:</strong> ${spec.bmsProtection}<br><strong>Mechanical vibration:</strong> ${spec.vibration || '8G peak · 12h 3-axis (3h per X/Y/Z axis, 7–200Hz log sweep)'}<br><strong>Cycle life:</strong> ${spec.cycleLife} cycles<br><strong>Dimensions:</strong> ${spec.dimensions}<br><strong>Weight:</strong> ${spec.weight}<br><strong>Terminal bolts:</strong> ${spec.terminal}<br><strong>Housing:</strong> ABS<br><strong>FCC ID:</strong> ${spec.fccId}</p>
 <p>Charge temperature 0°C to 55°C, discharge temperature −20°C to 60°C and storage temperature −10°C to 50°C. Low-temperature charge protection stops charging below 0°C and resumes above 5°C. The battery is not intended to start vehicles.</p>`,
       },
       {
@@ -940,7 +940,7 @@ PRODUCTS.push(
     shortName: 'Group 31',
     cardTitle: 'Group 31 12.8V 100Ah RV Battery',
     cardDescription:
-      '100Ah LiFePO4 battery with Bluetooth monitoring, IP65 enclosure rating and up to 4S4P expansion.',
+      '100Ah LiFePO4 battery with 20+ smart BMS protections, 15,000+ deep cycles (@ 60% DoD), Bluetooth 5.0, IP65 enclosure rating and up to 4P4S expansion.',
     cardImage: 'suntneew-rv-g31-feature-product-desktop.jpg',
     cardImageAlt: 'SuntNeew Group 31 12.8V 100Ah LiFePO4 RV battery',
     productUrl: 'shopify://products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31',
@@ -952,13 +952,16 @@ PRODUCTS.push(
     maxCharge: '100A',
     maxDischarge: '100A',
     maxPower: '1280W',
-    cycleLife: '≥ 4000',
+    bmsProtection: '20+ smart protections (110A±5A charge / 120A±5A discharge over-current guard, <0.9 ms short cutoff, 5s auto-recovery, 0°C cold-charge cutoff)',
+    vibration: '8G peak · 12h 3-axis (3h per X/Y/Z axis, 7–200Hz log sweep)',
+    cycleLife: '15,000+ (60% DoD) / 6,000 (80% DoD) / 4,000+ (100% DoD)',
     dimensions: 'L339 × W185 × H218mm (L13.34 × W7.28 × H8.58in)',
+    weight: '9.6 kg (21.1 lb)',
     terminal: 'M8 (12mm), torque 12–14 N·m',
     fccId: '2BQK7-12100BG31',
     chargeNote:
-      'At 30A (0.3C) the battery reaches 100% in about 4 hours; at 50A (0.5C) it reaches about 97% in 2 hours.',
-    seriesLimit: '4 in series as a 51.2V 100Ah system or 4 in parallel as a 12.8V 400Ah system',
+      'At 30A (0.3C) the battery reaches 100% in about 4 hours; at 50A (0.5C) it reaches about 97% in 2 hours (supports up to 100A max continuous charge).',
+    seriesLimit: 'up to 4P4S (51.2V 400Ah / 20.48 kWh)',
     edition: 'August 21, 2025',
     complianceItems: [
       compliance.fcc('the Group 31 battery family', ', including the model-matched FCC ID and Part 15 test report'),
@@ -974,7 +977,7 @@ PRODUCTS.push(
     shortName: 'Group 24',
     cardTitle: 'Group 24 12.8V 100Ah RV Battery',
     cardDescription:
-      'Compact 100Ah LiFePO4 battery with Bluetooth monitoring and a lower profile for tighter battery bays.',
+      'Compact 100Ah LiFePO4 battery with 20+ smart BMS protections, 6,000 cycles @ 80% DoD, Bluetooth 5.0 and up to 4P4S expansion for tighter battery bays.',
     cardImage: 'sn-opt-suntneew-rv-g24-gallery-main-960.webp',
     cardImageAlt: 'SuntNeew Group 24 12.8V 100Ah LiFePO4 RV battery',
     productUrl: 'shopify://products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24',
@@ -986,13 +989,16 @@ PRODUCTS.push(
     maxCharge: '100A',
     maxDischarge: '100A',
     maxPower: '1280W',
-    cycleLife: '≥ 5000',
+    bmsProtection: '20+ smart protections (110A±5A charge / 120A±5A discharge over-current guard, <0.9 ms short cutoff, 5s auto-recovery, 0°C cold-charge cutoff)',
+    vibration: '8G peak · 12h 3-axis (3h per X/Y/Z axis, 7–200Hz log sweep)',
+    cycleLife: '6,000 @ 80% DoD (15,000+ @ 60% DoD / 4,000+ @ 100% DoD)',
     dimensions: 'L260 × W170 × H212mm (L10.24 × W6.69 × H8.35in)',
+    weight: '9.4 kg (20.7 lb)',
     terminal: 'M8 (12mm), torque 12–14 N·m',
     fccId: '2BWMM-ESSLFP1204',
     chargeNote:
-      'At 30A (0.3C) the battery reaches 100% in about 4 hours; at 50A (0.5C) it reaches about 97% in 2 hours.',
-    seriesLimit: '4 in series as a 51.2V 100Ah system or 4 in parallel as a 12.8V 400Ah system',
+      'At 30A (0.3C) the battery reaches 100% in about 4 hours; at 50A (0.5C) it reaches about 97% in 2 hours (supports up to 100A max continuous charge).',
+    seriesLimit: 'up to 4P4S (51.2V 400Ah / 20.48 kWh)',
     edition: 'June 16, 2026',
     complianceItems: [
       compliance.fcc('the Group 24 battery family', ', including the model-matched FCC ID and Part 15 test report'),
@@ -1007,7 +1013,7 @@ PRODUCTS.push(
     shortName: '230Ah',
     cardTitle: '12.8V 230Ah RV Battery',
     cardDescription:
-      '2,944Wh LiFePO4 battery with 200A continuous discharge, Bluetooth monitoring and 4S4P expansion.',
+      '2,944Wh (+15% energy in a 200Ah footprint) LiFePO4 battery with 200A continuous discharge, 20+ smart BMS protections, 115A fast charge and 4P4S expansion.',
     cardImage: 'sn-opt-suntneew-rv-230ah-gallery-main-960.webp',
     cardImageAlt: 'SuntNeew 12.8V 230Ah LiFePO4 RV battery',
     productUrl: 'shopify://products/suntneew-12-8v-230ah-lifepo4-rv-battery',
@@ -1019,13 +1025,16 @@ PRODUCTS.push(
     maxCharge: '115A',
     maxDischarge: '200A',
     maxPower: '2560W',
-    cycleLife: '≥ 6000',
-    dimensions: 'L522 × W268 × H220mm (L20.55 × W10.55 × H8.66in)',
+    bmsProtection: '20+ smart protections (115A±5A charge / 200A±5A discharge guard, <0.9 ms short cutoff, 5s auto-recovery, 0°C cold-charge cutoff)',
+    vibration: '8G peak · 12h 3-axis (3h per X/Y/Z axis, 7–200Hz log sweep)',
+    cycleLife: '≥ 6,000 (@ 70% SOH)',
+    dimensions: 'L522 × W268 × H222mm (L20.55 × W10.55 × H8.72in)',
+    weight: '20.6 kg (45.42 lb)',
     terminal: 'M8 (14mm), torque 12–14 N·m',
     fccId: '2BWMM-ESSLFP1204',
     chargeNote:
       'At 46A (0.2C) the battery reaches 100% in about 5 hours; at 115A (0.5C) it reaches about 97% in 2 hours.',
-    seriesLimit: '4 in series as a 51.2V 230Ah system or 4 in parallel as a 12.8V 920Ah system',
+    seriesLimit: 'up to 4P4S (51.2V 920Ah / 47.1 kWh)',
     edition: 'June 16, 2026',
     complianceItems: [
       compliance.fcc('the 230Ah battery family', ', including the model-matched FCC ID and Part 15 test report'),
@@ -1040,7 +1049,7 @@ PRODUCTS.push(
     shortName: '314Ah',
     cardTitle: '12.8V 314Ah RV Battery',
     cardDescription:
-      '4,019.2Wh LiFePO4 battery with 157A continuous charge and discharge, Bluetooth monitoring and 4S4P expansion.',
+      '4,019.2Wh LiFePO4 battery with 157A continuous output, 20+ smart BMS protections (160A±5A guard on 200A-class BMS), Bluetooth 5.0 and 4P4S expansion.',
     cardImage: 'sn-opt-suntneew-rv-314ah-gallery-main-960.webp',
     cardImageAlt: 'SuntNeew 12.8V 314Ah LiFePO4 RV battery',
     productUrl: 'shopify://products/suntneew-12-8v-314ah-lifepo4-rv-battery',
@@ -1052,13 +1061,16 @@ PRODUCTS.push(
     maxCharge: '157A',
     maxDischarge: '157A',
     maxPower: '2010W',
-    cycleLife: '≥ 8000',
-    dimensions: 'L522 × W268 × H220mm (L20.55 × W10.55 × H8.66in)',
+    bmsProtection: '20+ smart protections (160A±5A over-current guard on 200A-class BMS platform, <0.9 ms short cutoff, 0°C cold-charge cutoff)',
+    vibration: '8G peak · 12h 3-axis (3h per X/Y/Z axis, 7–200Hz log sweep)',
+    cycleLife: '≥ 8,000 (@ 70% SOH)',
+    dimensions: 'L522 × W268 × H222mm (L20.55 × W10.55 × H8.72in)',
+    weight: '26.0 kg (57.32 lb)',
     terminal: 'M8 (14mm), torque 12–14 N·m',
     fccId: '2BWMM-ESSLFP1204',
     chargeNote:
       'At 63A (0.2C) the battery reaches 100% in about 5 hours; at 157A (0.5C) it reaches about 97% in 2 hours.',
-    seriesLimit: '4 in series as a 51.2V 314Ah system or 4 in parallel as a 12.8V 1256Ah system',
+    seriesLimit: 'up to 4P4S (51.2V 1,256Ah / 64.3 kWh)',
     edition: 'June 16, 2026',
     complianceItems: [
       compliance.fcc('the 314Ah battery family', ', including the model-matched FCC ID and Part 15 test report'),

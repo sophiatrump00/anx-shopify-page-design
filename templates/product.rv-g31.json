@@ -17,7 +17,7 @@
           "settings": {
             "eyebrow": "GROUP 31 AT A GLANCE",
             "heading": "Built for RV house power, solar storage, and trolling motors.",
-            "body": "12.8V 100Ah usable LiFePO4 reserve (1,280Wh) in a standard Group 31 enclosure with Bluetooth 5.0 monitoring and 100A BMS protection.",
+            "body": "12.8V 100Ah usable LiFePO4 reserve (1,280Wh) with 15,000+ deep cycles (@ 60% DoD), 100A BMS with 20+ smart protections, Bluetooth 5.0 telemetry, IP65 dust & water-jet protection, and up to 4P4S expansion.",
             "image_asset": "sn-g31-selected-a02.webp",
             "image_alt": "SuntNeew Group 31 100Ah LiFePO4 battery features overview",
             "support_text": ""
@@ -26,12 +26,12 @@
         "feat_02": {
           "type": "feature_single",
           "settings": {
-            "eyebrow": "01 / MADE FOR REPEAT TRIPS",
-            "heading": "More trips between battery replacements.",
-            "body": "From weekend camping to days on the water, G31 is built for repeated deep-cycle use. Its LiFePO4 cells are rated for 4,000+ cycles at 100% depth of discharge.",
+            "eyebrow": "01 / 15,000+ DEEP CYCLES",
+            "heading": "Up to 15,000+ deep cycles for over a decade of travel.",
+            "body": "From weekend camping to open-water fishing, G31 cells are rated for 15,000+ cycles @ 60% DoD, 6,000 cycles @ 80% DoD, and 4,000+ cycles @ 100% DoD.",
             "image_asset": "sn-g31-selected-a03.webp",
             "image_alt": "SuntNeew Group 31 LiFePO4 battery cycle life performance",
-            "support_text": "Cycle-life references: 4,000+ cycles at 100% DoD, 6,000 at 80% DoD and 15,000 at 60% DoD. Actual life depends on charging, temperature and use."
+            "support_text": "Cycle-life references: 15,000+ cycles at 60% DoD, 6,000 at 80% DoD, and 4,000+ at 100% DoD. Actual life depends on charging, temperature and load."
           }
         },
         "feat_03": {
@@ -50,8 +50,8 @@
           "settings": {
             "eyebrow": "03 / BUILT-IN PROTECTION",
             "heading": "Ready for changing conditions.",
-            "body": "The 100A BMS monitors charging and discharge, with protection against overcharge, over-discharge, overcurrent and short circuits. Low-temperature charge protection helps protect the cells when the weather turns cold.",
-            "tab1_label": "100A BMS & IP65",
+            "body": "20+ smart BMS protections manage 100A max continuous charge and discharge (110A±5A charge / 120A±5A discharge guard over 7–13s), <0.9 ms short-circuit cutoff, and 0°C cold-charge protection inside an IP65 dust-tight & water-jet enclosure.",
+            "tab1_label": "20+ Smart Protections & IP65",
             "img1_asset": "sn-g31-selected-a05.webp",
             "img1_alt": "SuntNeew Group 31 100A BMS and IP65 protection",
             "tab2_label": "Temperature limits",
@@ -79,9 +79,9 @@
           "settings": {
             "eyebrow": "05 / EASIER TO HANDLE",
             "heading": "Less weight in the battery bay.",
-            "body": "At about 21.2 lb, G31 is easier to lift, position and install. Check the 13.34 × 7.28 × 8.58 in case dimensions, terminal clearance and hold-down before ordering.",
+            "body": "At 21.1 lb (9.6 kg), G31 is effortless to lift, position and bolt down. Confirm 13.34 × 7.28 × 8.58 in (339 × 185 × 218 mm) tray clearance and M8 terminal torque before installation.",
             "image_asset": "sn-g31-selected-a09.webp",
-            "image_alt": "SuntNeew Group 31 lightweight 21.16 lb footprint comparison",
+            "image_alt": "SuntNeew Group 31 lightweight 21.1 lb footprint comparison",
             "support_text": ""
           }
         },
@@ -119,7 +119,7 @@
           "settings": {
             "eyebrow": "08 / BEFORE YOU INSTALL",
             "heading": "Get to know your G31.",
-            "body": "Check the model documents, charging requirements and installation instructions before building your system. Our product support team can help with setup questions.",
+            "body": "Verify public FCC (FCC ID: 2BQK7-12100BG31), CE-EMC, RoHS, UN38.3, and IP65 compliance reports before your trip — every badge on the case has downloadable documentation.",
             "image_asset": "sn-g31-selected-a15.webp",
             "image_alt": "SuntNeew Group 31 product document references",
             "support_text": ""
@@ -149,7 +149,7 @@
             "is_primary": true,
             "category": "fit",
             "question": "Will G31 fit a standard Group 31 tray? What are the exact dimensions & torque?",
-            "answer": "<p><strong>Yes for standard Group 31 trays (13.34 × 7.28 × 8.58 in excluding terminals).</strong> Allow clearance for top M8 × 12 mm bolts and cable lugs, tighten to <strong>12–14 N·m (106–124 in-lb)</strong>, and note the lightweight 21.16 lb (9.6 kg) housing.</p>"
+            "answer": "<p><strong>Yes for standard Group 31 trays (13.34 × 7.28 × 8.58 in excluding terminals).</strong> Allow clearance for top M8 × 12 mm bolts and cable lugs, tighten to <strong>12–14 N·m (106–124 in-lb)</strong>, and note the lightweight 21.1 lb (9.6 kg) housing.</p>"
           }
         },
         "faq_03": {
@@ -223,6 +223,17 @@
             "question": "What certifications & IP65 rating does G31 have? Plus Bluetooth / 0V wake-up?",
             "answer": "<p><strong>Public FCC SDoC/Grant, CE-EMC, RoHS, and IP65 enclosure docs are downloadable in the Manual PDF tab.</strong> IP65 protects against dust and water jets (not submersion). Scan the top-lid QR code for Bluetooth 5.0 telemetry; if the BMS trips below 10V, disconnect loads for 30 min or wake with a LiFePO4 activation charger.</p>"
           }
+        },
+        "feat_8g": {
+          "type": "feature_single",
+          "settings": {
+            "eyebrow": "8G · 12H VIBRATION CERTIFIED",
+            "heading": "8G · 12h shake and road-shock tested across all 3 axes.",
+            "body": "Four structural corner brackets, dual tension straps, FR-4 epoxy sheets, and wide-bay EVA shock cushions hold the 100Ah stack immovable — verified through a 12-hour 7–200Hz sweep at 8G peak acceleration (3h per X/Y/Z axis).",
+            "image_asset": "sn-g31-selected-8g-vibration.webp",
+            "image_alt": "SuntNeew Group 31 100Ah LiFePO4 battery 8G 12h 3-axis 7–200Hz vibration test banner",
+            "support_text": "Tested 3 hours per X, Y, and Z axis (12h total) across a 7–200Hz logarithmic sweep at 8G peak acceleration."
+          }
         }
       },
       "block_order": [
@@ -232,6 +243,7 @@
         "feat_04",
         "feat_05",
         "feat_06",
+        "feat_8g",
         "feat_07",
         "feat_08",
         "feat_09",
@@ -252,11 +264,11 @@
         "category_label": "RV Batteries",
         "category_url": "/pages/shop#shop-rv-batteries",
         "hero_eyebrow": "GROUP 31 · 12.8V 100Ah LiFePO4",
-        "spec_line": "1,280Wh · 100A BMS · Bluetooth 5.0 · 21.2 lb",
+        "spec_line": "1,280Wh · 100A BMS (20+ Protections) · 15,000+ Deep Cycles · 21.1 lb · IP65",
         "sticky_subtitle": "12.8V 100Ah · Group 31",
         "fit_note": "Drop-in Group 31 size (13.34 × 7.28 × 8.58 in) · Use a 14.4–14.6V LiFePO4 charger · Not for engine starting.",
         "headline_sub": "House power for the road. Deep-cycle power for the water. One lighter battery for your next setup.",
-        "highlights_lines": "Power for the way you travel. | 12.8V 100Ah and 1,280Wh for RV house loads, compatible trolling motors and solar storage.\nA quick check from your phone. | Bluetooth monitoring puts charge level, voltage, current and temperature close at hand.\nBuilt for repeat trips. | LiFePO4 cells rated for 4,000+ cycles at 100% depth of discharge.\nProtection built in. | 100A BMS, low-temperature charge protection and an IP65 enclosure.\nLighter to lift. Room to expand. | About 21.2 lb, with support for matched batteries in up to a 4P4S bank.",
+        "highlights_lines": "15,000+ Deep Cycles | LiFePO4 prismatic cells rated for 15,000+ cycles @ 60% DoD (6,000 @ 80% DoD / 4,000+ @ 100% DoD) for decade-long RV & marine use.\n100A BMS · 20+ Smart Protections | 100A max continuous charge/discharge (1,280W) with 110A±5A charge / 120A±5A discharge guard (7–13s), <0.9 ms short cutoff & 0°C charge cutoff.\n8G · 12h 3-Axis Vibration Tested | Braced 4S1P cell stack with corner brackets, straps & EVA cushions verified at 8G across 7–200Hz for 12h (3h per X/Y/Z axis).\nBluetooth 5.0 & IP65 Housing | Track SOC, voltage, current & temps in the app (FCC ID: 2BQK7-12100BG31); IP65 dust-tight & water-jet protected ABS case (not for immersion).\n21.1 lb Featherweight & 4P4S Expansion | Only 21.1 lb (9.6 kg) in a standard Group 31 tray (13.34 × 7.28 × 8.58 in), scalable up to 4P4S (51.2V 400Ah / 20.48 kWh).",
         "gallery_video_url": "",
         "gallery_video_poster_asset": "",
         "gallery_video_label": "Official Film",
@@ -283,8 +295,8 @@
         "support_card_sub": "Help with Group 31 bay fit, charging, Bluetooth & warranty.",
         "closing_heading": "Make more of the road.",
         "specs_intro": "Key dimensions and ratings for your installation.",
-        "primary_specs": "Cell chemistry | LiFePO4\nRated voltage | 12.8V\nRated capacity | 100Ah\nRated energy | 1,280Wh\nDimensions (L × W × H) | 339 × 185 × 218mm / 13.34 × 7.28 × 8.58in\nWeight | 9.6kg / 21.16lb",
-        "more_specs": "Maximum continuous output power | 1,280W\nCycle-life reference at 100% DoD | 4,000+ cycles\nCycle-life reference at 80% DoD | 6,000 cycles\nCycle-life reference at 60% DoD | 15,000 cycles\nProduct-life reference | Up to 10 years; actual life varies by operating conditions\nModel / site name | Group 31 / ESS-12.8V100AH-B-G31 / ESS-LFP12100BG31\nFCC ID | 2BQK7-12100BG31\nCharge method | CC/CV\nCharge voltage | 14.4V ±0.2V\nRecommended charge current | 30A (0.3C)\nCharge cut-off voltage | 14.6V; do not exceed\nMaximum continuous discharge current | 100A\nWireless monitoring | Bluetooth 5.0\nBMS protection | Low-temperature charge, overcharge, over-discharge, over-current (110A ±5A), short-circuit and over-temperature\nSeries / parallel expansion | Up to 4S or 4P; up to 16 matched batteries in 4P4S\nHousing material | ABS\nTerminal hardware | M8 × 12mm positive and negative terminal bolts\nRecommended terminal torque | 12–14N·m / 106.2–123.9in-lb\nEnclosure protection | IP65 — dust-tight and protected against water jets; not for immersion\nTemperature ranges | Charge 0–55°C; discharge -20–60°C; storage -10–50°C; resumes above 5°C",
+        "primary_specs": "Cell chemistry | LiFePO4\nRated voltage | 12.8V\nRated capacity | 100Ah\nRated energy | 1,280Wh\nCycle-life reference | 15,000+ @ 60% DoD · 6,000 @ 80% DoD · 4,000+ @ 100% DoD\nDimensions (L × W × H) | 339 × 185 × 218 mm / 13.34 × 7.28 × 8.58 in\nWeight | 9.6 kg / 21.1 lb",
+        "more_specs": "Maximum continuous output power | 1,280W\nCycle-life reference at 60% DoD | 15,000+ cycles\nCycle-life reference at 80% DoD | 6,000 cycles\nCycle-life reference at 100% DoD | 4,000+ cycles\nProduct-life reference | Up to 10 years; actual life varies by operating conditions\nModel / site name | Group 31 / ESS-12.8V100AH-B-G31 / ESS-LFP12100BG31\nFCC ID | 2BQK7-12100BG31\nCharge method | CC/CV\nCharge voltage | 14.4V ±0.2V (14.6V max cut-off)\nRecommended charge current | 30A (0.3C)\nMaximum continuous charge current | 100A\nMaximum continuous discharge current | 100A\nBMS protection | 20+ smart protections (110A±5A charge / 120A±5A discharge guard over 7–13s, <0.9 ms short cutoff, 5s auto-recovery, 0°C low-temp charge cutoff, overcharge, over-discharge, over-temperature)\nMechanical vibration | 8G peak · 12h 3-axis (3h per X/Y/Z axis, 7–200Hz log sweep)\nWireless monitoring | Bluetooth 5.0\nSeries / parallel expansion | Up to 4S or 4P; up to 16 matched batteries in 4P4S (20.48 kWh)\nHousing material | ABS\nTerminal hardware | M8 × 12mm positive and negative terminal bolts\nRecommended terminal torque | 12–14N·m / 106.2–123.9in-lb\nEnclosure protection | IP65 — dust-tight and protected against water jets; not for immersion\nTemperature ranges | Charge 0–55°C; discharge -20–60°C; storage -10–50°C; resumes above 5°C",
         "box_tab_label": "In the box",
         "box_heading": "What comes with your G31.",
         "box_intro": "Package contents listed per battery.",
