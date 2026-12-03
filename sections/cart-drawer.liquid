@@ -162,9 +162,9 @@
           {%- elsif localization.country.iso_code == 'DE' -%}
             <p class="text-subdued text-sm">{{ 'cart.general.taxes_included_but_shipping_at_checkout' | t }}</p>
           {%- elsif shop.shipping_policy.body != blank -%}
-            <p class="text-subdued text-sm">{{ 'product.general.taxes_excluded' | t }} {{ 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}</p>
+            <p class="text-subdued text-sm"><strong>Free U.S. Shipping</strong> (48 states · 2–5 business days) · <a href="{{ shop.shipping_policy.url }}" class="link">Shipping policy</a> · Taxes calculated at checkout</p>
           {%- else -%}
-            <p class="text-subdued text-sm">{{ 'product.general.taxes_excluded' | t }} {{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+            <p class="text-subdued text-sm"><strong>Free U.S. Shipping</strong> (48 states · 2–5 business days) · Taxes calculated at checkout</p>
           {%- endif -%}
         {%- endif -%}
 
@@ -213,6 +213,16 @@
           {%- render 'button', type: 'submit', content: checkout_label, icon: 'picto-lock', name: 'checkout', size: 'xl' -%}
         {%- endif -%}
       </form>
+
+      {%- assign sn_cart_payment_types = 'apple_pay,google_pay,paypal,klarna,visa,master,american_express,discover' | split: ',' -%}
+      <div class="sn-cart-payments" style="margin-top:8px;text-align:center;">
+        <p class="text-subdued text-xs" style="margin:0 0 6px;">Express checkout &amp; secure payment</p>
+        <ul class="h-stack wrap justify-center gap-1.5" style="list-style:none;margin:0;padding:0;" aria-label="Accepted payment methods">
+          {%- for type in sn_cart_payment_types -%}
+            <li class="contents">{{ type | payment_type_svg_tag }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
 
       {%- render 'suntneew-cart-trust' -%}
     </div>
