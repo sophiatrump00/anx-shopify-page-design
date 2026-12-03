@@ -29,17 +29,18 @@
   var MAX_SPACE_HEIGHT_MM = 500;
 
   var DEFAULT_CATALOG = [
-    { scenario: 'jump', key: 'jump-oj02', id: 'oj02-8000', model: 'OJ02 OBD2 Jump Starter', variant: '8,000mAh / 1,500A peak', voltage: '12v', gasoline: 6, diesel: 3, priority: { compact: 3, display: 2, charging: 0, reserve: 5 } },
-    { scenario: 'rv', key: 'rv-g31', id: 'g31-100ah', model: 'Group 31 100Ah', fit: 'group31', lengthMm: 339, widthMm: 185, heightMm: 218, capacityWh: 1280, outputW: 1280, maxSeries: 4, maxParallel: 4 },
-    { scenario: 'rv', key: 'rv-g24', id: 'g24-100ah', model: 'Group 24 100Ah', fit: 'group24', lengthMm: 260, widthMm: 170, heightMm: 212, capacityWh: 1280, outputW: 1280, maxSeries: 4, maxParallel: 4 },
-    { scenario: 'rv', key: 'rv-230', id: '230ah', model: '230Ah', fit: 'flexible', lengthMm: 522, widthMm: 268, heightMm: 220, capacityWh: 2944, outputW: 2560, maxSeries: 4, maxParallel: 4 },
-    { scenario: 'rv', key: 'rv-314', id: '314ah', model: '314Ah', fit: 'flexible', lengthMm: 522, widthMm: 268, heightMm: 220, capacityWh: 4019.2, outputW: 2010, maxSeries: 4, maxParallel: 4 },
-    { scenario: 'jump', key: 'jump-u23', id: 'u23-8000', model: 'U23', variant: '8,000mAh', voltage: '12v', gasoline: 6, diesel: 3, priority: { compact: 0, display: 1, charging: 3, reserve: 5 } },
-    { scenario: 'jump', key: 'jump-a20', id: 'a20-8000', model: 'A20', variant: '8,000mAh / 1,500A peak', voltage: '12v', gasoline: 6, diesel: 3, priority: { compact: 2, display: 3, charging: 3, reserve: 4 } },
-    { scenario: 'jump', key: 'jump-u32', id: 'u32-10000', model: 'U32', variant: '10,000mAh', voltage: '12v', gasoline: 6.5, diesel: 3.5, priority: { compact: 1, display: 0, charging: 2, reserve: 3 } },
-    { scenario: 'jump', key: 'jump-a3', id: 'a3-16000', model: 'A3', variant: '16,000mAh / 4,000A peak', voltage: '12v', gasoline: 8, diesel: 5.5, priority: { compact: 4, display: 2, charging: 0, reserve: 1 } },
-    { scenario: 'jump', key: 'jump-kb700', id: 'kb700-7200', model: 'KP700 Fan Jump Starter', variant: '7,200mAh / 1,000A peak', voltage: '12v', gasoline: 6, diesel: 3, priority: { compact: 2, display: 4, charging: 2, reserve: 3 } },
-    { scenario: 'jump', key: 'jump-b21ap', id: 'b21ap-20000', model: 'B21AP 5000A Jump Starter with 160 PSI Air Compressor', variant: '20,000mAh / 5,000A peak', voltage: '12v', gasoline: 9, diesel: 6, priority: { compact: 5, display: 2, charging: 1, reserve: 0 } }
+    { scenario: 'jump', key: 'jump-oj02', id: 'oj02-8000', model: 'OJ02 OBD2 Jump Starter', variant: '8,000mAh / 1,500A peak · OBD2 Scanner', voltage: '12v', gasoline: 6, diesel: 3, priority: { compact: 3, display: 1, charging: 0, reserve: 6, inflator: 5 } },
+    { scenario: 'rv', key: 'rv-g31', id: 'g31-100ah', model: 'Group 31 100Ah', fit: 'group31', lengthMm: 339, widthMm: 185, heightMm: 218, weightKg: 9.6, capacityWh: 1280, outputW: 1280, maxSeries: 4, maxParallel: 4 },
+    { scenario: 'rv', key: 'rv-g24', id: 'g24-100ah', model: 'Group 24 100Ah', fit: 'group24', lengthMm: 260, widthMm: 170, heightMm: 212, weightKg: 9.4, capacityWh: 1280, outputW: 1280, maxSeries: 4, maxParallel: 4 },
+    { scenario: 'rv', key: 'rv-230', id: '230ah', model: '230Ah', fit: 'flexible', lengthMm: 522, widthMm: 268, heightMm: 222, weightKg: 20.6, capacityWh: 2944, outputW: 2560, maxSeries: 4, maxParallel: 4 },
+    { scenario: 'rv', key: 'rv-314', id: '314ah', model: '314Ah', fit: 'flexible', lengthMm: 522, widthMm: 268, heightMm: 222, weightKg: 26.0, capacityWh: 4019.2, outputW: 2010, maxSeries: 4, maxParallel: 4 },
+    { scenario: 'jump', key: 'jump-u23', id: 'u23-8000', model: 'U23 Jump Starter', variant: '8,000mAh / 1,500A peak', voltage: '12v', gasoline: 6, diesel: 3, priority: { compact: 0, display: 2, charging: 3, reserve: 6, inflator: 5 } },
+    { scenario: 'jump', key: 'jump-a20', id: 'a20-8000', model: 'A20 Jump Starter', variant: '8,000mAh / 1,500A peak', voltage: '12v', gasoline: 6, diesel: 3, priority: { compact: 1, display: 3, charging: 3, reserve: 5, inflator: 5 } },
+    { scenario: 'jump', key: 'jump-u32', id: 'u32-10000', model: 'U32 Jump Starter', variant: '10,000mAh / 2,000A peak', voltage: '12v', gasoline: 6.5, diesel: 3.5, priority: { compact: 2, display: 0, charging: 2, reserve: 4, inflator: 5 } },
+    { scenario: 'jump', key: 'jump-kb700', id: 'kb700-7200', model: 'KP700 Fan Jump Starter', variant: '7,200mAh / 1,000A peak · 105K RPM Blower', voltage: '12v', gasoline: 6, diesel: 4, priority: { compact: 3, display: 4, charging: 2, reserve: 4, inflator: 3 } },
+    { scenario: 'jump', key: 'jump-a3', id: 'a3-16000', model: 'A3 Jump Starter', variant: '16,000mAh / 4,000A peak · PD 60W', voltage: '12v', gasoline: 8, diesel: 5.5, priority: { compact: 4, display: 2, charging: 0, reserve: 2, inflator: 4 } },
+    { scenario: 'jump', key: 'jump-m7', id: 'm7-12000', model: 'M7 4000A Jump Starter + 150 PSI Air Compressor', variant: '12,000mAh / 4,000A peak · 150 PSI Auto-Stop', voltage: '12v', gasoline: 8, diesel: 5, priority: { compact: 3, display: 2, charging: 3, reserve: 1, inflator: 0 } },
+    { scenario: 'jump', key: 'jump-b21ap', id: 'b21ap-20000', model: 'B21AP 5000A Jump Starter + 160 PSI Air Compressor', variant: '20,000mAh / 5,000A peak · 160 PSI + PD 45W', voltage: '12v', gasoline: 9, diesel: 6, priority: { compact: 5, display: 2, charging: 1, reserve: 0, inflator: 1 } }
   ];
 
   var catalog = buildCatalog(DEFAULT_CATALOG);
@@ -59,7 +60,8 @@
       compact: asNumber(priority && priority.compact, 3),
       display: asNumber(priority && priority.display, 3),
       charging: asNumber(priority && priority.charging, 3),
-      reserve: asNumber(priority && priority.reserve, 3)
+      reserve: asNumber(priority && priority.reserve, 3),
+      inflator: asNumber(priority && priority.inflator, 3)
     };
   }
 
@@ -95,6 +97,7 @@
         lengthMm: Math.max(0, asNumber(record.lengthMm, 0)),
         widthMm: Math.max(0, asNumber(record.widthMm, 0)),
         heightMm: Math.max(0, asNumber(record.heightMm, 0)),
+        weightKg: Math.max(0, asNumber(record.weightKg, 0)),
         capacityWh: rvCapacityWh,
         outputW: rvOutputW,
         maxSeries: Math.max(1, Math.floor(asNumber(record.maxSeries, 1))),
@@ -107,8 +110,12 @@
       var diesel = asNumber(record.diesel, 0);
       if (gasoline <= 0 && diesel <= 0) return null;
       common.model = common.model
-        .replace(/\s+Jump Starter$/i, '')
-        .replace(/\s+Portable Car Jump Starter$/i, '') + ' Portable Car Jump Starter';
+        .replace(/(\bPortable Car\s+){2,}/gi, 'Portable Car ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!/jump\s+starter/i.test(common.model)) {
+        common.model += ' Jump Starter';
+      }
       return Object.assign(common, {
         variant: String(record.variant || ''),
         voltage: String(record.voltage || '12v'),

@@ -224,8 +224,8 @@
   endif
 -%}
 
-<title>{{ seo_title | escape }}{% if current_page != 1 %} - {{ 'general.page' | t: page: current_page }}{% endif %}</title>
-<meta name="description" content="{{ seo_description | escape }}">
+<title>{{ seo_title | escape_once }}{% if current_page != 1 %} - {{ 'general.page' | t: page: current_page }}{% endif %}</title>
+<meta name="description" content="{{ seo_description | escape_once }}">
 <link rel="canonical" href="{{ canonical_url }}">
 {%- if seo_robots != blank -%}
   <meta name="robots" content="{{ seo_robots }}">

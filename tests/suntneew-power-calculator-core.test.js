@@ -1,5 +1,7 @@
-const assert = require('node:assert/strict');
-const core = require('../assets/suntneew-power-calculator-core.js');
+import assert from 'node:assert/strict';
+import '../assets/suntneew-power-calculator-core.js';
+
+const core = globalThis.SuntNeewPowerCalculatorCore;
 
 function selectedLoad(watts, hours, simultaneous = true) {
   return { watts, hours, selected: true, simultaneous };
@@ -279,5 +281,42 @@ for (const [fuel, limit] of [['gasoline', 6], ['diesel', 3]]) {
   assert.notEqual(core.recommendJump({ ...input, environment: 'cold' }).productKey, 'jump-oj02');
   assert.notEqual(core.recommendJump({ ...input, voltage: '24v' }).productKey, 'jump-oj02');
 }
+
+// Verify M7 inflator priority & heavy B21AP fallback
+const m7GasMatch = core.recommendJump({ voltage: '12v', fuel: 'gasoline', engineLiters: 8.0, environment: 'standard', priority: 'inflator' });
+assert.equal(m7GasMatch.status, 'match');
+assert.equal(m7GasMatch.productKey, 'jump-m7');
+
+const m7DieselMatch = core.recommendJump({ voltage: '12v', fuel: 'diesel', engineLiters: 5.0, environment: 'standard', priority: 'inflator' });
+assert.equal(m7DieselMatch.status, 'match');
+assert.equal(m7DieselMatch.productKey, 'jump-m7');
+
+const b21apHeavyGas = core.recommendJump({ voltage: '12v', fuel: 'gasoline', engineLiters: 8.5, environment: 'standard', priority: 'inflator' });
+assert.equal(b21apHeavyGas.status, 'match');
+assert.equal(b21apHeavyGas.productKey, 'jump-b21ap');
+
+const b21apHeavyDiesel = core.recommendJump({ voltage: '12v', fuel: 'diesel', engineLiters: 5.5, environment: 'standard', priority: 'inflator' });
+assert.equal(b21apHeavyDiesel.status, 'match');
+assert.equal(b21apHeavyDiesel.productKey, 'jump-b21ap');
+
+// Verify clean jump starter model names (no duplicated "Portable Car" or appended suffix onto Air Compressor)
+const defaultCatalog = core.getCatalog();
+assert.equal(defaultCatalog.jump.length, 8);
+for (const item of defaultCatalog.jump) {
+  assert.ok(!/Portable Car Portable Car/i.test(item.model), `Duplicate Portable Car in ${item.model}`);
+  assert.ok(!/Air Compressor Portable Car Jump Starter/i.test(item.model), `Bad suffix in ${item.model}`);
+}
+
+// Verify RV 230Ah & 314Ah updated height (222mm) and weights
+const rv230 = defaultCatalog.rv.find((p) => p.key === 'rv-230');
+const rv314 = defaultCatalog.rv.find((p) => p.key === 'rv-314');
+assert.equal(rv230.heightMm, 222);
+assert.equal(rv314.heightMm, 222);
+assert.ok(rv230.weightKg > 0);
+assert.ok(rv314.weightKg > 0);
+
+// Verify KP700 diesel coverage updated to 4.0L
+const kp700 = defaultCatalog.jump.find((p) => p.key === 'jump-kb700');
+assert.equal(kp700.diesel, 4);
 
 console.log('SuntNeew calculator core tests passed.');

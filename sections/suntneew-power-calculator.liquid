@@ -2,260 +2,734 @@
 {%- assign product_rv_g31 = all_products['suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'] -%}
 {%- assign product_rv_230 = all_products['suntneew-12-8v-230ah-lifepo4-rv-battery'] -%}
 {%- assign product_rv_314 = all_products['suntneew-12-8v-314ah-lifepo4-rv-battery'] -%}
-{%- assign product_oj02 = all_products['suntneew-oj02-obd2-jump-starter'] -%}
-{%- assign product_a20 = all_products['suntneew-a20-jump-starter-8000mah'] -%}
-{%- assign product_a3 = all_products['suntneew-a3-jump-starter-16000mah'] -%}
 {%- assign product_u23 = all_products['suntneew-u23-portable-car-jump-starter-8-000mah'] -%}
+{%- assign product_a20 = all_products['suntneew-a20-jump-starter-8000mah'] -%}
 {%- assign product_u32 = all_products['suntneew-u32-portable-car-jump-starter-10-000mah'] -%}
 {%- assign product_kb700 = all_products['suntneew-kb700-fan-jump-starter-7-200mah'] -%}
+{%- assign product_oj02 = all_products['suntneew-oj02-obd2-jump-starter'] -%}
+{%- assign product_a3 = all_products['suntneew-a3-jump-starter-16000mah'] -%}
+{%- assign product_m7 = all_products['suntneew-m7-4000a-jump-starter-air-compressor'] -%}
 {%- assign product_b21ap = all_products['suntneew-b21ap-5000a-jump-starter-air-compressor'] -%}
-{%- comment -%}
-  库存可用性：缺货的型号不参与计算结果。整机级别用 product.available，
-  按容量/颜色拆开的记录用变体 available。
-{%- endcomment -%}
-{%- assign variant_oj02_8000 = product_oj02.variants | where: 'id', 52026696859943 | first -%}
-{%- assign variant_u23_8000 = product_u23.variants | where: 'id', 51873252213031 | first -%}
-{%- assign variant_u32_10000 = product_u32.variants | where: 'id', 51873264828711 | first -%}
-{%- assign variant_a3_16000 = product_a3.variants | where: 'id', 51847425130791 | first -%}
-{%- assign variant_kb700 = product_kb700.variants | where: 'id', 51917631881511 | first -%}
-{%- assign variant_a20_8000 = product_a20.variants | where: 'id', 51847425032487 | first -%}
-{%- assign variant_b21ap_20000 = product_b21ap.variants | first -%}
+
+{%- assign g31_img = 'suntneew-product-g31.jpg' | asset_url -%}
+{%- if product_rv_g31 != blank and product_rv_g31.featured_image != blank -%}
+  {%- assign g31_img = product_rv_g31.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign g24_img = 'suntneew-product-g24.jpg' | asset_url -%}
+{%- if product_rv_g24 != blank and product_rv_g24.featured_image != blank -%}
+  {%- assign g24_img = product_rv_g24.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign rv230_img = 'suntneew-product-230ah.jpg' | asset_url -%}
+{%- if product_rv_230 != blank and product_rv_230.featured_image != blank -%}
+  {%- assign rv230_img = product_rv_230.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign rv314_img = 'suntneew-product-314ah.jpg' | asset_url -%}
+{%- if product_rv_314 != blank and product_rv_314.featured_image != blank -%}
+  {%- assign rv314_img = product_rv_314.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign u23_img = 'suntneew-u23-gallery-01.jpg' | asset_url -%}
+{%- if product_u23 != blank and product_u23.featured_image != blank -%}
+  {%- assign u23_img = product_u23.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign a20_img = 'suntneew-product-a20.jpg' | asset_url -%}
+{%- if product_a20 != blank and product_a20.featured_image != blank -%}
+  {%- assign a20_img = product_a20.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign u32_img = 'suntneew-u32-gallery-01.jpg' | asset_url -%}
+{%- if product_u32 != blank and product_u32.featured_image != blank -%}
+  {%- assign u32_img = product_u32.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign kb700_img = 'suntneew-kb700-2026-gallery-01-main.jpg' | asset_url -%}
+{%- if product_kb700 != blank and product_kb700.featured_image != blank -%}
+  {%- assign kb700_img = product_kb700.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign oj02_img = 'suntneew-oj02-gallery-01-main.jpg' | asset_url -%}
+{%- if product_oj02 != blank and product_oj02.featured_image != blank -%}
+  {%- assign oj02_img = product_oj02.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign a3_img = 'suntneew-product-a3.jpg' | asset_url -%}
+{%- if product_a3 != blank and product_a3.featured_image != blank -%}
+  {%- assign a3_img = product_a3.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign m7_img = 'suntneew-m7-gallery-01-main.jpg' | asset_url -%}
+{%- if product_m7 != blank and product_m7.featured_image != blank -%}
+  {%- assign m7_img = product_m7.featured_image | image_url: width: 640 -%}
+{%- endif -%}
+{%- assign b21ap_img = 'suntneew-b21ap-gallery-01-main.jpg' | asset_url -%}
+{%- if product_b21ap != blank and product_b21ap.featured_image != blank -%}
+  {%- assign b21ap_img = product_b21ap.featured_image | image_url: width: 640 -%}
+{%- endif -%}
 
 {{ 'suntneew-power-calculator.css' | asset_url | stylesheet_tag }}
 <script type="module">
   (async () => {
     if (!document.querySelector('[data-suntneew-calculator]')) return;
-    window.SuntNeewPlannerTranslations = {% render 'suntneew-planner-translations' %};
     await import({{ 'suntneew-power-calculator-core.js' | asset_url | json }});
     await import({{ 'suntneew-power-calculator.js' | asset_url | json }});
   })();
 </script>
 
 <section
-  class="sn-power-calculator"
+  class="sn-planner-v2"
   data-suntneew-calculator
   data-support-url="{{ section.settings.support_url | default: '/pages/contact-us' | escape }}"
-  data-planner-step="scenario"
 >
-  <header class="sn-power-calculator__hero">
-    <div class="sn-power-calculator__shell sn-power-calculator__hero-inner">
-      <div class="sn-power-calculator__hero-copy-block">
-        <p class="sn-power-calculator__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+  <header class="sn-planner-v2__hero">
+    <div class="sn-planner-v2__shell">
+      <div>
+        <p class="sn-planner-v2__eyebrow">{{ section.settings.eyebrow | escape }}</p>
         <h1>{{ section.settings.heading | escape }}</h1>
-        <p>{{ section.settings.intro | escape }}</p>
+        <p class="sn-planner-v2__hero-sub">{{ section.settings.intro | escape }}</p>
       </div>
 
-      <ol class="sn-power-calculator__stepper" aria-label="Power planner progress">
-        <li class="is-active" data-planner-step-item="scenario" aria-current="step">
-          <span class="sn-power-calculator__step-number">1</span>
-          <span class="sn-power-calculator__step-label"><small>{{ 'suntneew_auto.s25a8d45469d1' | t }}</small><strong>{{ 'suntneew_auto.s2fcb5d374697' | t }}</strong></span>
-        </li>
-        <li data-planner-step-item="setup">
-          <span class="sn-power-calculator__step-number">2</span>
-          <span class="sn-power-calculator__step-label"><small>{{ 'suntneew_auto.s649474af418c' | t }}</small><strong>{{ 'suntneew_auto.s7013af4c42fe' | t }}</strong></span>
-        </li>
-        <li data-planner-step-item="needs">
-          <span class="sn-power-calculator__step-number">3</span>
-          <span class="sn-power-calculator__step-label"><small>{{ 'suntneew_auto.s394c36ddc82c' | t }}</small><strong>{{ 'suntneew_auto.s5f9bbdd124f8' | t }}</strong></span>
-        </li>
-        <li data-planner-step-item="recommendation">
-          <span class="sn-power-calculator__step-number">4</span>
-          <span class="sn-power-calculator__step-label"><small>{{ 'suntneew_auto.s339ade8c4bfe' | t }}</small><strong aria-label="Recommendation"><span class="sn-power-calculator__step-name--full" aria-hidden="true">{{ 'suntneew_auto.sbc92e0e35c9a' | t }}</span><span class="sn-power-calculator__step-name--short" aria-hidden="true">{{ 'suntneew_auto.s6e7d50e84f47' | t }}</span></strong></span>
-        </li>
-      </ol>
+      <div class="sn-planner-v2__line-cards" role="tablist" aria-label="Choose product line">
+        <button type="button" class="sn-line-card is-active" data-mode-btn="rv" role="tab" aria-selected="true" aria-controls="sn-planner-rv-panel-{{ section.id }}">
+          <img src="{{ g31_img }}" alt="RV and Marine LiFePO4 Batteries" width="64" height="64">
+          <span>
+            <strong class="sn-line-card__title">RV &amp; Marine LiFePO4 Batteries</strong>
+            <small class="sn-line-card__sub">Group 24 &middot; Group 31 &middot; 230Ah &middot; 314Ah (12V&ndash;48V)</small>
+          </span>
+          <span class="sn-line-card__pill">4 Models</span>
+        </button>
+
+        <button type="button" class="sn-line-card" data-mode-btn="jump" role="tab" aria-selected="false" aria-controls="sn-planner-jump-panel-{{ section.id }}">
+          <img src="{{ b21ap_img }}" alt="12V Car Jump Starters and Inflators" width="64" height="64">
+          <span>
+            <strong class="sn-line-card__title">Car Jump Starters &amp; Inflators</strong>
+            <small class="sn-line-card__sub">U23 &middot; A20 &middot; U32 &middot; KP700 &middot; OJ02 &middot; A3 &middot; M7 &middot; B21AP</small>
+          </span>
+          <span class="sn-line-card__pill">8 Models</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="sn-power-calculator__body">
-    <div class="sn-power-calculator__shell">
-      <section class="sn-power-calculator__scenario-stage" data-scenario-stage>
-        <div class="sn-power-calculator__stage-heading sn-power-calculator__stage-heading--center">
-          <p class="sn-power-calculator__step-kicker">{{ section.settings.scenario_eyebrow | escape }}</p>
-          <h2>{{ section.settings.scenario_heading | escape }}</h2>
-          <p>{{ section.settings.scenario_body | escape }}</p>
-        </div>
+  <div class="sn-planner-v2__body">
+    <div class="sn-planner-v2__shell">
+      <div class="sn-planner-v2__grid">
+        <div>
+          <!-- RV & MARINE PANEL -->
+          <div id="sn-planner-rv-panel-{{ section.id }}" data-panel="rv" role="tabpanel">
+            <section class="sn-planner-v2__card">
+              <div class="sn-planner-v2__card-head">
+                <h2 class="sn-planner-v2__card-title"><span class="sn-planner-v2__step-pill">1</span>Quick Load Presets</h2>
+                <span class="sn-planner-v2__card-hint">One click fills typical daily loads</span>
+              </div>
+              <div class="sn-planner-v2__presets">
+                <button type="button" class="sn-planner-v2__preset-btn is-active" data-preset="weekend">
+                  {% render 'suntneew-calculator-icon', icon: 'refrigerator' %}
+                  <span>Weekend RV Fridge + Lights (~850Wh/day)</span>
+                </button>
+                <button type="button" class="sn-planner-v2__preset-btn" data-preset="trolling">
+                  {% render 'suntneew-calculator-icon', icon: 'planner' %}
+                  <span>55 lb Trolling Motor (~1,080Wh/day)</span>
+                </button>
+                <button type="button" class="sn-planner-v2__preset-btn" data-preset="offgrid">
+                  {% render 'suntneew-calculator-icon', icon: 'charging' %}
+                  <span>Off-Grid Solar + Inverter (~2,370Wh/day)</span>
+                </button>
+              </div>
+            </section>
 
-        <div class="sn-power-calculator__scenario-grid" role="group" aria-label="Choose a power scenario">
-          <button type="button" class="sn-power-calculator__scenario" data-scenario="rv" aria-pressed="false">
-            <span class="sn-power-calculator__scenario-media">
-              {% render 'suntneew-calculator-icon', icon: 'rv', class: 'sn-power-calculator__scenario-icon' %}
-              <span class="sn-power-calculator__scenario-check" aria-hidden="true">&#10003;</span>
-            </span>
-            <span class="sn-power-calculator__scenario-copy"><strong>{{ 'suntneew_auto.s9eace2940cd6' | t }}</strong><small>{{ 'suntneew_auto.s75c6d6d3ed8b' | t }}</small></span>
-          </button>
+            <section class="sn-planner-v2__card">
+              <div class="sn-planner-v2__card-head">
+                <h2 class="sn-planner-v2__card-title"><span class="sn-planner-v2__step-pill">2</span>Battery Tray / Compartment Fit</h2>
+                <div class="sn-unit-toggle" role="group" aria-label="Dimension and weight unit toggle">
+                  <button type="button" class="is-active" data-unit-btn="in" aria-pressed="true">in (US)</button>
+                  <button type="button" data-unit-btn="mm" aria-pressed="false">mm</button>
+                </div>
+              </div>
+              <div class="sn-opt-grid sn-opt-grid--4">
+                <button type="button" class="sn-opt-card is-active" data-space="all" aria-pressed="true">
+                  {% render 'suntneew-calculator-icon', icon: 'planner', class: 'sn-opt-card__icon' %}
+                  <strong>Compare All</strong>
+                  <small>Best fit across all 4 RV packs</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-space="group24" aria-pressed="false">
+                  {% render 'suntneew-calculator-icon', icon: 'battery', class: 'sn-opt-card__icon' %}
+                  <strong>Group 24 Tray</strong>
+                  <small data-dim-g24>10.24 &times; 6.69 &times; 8.35 in</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-space="group31" aria-pressed="false">
+                  {% render 'suntneew-calculator-icon', icon: 'battery-stack', class: 'sn-opt-card__icon' %}
+                  <strong>Group 31 Tray</strong>
+                  <small data-dim-g31>13.35 &times; 7.28 &times; 8.58 in</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-space="measured" aria-pressed="false">
+                  {% render 'suntneew-calculator-icon', icon: 'measure', class: 'sn-opt-card__icon' %}
+                  <strong>Custom Bay</strong>
+                  <small>Enter your tray dimensions</small>
+                </button>
+              </div>
 
-          <button type="button" class="sn-power-calculator__scenario" data-scenario="jump" aria-pressed="false">
-            <span class="sn-power-calculator__scenario-media">
-              {% render 'suntneew-calculator-icon', icon: 'jump-starter', class: 'sn-power-calculator__scenario-icon' %}
-              <span class="sn-power-calculator__scenario-check" aria-hidden="true">&#10003;</span>
-            </span>
-            <span class="sn-power-calculator__scenario-copy"><strong>{{ 'suntneew_auto.s207081c2070d' | t }}</strong><small>{{ 'suntneew_auto.sa175737cefb8' | t }}</small></span>
-          </button>
-        </div>
+              <div class="sn-measured-box" data-measured-box hidden>
+                <div class="sn-slider-field">
+                  <label for="sn-rng-len-{{ section.id }}"><span>Length</span><strong data-lbl-len>15.75 in</strong></label>
+                  <input type="range" id="sn-rng-len-{{ section.id }}" data-rng-len min="260" max="1000" step="1" value="400">
+                  <div class="sn-slider-scale" aria-hidden="true"><span data-min-len>10.2 in</span><span data-max-len>39.4 in</span></div>
+                </div>
+                <div class="sn-slider-field">
+                  <label for="sn-rng-wid-{{ section.id }}"><span>Width</span><strong data-lbl-wid>8.66 in</strong></label>
+                  <input type="range" id="sn-rng-wid-{{ section.id }}" data-rng-wid min="170" max="600" step="1" value="220">
+                  <div class="sn-slider-scale" aria-hidden="true"><span data-min-wid>6.7 in</span><span data-max-wid>23.6 in</span></div>
+                </div>
+                <div class="sn-slider-field">
+                  <label for="sn-rng-hei-{{ section.id }}"><span>Height</span><strong data-lbl-hei>9.84 in</strong></label>
+                  <input type="range" id="sn-rng-hei-{{ section.id }}" data-rng-hei min="212" max="500" step="1" value="250">
+                  <div class="sn-slider-scale" aria-hidden="true"><span data-min-hei>8.3 in</span><span data-max-hei>19.7 in</span></div>
+                </div>
+              </div>
+            </section>
 
-        <div class="sn-power-calculator__scenario-actions">
-          <button type="button" class="sn-power-calculator__button" data-scenario-continue disabled>{{ 'suntneew_auto.s31fbef162594' | t }} <span aria-hidden="true">&#8594;</span></button>
-        </div>
-      </section>
+            <section class="sn-planner-v2__card">
+              <div class="sn-planner-v2__card-head">
+                <h2 class="sn-planner-v2__card-title"><span class="sn-planner-v2__step-pill">3</span>System Voltage &amp; Backup Days</h2>
+              </div>
+              <div class="sn-opt-grid sn-opt-grid--4">
+                <button type="button" class="sn-opt-card is-active" data-series="1" aria-pressed="true">
+                  <strong>12.8V (1S)</strong>
+                  <small>Standard RV, van &amp; 12V trolling motor</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-series="2" aria-pressed="false">
+                  <strong>25.6V (2S)</strong>
+                  <small>24V trolling motors &amp; mid inverters</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-series="3" aria-pressed="false">
+                  <strong>38.4V (3S)</strong>
+                  <small>36V marine trolling systems</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-series="4" aria-pressed="false">
+                  <strong>51.2V (4S)</strong>
+                  <small>48V off-grid cabins &amp; solar banks</small>
+                </button>
+              </div>
+              <div class="sn-slider-field sn-planner-v2__subhead">
+                <label for="sn-rng-days-{{ section.id }}"><span>Days between recharges</span><strong data-lbl-days>1 day</strong></label>
+                <input type="range" id="sn-rng-days-{{ section.id }}" data-rng-days min="1" max="14" step="1" value="1">
+                <div class="sn-slider-scale" aria-hidden="true"><span>1 day</span><span>14 days</span></div>
+              </div>
+            </section>
 
-      <form class="sn-power-calculator__form" data-scenario-form="rv" hidden novalidate>
-        <section class="sn-power-calculator__form-stage" data-form-stage="setup">
-          <div class="sn-power-calculator__stage-heading">
-            <p class="sn-power-calculator__step-kicker">{{ 'suntneew_auto.sb5639f058e60' | t }}</p>
-            <h2>{{ 'suntneew_auto.s7bbf97d27231' | t }}</h2>
-            <p>{{ 'suntneew_auto.s1c546c81ef87' | t }}</p>
+            <section class="sn-planner-v2__card">
+              <div class="sn-planner-v2__card-head">
+                <h2 class="sn-planner-v2__card-title"><span class="sn-planner-v2__step-pill">4</span>Select Your Appliances &amp; Loads</h2>
+                <span class="sn-planner-v2__live-badge" data-total-load-badge>850 Wh/day &middot; 135W peak</span>
+              </div>
+              <div class="sn-load-grid" data-rv-loads-grid></div>
+            </section>
           </div>
 
-          <div class="sn-power-calculator__setup-stack">
-            <fieldset class="sn-power-calculator__setup-section">
-              <legend>{{ 'suntneew_auto.saf407251802e' | t }}</legend>
-              <div class="sn-power-calculator__option-grid sn-power-calculator__option-grid--4">
-                <label class="sn-power-calculator__option-card sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-rv-space-{{ section.id }}" value="all" checked data-rv-space-mode><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'planner' %}</span><strong>{{ 'suntneew_auto.sdca5fa430c12' | t }}</strong><small>{{ 'suntneew_auto.s8ccd46fb4877' | t }}</small></span></label>
-                <label class="sn-power-calculator__option-card sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-rv-space-{{ section.id }}" value="group24" data-rv-space-mode><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'battery' %}</span><strong>{{ 'suntneew_auto.sf8dbb8308b7a' | t }}</strong><small>260 &times; 170 &times; 212mm</small></span></label>
-                <label class="sn-power-calculator__option-card sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-rv-space-{{ section.id }}" value="group31" data-rv-space-mode><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'battery-stack' %}</span><strong>{{ 'suntneew_auto.safec3a272f02' | t }}</strong><small>339 &times; 185 &times; 218mm</small></span></label>
-                <label class="sn-power-calculator__option-card sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-rv-space-{{ section.id }}" value="measured" data-rv-space-mode><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'measure' %}</span><strong>{{ 'suntneew_auto.seea654de334c' | t }}</strong><small>{{ 'suntneew_auto.s95053ed68263' | t }}</small></span></label>
+          <!-- JUMP STARTER PANEL -->
+          <div id="sn-planner-jump-panel-{{ section.id }}" data-panel="jump" role="tabpanel" hidden>
+            <section class="sn-planner-v2__card">
+              <div class="sn-planner-v2__card-head">
+                <h2 class="sn-planner-v2__card-title"><span class="sn-planner-v2__step-pill">1</span>Engine Fuel, Size &amp; Conditions</h2>
+              </div>
+              <div class="sn-opt-grid">
+                <button type="button" class="sn-opt-card is-active" data-fuel="gasoline" aria-pressed="true">
+                  {% render 'suntneew-calculator-icon', icon: 'fuel-gas', class: 'sn-opt-card__icon' %}
+                  <strong>Gasoline Engine</strong>
+                  <small>Sedans, SUVs, pickup trucks (up to 9.0L)</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-fuel="diesel" aria-pressed="false">
+                  {% render 'suntneew-calculator-icon', icon: 'fuel-diesel', class: 'sn-opt-card__icon' %}
+                  <strong>Diesel Engine</strong>
+                  <small>Heavy pickups, vans, RVs (up to 6.0L)</small>
+                </button>
               </div>
 
-              <div class="sn-power-calculator__measured-space" data-measured-space hidden>
-                <div class="sn-power-calculator__range-control" data-range-control>
-                  <div class="sn-power-calculator__range-head"><label for="sn-rv-space-long-{{ section.id }}">{{ 'suntneew_auto.sda4eb1624c56' | t }}</label><span class="sn-power-calculator__number-unit"><input id="sn-rv-space-long-{{ section.id }}" type="number" min="260" max="1000" step="1" value="400" inputmode="numeric" data-rv-space-long data-range-number><span>mm</span></span></div>
-                  <input class="sn-power-calculator__range" type="range" min="260" max="1000" step="1" value="400" data-range-input aria-label="Usable battery space long side">
-                  <div class="sn-power-calculator__range-scale" aria-hidden="true"><span>260mm</span><span>1000mm</span></div>
-                </div>
-                <div class="sn-power-calculator__range-control" data-range-control>
-                  <div class="sn-power-calculator__range-head"><label for="sn-rv-space-short-{{ section.id }}">{{ 'suntneew_auto.sc268efa7eb63' | t }}</label><span class="sn-power-calculator__number-unit"><input id="sn-rv-space-short-{{ section.id }}" type="number" min="170" max="600" step="1" value="220" inputmode="numeric" data-rv-space-short data-range-number><span>mm</span></span></div>
-                  <input class="sn-power-calculator__range" type="range" min="170" max="600" step="1" value="220" data-range-input aria-label="Usable battery space short side">
-                  <div class="sn-power-calculator__range-scale" aria-hidden="true"><span>170mm</span><span>600mm</span></div>
-                </div>
-                <div class="sn-power-calculator__range-control" data-range-control>
-                  <div class="sn-power-calculator__range-head"><label for="sn-rv-space-height-{{ section.id }}">{{ 'suntneew_auto.sa1ffecae9b02' | t }}</label><span class="sn-power-calculator__number-unit"><input id="sn-rv-space-height-{{ section.id }}" type="number" min="212" max="500" step="1" value="250" inputmode="numeric" data-rv-space-height data-range-number><span>mm</span></span></div>
-                  <input class="sn-power-calculator__range" type="range" min="212" max="500" step="1" value="250" data-range-input aria-label="Usable battery space height">
-                  <div class="sn-power-calculator__range-scale" aria-hidden="true"><span>212mm</span><span>500mm</span></div>
-                </div>
-                <p class="sn-power-calculator__field-note" data-space-note></p>
+              <div class="sn-slider-field sn-planner-v2__subhead">
+                <label for="sn-rng-engine-{{ section.id }}"><span>Engine displacement (12V systems)</span><strong data-lbl-engine>3.5L</strong></label>
+                <input type="range" id="sn-rng-engine-{{ section.id }}" data-rng-engine min="0.5" max="9.0" step="0.5" value="3.5">
+                <div class="sn-slider-scale" aria-hidden="true"><span>0.5L</span><span data-max-engine>9.0L</span></div>
               </div>
-            </fieldset>
 
-            <fieldset class="sn-power-calculator__setup-section">
-              <legend>{{ 'suntneew_auto.s140c0a60b644' | t }}</legend>
-              <div class="sn-power-calculator__option-grid sn-power-calculator__option-grid--4">
-                <label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-rv-series-{{ section.id }}" value="1" checked data-rv-series><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'battery' %}</span><strong>12.8V</strong><small>{{ 'suntneew_auto.s316cf9007057' | t }}</small></span></label>
-                <label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-rv-series-{{ section.id }}" value="2" data-rv-series><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'battery-stack' %}</span><strong>25.6V</strong><small>{{ 'suntneew_auto.s12a76022c613' | t }}</small></span></label>
-                <label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-rv-series-{{ section.id }}" value="3" data-rv-series><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'battery-stack' %}</span><strong>38.4V</strong><small>{{ 'suntneew_auto.s086e53000122' | t }}</small></span></label>
-                <label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-rv-series-{{ section.id }}" value="4" data-rv-series><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'battery-stack' %}</span><strong>51.2V</strong><small>{{ 'suntneew_auto.sc3aef2d2dd93' | t }}</small></span></label>
+              <p class="sn-planner-v2__subhead">Operating conditions</p>
+              <div class="sn-opt-grid sn-opt-grid--3">
+                <button type="button" class="sn-opt-card is-active" data-jcond="standard" aria-pressed="true">
+                  <strong>Standard</strong>
+                  <small>Mild weather &amp; everyday starts</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-jcond="cold" aria-pressed="false">
+                  <strong>Cold Weather</strong>
+                  <small>+8% winter cranking reserve</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-jcond="demanding" aria-pressed="false">
+                  <strong>Demanding Use</strong>
+                  <small>+15% reserve for weak batteries</small>
+                </button>
               </div>
-            </fieldset>
+            </section>
 
-            <fieldset class="sn-power-calculator__setup-section">
-              <legend>{{ 'suntneew_auto.sad2668bfb9d0' | t }}</legend>
-              <div class="sn-power-calculator__range-control sn-power-calculator__range-control--wide" data-range-control>
-                <div class="sn-power-calculator__range-head"><label for="sn-rv-backup-days-{{ section.id }}">{{ 'suntneew_auto.sd45f07d7559e' | t }}</label><span class="sn-power-calculator__number-unit"><input id="sn-rv-backup-days-{{ section.id }}" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" data-rv-backup-days data-range-number><span>{{ 'suntneew_auto.sab51004e9d71' | t }}</span></span></div>
-                <input class="sn-power-calculator__range" type="range" min="1" max="30" step="1" value="1" data-range-input aria-label="RV backup period in days">
-                <div class="sn-power-calculator__range-scale" aria-hidden="true"><span>1 day</span><span>{{ 'suntneew_auto.sffd7280513ce' | t }}</span></div>
+            <section class="sn-planner-v2__card">
+              <div class="sn-planner-v2__card-head">
+                <h2 class="sn-planner-v2__card-title"><span class="sn-planner-v2__step-pill">2</span>What Feature Matters Most?</h2>
               </div>
-            </fieldset>
+              <div class="sn-opt-grid">
+                <button type="button" class="sn-opt-card is-active" data-jprio="inflator" aria-pressed="true">
+                  {% render 'suntneew-calculator-icon', icon: 'pump', class: 'sn-opt-card__icon' %}
+                  <strong>Built-in Tire Inflator</strong>
+                  <small>Auto-stop 150&ndash;160 PSI air compressor (M7 / B21AP)</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-jprio="compact" aria-pressed="false">
+                  {% render 'suntneew-calculator-icon', icon: 'compact', class: 'sn-opt-card__icon' %}
+                  <strong>Glovebox Compact</strong>
+                  <small>Lightest everyday carry for 12V vehicles</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-jprio="reserve" aria-pressed="false">
+                  {% render 'suntneew-calculator-icon', icon: 'reserve', class: 'sn-opt-card__icon' %}
+                  <strong>Max Peak Amps &amp; V8 / Diesel</strong>
+                  <small>Up to 5,000A peak for big rigs &amp; winter</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-jprio="charging" aria-pressed="false">
+                  {% render 'suntneew-calculator-icon', icon: 'charging', class: 'sn-opt-card__icon' %}
+                  <strong>USB-C PD &amp; OBD2 / Blower</strong>
+                  <small>PD 60W recharge, OBD2 reader, or display</small>
+                </button>
+                <button type="button" class="sn-opt-card" data-jprio="display" aria-pressed="false">
+                  {% render 'suntneew-calculator-icon', icon: 'display', class: 'sn-opt-card__icon' %}
+                  <strong>Clear Status Display</strong>
+                  <small>Large digital screen for battery &amp; clamp status</small>
+                </button>
+              </div>
+            </section>
           </div>
+        </div>
 
-          <div class="sn-power-calculator__stage-actions"><button type="button" class="sn-power-calculator__text-button" data-switch-scenario>{{ 'suntneew_auto.s56a9148241b7' | t }}</button><button type="button" class="sn-power-calculator__button" data-stage-continue>{{ 'suntneew_auto.s808cc5add8f0' | t }} <span aria-hidden="true">&#8594;</span></button></div>
-        </section>
+        <!-- RIGHT: Live Sticky Recommendation Panel -->
+        <aside class="sn-result-sticky" aria-live="polite">
+          <div class="sn-result-panel">
+            <span class="sn-result-kicker" data-res-kicker>&#10003; VERIFIED FIT &amp; CAPACITY MATCH</span>
 
-        <section class="sn-power-calculator__form-stage" data-form-stage="needs" hidden>
-          <div class="sn-power-calculator__workspace">
-            <div class="sn-power-calculator__needs-panel">
-              <div class="sn-power-calculator__stage-heading">
-                <p class="sn-power-calculator__step-kicker">{{ 'suntneew_auto.s92cca007788b' | t }}</p>
-                <h2>{{ 'suntneew_auto.s25a2a3e00211' | t }}</h2>
-                <p>{{ 'suntneew_auto.s9797ddcf6a20' | t }}</p>
+            <div class="sn-result-hero">
+              <img data-res-img src="{{ g31_img }}" alt="Recommended SuntNeew product" width="104" height="104">
+              <div>
+                <h2 data-res-title>SuntNeew Group 31 100Ah LiFePO4</h2>
+                <div class="sn-result-price-row">
+                  <span class="sn-result-price" data-res-price>{% if product_rv_g31 != blank %}{{ product_rv_g31.price | money | escape }}{% endif %}</span>
+                  <span class="sn-result-compare" data-res-compare hidden></span>
+                  <span class="sn-result-net" data-res-net hidden></span>
+                </div>
+                <div class="sn-result-specs" data-res-specs>13.35 &times; 7.28 &times; 8.58 in &middot; 21.2 lb &middot; 1,280Wh</div>
               </div>
-              <div class="sn-power-calculator__load-grid" data-load-list>
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'fridge', name: 'Refrigerator', icon: 'refrigerator', watts: 50, max_watts: 500, watts_step: 10, hours: 24, max_hours: 24, hours_step: 0.1, selected: true, simultaneous: true, section_id: section.id %}
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'lighting', name: 'Lighting', icon: 'lightbulb', watts: 120, max_watts: 1000, watts_step: 10, hours: 5, max_hours: 12, hours_step: 0.1, selected: false, simultaneous: false, section_id: section.id %}
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'pump', name: 'Water pump', icon: 'pump', watts: 60, max_watts: 1000, watts_step: 10, hours: 1, max_hours: 12, hours_step: 0.1, selected: false, simultaneous: true, section_id: section.id %}
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'devices', name: 'Phone / laptop', icon: 'laptop', watts: 60, max_watts: 500, watts_step: 5, hours: 3, max_hours: 12, hours_step: 0.1, selected: false, simultaneous: false, section_id: section.id %}
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'starlink', name: 'Starlink', icon: 'wifi', watts: 75, max_watts: 500, watts_step: 5, hours: 8, max_hours: 24, hours_step: 0.1, selected: false, simultaneous: false, section_id: section.id %}
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'fan', name: 'Fan', icon: 'fan', watts: 30, max_watts: 500, watts_step: 5, hours: 4, max_hours: 24, hours_step: 0.1, selected: false, simultaneous: false, section_id: section.id %}
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'tv', name: 'TV / entertainment', icon: 'tv', watts: 80, max_watts: 1000, watts_step: 10, hours: 2, max_hours: 12, hours_step: 0.1, selected: false, simultaneous: false, section_id: section.id %}
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'microwave', name: 'Microwave', icon: 'microwave', watts: 1000, max_watts: 2500, watts_step: 50, hours: 0.2, max_hours: 4, hours_step: 0.1, selected: false, simultaneous: true, section_id: section.id %}
-                {% render 'suntneew-calculator-load-card', scenario: 'rv', load_key: 'air-conditioner', name: 'Air conditioner', icon: 'snowflake', watts: 1000, max_watts: 5000, watts_step: 50, hours: 1, max_hours: 12, hours_step: 0.5, selected: false, simultaneous: true, section_id: section.id %}
-                <button type="button" class="sn-power-calculator__add-load-card" data-add-load><span>{% render 'suntneew-calculator-icon', icon: 'plus' %}</span><strong>{{ 'suntneew_auto.sfc23f89c6a61' | t }}</strong></button>
-              </div>
-              <p class="sn-power-calculator__limit-note" data-limit-note role="status" aria-live="polite"></p>
-              <p class="sn-power-calculator__error" data-form-error role="alert" hidden></p>
-              <div class="sn-power-calculator__needs-back"><button type="button" class="sn-power-calculator__text-button" data-stage-back>{{ 'suntneew_auto.sd04080cbef38' | t }}</button></div>
             </div>
-            <aside class="sn-power-calculator__summary" data-live-summary aria-label="Live power summary">
-              <div><p class="sn-power-calculator__summary-eyebrow">{{ 'suntneew_auto.sbddd46531ee2' | t }}</p><h3>{{ 'suntneew_auto.s140d31b1a873' | t }}</h3></div>
-              <div class="sn-power-calculator__summary-primary"><span data-summary-primary-label>{{ 'suntneew_auto.s40b939bce482' | t }}</span><strong data-summary-primary>0.00<small>kWh</small></strong></div>
-              <div class="sn-power-calculator__summary-progress" aria-hidden="true"><span data-summary-progress></span></div>
-              <p class="sn-power-calculator__summary-capacity" data-summary-capacity></p>
-              <dl class="sn-power-calculator__summary-stats"><div><dt>{{ 'suntneew_auto.s909f76e93241' | t }}</dt><dd data-summary-peak>0W</dd></div><div><dt>{{ 'suntneew_auto.s57fd7a0cf33f' | t }}</dt><dd data-summary-count>0</dd></div></dl>
-              <div class="sn-power-calculator__summary-list"><p>{{ 'suntneew_auto.s9470d47bad26' | t }}</p><ul data-summary-loads><li>{{ 'suntneew_auto.sfc42e6f67e7e' | t }}</li></ul></div>
-              <button type="submit" class="sn-power-calculator__button sn-power-calculator__button--full" data-summary-submit>{{ 'suntneew_auto.se8ae10285331' | t }} <span aria-hidden="true">&#8594;</span></button>
-            </aside>
-          </div>
-          <div class="sn-power-calculator__mobile-summary" data-mobile-summary><span><small data-mobile-primary-label>{{ 'suntneew_auto.s40b939bce482' | t }}</small><strong data-mobile-primary>0.00kWh</strong></span><span><small data-mobile-secondary-label>{{ 'suntneew_auto.sa57feec7a920' | t }}</small><strong data-mobile-secondary>0W</strong></span><button type="submit" aria-label="See recommendation">&#8594;</button></div>
-        </section>
-      </form>
 
-      <form class="sn-power-calculator__form" data-scenario-form="jump" hidden novalidate>
-        <section class="sn-power-calculator__form-stage" data-form-stage="setup">
-          <div class="sn-power-calculator__stage-heading"><p class="sn-power-calculator__step-kicker">{{ 'suntneew_auto.sb84b4fa56057' | t }}</p><h2>{{ 'suntneew_auto.s1ac4ccdad243' | t }}</h2><p>{{ 'suntneew_auto.s611089661e82' | t }}</p></div>
-          <div class="sn-power-calculator__setup-stack">
-            <fieldset class="sn-power-calculator__setup-section"><legend>{{ 'suntneew_auto.sb9966b6962a4' | t }}</legend><div class="sn-power-calculator__option-grid sn-power-calculator__option-grid--2"><label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-fuel-{{ section.id }}" value="gasoline" checked data-jump-fuel><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'fuel-gas' %}</span><strong>{{ 'suntneew_auto.s3023b176e3ba' | t }}</strong><small>{{ 'suntneew_auto.se1edceb3b4bd' | t }}</small></span></label><label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-fuel-{{ section.id }}" value="diesel" data-jump-fuel><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'fuel-diesel' %}</span><strong>{{ 'suntneew_auto.s0a3408c47c37' | t }}</strong><small>{{ 'suntneew_auto.sadd139e1affe' | t }}</small></span></label></div></fieldset>
-            <fieldset class="sn-power-calculator__setup-section"><legend>{{ 'suntneew_auto.s0696f53a28a6' | t }}</legend><div class="sn-power-calculator__range-control sn-power-calculator__range-control--wide" data-range-control><div class="sn-power-calculator__range-head"><label for="sn-jump-engine-{{ section.id }}">{{ 'suntneew_auto.see657efec2e8' | t }}</label><span class="sn-power-calculator__number-unit"><input id="sn-jump-engine-{{ section.id }}" type="number" min="0.1" max="8" step="0.1" value="3" inputmode="decimal" data-jump-engine data-range-number><span>L</span></span></div><input class="sn-power-calculator__range" type="range" min="0.1" max="8" step="0.1" value="3" data-range-input aria-label="Engine displacement in liters"><div class="sn-power-calculator__range-scale" aria-hidden="true"><span>0.1L</span><span>8L</span></div></div></fieldset>
-            <fieldset class="sn-power-calculator__setup-section"><legend>{{ 'suntneew_auto.s978aea5c2d55' | t }}</legend><div class="sn-power-calculator__option-grid sn-power-calculator__option-grid--2"><label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-voltage-{{ section.id }}" value="12v" checked data-jump-voltage><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'battery' %}</span><strong>12V</strong><small>{{ 'suntneew_auto.secf434e98876' | t }}</small></span></label><label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-voltage-{{ section.id }}" value="24v" data-jump-voltage><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'battery-stack' %}</span><strong>24V</strong><small>{{ 'suntneew_auto.s189c03b80c77' | t }}</small></span></label></div></fieldset>
-          </div>
-          <p class="sn-power-calculator__limit-note" data-limit-note role="status" aria-live="polite"></p>
-          <div class="sn-power-calculator__stage-actions"><button type="button" class="sn-power-calculator__text-button" data-switch-scenario>{{ 'suntneew_auto.s56a9148241b7' | t }}</button><button type="button" class="sn-power-calculator__button" data-stage-continue>{{ 'suntneew_auto.s30913b120c9b' | t }} <span aria-hidden="true">&#8594;</span></button></div>
-        </section>
-
-        <section class="sn-power-calculator__form-stage" data-form-stage="needs" hidden>
-          <div class="sn-power-calculator__workspace">
-            <div class="sn-power-calculator__needs-panel">
-              <div class="sn-power-calculator__stage-heading"><p class="sn-power-calculator__step-kicker">{{ 'suntneew_auto.sa5c32b0be06f' | t }}</p><h2>{{ 'suntneew_auto.s21208070fc69' | t }}</h2><p>{{ 'suntneew_auto.s88c34f38a04c' | t }}</p></div>
-              <fieldset class="sn-power-calculator__setup-section"><legend>{{ 'suntneew_auto.s85ea76c8a452' | t }}</legend><div class="sn-power-calculator__option-grid sn-power-calculator__option-grid--3"><label class="sn-power-calculator__option-card sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-environment-{{ section.id }}" value="standard" checked data-jump-environment><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'jump-starter' %}</span><strong>{{ 'suntneew_auto.sef6691545d2c' | t }}</strong><small>{{ 'suntneew_auto.sf43daea4f2cf' | t }}</small></span></label><label class="sn-power-calculator__option-card sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-environment-{{ section.id }}" value="cold" data-jump-environment><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'snowflake' %}</span><strong>{{ 'suntneew_auto.s9c5071f972c4' | t }}</strong><small>{{ 'suntneew_auto.s78dc0aad060f' | t }}</small></span></label><label class="sn-power-calculator__option-card sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-environment-{{ section.id }}" value="demanding" data-jump-environment><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'reserve' %}</span><strong>{{ 'suntneew_auto.s5b830c1157e4' | t }}</strong><small>{{ 'suntneew_auto.sff1b22cb0665' | t }}</small></span></label></div></fieldset>
-              <fieldset class="sn-power-calculator__setup-section"><legend>{{ 'suntneew_auto.sd0102f50633d' | t }}</legend><div class="sn-power-calculator__option-grid sn-power-calculator__option-grid--2"><label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-priority-{{ section.id }}" value="compact" checked data-jump-priority><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'compact' %}</span><strong>{{ 'suntneew_auto.s40836d82fa54' | t }}</strong><small>{{ 'suntneew_auto.sf91da577b100' | t }}</small></span></label><label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-priority-{{ section.id }}" value="display" data-jump-priority><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'display' %}</span><strong>{{ 'suntneew_auto.s6035472932aa' | t }}</strong><small>{{ 'suntneew_auto.s49a9a5597cbe' | t }}</small></span></label><label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-priority-{{ section.id }}" value="charging" data-jump-priority><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'charging' %}</span><strong>{{ 'suntneew_auto.s67275054d0d8' | t }}</strong><small>{{ 'suntneew_auto.sbb0299586aa0' | t }}</small></span></label><label class="sn-power-calculator__option-card sn-power-calculator__option-card--compact sn-power-calculator__option-card--with-icon"><input type="radio" name="sn-jump-priority-{{ section.id }}" value="reserve" data-jump-priority><span><span class="sn-power-calculator__option-icon">{% render 'suntneew-calculator-icon', icon: 'reserve' %}</span><strong>{{ 'suntneew_auto.sa9c7eb13ecdb' | t }}</strong><small>{{ 'suntneew_auto.s75b2f58e53fe' | t }}</small></span></label></div></fieldset>
-              <p class="sn-power-calculator__error" data-form-error role="alert" hidden></p><div class="sn-power-calculator__needs-back"><button type="button" class="sn-power-calculator__text-button" data-stage-back>{{ 'suntneew_auto.se493f82d006a' | t }}</button></div>
+            <div class="sn-gauge" data-res-gauge-wrap>
+              <div class="sn-gauge__head">
+                <span data-res-gauge-lbl>Plan Draw vs. Usable Reserve (85%)</span>
+                <strong data-res-gauge-pct>78% used</strong>
+              </div>
+              <div class="sn-gauge__bar"><div class="sn-gauge__fill" data-res-gauge-fill></div></div>
             </div>
-            <aside class="sn-power-calculator__summary" data-live-summary aria-label="Live vehicle summary"><div><p class="sn-power-calculator__summary-eyebrow">{{ 'suntneew_auto.sa0b4978e5847' | t }}</p><h3>{{ 'suntneew_auto.s208e66250941' | t }}</h3></div><div class="sn-power-calculator__summary-primary"><span data-summary-primary-label>{{ 'suntneew_auto.see657efec2e8' | t }}</span><strong data-summary-primary>3.0<small>L</small></strong></div><dl class="sn-power-calculator__summary-stats"><div><dt>{{ 'suntneew_auto.sa80f942f4112' | t }}</dt><dd data-summary-peak>{{ 'suntneew_auto.s3023b176e3ba' | t }}</dd></div><div><dt>{{ 'suntneew_auto.s4e40d79f484e' | t }}</dt><dd data-summary-count>12V</dd></div></dl><div class="sn-power-calculator__summary-list"><p>{{ 'suntneew_auto.sca4067071fcf' | t }}</p><ul data-summary-loads><li>{{ 'suntneew_auto.s62161c7c6662' | t }}</li><li>{{ 'suntneew_auto.sf8dd413cc883' | t }}</li></ul></div><button type="submit" class="sn-power-calculator__button sn-power-calculator__button--full">{{ 'suntneew_auto.se8ae10285331' | t }} <span aria-hidden="true">&#8594;</span></button></aside>
+
+            <div class="sn-metrics-row">
+              <div class="sn-metric-chip"><small data-m-bank-lbl>Recommended Bank</small><strong data-m-bank>1 &times; 12.8V</strong></div>
+              <div class="sn-metric-chip"><small data-m-wh-lbl>Usable Energy</small><strong data-m-wh>1,088 Wh</strong></div>
+              <div class="sn-metric-chip"><small data-m-days-lbl>Est. Runtime</small><strong data-m-days>1.3 days</strong></div>
+            </div>
+
+            <div class="sn-result-warn" data-res-warn hidden></div>
+
+            <div class="sn-result-cta">
+              <a class="sn-btn-primary" data-res-cta href="{{ product_rv_g31.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' }}">View Product Page &rarr;</a>
+              <div class="sn-result-cta-row">
+                <a class="sn-btn-secondary" data-res-alt-cta href="{{ product_rv_g24.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' }}">Compare Option</a>
+                <button type="button" class="sn-btn-secondary" data-share-btn>Copy Share Link</button>
+              </div>
+              <a class="sn-btn-secondary" data-res-support-cta href="{{ section.settings.support_url | default: '/pages/contact-us' }}" hidden>Ask Technical Support &rarr;</a>
+            </div>
+
+            <div class="sn-alt-box" data-res-note></div>
+
+            <div class="sn-runnerup-head">
+              <strong data-runnerup-title>Full RV Lineup Comparison</strong>
+              <span data-runnerup-sub>Live fit &amp; runtime</span>
+            </div>
+            <div class="sn-runnerup-list" data-runnerup-list></div>
           </div>
-          <div class="sn-power-calculator__mobile-summary" data-mobile-summary><span><small data-mobile-primary-label>{{ 'suntneew_auto.s8e75ebbdb215' | t }}</small><strong data-mobile-primary>3.0L</strong></span><span><small data-mobile-secondary-label>{{ 'suntneew_auto.sa80f942f4112' | t }}</small><strong data-mobile-secondary>{{ 'suntneew_auto.s3023b176e3ba' | t }}</strong></span><button type="submit" aria-label="See recommendation">&#8594;</button></div>
-        </section>
-      </form>
+        </aside>
+      </div>
 
-      <section class="sn-power-calculator__results" data-results hidden aria-live="polite" tabindex="-1">
-        <div class="sn-power-calculator__results-header"><div><p class="sn-power-calculator__result-kicker" data-result-kicker>{{ 'suntneew_auto.s7ae59fa423e1' | t }}</p><h2 data-result-title>{{ 'suntneew_auto.s6958b262202d' | t }}</h2></div><p data-result-summary></p></div>
-        <div class="sn-power-calculator__metric-grid" data-result-metrics></div>
-        <div class="sn-power-calculator__product" data-result-product hidden>
-          <div class="sn-power-calculator__product-media"><img data-result-image src="{{ 'suntneew-product-g31.jpg' | asset_url }}" alt="" width="600" height="600" loading="lazy"></div>
-          <div class="sn-power-calculator__product-copy"><p class="sn-power-calculator__product-label" data-result-product-label>{{ 'suntneew_auto.sf6eaa5677783' | t }}</p><h3 data-result-product-title></h3><div class="sn-power-calculator__product-specs" data-result-product-specs></div><p data-result-product-copy></p><p class="sn-power-calculator__product-note" data-result-product-note hidden></p><div class="sn-power-calculator__result-actions"><a class="sn-power-calculator__result-link" data-result-product-link href="#">{{ 'suntneew_auto.s8918d6d120e5' | t }}</a><a class="sn-power-calculator__result-link sn-power-calculator__result-link--secondary" data-result-secondary-link href="#" hidden>{{ 'suntneew_auto.s7ef79754b550' | t }}</a></div></div>
-        </div>
-        <div class="sn-power-calculator__result-actions" data-result-support-actions hidden><a class="sn-power-calculator__result-link" data-result-support-link href="{{ section.settings.support_url | default: '/pages/contact-us' }}">{{ 'suntneew_auto.s814f4ed2d5bd' | t }}</a><button type="button" class="sn-power-calculator__result-link sn-power-calculator__result-link--secondary" data-result-reset>{{ 'suntneew_auto.s962e64b76196' | t }}</button></div>
-        <p class="sn-power-calculator__fine-print">{{ section.settings.disclaimer | escape }}</p>
-        <div class="sn-power-calculator__result-navigation"><button type="button" class="sn-power-calculator__text-button" data-edit-answers>{{ 'suntneew_auto.sbf4399b6f894' | t }}</button><button type="button" class="sn-power-calculator__text-button" data-switch-scenario>{{ 'suntneew_auto.s598120e9cb9a' | t }}</button></div>
-      </section>
-
-      <p class="sn-power-calculator__privacy-note">{{ section.settings.privacy_note | escape }}</p>
+      <footer class="sn-planner-v2__footer-notes">
+        <p>{{ section.settings.disclaimer | escape }}</p>
+        <p>{{ section.settings.privacy_note | escape }}</p>
+      </footer>
     </div>
   </div>
 
+  <!-- Live Shopify Product Catalog Feed -->
   <div class="sn-power-calculator__catalog" hidden aria-hidden="true">
-    <span data-product-record data-product-available="{% if variant_oj02_8000 %}{{ variant_oj02_8000.available }}{% else %}{{ product_oj02.available }}{% endif %}" data-product-scenario="jump" data-product-key="jump-oj02" data-product-id="oj02-8000" data-product-model="OJ02 OBD2 Portable Car Jump Starter" data-product-variant="8,000mAh / 1,500A peak" data-product-voltage="12v" data-product-gasoline="6" data-product-diesel="3" data-product-priority-compact="3" data-product-priority-display="2" data-product-priority-charging="0" data-product-priority-reserve="5" data-product-url="{{ product_oj02.url | default: '/pages/contact-us?model=OJ02' }}" data-product-image="{{ 'suntneew-oj02-gallery-01-main.jpg' | asset_url }}" data-product-description="OBD2 diagnostics, 700A starting current and up to 36W USB-A output. Supports compatible 12V vehicles up to 6.0L gasoline / 3.0L diesel.{% if product_oj02 == blank %} Contact us for availability before ordering.{% endif %}"></span>
-    <span data-product-record data-product-available="{{ product_rv_g24.available }}" data-product-scenario="rv" data-product-key="rv-g24" data-product-id="g24-100ah" data-product-model="Group 24 100Ah" data-product-fit="group24" data-product-length-mm="260" data-product-width-mm="170" data-product-height-mm="212" data-product-capacity-wh="1280" data-product-output-w="1280" data-product-max-series="4" data-product-max-parallel="4" data-product-url="{{ product_rv_g24.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' }}" data-product-image="{{ 'suntneew-product-g24.jpg' | asset_url }}" data-product-description="1,280Wh rated energy and 1,280W continuous output. Confirm the complete RV system before ordering."></span>
-    <span data-product-record data-product-available="{{ product_rv_g31.available }}" data-product-scenario="rv" data-product-key="rv-g31" data-product-id="g31-100ah" data-product-model="Group 31 100Ah" data-product-fit="group31" data-product-length-mm="339" data-product-width-mm="185" data-product-height-mm="218" data-product-capacity-wh="1280" data-product-output-w="1280" data-product-max-series="4" data-product-max-parallel="4" data-product-url="{{ product_rv_g31.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' }}" data-product-image="{{ 'suntneew-product-g31.jpg' | asset_url }}" data-product-description="1,280Wh rated energy and 1,280W continuous output. Confirm the complete RV system before ordering."></span>
-    <span data-product-record data-product-available="{{ product_rv_230.available }}" data-product-scenario="rv" data-product-key="rv-230" data-product-id="230ah" data-product-model="230Ah" data-product-fit="flexible" data-product-length-mm="522" data-product-width-mm="268" data-product-height-mm="220" data-product-capacity-wh="2944" data-product-output-w="2560" data-product-max-series="4" data-product-max-parallel="4" data-product-url="{{ product_rv_230.url | default: '/products/suntneew-12-8v-230ah-lifepo4-rv-battery' }}" data-product-image="{{ 'suntneew-product-230ah.jpg' | asset_url }}" data-product-description="2,944Wh rated energy and 2,560W continuous output in one higher-capacity RV battery."></span>
-    <span data-product-record data-product-available="{{ product_rv_314.available }}" data-product-scenario="rv" data-product-key="rv-314" data-product-id="314ah" data-product-model="314Ah" data-product-fit="flexible" data-product-length-mm="522" data-product-width-mm="268" data-product-height-mm="220" data-product-capacity-wh="4019.2" data-product-output-w="2010" data-product-max-series="4" data-product-max-parallel="4" data-product-url="{{ product_rv_314.url | default: '/products/suntneew-12-8v-314ah-lifepo4-rv-battery' }}" data-product-image="{{ 'suntneew-product-314ah.jpg' | asset_url }}" data-product-description="4,019.2Wh rated energy and 2,010W continuous output. Confirm enclosure, restraint and service access."></span>
-    <span data-product-record data-product-available="{% if variant_u23_8000 %}{{ variant_u23_8000.available }}{% else %}{{ product_u23.available }}{% endif %}" data-product-scenario="jump" data-product-key="jump-u23" data-product-id="u23-8000" data-product-model="U23 Jump Starter" data-product-variant="8,000mAh" data-product-voltage="12v" data-product-gasoline="6" data-product-diesel="3" data-product-priority-compact="0" data-product-priority-display="1" data-product-priority-charging="3" data-product-priority-reserve="5" data-product-url="{{ product_u23.url | default: '/products/suntneew-u23-portable-car-jump-starter-8-000mah' }}" data-product-image="{{ 'suntneew-u23-gallery-01.jpg' | asset_url }}" data-product-description="Compact 12V starting option with a verified 8,000mAh reference. Check the exact vehicle fit on the product page."></span>
-    <span data-product-record data-product-available="{% if variant_a20_8000 %}{{ variant_a20_8000.available }}{% else %}{{ product_a20.available }}{% endif %}" data-product-scenario="jump" data-product-key="jump-a20" data-product-id="a20-8000" data-product-model="A20 Portable Car Jump Starter" data-product-variant="8,000mAh / 1,500A peak" data-product-voltage="12v" data-product-gasoline="6" data-product-diesel="3" data-product-priority-compact="2" data-product-priority-display="3" data-product-priority-charging="3" data-product-priority-reserve="4" data-product-url="{{ product_a20.url | default: '/products/suntneew-a20-jump-starter-8000mah' }}" data-product-image="{{ 'suntneew-product-a20.jpg' | asset_url }}" data-product-description="Compact 8,000mAh / 1,500A peak 12V jump starter with Red and Orange colorways and pack options up to 4 units. Supports up to 6.0L gas / 3.0L diesel."></span>
-    <span data-product-record data-product-available="{% if variant_u32_10000 %}{{ variant_u32_10000.available }}{% else %}{{ product_u32.available }}{% endif %}" data-product-scenario="jump" data-product-key="jump-u32" data-product-id="u32-10000" data-product-model="U32 Jump Starter" data-product-variant="10,000mAh" data-product-voltage="12v" data-product-gasoline="6.5" data-product-diesel="3.5" data-product-priority-compact="1" data-product-priority-display="0" data-product-priority-charging="2" data-product-priority-reserve="3" data-product-url="{{ product_u32.url | default: '/products/suntneew-u32-portable-car-jump-starter-10-000mah' }}" data-product-image="{{ 'suntneew-u32-gallery-01.jpg' | asset_url }}" data-product-description="Large-display 12V starting option with a verified 10,000mAh reference. Check the exact vehicle fit on the product page."></span>
-    <span data-product-record data-product-available="{% if variant_a3_16000 %}{{ variant_a3_16000.available }}{% else %}{{ product_a3.available }}{% endif %}" data-product-scenario="jump" data-product-key="jump-a3" data-product-id="a3-16000" data-product-model="A3 Portable Car Jump Starter" data-product-variant="16,000mAh / 4,000A peak" data-product-voltage="12v" data-product-gasoline="8" data-product-diesel="5.5" data-product-priority-compact="4" data-product-priority-display="2" data-product-priority-charging="0" data-product-priority-reserve="1" data-product-url="{{ product_a3.url | default: '/products/suntneew-a3-jump-starter-16000mah' }}" data-product-image="{{ 'suntneew-product-a3.jpg' | asset_url }}" data-product-description="16,000mAh 12V jump starter with 800A starting current, 4,000A peak current and USB-C PD60W charging. Supports up to 8.0L gas / 5.5L diesel."></span>
-    <span data-product-record data-product-available="{% if variant_kb700 %}{{ variant_kb700.available }}{% else %}{{ product_kb700.available }}{% endif %}" data-product-scenario="jump" data-product-key="jump-kb700" data-product-id="kb700-7200" data-product-model="KP700 Fan Jump Starter" data-product-variant="7,200mAh / 1,000A peak" data-product-voltage="12v" data-product-gasoline="6" data-product-diesel="3" data-product-priority-compact="2" data-product-priority-display="4" data-product-priority-charging="2" data-product-priority-reserve="3" data-product-url="{{ product_kb700.url | default: '/products/suntneew-kb700-fan-jump-starter-7-200mah' }}" data-product-image="{{ 'suntneew-kb700-2026-gallery-01-main.jpg' | asset_url }}" data-product-description="Three-speed air duster plus 12V jump starting, a 2W emergency light and USB device charging. Documented fit up to 6.0L gasoline / 3.0L diesel."></span>
-    <span data-product-record data-product-available="{% if variant_b21ap_20000 %}{{ variant_b21ap_20000.available }}{% else %}{{ product_b21ap.available }}{% endif %}" data-product-scenario="jump" data-product-key="jump-b21ap" data-product-id="b21ap-20000" data-product-model="B21AP 5000A Jump Starter with 160 PSI Air Compressor" data-product-variant="20,000mAh / 5,000A peak" data-product-voltage="12v" data-product-gasoline="9" data-product-diesel="6" data-product-priority-compact="5" data-product-priority-display="2" data-product-priority-charging="1" data-product-priority-reserve="0" data-product-url="{{ product_b21ap.url | default: '/products/suntneew-b21ap-5000a-jump-starter-air-compressor' }}" data-product-image="{{ 'suntneew-b21ap-gallery-01-main.jpg' | asset_url }}" data-product-description="All-in-one 12V jump starter with 2,500A starting current, 5,000A peak current, 160 PSI auto-stop tire inflator and PD 45W USB-C charging. Supports up to 9.0L gas / 6.0L diesel."></span>
+    <span
+      data-product-record
+      data-product-available="{% if product_rv_g31 != blank %}{{ product_rv_g31.available }}{% else %}true{% endif %}"
+      data-product-scenario="rv"
+      data-product-key="rv-g31"
+      data-product-id="g31-100ah"
+      data-product-model="Group 31 100Ah"
+      data-product-fit="group31"
+      data-product-length-mm="339"
+      data-product-width-mm="185"
+      data-product-height-mm="218"
+      data-product-weight-kg="9.6"
+      data-product-capacity-wh="1280"
+      data-product-output-w="1280"
+      data-product-max-series="4"
+      data-product-max-parallel="4"
+      data-product-role="Standard Value"
+      data-product-role-tone="fit"
+      data-product-price="{% if product_rv_g31 != blank %}{{ product_rv_g31.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_rv_g31.price }}"
+      data-product-compare-price="{% if product_rv_g31 != blank and product_rv_g31.compare_at_price > product_rv_g31.price %}{{ product_rv_g31.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_rv_g31 != blank and product_rv_g31.compare_at_price > product_rv_g31.price %}{{ product_rv_g31.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_rv_g31.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' }}"
+      data-product-image="{{ g31_img }}"
+      data-product-description="Standard Group 31 enclosure delivers 1,280Wh (1,088Wh usable at 85% planning factor) with 1,280W continuous output, Bluetooth 5.0 and low-temp protection."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_rv_g24 != blank %}{{ product_rv_g24.available }}{% else %}true{% endif %}"
+      data-product-scenario="rv"
+      data-product-key="rv-g24"
+      data-product-id="g24-100ah"
+      data-product-model="Group 24 100Ah"
+      data-product-fit="group24"
+      data-product-length-mm="260"
+      data-product-width-mm="170"
+      data-product-height-mm="212"
+      data-product-weight-kg="9.4"
+      data-product-capacity-wh="1280"
+      data-product-output-w="1280"
+      data-product-max-series="4"
+      data-product-max-parallel="4"
+      data-product-role="Compact Tray Fit"
+      data-product-role-tone="fit"
+      data-product-price="{% if product_rv_g24 != blank %}{{ product_rv_g24.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_rv_g24.price }}"
+      data-product-compare-price="{% if product_rv_g24 != blank and product_rv_g24.compare_at_price > product_rv_g24.price %}{{ product_rv_g24.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_rv_g24 != blank and product_rv_g24.compare_at_price > product_rv_g24.price %}{{ product_rv_g24.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_rv_g24.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' }}"
+      data-product-image="{{ g24_img }}"
+      data-product-description="Shorter 10.24 in Group 24 footprint with full 1,280Wh energy and 1,280W continuous output for tighter RV battery boxes."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_rv_230 != blank %}{{ product_rv_230.available }}{% else %}true{% endif %}"
+      data-product-scenario="rv"
+      data-product-key="rv-230"
+      data-product-id="230ah"
+      data-product-model="230Ah"
+      data-product-fit="flexible"
+      data-product-length-mm="522"
+      data-product-width-mm="268"
+      data-product-height-mm="222"
+      data-product-weight-kg="20.6"
+      data-product-capacity-wh="2944"
+      data-product-output-w="2560"
+      data-product-max-series="4"
+      data-product-max-parallel="4"
+      data-product-role="200A / 2,560W Output"
+      data-product-role-tone="feat"
+      data-product-price="{% if product_rv_230 != blank %}{{ product_rv_230.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_rv_230.price }}"
+      data-product-compare-price="{% if product_rv_230 != blank and product_rv_230.compare_at_price > product_rv_230.price %}{{ product_rv_230.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_rv_230 != blank and product_rv_230.compare_at_price > product_rv_230.price %}{{ product_rv_230.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_rv_230.url | default: '/products/suntneew-12-8v-230ah-lifepo4-rv-battery' }}"
+      data-product-image="{{ rv230_img }}"
+      data-product-description="2,944Wh rated energy with a 200A BMS (2,560W continuous output) built for high-draw inverters, microwaves, and air conditioners."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_rv_314 != blank %}{{ product_rv_314.available }}{% else %}true{% endif %}"
+      data-product-scenario="rv"
+      data-product-key="rv-314"
+      data-product-id="314ah"
+      data-product-model="314Ah"
+      data-product-fit="flexible"
+      data-product-length-mm="522"
+      data-product-width-mm="268"
+      data-product-height-mm="222"
+      data-product-weight-kg="26.0"
+      data-product-capacity-wh="4019.2"
+      data-product-output-w="2010"
+      data-product-max-series="4"
+      data-product-max-parallel="4"
+      data-product-role="Max 4,019Wh Reserve"
+      data-product-role-tone="feat"
+      data-product-price="{% if product_rv_314 != blank %}{{ product_rv_314.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_rv_314.price }}"
+      data-product-compare-price="{% if product_rv_314 != blank and product_rv_314.compare_at_price > product_rv_314.price %}{{ product_rv_314.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_rv_314 != blank and product_rv_314.compare_at_price > product_rv_314.price %}{{ product_rv_314.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_rv_314.url | default: '/products/suntneew-12-8v-314ah-lifepo4-rv-battery' }}"
+      data-product-image="{{ rv314_img }}"
+      data-product-description="4,019.2Wh rated energy and 2,010W continuous output in a 300Ah-class footprint for extended multi-day off-grid RV autonomy."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_u23 != blank %}{{ product_u23.available }}{% else %}true{% endif %}"
+      data-product-scenario="jump"
+      data-product-key="jump-u23"
+      data-product-id="u23-8000"
+      data-product-model="U23 Jump Starter"
+      data-product-variant="8,000mAh / 1,500A peak"
+      data-product-voltage="12v"
+      data-product-gasoline="6"
+      data-product-diesel="3"
+      data-product-weight-kg="0.36"
+      data-product-priority-compact="0"
+      data-product-priority-display="2"
+      data-product-priority-charging="3"
+      data-product-priority-reserve="6"
+      data-product-priority-inflator="5"
+      data-product-role="Ultra-Compact Value"
+      data-product-role-tone="fit"
+      data-product-price="{% if product_u23 != blank %}{{ product_u23.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_u23.price }}"
+      data-product-compare-price="{% if product_u23 != blank and product_u23.compare_at_price > product_u23.price %}{{ product_u23.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_u23 != blank and product_u23.compare_at_price > product_u23.price %}{{ product_u23.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_u23.url | default: '/products/suntneew-u23-portable-car-jump-starter-8-000mah' }}"
+      data-product-image="{{ u23_img }}"
+      data-product-description="Lightweight 8,000mAh / 1,500A peak 12V jump starter with USB-C input and USB-A output for everyday gas sedans and compact SUVs."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_a20 != blank %}{{ product_a20.available }}{% else %}true{% endif %}"
+      data-product-scenario="jump"
+      data-product-key="jump-a20"
+      data-product-id="a20-8000"
+      data-product-model="A20 Jump Starter"
+      data-product-variant="8,000mAh / 1,500A peak"
+      data-product-voltage="12v"
+      data-product-gasoline="6"
+      data-product-diesel="3"
+      data-product-weight-kg="0.41"
+      data-product-priority-compact="1"
+      data-product-priority-display="3"
+      data-product-priority-charging="3"
+      data-product-priority-reserve="5"
+      data-product-priority-inflator="5"
+      data-product-role="Best Seller"
+      data-product-role-tone="feat"
+      data-product-price="{% if product_a20 != blank %}{{ product_a20.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_a20.price }}"
+      data-product-compare-price="{% if product_a20 != blank and product_a20.compare_at_price > product_a20.price %}{{ product_a20.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_a20 != blank and product_a20.compare_at_price > product_a20.price %}{{ product_a20.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_a20.url | default: '/products/suntneew-a20-jump-starter-8000mah' }}"
+      data-product-image="{{ a20_img }}"
+      data-product-description="Compact 8,000mAh / 1,500A peak 12V jump starter available in Red and Orange with pack options for up to 6.0L gas / 3.0L diesel."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_u32 != blank %}{{ product_u32.available }}{% else %}true{% endif %}"
+      data-product-scenario="jump"
+      data-product-key="jump-u32"
+      data-product-id="u32-10000"
+      data-product-model="U32 Jump Starter"
+      data-product-variant="10,000mAh / 2,000A peak"
+      data-product-voltage="12v"
+      data-product-gasoline="6.5"
+      data-product-diesel="3.5"
+      data-product-weight-kg="0.45"
+      data-product-priority-compact="2"
+      data-product-priority-display="0"
+      data-product-priority-charging="2"
+      data-product-priority-reserve="4"
+      data-product-priority-inflator="5"
+      data-product-role="Large Display"
+      data-product-role-tone=""
+      data-product-price="{% if product_u32 != blank %}{{ product_u32.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_u32.price }}"
+      data-product-compare-price="{% if product_u32 != blank and product_u32.compare_at_price > product_u32.price %}{{ product_u32.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_u32 != blank and product_u32.compare_at_price > product_u32.price %}{{ product_u32.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_u32.url | default: '/products/suntneew-u32-portable-car-jump-starter-10-000mah' }}"
+      data-product-image="{{ u32_img }}"
+      data-product-description="10,000mAh / 2,000A peak jump starter with a wide digital status screen and 18W fast charging for up to 6.5L gas / 3.5L diesel."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_kb700 != blank %}{{ product_kb700.available }}{% else %}true{% endif %}"
+      data-product-scenario="jump"
+      data-product-key="jump-kb700"
+      data-product-id="kb700-7200"
+      data-product-model="KP700 Fan Jump Starter"
+      data-product-variant="7,200mAh / 1,000A peak · 105K RPM Blower"
+      data-product-voltage="12v"
+      data-product-gasoline="6"
+      data-product-diesel="4"
+      data-product-weight-kg="0.64"
+      data-product-priority-compact="3"
+      data-product-priority-display="4"
+      data-product-priority-charging="2"
+      data-product-priority-reserve="4"
+      data-product-priority-inflator="3"
+      data-product-role="+105K RPM Blower"
+      data-product-role-tone="feat"
+      data-product-price="{% if product_kb700 != blank %}{{ product_kb700.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_kb700.price }}"
+      data-product-compare-price="{% if product_kb700 != blank and product_kb700.compare_at_price > product_kb700.price %}{{ product_kb700.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_kb700 != blank and product_kb700.compare_at_price > product_kb700.price %}{{ product_kb700.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_kb700.url | default: '/products/suntneew-kb700-fan-jump-starter-7-200mah' }}"
+      data-product-image="{{ kb700_img }}"
+      data-product-description="3-speed 105,000 RPM air duster + 12V jump starter + emergency light covering up to 6.0L gasoline / 4.0L diesel."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_oj02 != blank %}{{ product_oj02.available }}{% else %}true{% endif %}"
+      data-product-scenario="jump"
+      data-product-key="jump-oj02"
+      data-product-id="oj02-8000"
+      data-product-model="OJ02 OBD2 Jump Starter"
+      data-product-variant="8,000mAh / 1,500A peak · OBD2 Scanner"
+      data-product-voltage="12v"
+      data-product-gasoline="6"
+      data-product-diesel="3"
+      data-product-weight-kg="0.50"
+      data-product-priority-compact="3"
+      data-product-priority-display="1"
+      data-product-priority-charging="0"
+      data-product-priority-reserve="6"
+      data-product-priority-inflator="5"
+      data-product-role="+OBD2 Scanner"
+      data-product-role-tone="feat"
+      data-product-price="{% if product_oj02 != blank %}{{ product_oj02.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_oj02.price }}"
+      data-product-compare-price="{% if product_oj02 != blank and product_oj02.compare_at_price > product_oj02.price %}{{ product_oj02.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_oj02 != blank and product_oj02.compare_at_price > product_oj02.price %}{{ product_oj02.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_oj02.url | default: '/products/suntneew-oj02-obd2-jump-starter' }}"
+      data-product-image="{{ oj02_img }}"
+      data-product-description="2-in-1 OBD2 fault-code reader and 1,500A peak 12V jump starter with up to 36W USB-A output for up to 6.0L gas / 3.0L diesel."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_a3 != blank %}{{ product_a3.available }}{% else %}true{% endif %}"
+      data-product-scenario="jump"
+      data-product-key="jump-a3"
+      data-product-id="a3-16000"
+      data-product-model="A3 Jump Starter"
+      data-product-variant="16,000mAh / 4,000A peak · PD 60W"
+      data-product-voltage="12v"
+      data-product-gasoline="8"
+      data-product-diesel="5.5"
+      data-product-weight-kg="0.68"
+      data-product-priority-compact="4"
+      data-product-priority-display="2"
+      data-product-priority-charging="0"
+      data-product-priority-reserve="2"
+      data-product-priority-inflator="4"
+      data-product-role="PD 60W + 4,000A"
+      data-product-role-tone=""
+      data-product-price="{% if product_a3 != blank %}{{ product_a3.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_a3.price }}"
+      data-product-compare-price="{% if product_a3 != blank and product_a3.compare_at_price > product_a3.price %}{{ product_a3.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_a3 != blank and product_a3.compare_at_price > product_a3.price %}{{ product_a3.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_a3.url | default: '/products/suntneew-a3-jump-starter-16000mah' }}"
+      data-product-image="{{ a3_img }}"
+      data-product-description="16,000mAh 12V jump starter with 4,000A peak current and bidirectional USB-C PD 60W fast charging for up to 8.0L gas / 5.5L diesel."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_m7 != blank %}{{ product_m7.available }}{% else %}true{% endif %}"
+      data-product-scenario="jump"
+      data-product-key="jump-m7"
+      data-product-id="m7-12000"
+      data-product-model="M7 4000A Jump Starter + 150 PSI Air Compressor"
+      data-product-variant="12,000mAh / 4,000A peak · 150 PSI Auto-Stop"
+      data-product-voltage="12v"
+      data-product-gasoline="8"
+      data-product-diesel="5"
+      data-product-weight-kg="0.77"
+      data-product-priority-compact="3"
+      data-product-priority-display="2"
+      data-product-priority-charging="3"
+      data-product-priority-reserve="1"
+      data-product-priority-inflator="0"
+      data-product-role="4,000A + 150 PSI"
+      data-product-role-tone="feat"
+      data-product-price="{% if product_m7 != blank %}{{ product_m7.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_m7.price }}"
+      data-product-compare-price="{% if product_m7 != blank and product_m7.compare_at_price > product_m7.price %}{{ product_m7.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_m7 != blank and product_m7.compare_at_price > product_m7.price %}{{ product_m7.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_m7.url | default: '/products/suntneew-m7-4000a-jump-starter-air-compressor' }}"
+      data-product-image="{{ m7_img }}"
+      data-product-description="Compact 1.7 lb 4-in-1 roadside kit combining 4,000A peak jump starting (up to 8.0L gas / 5.0L diesel) and an auto-stop 19-cylinder 150 PSI tire inflator."
+    ></span>
+
+    <span
+      data-product-record
+      data-product-available="{% if product_b21ap != blank %}{{ product_b21ap.available }}{% else %}true{% endif %}"
+      data-product-scenario="jump"
+      data-product-key="jump-b21ap"
+      data-product-id="b21ap-20000"
+      data-product-model="B21AP 5000A Jump Starter + 160 PSI Air Compressor"
+      data-product-variant="20,000mAh / 5,000A peak · 160 PSI + PD 45W"
+      data-product-voltage="12v"
+      data-product-gasoline="9"
+      data-product-diesel="6"
+      data-product-weight-kg="1.00"
+      data-product-priority-compact="5"
+      data-product-priority-display="2"
+      data-product-priority-charging="1"
+      data-product-priority-reserve="0"
+      data-product-priority-inflator="1"
+      data-product-role="5,000A + 160 PSI"
+      data-product-role-tone="feat"
+      data-product-price="{% if product_b21ap != blank %}{{ product_b21ap.price | money | escape }}{% endif %}"
+      data-product-price-cents="{{ product_b21ap.price }}"
+      data-product-compare-price="{% if product_b21ap != blank and product_b21ap.compare_at_price > product_b21ap.price %}{{ product_b21ap.compare_at_price | money | escape }}{% endif %}"
+      data-product-compare-cents="{% if product_b21ap != blank and product_b21ap.compare_at_price > product_b21ap.price %}{{ product_b21ap.compare_at_price }}{% endif %}"
+      data-product-url="{{ product_b21ap.url | default: '/products/suntneew-b21ap-5000a-jump-starter-air-compressor' }}"
+      data-product-image="{{ b21ap_img }}"
+      data-product-description="Heavy-duty all-in-one 12V jump starter with 5,000A peak current, 160 PSI auto-stop compressor and PD 45W USB-C charging for up to 9.0L gas / 6.0L diesel."
+    ></span>
 
     {%- for block in section.blocks -%}
       {%- assign block_product = block.settings.product -%}
       {%- if block_product != blank and block.settings.product_key != blank -%}
-        <span data-product-record data-product-available="{{ block_product.available }}" data-product-scenario="{{ block.settings.scenario | escape }}" data-product-key="{{ block.settings.product_key | escape }}" data-product-id="{{ block.settings.product_id | default: block.settings.product_key | escape }}" data-product-model="{{ block.settings.model | default: block_product.title | escape }}" data-product-variant="{{ block.settings.variant | escape }}" data-product-fit="{{ block.settings.fit | escape }}" data-product-length-mm="{{ block.settings.length_mm | escape }}" data-product-width-mm="{{ block.settings.width_mm | escape }}" data-product-height-mm="{{ block.settings.height_mm | escape }}" data-product-capacity-wh="{{ block.settings.capacity_wh | escape }}" data-product-output-w="{{ block.settings.output_w | escape }}" data-product-max-series="{{ block.settings.max_series | escape }}" data-product-max-parallel="{{ block.settings.max_parallel | escape }}" data-product-max-units="{{ block.settings.max_units | escape }}" data-product-voltage="{{ block.settings.voltage | escape }}" data-product-gasoline="{{ block.settings.gasoline_liters | escape }}" data-product-diesel="{{ block.settings.diesel_liters | escape }}" data-product-priority-compact="{{ block.settings.priority_compact | escape }}" data-product-priority-display="{{ block.settings.priority_display | escape }}" data-product-priority-charging="{{ block.settings.priority_charging | escape }}" data-product-priority-reserve="{{ block.settings.priority_reserve | escape }}" data-product-architecture="{{ block.settings.architecture | escape }}" data-product-max-system-output-w="{{ block.settings.max_system_output_w | escape }}" data-product-url="{{ block_product.url }}" data-product-image="{{ block_product.featured_image | image_url: width: 600 }}" data-product-description="{{ block.settings.description | default: block_product.description | strip_html | escape }}" {{ block.shopify_attributes }}></span>
+        <span
+          data-product-record
+          data-product-available="{{ block_product.available }}"
+          data-product-scenario="{{ block.settings.scenario | escape }}"
+          data-product-key="{{ block.settings.product_key | escape }}"
+          data-product-id="{{ block.settings.product_id | default: block.settings.product_key | escape }}"
+          data-product-model="{{ block.settings.model | default: block_product.title | escape }}"
+          data-product-variant="{{ block.settings.variant | escape }}"
+          data-product-fit="{{ block.settings.fit | escape }}"
+          data-product-length-mm="{{ block.settings.length_mm | escape }}"
+          data-product-width-mm="{{ block.settings.width_mm | escape }}"
+          data-product-height-mm="{{ block.settings.height_mm | escape }}"
+          data-product-capacity-wh="{{ block.settings.capacity_wh | escape }}"
+          data-product-output-w="{{ block.settings.output_w | escape }}"
+          data-product-max-series="{{ block.settings.max_series | escape }}"
+          data-product-max-parallel="{{ block.settings.max_parallel | escape }}"
+          data-product-max-units="{{ block.settings.max_units | escape }}"
+          data-product-voltage="{{ block.settings.voltage | escape }}"
+          data-product-gasoline="{{ block.settings.gasoline_liters | escape }}"
+          data-product-diesel="{{ block.settings.diesel_liters | escape }}"
+          data-product-priority-compact="{{ block.settings.priority_compact | escape }}"
+          data-product-priority-display="{{ block.settings.priority_display | escape }}"
+          data-product-priority-charging="{{ block.settings.priority_charging | escape }}"
+          data-product-priority-reserve="{{ block.settings.priority_reserve | escape }}"
+          data-product-priority-inflator="{{ block.settings.priority_inflator | default: '3' | escape }}"
+          data-product-architecture="{{ block.settings.architecture | escape }}"
+          data-product-max-system-output-w="{{ block.settings.max_system_output_w | escape }}"
+          data-product-price="{{ block_product.price | money | escape }}"
+          data-product-price-cents="{{ block_product.price }}"
+          data-product-compare-price="{% if block_product.compare_at_price > block_product.price %}{{ block_product.compare_at_price | money | escape }}{% endif %}"
+          data-product-compare-cents="{% if block_product.compare_at_price > block_product.price %}{{ block_product.compare_at_price }}{% endif %}"
+          data-product-url="{{ block_product.url }}"
+          data-product-image="{{ block_product.featured_image | image_url: width: 640 }}"
+          data-product-description="{{ block.settings.description | default: block_product.description | strip_html | escape }}"
+          {{ block.shopify_attributes }}
+        ></span>
       {%- endif -%}
     {%- endfor -%}
   </div>
@@ -268,10 +742,10 @@
   "class": "shopify-section--suntneew-power-calculator",
   "settings": [
     {"type":"text","id":"eyebrow","label":"Eyebrow","default":"SuntNeew Power Planner"},
-    {"type":"text","id":"heading","label":"Heading","default":"Help Me Choose"},
-    {"type":"textarea","id":"intro","label":"Intro","default":"Build a practical power plan around your setup, daily needs and the current SuntNeew product range."},
+    {"type":"text","id":"heading","label":"Heading","default":"RV Battery Size & 12V Jump Starter Calculator"},
+    {"type":"textarea","id":"intro","label":"Intro","default":"Size your 12V–48V LiFePO4 battery bank or match a 12V jump starter in seconds using live SuntNeew specifications and pricing."},
     {"type":"textarea","id":"privacy_note","label":"Privacy note","default":"Selections are stored in this browser session. Analytics events are emitted only when Shopify analytics consent is granted."},
-    {"type":"text","id":"scenario_eyebrow","label":"Scenario eyebrow","default":"STEP 1 OF 4"},
+    {"type":"text","id":"scenario_eyebrow","label":"Scenario eyebrow","default":"STEP 1 OF 2"},
     {"type":"text","id":"scenario_heading","label":"Scenario heading","default":"Choose Your Scenario"},
     {"type":"textarea","id":"scenario_body","label":"Scenario body","default":"Where do you need dependable power?"},
     {"type":"url","id":"support_url","label":"Technical support URL"},
@@ -304,6 +778,7 @@
         {"type":"text","id":"priority_display","label":"Display priority (0-9)","default":"3"},
         {"type":"text","id":"priority_charging","label":"Charging priority (0-9)","default":"3"},
         {"type":"text","id":"priority_reserve","label":"Reserve priority (0-9)","default":"3"},
+        {"type":"text","id":"priority_inflator","label":"Inflator priority (0-9)","default":"3"},
         {"type":"select","id":"architecture","label":"Home architecture","options":[{"value":"low","label":"Low voltage"},{"value":"high","label":"High voltage"}],"default":"low"},
         {"type":"text","id":"max_system_output_w","label":"Maximum system output (W)","default":"12000"},
         {"type":"textarea","id":"description","label":"Calculator product note"}

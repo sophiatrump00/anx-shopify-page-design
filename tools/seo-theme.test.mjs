@@ -132,4 +132,22 @@ test('US homepage and power-calculator render upgraded SEO title and meta descri
   });
   assert.ok(calcCustomHtml.includes(`<title>${calcCustomTitle}</title>`));
   assert.equal(calcCustomHtml.match(/name="description" content="([^"]*)"/)[1], calcCustomDesc.replace(/&/g, '&amp;'));
+
+  const preEscapedHtml = await engine.renderFile('suntneew-seo-head', {
+    page_title: 'RV Battery Size &amp; Watt-Hour Calculator | SuntNeew Power Planner',
+    page_description: 'Free tool for campers &amp; off-grid systems.',
+    current_page: 1,
+    request: { page_type: 'page', path: '/pages/power-calculator', locale: { iso_code: 'en' } },
+    page: {
+      handle: 'power-calculator',
+      metafields: {
+        global: {
+          title_tag: 'RV Battery Size &amp; Watt-Hour Calculator | SuntNeew Power Planner',
+          description_tag: 'Free tool for campers &amp; off-grid systems.'
+        }
+      }
+    }
+  });
+  assert.ok(preEscapedHtml.includes(`<title>${calcCustomTitle}</title>`));
+  assert.ok(!preEscapedHtml.includes('&amp;amp;'));
 });

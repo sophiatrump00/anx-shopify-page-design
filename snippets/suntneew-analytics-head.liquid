@@ -35,6 +35,13 @@
     document.addEventListener("cart:error", function() { try { window.clarity("event", "cart_error"); } catch (_) {} }, { passive: true });
     document.addEventListener("a20:colour", function() { try { window.clarity("event", "a20_colour_switch"); } catch (_) {} }, { passive: true });
     document.addEventListener("suntneew:buy-now", function() { try { window.clarity("event", "buy_now_click"); } catch (_) {} }, { passive: true });
+    document.addEventListener("suntneew:planner", function(e) {
+      try {
+        var d = e && e.detail;
+        if (d && d.scenario) window.clarity("set", "planner_scenario", d.scenario);
+        if (d && d.suntneew_event) window.clarity("event", "planner_" + d.suntneew_event);
+      } catch (_) {}
+    }, { passive: true });
     var sp = new URLSearchParams(window.location.search || "");
     var medium = (sp.get("utm_medium") || "").toLowerCase();
     var isPaidGoogle = !!(sp.get("gclid") || sp.get("gad_source") || sp.get("wbraid") || sp.get("gbraid") || medium === "cpc" || medium === "ppc" || medium === "paid");
