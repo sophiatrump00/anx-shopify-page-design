@@ -392,7 +392,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
-  .sn-flagship-pdp #flagship-panel-specs .sn-manual-card:not(.sn-manual-card--sub) {
+  .sn-flagship-pdp #flagship-panel-specs .sn-manual-card:not(.sn-manual-card--sub),
+  .sn-flagship-pdp #flagship-panel-specs .sn-manual-card--full {
     grid-column: 1 / -1;
     padding: 20px 22px;
   }
@@ -408,6 +409,18 @@
   }
   .sn-flagship-pdp #flagship-panel-specs .sn-manual-card--sub .sn-manual-card__actions {
     margin-top: auto;
+  }
+  .sn-flagship-pdp #flagship-panel-specs .sn-rv-compare-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .sn-flagship-pdp #flagship-panel-specs .sn-rv-compare-grid > img {
+    max-width: 340px;
+    width: 100%;
+    height: auto;
+  }
+  .sn-flagship-pdp #flagship-panel-specs .sn-rv-compare-table td {
+    white-space: nowrap;
   }
   .sn-flagship-pdp .sn-3d-mount-shell {
     width: 100%;
@@ -1012,6 +1025,18 @@
                 {%- assign td_chunk_1 = 'suntneew-230ah-m01.txt' -%}
                 {%- assign td_chunk_2 = 'suntneew-230ah-m02.txt' -%}
                 {%- assign td_chunk_3 = 'suntneew-230ah-m03.txt' -%}
+              {%- when 'g31' -%}
+                {%- assign td_label_file = 'suntneew-g31-front-label.png' -%}
+                {%- assign td_chunk_0 = 'suntneew-100ah-m00.txt' -%}
+                {%- assign td_chunk_1 = 'suntneew-100ah-m01.txt' -%}
+                {%- assign td_chunk_2 = 'suntneew-100ah-m02.txt' -%}
+                {%- assign td_chunk_3 = 'suntneew-100ah-m03.txt' -%}
+              {%- when 'g24' -%}
+                {%- assign td_label_file = 'suntneew-g24-front-label.png' -%}
+                {%- assign td_chunk_0 = 'suntneew-100ah-m00.txt' -%}
+                {%- assign td_chunk_1 = 'suntneew-100ah-m01.txt' -%}
+                {%- assign td_chunk_2 = 'suntneew-100ah-m02.txt' -%}
+                {%- assign td_chunk_3 = 'suntneew-100ah-m03.txt' -%}
               {%- else -%}
                 {%- assign td_label_file = 'suntneew-230ah-front-label.png' -%}
                 {%- assign td_chunk_0 = 'suntneew-230ah-m00.txt' -%}
@@ -1372,10 +1397,10 @@
                   </article>
                 {%- endif -%}
 
+                {%- assign cdoc_idx = 0 -%}
                 {%- if section.settings.compliance_docs != blank -%}
                   <div id="compliance-docs" style="display:contents;"></div>
                   {%- assign cdocs = section.settings.compliance_docs | newline_to_br | split: '<br />' -%}
-                  {%- assign cdoc_idx = 0 -%}
                   {%- for raw_doc in cdocs -%}
                     {%- assign doc_row = raw_doc | strip -%}
                     {%- if doc_row == blank -%}{% continue %}{%- endif -%}
@@ -1402,7 +1427,8 @@
                   {%- endfor -%}
                 {%- endif -%}
 
-                <article class="sn-manual-card sn-manual-card--sub">
+                {%- assign sub_mod = cdoc_idx | modulo: 2 -%}
+                <article class="sn-manual-card sn-manual-card--sub{% if sub_mod == 0 %} sn-manual-card--full{% endif %}">
                   <div class="sn-manual-card__body">
                     <span class="sn-manual-card__meta">PRODUCT SUPPORT</span>
                     <h3 class="sn-manual-card__title">{{ section.settings.model_code | escape }} Support &amp; Safety References</h3>
