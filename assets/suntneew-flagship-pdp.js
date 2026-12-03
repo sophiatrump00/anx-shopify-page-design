@@ -553,7 +553,11 @@
         window.scrollTo({ top, behavior: 'smooth' });
       }
     }
-    if (panelId === 'features' && root.querySelector('#sn-230ah-3d-mount')) {
+    if (panelId === '3d' || tabId === '3d') {
+      activeTab.classList.add('is-3d-visited');
+      window.dispatchEvent(new CustomEvent('suntneew:3d-tab-open'));
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+    } else if (panelId === 'features' && root.querySelector('#flagship-panel-features #sn-230ah-3d-mount')) {
       setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
     }
     updateSticky();
@@ -575,9 +579,19 @@
     });
   });
 
+  const legacy3dAliases = new Set(['3d', 'internal-3d', '314ah-3d', 'g31-3d', 'g24-3d', 'internal-architecture']);
+  const findTabByAnchor = (id) => {
+    const direct = navTabs.find((t) => t.dataset.pdpTab === id || t.dataset.scrollTarget === id);
+    if (direct) return direct;
+    if (legacy3dAliases.has(String(id || '').toLowerCase())) {
+      return navTabs.find((t) => t.dataset.pdpTab === '3d') || null;
+    }
+    return null;
+  };
+
   const navigateToAnchor = (id, { updateHash = true } = {}) => {
     if (!id) return false;
-    const matchingTab = navTabs.find((t) => t.dataset.pdpTab === id || t.dataset.scrollTarget === id);
+    const matchingTab = findTabByAnchor(id);
     if (matchingTab) {
       activateTab(matchingTab.dataset.pdpTab, { scroll: true, updateHash });
       return true;
@@ -618,7 +632,7 @@
   const syncHash = () => {
     const id = window.location.hash.replace('#', '');
     if (!id) return;
-    const matchingTab = navTabs.find((t) => t.dataset.pdpTab === id || t.dataset.scrollTarget === id);
+    const matchingTab = findTabByAnchor(id);
     if (matchingTab) {
       activateTab(matchingTab.dataset.pdpTab, { scroll: false, updateHash: false });
       const targetEl = matchingTab.dataset.scrollTarget
@@ -642,7 +656,7 @@
   const tabFeatures = navTabs.find((t) => t.dataset.pdpTab === 'features');
   const featuresPanel = root.querySelector('#flagship-panel-features');
   const featuresIntro = document.getElementById('features');
-  if (tab3d && tabFeatures && featuresPanel && featuresIntro) {
+  if (tab3d && tabFeatures && tab3d.dataset.tabTarget === 'features' && featuresPanel && featuresIntro) {
     window.addEventListener('scroll', () => {
       if (Date.now() < manualSpyLockUntil || featuresPanel.hidden) return;
       const navH = nav ? nav.offsetHeight : 62;
