@@ -496,7 +496,6 @@
   }
   .sn-flagship-pdp .sn-3d-mount-shell {
     position: relative;
-    overflow: hidden;
     width: 100%;
     min-height: 540px;
     border-radius: 16px;
@@ -512,7 +511,12 @@
   }
   .sn-flagship-pdp .sn-3d-loader-overlay {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: min(100%, 620px);
+    overflow: hidden;
+    border-radius: inherit;
     z-index: 30;
     display: grid;
     place-items: center;
