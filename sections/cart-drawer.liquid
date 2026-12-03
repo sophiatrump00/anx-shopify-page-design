@@ -212,6 +212,7 @@
         {%- if section.settings.show_checkout_button -%}
           {%- render 'button', type: 'submit', content: checkout_label, icon: 'picto-lock', name: 'checkout', size: 'xl' -%}
         {%- endif -%}
+        {%- render 'suntneew-cart-discount-fallback' -%}
       </form>
 
       {%- assign sn_cart_payment_types = 'apple_pay,google_pay,paypal,klarna,visa,master,american_express,discover' | split: ',' -%}

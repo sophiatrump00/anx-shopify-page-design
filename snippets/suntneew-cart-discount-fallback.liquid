@@ -1,0 +1,52 @@
+{%- liquid
+  assign sn_promo_enabled = settings.sn_promo_enabled
+  if sn_promo_enabled == nil
+    assign sn_promo_enabled = true
+  endif
+
+  assign sn_fallback_code = ''
+  if sn_promo_enabled and cart.items.size > 0 and cart.discount_applications.size == 0
+    assign sn_promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+    assign sn_promo_min_usd = settings.sn_promo_min_subtotal | default: 45 | plus: 0
+    assign sn_min_subtotal_cents = sn_promo_min_usd | times: 100
+
+    assign sn_now_ts = 'now' | date: '%s' | plus: 0
+    assign sn_cw7_end_ts = '2026-12-07T07:00:00Z' | date: '%s' | plus: 0
+    assign sn_a20_end_ts = '2026-12-11T07:00:00Z' | date: '%s' | plus: 0
+
+    if sn_promo_code == 'CW7' and sn_now_ts >= sn_cw7_end_ts
+      assign sn_promo_code = 'SN5'
+    endif
+
+    assign sn_has_single_eligible = false
+    assign sn_has_low_a20_pack = false
+
+    for item in cart.items
+      assign sn_item_price = item.original_price | default: item.price | default: 0
+      assign sn_variant_lc = item.variant.title | default: '' | downcase
+      assign sn_is_multipack = false
+      if sn_variant_lc contains '2 unit' or sn_variant_lc contains '4 unit'
+        assign sn_is_multipack = true
+      endif
+
+      if item.quantity == 1 and sn_is_multipack == false and sn_item_price >= sn_min_subtotal_cents
+        assign sn_has_single_eligible = true
+      endif
+
+      if item.product.handle == 'suntneew-a20-jump-starter-8000mah' and sn_item_price < sn_min_subtotal_cents and item.quantity < 5
+        assign sn_has_low_a20_pack = true
+      endif
+    endfor
+
+    assign sn_cart_orig_total = cart.original_total_price | default: cart.total_price | default: 0
+
+    if sn_has_single_eligible and sn_cart_orig_total >= sn_min_subtotal_cents and sn_promo_code != blank
+      assign sn_fallback_code = sn_promo_code
+    elsif sn_has_low_a20_pack and sn_now_ts < sn_a20_end_ts
+      assign sn_fallback_code = 'A20SAVE5'
+    endif
+  endif
+-%}
+{%- if sn_fallback_code != blank -%}
+  <input type="hidden" name="discount" value="{{ sn_fallback_code }}" data-sn-discount-fallback>
+{%- endif -%}
