@@ -784,6 +784,73 @@
     });
   }
 
+  function analyzeCustomBattery(input) {
+    var chemistry = input && input.chemistry === 'agm' ? 'agm' : 'lifepo4';
+    var usableFactor = chemistry === 'agm' ? 0.50 : PLANNING_FACTOR;
+    var seriesCount = Math.max(1, Math.min(4, Math.floor(asNumber(input && input.seriesCount, 1))));
+    var explicitVoltage = asNumber(input && input.voltageV, 0);
+    var unitVoltageV = explicitVoltage > 0 ? explicitVoltage : round((chemistry === 'agm' ? 12.0 : 12.8) * seriesCount, 1);
+    var capacityAh = asNumber(input && input.capacityAh, 100);
+    var quantity = Math.floor(asNumber(input && input.quantity, 1));
+    var bmsAmps = asNumber(input && input.bmsAmps, 100);
+    var backupDays = asNumber(input && input.backupDays, MIN_RV_BACKUP_DAYS);
+    var loadMetrics = calculateLoads(input && input.loads);
+
+    if (!loadMetrics.activeCount) {
+      return invalidResult('analyze', snTranslate('Select at least one appliance.'));
+    }
+    if (!loadMetrics.valid || capacityAh <= 0 || quantity < 1 || bmsAmps <= 0 || backupDays < MIN_RV_BACKUP_DAYS || backupDays > MAX_RV_BACKUP_DAYS) {
+      return invalidResult('analyze', snTranslate('Enter valid positive battery specs and appliance loads.'));
+    }
+
+    var ratedWh = round(unitVoltageV * capacityAh * quantity, 1);
+    var usableWh = round(ratedWh * usableFactor, 1);
+    var maxOutputW = round(unitVoltageV * bmsAmps * quantity, 1);
+    var requiredUsableWh = round(loadMetrics.dailyWh * backupDays, 1);
+    var capacityUsagePct = usableWh > 0 ? Math.round((requiredUsableWh / usableWh) * 100) : 100;
+    var estRuntimeDays = loadMetrics.dailyWh > 0 ? round(usableWh / loadMetrics.dailyWh, 1) : 30;
+    var capacityPass = usableWh >= requiredUsableWh;
+    var outputPass = maxOutputW >= loadMetrics.peakW;
+    var status = capacityPass && outputPass
+      ? 'pass'
+      : (!capacityPass && !outputPass
+        ? 'undersized_both'
+        : (!outputPass ? 'undersized_output' : 'undersized_capacity'));
+
+    return {
+      status: status,
+      resultType: status,
+      scenario: 'analyze',
+      chemistry: chemistry,
+      usableFactor: usableFactor,
+      seriesCount: seriesCount,
+      unitVoltageV: unitVoltageV,
+      capacityAh: capacityAh,
+      quantity: quantity,
+      bmsAmps: bmsAmps,
+      backupDays: backupDays,
+      dailyWh: loadMetrics.dailyWh,
+      peakW: loadMetrics.peakW,
+      requiredUsableWh: requiredUsableWh,
+      ratedWh: ratedWh,
+      usableWh: usableWh,
+      maxOutputW: maxOutputW,
+      capacityUsagePct: capacityUsagePct,
+      estRuntimeDays: estRuntimeDays,
+      capacityPass: capacityPass,
+      outputPass: outputPass,
+      equivalentLifepo4Ah: Math.ceil(usableWh / (12.8 * PLANNING_FACTOR)),
+      energyBand: energyBand(loadMetrics.dailyWh),
+      peakBand: peakBand(loadMetrics.peakW),
+      suntneewMatch: recommendRv({
+        loads: input && input.loads,
+        backupDays: backupDays,
+        seriesCount: seriesCount,
+        spaceMode: 'all'
+      })
+    };
+  }
+
   return {
     PLANNING_FACTOR: PLANNING_FACTOR,
     limits: {
@@ -808,6 +875,7 @@
     getHomeInputLimits: getHomeInputLimits,
     recommendRv: recommendRv,
     recommendJump: recommendJump,
-    recommendHome: recommendHome
+    recommendHome: recommendHome,
+    analyzeCustomBattery: analyzeCustomBattery
   };
 });

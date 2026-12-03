@@ -319,4 +319,64 @@ assert.ok(rv314.weightKg > 0);
 const kp700 = defaultCatalog.jump.find((p) => p.key === 'jump-kb700');
 assert.equal(kp700.diesel, 4);
 
+// Verify custom battery analyzer (neutral LiFePO4 & AGM self-input mode)
+const weekendLoads = [selectedLoad(60, 10), selectedLoad(25, 6), selectedLoad(50, 2)];
+
+const customLfpPass = core.analyzeCustomBattery({
+  chemistry: 'lifepo4',
+  seriesCount: 1,
+  capacityAh: 100,
+  quantity: 1,
+  bmsAmps: 100,
+  backupDays: 1,
+  loads: weekendLoads
+});
+assert.equal(customLfpPass.status, 'pass');
+assert.equal(customLfpPass.ratedWh, 1280);
+assert.equal(customLfpPass.usableWh, 1088);
+assert.equal(customLfpPass.maxOutputW, 1280);
+assert.equal(customLfpPass.capacityPass, true);
+assert.equal(customLfpPass.outputPass, true);
+
+const customAgmFailCap = core.analyzeCustomBattery({
+  chemistry: 'agm',
+  seriesCount: 1,
+  capacityAh: 100,
+  quantity: 1,
+  bmsAmps: 100,
+  backupDays: 1,
+  loads: weekendLoads
+});
+assert.equal(customAgmFailCap.status, 'undersized_capacity');
+assert.equal(customAgmFailCap.ratedWh, 1200);
+assert.equal(customAgmFailCap.usableWh, 600);
+assert.equal(customAgmFailCap.capacityPass, false);
+assert.equal(customAgmFailCap.outputPass, true);
+
+const customOutputFail = core.analyzeCustomBattery({
+  chemistry: 'lifepo4',
+  seriesCount: 1,
+  capacityAh: 100,
+  quantity: 1,
+  bmsAmps: 100,
+  backupDays: 1,
+  loads: [selectedLoad(2000, 0.4)]
+});
+assert.equal(customOutputFail.status, 'undersized_output');
+assert.equal(customOutputFail.outputPass, false);
+
+const custom24vMulti = core.analyzeCustomBattery({
+  chemistry: 'lifepo4',
+  seriesCount: 2,
+  capacityAh: 100,
+  quantity: 2,
+  bmsAmps: 100,
+  backupDays: 2,
+  loads: weekendLoads
+});
+assert.equal(custom24vMulti.status, 'pass');
+assert.equal(custom24vMulti.ratedWh, 5120);
+assert.equal(custom24vMulti.usableWh, 4352);
+assert.equal(custom24vMulti.maxOutputW, 5120);
+
 console.log('SuntNeew calculator core tests passed.');

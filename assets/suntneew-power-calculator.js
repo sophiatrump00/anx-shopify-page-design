@@ -12,7 +12,6 @@
     var shareResetTimer = null;
 
     var prodMeta = {};
-    var prodMetaById = {};
     var rawRecords = Array.prototype.map.call(root.querySelectorAll('[data-product-record]'), function (el) {
       var rec = {
         scenario: el.dataset.productScenario,
@@ -62,7 +61,6 @@
         roleTone: el.dataset.productRoleTone || ''
       };
       if (rec.key) prodMeta[rec.key] = meta;
-      if (rec.id) prodMetaById[rec.id] = meta;
       return rec;
     });
 
@@ -91,6 +89,18 @@
       engine: 3.5,
       jcond: 'standard',
       jprio: 'inflator',
+      analyze: {
+        label: '',
+        chemistry: 'lifepo4',
+        series: 1,
+        capacityAh: 100,
+        qty: 1,
+        bmsAmps: 100,
+        checkFit: false,
+        lenMm: 330,
+        widMm: 173,
+        heiMm: 216
+      },
       loads: DEFAULT_LOADS.map(function (l) { return Object.assign({}, l); })
     };
 
@@ -98,6 +108,7 @@
       modeBtns: Array.prototype.slice.call(root.querySelectorAll('[data-mode-btn]')),
       rvPanel: root.querySelector('[data-panel="rv"]'),
       jumpPanel: root.querySelector('[data-panel="jump"]'),
+      analyzePanel: root.querySelector('[data-panel="analyze"]'),
       presetBtns: Array.prototype.slice.call(root.querySelectorAll('[data-preset]')),
       unitBtns: Array.prototype.slice.call(root.querySelectorAll('[data-unit-btn]')),
       spaceBtns: Array.prototype.slice.call(root.querySelectorAll('[data-space]')),
@@ -127,6 +138,27 @@
       maxEngine: root.querySelector('[data-max-engine]'),
       jcondBtns: Array.prototype.slice.call(root.querySelectorAll('[data-jcond]')),
       jprioBtns: Array.prototype.slice.call(root.querySelectorAll('[data-jprio]')),
+      // Analyze panel inputs
+      anChemBtns: Array.prototype.slice.call(root.querySelectorAll('[data-an-chem]')),
+      anSeries: root.querySelector('[data-an-series]'),
+      anAh: root.querySelector('[data-an-ah]'),
+      anQty: root.querySelector('[data-an-qty]'),
+      anBms: root.querySelector('[data-an-bms]'),
+      anMaxwHint: root.querySelector('[data-an-maxw-hint]'),
+      anLabel: root.querySelector('[data-an-label]'),
+      anDays: root.querySelector('[data-an-days]'),
+      anDaysLbl: root.querySelector('[data-an-days-lbl]'),
+      anCheckFit: root.querySelector('[data-an-check-fit]'),
+      anDimUnits: Array.prototype.slice.call(root.querySelectorAll('[data-an-dim-unit]')),
+      anLen: root.querySelector('[data-an-len]'),
+      anWid: root.querySelector('[data-an-wid]'),
+      anHei: root.querySelector('[data-an-hei]'),
+      anLoadBadge: root.querySelector('[data-an-load-badge]'),
+      anLoadsGrid: root.querySelector('[data-an-loads-grid]'),
+      // Right panel containers
+      resultStandard: root.querySelector('[data-result-standard]'),
+      resultAnalyze: root.querySelector('[data-result-analyze]'),
+      // Standard result elements
       resKicker: root.querySelector('[data-res-kicker]'),
       resImg: root.querySelector('[data-res-img]'),
       resTitle: root.querySelector('[data-res-title]'),
@@ -152,7 +184,23 @@
       resNote: root.querySelector('[data-res-note]'),
       runnerupTitle: root.querySelector('[data-runnerup-title]'),
       runnerupSub: root.querySelector('[data-runnerup-sub]'),
-      runnerupList: root.querySelector('[data-runnerup-list]')
+      runnerupList: root.querySelector('[data-runnerup-list]'),
+      // Analyze result elements
+      anKicker: root.querySelector('[data-an-kicker]'),
+      anTitle: root.querySelector('[data-an-title]'),
+      anSubtitle: root.querySelector('[data-an-subtitle]'),
+      anTrayPill: root.querySelector('[data-an-tray-pill]'),
+      anGaugeLbl: root.querySelector('[data-an-gauge-lbl]'),
+      anGaugePct: root.querySelector('[data-an-gauge-pct]'),
+      anGaugeFill: root.querySelector('[data-an-gauge-fill]'),
+      anWh: root.querySelector('[data-an-wh]'),
+      anDaysOut: root.querySelector('[data-an-days-out]'),
+      anPeakOut: root.querySelector('[data-an-peak-out]'),
+      anWarn: root.querySelector('[data-an-warn]'),
+      anShareBtn: root.querySelector('[data-an-share-btn]'),
+      anNote: root.querySelector('[data-an-note]'),
+      anEquivWrap: root.querySelector('[data-an-equiv-wrap]'),
+      anEquivCard: root.querySelector('[data-an-equiv-card]')
     };
 
     function escapeHtml(value) {
@@ -261,7 +309,7 @@
     }
 
     function formatMoneyDiff(cents) {
-      var dollars = (Number(cents) / 100);
+      var dollars = Number(cents) / 100;
       if (!Number.isFinite(dollars) || dollars <= 0) return '';
       return '$' + dollars.toFixed(dollars % 1 === 0 ? 0 : 2);
     }
@@ -308,6 +356,7 @@
           engine: state.engine,
           jcond: state.jcond,
           jprio: state.jprio,
+          analyze: state.analyze,
           loads: state.loads.map(function (l) {
             return {
               id: l.id,
@@ -332,7 +381,7 @@
           var raw = window.sessionStorage.getItem(STORAGE_KEY);
           if (raw) {
             var saved = JSON.parse(raw);
-            if (saved && (saved.mode === 'rv' || saved.mode === 'jump')) state.mode = saved.mode;
+            if (saved && ['rv', 'jump', 'analyze'].indexOf(saved.mode) !== -1) state.mode = saved.mode;
             if (saved && (saved.unit === 'in' || saved.unit === 'mm')) state.unit = saved.unit;
             if (saved && typeof saved.preset === 'string') state.preset = saved.preset;
             if (saved && ['all', 'group24', 'group31', 'measured'].indexOf(saved.spaceMode) !== -1) state.spaceMode = saved.spaceMode;
@@ -345,6 +394,19 @@
             if (saved && Number.isFinite(Number(saved.engine))) state.engine = Math.max(0.5, Math.min(saved.fuel === 'diesel' ? 6.0 : 9.0, Number(saved.engine)));
             if (saved && ['standard', 'cold', 'demanding'].indexOf(saved.jcond) !== -1) state.jcond = saved.jcond;
             if (saved && ['inflator', 'compact', 'reserve', 'charging', 'display'].indexOf(saved.jprio) !== -1) state.jprio = saved.jprio;
+            if (saved && saved.analyze && typeof saved.analyze === 'object') {
+              var a = saved.analyze;
+              if (a.chemistry === 'agm' || a.chemistry === 'lifepo4') state.analyze.chemistry = a.chemistry;
+              if ([1, 2, 3, 4].indexOf(Number(a.series)) !== -1) state.analyze.series = Number(a.series);
+              if (Number.isFinite(Number(a.capacityAh))) state.analyze.capacityAh = Math.max(10, Math.min(2000, Number(a.capacityAh)));
+              if (Number.isFinite(Number(a.qty))) state.analyze.qty = Math.max(1, Math.min(16, Math.round(Number(a.qty))));
+              if (Number.isFinite(Number(a.bmsAmps))) state.analyze.bmsAmps = Math.max(10, Math.min(600, Number(a.bmsAmps)));
+              if (typeof a.label === 'string') state.analyze.label = a.label.slice(0, 40);
+              state.analyze.checkFit = Boolean(a.checkFit);
+              if (Number.isFinite(Number(a.lenMm))) state.analyze.lenMm = Math.max(50, Math.min(1000, Number(a.lenMm)));
+              if (Number.isFinite(Number(a.widMm))) state.analyze.widMm = Math.max(50, Math.min(600, Number(a.widMm)));
+              if (Number.isFinite(Number(a.heiMm))) state.analyze.heiMm = Math.max(50, Math.min(500, Number(a.heiMm)));
+            }
             if (saved && Array.isArray(saved.loads) && saved.loads.length) {
               state.loads = saved.loads.map(function (sl) {
                 var base = DEFAULT_LOADS.find(function (dl) { return dl.id === sl.id; });
@@ -366,7 +428,7 @@
 
       if (params.has('scenario')) {
         var sc = (params.get('scenario') || '').toLowerCase();
-        if (sc === 'rv' || sc === 'jump') {
+        if (sc === 'rv' || sc === 'jump' || sc === 'analyze') {
           state.mode = sc;
           hasQuery = true;
         }
@@ -397,7 +459,10 @@
       if (params.has('hei')) state.heiMm = Math.max(212, Math.min(500, Number(params.get('hei')) || 250));
       if (params.has('series')) {
         var sr = Number(params.get('series'));
-        if ([1, 2, 3, 4].indexOf(sr) !== -1) state.series = sr;
+        if ([1, 2, 3, 4].indexOf(sr) !== -1) {
+          state.series = sr;
+          state.analyze.series = sr;
+        }
       }
       if (params.has('days')) {
         var dy = Number(params.get('days'));
@@ -419,6 +484,22 @@
         var jp = (params.get('priority') || '').toLowerCase();
         if (['inflator', 'compact', 'reserve', 'charging', 'display'].indexOf(jp) !== -1) state.jprio = jp;
       }
+      if (params.has('chem')) {
+        var ch = (params.get('chem') || '').toLowerCase();
+        if (ch === 'agm' || ch === 'lifepo4') state.analyze.chemistry = ch;
+      }
+      if (params.has('ah')) {
+        var ah = Number(params.get('ah'));
+        if (Number.isFinite(ah)) state.analyze.capacityAh = Math.max(10, Math.min(2000, ah));
+      }
+      if (params.has('qty')) {
+        var qt = Number(params.get('qty'));
+        if (Number.isFinite(qt)) state.analyze.qty = Math.max(1, Math.min(16, Math.round(qt)));
+      }
+      if (params.has('bms')) {
+        var bm = Number(params.get('bms'));
+        if (Number.isFinite(bm)) state.analyze.bmsAmps = Math.max(10, Math.min(600, bm));
+      }
       if (hasQuery) saveStorage();
     }
 
@@ -439,6 +520,17 @@
         if (['weekend', 'trolling', 'offgrid'].indexOf(state.preset) !== -1) {
           url.searchParams.set('preset', state.preset);
         }
+      } else if (state.mode === 'analyze') {
+        url.searchParams.set('chem', state.analyze.chemistry);
+        url.searchParams.set('series', String(state.analyze.series));
+        url.searchParams.set('ah', String(state.analyze.capacityAh));
+        url.searchParams.set('qty', String(state.analyze.qty));
+        url.searchParams.set('bms', String(state.analyze.bmsAmps));
+        url.searchParams.set('days', String(state.days));
+        url.searchParams.set('unit', state.unit);
+        if (['weekend', 'trolling', 'offgrid'].indexOf(state.preset) !== -1) {
+          url.searchParams.set('preset', state.preset);
+        }
       } else {
         url.searchParams.set('fuel', state.fuel);
         url.searchParams.set('engine', state.engine.toFixed(1));
@@ -448,8 +540,41 @@
       return url.toString();
     }
 
-    function renderLoads() {
-      if (!els.loadsGrid) return;
+    function copyShareToClipboard(btn, defaultLabel) {
+      var shareUrl = buildShareUrl();
+      try {
+        window.history.replaceState(null, '', shareUrl);
+      } catch (_) {}
+      var finishCopy = function () {
+        btn.classList.add('is-copied');
+        btn.textContent = 'Link Copied \u2713';
+        if (shareResetTimer) clearTimeout(shareResetTimer);
+        shareResetTimer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.textContent = defaultLabel;
+        }, 2200);
+        track('share_link_copied', { scenario: state.mode });
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(shareUrl).then(finishCopy, finishCopy);
+      } else {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+        finishCopy();
+      }
+    }
+
+    function renderLoadGrid(gridEl) {
+      if (!gridEl) return;
       var html = state.loads.map(function (ld, idx) {
         var wh = Math.round(ld.watts * ld.hours);
         var customHead = ld.isCustom
@@ -486,9 +611,9 @@
         '<span>Add Custom Appliance</span>' +
       '</button>';
 
-      els.loadsGrid.innerHTML = html;
+      gridEl.innerHTML = html;
 
-      Array.prototype.forEach.call(els.loadsGrid.querySelectorAll('[data-load-chk]'), function (el) {
+      Array.prototype.forEach.call(gridEl.querySelectorAll('[data-load-chk]'), function (el) {
         el.addEventListener('change', function (e) {
           state.loads[Number(e.target.dataset.loadChk)].checked = e.target.checked;
           state.preset = 'custom';
@@ -497,7 +622,7 @@
         });
       });
 
-      Array.prototype.forEach.call(els.loadsGrid.querySelectorAll('[data-load-watts]'), function (el) {
+      Array.prototype.forEach.call(gridEl.querySelectorAll('[data-load-watts]'), function (el) {
         el.addEventListener('change', function (e) {
           var idx = Number(e.target.dataset.loadWatts);
           state.loads[idx].watts = Math.max(1, Math.min(10000, Number(e.target.value) || 50));
@@ -507,7 +632,7 @@
         });
       });
 
-      Array.prototype.forEach.call(els.loadsGrid.querySelectorAll('[data-load-hrs]'), function (el) {
+      Array.prototype.forEach.call(gridEl.querySelectorAll('[data-load-hrs]'), function (el) {
         el.addEventListener('change', function (e) {
           var idx = Number(e.target.dataset.loadHrs);
           state.loads[idx].hours = Math.max(0.5, Math.min(24, Number(e.target.value) || 1));
@@ -517,7 +642,7 @@
         });
       });
 
-      Array.prototype.forEach.call(els.loadsGrid.querySelectorAll('[data-load-simul]'), function (el) {
+      Array.prototype.forEach.call(gridEl.querySelectorAll('[data-load-simul]'), function (el) {
         el.addEventListener('change', function (e) {
           var idx = Number(e.target.dataset.loadSimul);
           state.loads[idx].simultaneous = e.target.checked;
@@ -526,17 +651,15 @@
         });
       });
 
-      Array.prototype.forEach.call(els.loadsGrid.querySelectorAll('[data-load-name]'), function (el) {
+      Array.prototype.forEach.call(gridEl.querySelectorAll('[data-load-name]'), function (el) {
         el.addEventListener('input', function (e) {
           var idx = Number(e.target.dataset.loadName);
           state.loads[idx].name = e.target.value.slice(0, 40) || 'Custom device';
-          var titleSpan = e.target.closest('.sn-load-item').querySelector('.sn-load-item__name span');
-          if (titleSpan) titleSpan.textContent = state.loads[idx].name;
           saveStorage();
         });
       });
 
-      Array.prototype.forEach.call(els.loadsGrid.querySelectorAll('[data-load-remove]'), function (el) {
+      Array.prototype.forEach.call(gridEl.querySelectorAll('[data-load-remove]'), function (el) {
         el.addEventListener('click', function (e) {
           var idx = Number(e.target.dataset.loadRemove);
           state.loads.splice(idx, 1);
@@ -546,7 +669,7 @@
         });
       });
 
-      var addBtn = els.loadsGrid.querySelector('[data-add-load]');
+      var addBtn = gridEl.querySelector('[data-add-load]');
       if (addBtn) {
         addBtn.addEventListener('click', function () {
           customSeq += 1;
@@ -567,6 +690,23 @@
       }
     }
 
+    function renderLoads() {
+      renderLoadGrid(els.loadsGrid);
+      renderLoadGrid(els.anLoadsGrid);
+    }
+
+    function syncAnalyzeDimInputs() {
+      els.anDimUnits.forEach(function (el) {
+        el.textContent = state.unit === 'in' ? 'in' : 'mm';
+      });
+      var toInput = function (mm) {
+        return state.unit === 'in' ? (mm / 25.4).toFixed(1) : String(Math.round(mm));
+      };
+      if (els.anLen && document.activeElement !== els.anLen) els.anLen.value = toInput(state.analyze.lenMm);
+      if (els.anWid && document.activeElement !== els.anWid) els.anWid.value = toInput(state.analyze.widMm);
+      if (els.anHei && document.activeElement !== els.anHei) els.anHei.value = toInput(state.analyze.heiMm);
+    }
+
     function syncControlsUI() {
       els.modeBtns.forEach(function (btn) {
         var active = btn.dataset.modeBtn === state.mode;
@@ -575,6 +715,9 @@
       });
       if (els.rvPanel) els.rvPanel.hidden = state.mode !== 'rv';
       if (els.jumpPanel) els.jumpPanel.hidden = state.mode !== 'jump';
+      if (els.analyzePanel) els.analyzePanel.hidden = state.mode !== 'analyze';
+      if (els.resultStandard) els.resultStandard.hidden = state.mode === 'analyze';
+      if (els.resultAnalyze) els.resultAnalyze.hidden = state.mode !== 'analyze';
 
       els.presetBtns.forEach(function (btn) {
         btn.classList.toggle('is-active', btn.dataset.preset === state.preset);
@@ -640,6 +783,27 @@
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+
+      // Analyze controls
+      els.anChemBtns.forEach(function (btn) {
+        var active = btn.dataset.anChem === state.analyze.chemistry;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (els.anSeries) els.anSeries.value = String(state.analyze.series);
+      if (els.anAh && document.activeElement !== els.anAh) els.anAh.value = String(state.analyze.capacityAh);
+      if (els.anQty && document.activeElement !== els.anQty) els.anQty.value = String(state.analyze.qty);
+      if (els.anBms && document.activeElement !== els.anBms) els.anBms.value = String(state.analyze.bmsAmps);
+      if (els.anLabel && document.activeElement !== els.anLabel) els.anLabel.value = state.analyze.label;
+      if (els.anDays) els.anDays.value = String(state.days);
+      if (els.anDaysLbl) els.anDaysLbl.textContent = pluralDays(state.days);
+      if (els.anCheckFit) els.anCheckFit.checked = state.analyze.checkFit;
+      if (els.anMaxwHint) {
+        var unitV = (state.analyze.chemistry === 'agm' ? 12.0 : 12.8) * state.analyze.series;
+        var totalMaxW = Math.round(unitV * state.analyze.bmsAmps * state.analyze.qty);
+        els.anMaxwHint.textContent = '= ' + totalMaxW.toLocaleString() + 'W total';
+      }
+      syncAnalyzeDimInputs();
     }
 
     function renderPricing(meta) {
@@ -664,15 +828,187 @@
       }
     }
 
+    function recalcAnalyze(catalog, activeLoads, loadStats, shouldTrack) {
+      if (els.anLoadBadge) {
+        els.anLoadBadge.textContent = Math.round(loadStats.dailyWh).toLocaleString() + ' Wh/day \u00B7 ' + Math.round(loadStats.peakW).toLocaleString() + 'W peak';
+      }
+      var res = core.analyzeCustomBattery({
+        chemistry: state.analyze.chemistry,
+        seriesCount: state.analyze.series,
+        capacityAh: state.analyze.capacityAh,
+        quantity: state.analyze.qty,
+        bmsAmps: state.analyze.bmsAmps,
+        backupDays: state.days,
+        loads: activeLoads.map(function (l) {
+          return { watts: l.watts, hours: l.hours, selected: true, simultaneous: l.simultaneous };
+        })
+      });
+
+      var isValid = res && res.status !== 'invalid';
+      var isPass = isValid && res.status === 'pass';
+
+      if (els.anKicker) {
+        els.anKicker.classList.toggle('is-warn', !isPass);
+        if (!isValid) {
+          els.anKicker.textContent = '\u26A0 CHECK INPUT VALUES';
+        } else if (isPass) {
+          els.anKicker.textContent = '\u2713 SUFFICIENT FOR YOUR LOAD';
+        } else if (res.status === 'undersized_output') {
+          els.anKicker.textContent = '\u26A0 CONTINUOUS OUTPUT TOO LOW';
+        } else if (res.status === 'undersized_capacity') {
+          els.anKicker.textContent = '\u26A0 CAPACITY BELOW TARGET DAYS';
+        } else {
+          els.anKicker.textContent = '\u26A0 CAPACITY & OUTPUT UNDERSIZED';
+        }
+      }
+
+      var chemLabel = state.analyze.chemistry === 'agm' ? 'Lead-Acid / AGM' : 'LiFePO4';
+      var unitV = (state.analyze.chemistry === 'agm' ? 12.0 : 12.8) * state.analyze.series;
+      var defaultTitle = state.analyze.qty + ' \u00D7 ' + unitV.toFixed(1) + 'V ' + state.analyze.capacityAh + 'Ah ' + chemLabel + ' (' + state.analyze.bmsAmps + 'A)';
+      if (els.anTitle) {
+        els.anTitle.textContent = state.analyze.label && state.analyze.label.trim()
+          ? state.analyze.label.trim() + ' \u2014 ' + state.analyze.qty + ' \u00D7 ' + state.analyze.capacityAh + 'Ah'
+          : defaultTitle;
+      }
+
+      if (els.anSubtitle) {
+        if (isValid) {
+          var pctLabel = Math.round(res.usableFactor * 100) + '%';
+          els.anSubtitle.textContent = Math.round(res.ratedWh).toLocaleString() + 'Wh rated \u00B7 ' +
+            Math.round(res.usableWh).toLocaleString() + 'Wh usable (' + pctLabel + ') \u00B7 ' +
+            Math.round(res.maxOutputW).toLocaleString() + 'W max continuous';
+        } else {
+          els.anSubtitle.textContent = res.reason;
+        }
+      }
+
+      if (els.anTrayPill) {
+        if (state.analyze.checkFit) {
+          var sorted = [state.analyze.lenMm, state.analyze.widMm].sort(function (a, b) { return b - a; });
+          var longMm = sorted[0];
+          var shortMm = sorted[1];
+          var heiMm = state.analyze.heiMm;
+          var fitsG24 = longMm <= 260 && shortMm <= 170 && heiMm <= 212;
+          var fitsG31 = longMm <= 339 && shortMm <= 185 && heiMm <= 218;
+          els.anTrayPill.hidden = false;
+          els.anTrayPill.classList.remove('is-fit', 'is-warn');
+          if (fitsG24) {
+            els.anTrayPill.classList.add('is-fit');
+            els.anTrayPill.textContent = '\u2713 Fits Group 24 & Group 31 Battery Boxes (' + fmtTriple(longMm, shortMm, heiMm) + ')';
+          } else if (fitsG31) {
+            els.anTrayPill.classList.add('is-fit');
+            els.anTrayPill.textContent = '\u2713 Fits Group 31 Battery Box (' + fmtTriple(longMm, shortMm, heiMm) + ')';
+          } else {
+            els.anTrayPill.classList.add('is-warn');
+            els.anTrayPill.textContent = 'Larger than standard Group 31 box (' + fmtTriple(longMm, shortMm, heiMm) + ')';
+          }
+        } else {
+          els.anTrayPill.hidden = true;
+        }
+      }
+
+      var rawPct = isValid ? res.capacityUsagePct : 100;
+      var fillPct = Math.max(0, Math.min(100, rawPct));
+      if (els.anGaugeLbl) {
+        els.anGaugeLbl.textContent = pluralDays(state.days) + ' Draw vs. Usable Reserve (' + (state.analyze.chemistry === 'agm' ? '50%' : '85%') + ')';
+      }
+      if (els.anGaugePct) els.anGaugePct.textContent = isValid ? (rawPct + '% used') : '\u2014';
+      if (els.anGaugeFill) {
+        els.anGaugeFill.style.width = fillPct + '%';
+        els.anGaugeFill.classList.toggle('is-over', !isPass);
+      }
+
+      if (els.anWh) els.anWh.textContent = isValid ? (Math.round(res.usableWh).toLocaleString() + ' Wh') : '\u2014';
+      if (els.anDaysOut) els.anDaysOut.textContent = isValid ? (res.estRuntimeDays + ' days') : '\u2014';
+      if (els.anPeakOut) {
+        els.anPeakOut.textContent = isValid
+          ? (Math.round(res.peakW).toLocaleString() + 'W / ' + Math.round(res.maxOutputW).toLocaleString() + 'W')
+          : '\u2014';
+      }
+
+      if (els.anWarn) {
+        if (!isValid) {
+          els.anWarn.hidden = false;
+          els.anWarn.textContent = res.reason;
+        } else if (!isPass) {
+          els.anWarn.hidden = false;
+          var issues = [];
+          if (!res.capacityPass) {
+            issues.push('Your ' + pluralDays(state.days) + ' need (' + Math.round(res.requiredUsableWh).toLocaleString() + 'Wh) exceeds usable capacity (' + Math.round(res.usableWh).toLocaleString() + 'Wh).');
+          }
+          if (!res.outputPass) {
+            issues.push('Simultaneous peak (' + Math.round(res.peakW).toLocaleString() + 'W) exceeds continuous discharge limit (' + Math.round(res.maxOutputW).toLocaleString() + 'W).');
+          }
+          els.anWarn.textContent = issues.join(' ');
+        } else {
+          els.anWarn.hidden = true;
+          els.anWarn.textContent = '';
+        }
+      }
+
+      if (els.anNote && isValid) {
+        var noteParts = [
+          '<strong>Calculation breakdown:</strong> ' + Math.round(res.dailyWh).toLocaleString() + 'Wh/day \u00D7 ' +
+          pluralDays(state.days) + ' = ' + Math.round(res.requiredUsableWh).toLocaleString() + 'Wh needed.'
+        ];
+        if (state.analyze.chemistry === 'agm') {
+          noteParts.push('Lead-Acid / AGM batteries are rated at 50% usable depth of discharge (~' + Math.round(res.usableWh).toLocaleString() + 'Wh usable), roughly equivalent to ' + res.equivalentLifepo4Ah + 'Ah of LiFePO4 at 85% DoD.');
+        } else {
+          noteParts.push('LiFePO4 uses an 85% planning factor to preserve reserve and account for inverter efficiency.');
+        }
+        els.anNote.innerHTML = noteParts.join(' ');
+      }
+
+      // Render neutral Same-Class SuntNeew LiFePO4 Reference
+      if (els.anEquivWrap && els.anEquivCard) {
+        var match = isValid && res.suntneewMatch && res.suntneewMatch.status === 'match'
+          ? res.suntneewMatch
+          : null;
+        var refProd = match
+          ? catalog.rv.find(function (x) { return x.key === match.productKey; })
+          : catalog.rv[0];
+        var refMeta = refProd ? (prodMeta[refProd.key] || prodMeta['rv-g31']) : null;
+        if (refProd && refMeta) {
+          els.anEquivWrap.hidden = false;
+          var eqQty = match ? match.quantity : state.analyze.series;
+          var eqWh = match ? Math.round(match.combinedWh * core.PLANNING_FACTOR) : Math.round(refProd.capacityWh * core.PLANNING_FACTOR);
+          var eqDays = isValid && res.dailyWh > 0 ? (eqWh / res.dailyWh).toFixed(1) : '1.3';
+          var saveBadge = refMeta.compareCents > refMeta.priceCents
+            ? ' \u00B7 Save ' + formatMoneyDiff(refMeta.compareCents - refMeta.priceCents)
+            : '';
+          els.anEquivCard.innerHTML =
+            '<img src="' + escapeHtml(refMeta.image) + '" alt="SuntNeew ' + escapeHtml(refProd.model) + '" width="56" height="56" loading="lazy">' +
+            '<div>' +
+              '<div class="sn-suntneew-equiv__name">SuntNeew ' + escapeHtml(refProd.model) + ' LiFePO4' + (eqQty > 1 ? ' \u00D7 ' + eqQty : '') + '</div>' +
+              '<div class="sn-suntneew-equiv__meta">' + escapeHtml(fmtTriple(refProd.lengthMm, refProd.widthMm, refProd.heightMm)) + ' \u00B7 ' + eqWh.toLocaleString() + 'Wh usable (' + eqDays + 'd)</div>' +
+            '</div>' +
+            '<div class="sn-suntneew-equiv__cta">' +
+              '<span class="sn-suntneew-equiv__price">' + escapeHtml(refMeta.price) + '</span>' +
+              '<a class="sn-suntneew-equiv__link" href="' + escapeHtml(refMeta.url) + '" data-equiv-link data-product-id="' + escapeHtml(refMeta.id) + '">View' + escapeHtml(saveBadge) + ' \u2192</a>' +
+            '</div>';
+        } else {
+          els.anEquivWrap.hidden = true;
+        }
+      }
+
+      if (shouldTrack && isValid) scheduleRecTrack(res);
+    }
+
     function recalc(shouldTrack) {
       syncControlsUI();
       var catalog = core.getCatalog();
+      var activeLoads = state.loads.filter(function (l) { return l.checked; });
+      var loadStats = core.calculateLoads(activeLoads.map(function (l) {
+        return { watts: l.watts, hours: l.hours, selected: true, simultaneous: l.simultaneous };
+      }));
+
+      if (state.mode === 'analyze') {
+        recalcAnalyze(catalog, activeLoads, loadStats, shouldTrack);
+        saveStorage();
+        return;
+      }
 
       if (state.mode === 'rv') {
-        var activeLoads = state.loads.filter(function (l) { return l.checked; });
-        var loadStats = core.calculateLoads(activeLoads.map(function (l) {
-          return { watts: l.watts, hours: l.hours, selected: true, simultaneous: l.simultaneous };
-        }));
         if (els.totalLoadBadge) {
           els.totalLoadBadge.textContent = Math.round(loadStats.dailyWh).toLocaleString() + ' Wh/day \u00B7 ' + Math.round(loadStats.peakW).toLocaleString() + 'W peak';
         }
@@ -981,13 +1317,13 @@
     }
 
     function setMode(mode) {
-      if (mode !== 'rv' && mode !== 'jump') return;
+      if (mode !== 'rv' && mode !== 'jump' && mode !== 'analyze') return;
       state.mode = mode;
       track('scenario_selected', { scenario: mode });
       recalc(true);
     }
 
-    // Bind UI event listeners
+    // Wire UI event listeners
     els.modeBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         setMode(btn.dataset.modeBtn);
@@ -998,7 +1334,7 @@
       btn.addEventListener('click', function () {
         applyPresetLoads(btn.dataset.preset);
         renderLoads();
-        track('preset_selected', { scenario: 'rv', resultType: state.preset });
+        track('preset_selected', { scenario: state.mode, resultType: state.preset });
         recalc(true);
       });
     });
@@ -1079,45 +1415,94 @@
       });
     });
 
+    // Analyze panel event listeners
+    els.anChemBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.analyze.chemistry = btn.dataset.anChem === 'agm' ? 'agm' : 'lifepo4';
+        recalc(true);
+      });
+    });
+    if (els.anSeries) {
+      els.anSeries.addEventListener('change', function (e) {
+        state.analyze.series = Number(e.target.value) || 1;
+        recalc(true);
+      });
+    }
+    if (els.anAh) {
+      els.anAh.addEventListener('input', function (e) {
+        var val = Number(e.target.value);
+        if (Number.isFinite(val) && val > 0) {
+          state.analyze.capacityAh = Math.max(10, Math.min(2000, val));
+          recalc(true);
+        }
+      });
+    }
+    if (els.anQty) {
+      els.anQty.addEventListener('input', function (e) {
+        var val = Number(e.target.value);
+        if (Number.isFinite(val) && val >= 1) {
+          state.analyze.qty = Math.max(1, Math.min(16, Math.round(val)));
+          recalc(true);
+        }
+      });
+    }
+    if (els.anBms) {
+      els.anBms.addEventListener('input', function (e) {
+        var val = Number(e.target.value);
+        if (Number.isFinite(val) && val > 0) {
+          state.analyze.bmsAmps = Math.max(10, Math.min(600, val));
+          recalc(true);
+        }
+      });
+    }
+    if (els.anLabel) {
+      els.anLabel.addEventListener('input', function (e) {
+        state.analyze.label = e.target.value.slice(0, 40);
+        recalc(false);
+      });
+    }
+    if (els.anDays) {
+      els.anDays.addEventListener('input', function (e) {
+        state.days = Math.max(1, Math.min(14, Number(e.target.value) || 1));
+        recalc(true);
+      });
+    }
+    if (els.anCheckFit) {
+      els.anCheckFit.addEventListener('change', function (e) {
+        state.analyze.checkFit = e.target.checked;
+        recalc(false);
+      });
+    }
+    [
+      { el: els.anLen, key: 'lenMm', min: 50, max: 1000 },
+      { el: els.anWid, key: 'widMm', min: 50, max: 600 },
+      { el: els.anHei, key: 'heiMm', min: 50, max: 500 }
+    ].forEach(function (dim) {
+      if (!dim.el) return;
+      dim.el.addEventListener('input', function (e) {
+        var v = Number(e.target.value);
+        if (Number.isFinite(v) && v > 0) {
+          var mm = state.unit === 'in' ? v * 25.4 : v;
+          state.analyze[dim.key] = Math.max(dim.min, Math.min(dim.max, mm));
+          state.analyze.checkFit = true;
+          recalc(false);
+        }
+      });
+    });
+
     if (els.shareBtn) {
       els.shareBtn.addEventListener('click', function () {
-        var shareUrl = buildShareUrl();
-        try {
-          window.history.replaceState(null, '', shareUrl);
-        } catch (_) {}
-        var finishCopy = function () {
-          els.shareBtn.classList.add('is-copied');
-          els.shareBtn.textContent = 'Link Copied \u2713';
-          if (shareResetTimer) clearTimeout(shareResetTimer);
-          shareResetTimer = setTimeout(function () {
-            els.shareBtn.classList.remove('is-copied');
-            els.shareBtn.textContent = 'Copy Share Link';
-          }, 2200);
-          track('share_link_copied', { scenario: state.mode });
-        };
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(shareUrl).then(finishCopy, function () {
-            finishCopy();
-          });
-        } else {
-          try {
-            var ta = document.createElement('textarea');
-            ta.value = shareUrl;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          } catch (_) {}
-          finishCopy();
-        }
+        copyShareToClipboard(els.shareBtn, 'Copy Share Link');
+      });
+    }
+    if (els.anShareBtn) {
+      els.anShareBtn.addEventListener('click', function () {
+        copyShareToClipboard(els.anShareBtn, 'Copy Shareable Analysis Link');
       });
     }
 
     root.addEventListener('click', function (e) {
-      var prodLink = e.target.closest('[data-res-cta], [data-res-alt-cta], [data-runnerup-link]');
+      var prodLink = e.target.closest('[data-res-cta], [data-res-alt-cta], [data-runnerup-link], [data-equiv-link]');
       if (prodLink) {
         track('product_clicked', { scenario: state.mode, productId: prodLink.dataset.productId });
       }
