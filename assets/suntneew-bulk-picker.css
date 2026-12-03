@@ -334,28 +334,3 @@ body.sn-has-bulk-picker .quantity-summary {
     gap: 10px 8px;
   }
 }
-
-.sn-coupon-bar [hidden],
-.sn-promo-bar [hidden] {
-  display: none !important;
-}
-
-.sn-promo-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 11px;
-  border-radius: 7px;
-  border: 1px solid #fedf89;
-  background: #fffaeb;
-  color: #9a3412;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.sn-promo-info.is-volume {
-  border-color: #86efac;
-  background: #f0fdf4;
-  color: #15803d;
-}

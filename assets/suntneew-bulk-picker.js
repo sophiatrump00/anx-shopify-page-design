@@ -475,6 +475,8 @@
           pct: sel.pct,
           isBulk: state.mode === 'bulk' && sel.qty >= 5,
           savedCents: sel.saved,
+          multiVariant: Boolean(config.multiVariant),
+          isVariantPriced: Boolean(config.multiVariant && state.mode === 'pack'),
         },
       })
     );

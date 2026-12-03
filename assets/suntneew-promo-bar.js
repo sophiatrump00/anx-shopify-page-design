@@ -213,7 +213,54 @@
     });
   }
 
-  function updatePdpBarDisplay(totalCents, totalUnits = 1) {
+  function renderVolumeInfo(infoEl, { tag, lead, metaText, badgeText }) {
+    if (!infoEl) return;
+    infoEl.replaceChildren();
+
+    const body = document.createElement('span');
+    body.className = 'sn-promo-info__body';
+
+    const top = document.createElement('span');
+    top.className = 'sn-promo-info__top';
+
+    const tagEl = document.createElement('span');
+    tagEl.className = 'sn-promo-info__tag';
+    tagEl.textContent = tag;
+
+    const leadEl = document.createElement('strong');
+    leadEl.className = 'sn-promo-info__lead';
+    leadEl.textContent = lead;
+
+    top.append(tagEl, leadEl);
+    body.appendChild(top);
+
+    if (metaText) {
+      const metaEl = document.createElement('span');
+      metaEl.className = 'sn-promo-info__meta';
+
+      const sepEl = document.createElement('span');
+      sepEl.className = 'sn-promo-info__sep';
+      sepEl.setAttribute('aria-hidden', 'true');
+      sepEl.textContent = '· ';
+
+      metaEl.append(sepEl, document.createTextNode(metaText));
+      body.appendChild(metaEl);
+    }
+
+    const badgeEl = document.createElement('span');
+    badgeEl.className = 'sn-promo-info__badge';
+    badgeEl.setAttribute('aria-hidden', 'true');
+    badgeEl.textContent = badgeText;
+
+    infoEl.append(body, badgeEl);
+  }
+
+  function updatePdpBarDisplay(totalCents, totalUnits = 1, meta = {}) {
+    const savedCents = Number(meta?.savedCents || 0);
+    const effectiveUnitCents = Number(meta?.effectiveUnitCents || 0);
+    const isBulk = Boolean(meta?.isBulk);
+    const isVariantPriced = Boolean(meta?.isVariantPriced);
+
     document.querySelectorAll('[data-sn-promo-bar][data-sn-context="pdp"]').forEach((bar) => {
       const cfg = getConfiguredPromo(bar);
       const toggleBtn = bar.querySelector('[data-sn-coupon-toggle]');
@@ -228,7 +275,16 @@
             infoEl.hidden = false;
             infoEl.classList.add('is-volume');
             const dlr = cfg.a20FixedCents % 100 === 0 ? String(cfg.a20FixedCents / 100) : (cfg.a20FixedCents / 100).toFixed(2);
-            infoEl.textContent = `✓ Volume savings active — beats $${dlr} coupon (auto-applied at checkout)`;
+            const lead =
+              savedCents > 0 && effectiveUnitCents > 0
+                ? `Bulk saves ${fmtMoney(savedCents)} (${fmtMoney(effectiveUnitCents)}/ea)`
+                : 'Volume savings active';
+            renderVolumeInfo(infoEl, {
+              tag: 'Best Price',
+              lead,
+              metaText: `Beats $${dlr} coupon (auto-applied at checkout)`,
+              badgeText: '✓ Active',
+            });
           }
           return;
         }
@@ -250,7 +306,23 @@
         if (infoEl) {
           infoEl.hidden = false;
           infoEl.classList.add('is-volume');
-          infoEl.textContent = `✓ Volume savings active — beats ${cfg.pct}% coupon (auto-applied at checkout)`;
+          let lead = 'Volume savings active';
+          let metaText = `Beats ${cfg.pct}% coupon (auto-applied at checkout)`;
+          if (savedCents > 0 && effectiveUnitCents > 0) {
+            if (isVariantPriced) {
+              lead = `Multi-pack saves ${fmtMoney(savedCents)} (${fmtMoney(effectiveUnitCents)}/ea)`;
+              metaText = `Beats ${cfg.pct}% coupon`;
+            } else {
+              lead = `${isBulk ? 'Bulk' : 'Volume'} saves ${fmtMoney(savedCents)} (${fmtMoney(effectiveUnitCents)}/ea)`;
+              metaText = `Beats ${cfg.pct}% coupon (auto-applied at checkout)`;
+            }
+          }
+          renderVolumeInfo(infoEl, {
+            tag: 'Best Price',
+            lead,
+            metaText,
+            badgeText: '✓ Active',
+          });
         }
         return;
       }
@@ -555,7 +627,12 @@
     const detail = event?.detail || {};
     const totalUnits = Math.max(1, Number(detail.totalUnits ?? detail.qty ?? 1));
     const activeCents = Number(detail.total || detail.unitPrice || getCurrentVariantPriceCents() || 0);
-    updatePdpBarDisplay(activeCents, totalUnits);
+    updatePdpBarDisplay(activeCents, totalUnits, {
+      savedCents: Number(detail.savedCents ?? detail.saved ?? 0),
+      effectiveUnitCents: Number(detail.effectiveUnitPrice || 0),
+      isBulk: Boolean(detail.isBulk),
+      isVariantPriced: Boolean(detail.isVariantPriced),
+    });
   });
 
   document.addEventListener('variant:add', () => scheduleSync(true, true));
