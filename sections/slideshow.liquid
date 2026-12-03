@@ -38,17 +38,17 @@
       --slideshow-slide-controls-background: {{ controls_background.rgb }};
       --slideshow-slide-controls-color: {{ controls_color.rgb }};
     }
-    {%- if is_poster_slide -%}
-      #block-{{ block.id }} .content-over-media {
-        --content-over-media-height: clamp(540px, 184vw, 720px);
-      }
-      @media screen and (min-width: 700px) {
-        #block-{{ block.id }} .content-over-media {
-          --content-over-media-height: clamp(460px, 52.33vw, 760px);
-        }
-      }
-    {%- endif -%}
   {%- endfor -%}
+
+  #shopify-section-{{ section.id }} .content-over-media {
+    --content-over-media-height: clamp(480px, 125vw, 600px);
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .content-over-media {
+      --content-over-media-height: clamp(460px, 50vw, 800px);
+    }
+  }
 
   #shopify-section-{{ section.id }} .slideshow__controls {
     z-index: 4;
@@ -207,7 +207,7 @@
     }
 
     #shopify-section-{{ section.id }} .slideshow__poster-cta {
-      left: 22.8%;
+      left: 24%;
       bottom: 10.5%;
       transform: translateX(-50%);
       max-width: none;
@@ -305,13 +305,18 @@
             {%- elsif block.settings.image_asset != blank -%}
               <picture>
                 {%- if block.settings.mobile_image_asset != blank -%}
-                  <source media="(max-width: 699px)" srcset="{{ block.settings.mobile_image_asset | asset_url }}">
+                  <source
+                    media="(max-width: 699px)"
+                    srcset="{{ block.settings.mobile_image_asset | asset_url }}"
+                    width="900"
+                    height="1125"
+                  >
                 {%- endif -%}
                 <img
                   src="{{ block.settings.image_asset | asset_url }}"
                   alt="{{ block.settings.title | default: 'SuntNeew Cyber Monday Super Sale' | escape }}"
-                  width="2800"
-                  height="1000"
+                  width="1920"
+                  height="960"
                   loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                   {% if forloop.first %}fetchpriority="high"{% endif %}
                 >
