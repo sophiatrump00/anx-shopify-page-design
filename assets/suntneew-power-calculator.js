@@ -1141,36 +1141,40 @@
           }
         }
 
-        var othersRv = catalog.rv.filter(function (x) { return x.key !== p.key; });
-        if (els.runnerupTitle) els.runnerupTitle.textContent = 'Full RV Lineup Comparison';
-        if (els.runnerupSub) els.runnerupSub.textContent = othersRv.length + ' alternatives';
+        var longTrayMm = Math.max(state.lenMm, state.widMm);
+        var shortTrayMm = Math.min(state.lenMm, state.widMm);
+        var compatibleRv = catalog.rv.filter(function (item) {
+          if (item.key === p.key || item.available === false) return false;
+          if (state.spaceMode === 'group24' && item.fit !== 'group24') return false;
+          if (state.spaceMode === 'group31' && item.fit !== 'group24' && item.fit !== 'group31') return false;
+          if (state.spaceMode === 'measured') {
+            var itemLong = Math.max(item.lengthMm, item.widthMm);
+            var itemShort = Math.min(item.lengthMm, item.widthMm);
+            if (itemLong > longTrayMm || itemShort > shortTrayMm || item.heightMm > state.heiMm) return false;
+          }
+          var maxOutW = item.outputW * state.series * item.maxParallel;
+          var maxUsableWh = item.capacityWh * state.series * item.maxParallel * core.PLANNING_FACTOR;
+          if (loadStats.peakW > maxOutW) return false;
+          if (loadStats.dailyWh * state.days > maxUsableWh) return false;
+          return true;
+        });
+
+        var rvRunnerHead = els.runnerupTitle && els.runnerupTitle.parentElement;
+        if (els.runnerupTitle) els.runnerupTitle.textContent = 'Compatible RV Alternatives';
+        if (els.runnerupSub) {
+          els.runnerupSub.textContent = compatibleRv.length + (compatibleRv.length === 1 ? ' compatible alternative' : ' compatible alternatives');
+        }
+        if (rvRunnerHead) rvRunnerHead.hidden = compatibleRv.length === 0;
         if (els.runnerupList) {
-          els.runnerupList.innerHTML = othersRv.map(function (item) {
+          els.runnerupList.hidden = compatibleRv.length === 0;
+          els.runnerupList.innerHTML = compatibleRv.map(function (item) {
             var im = prodMeta[item.key] || prodMeta['rv-g31'];
-            var fitsBay = true;
-            var badgeText = im.role || 'Alternative';
-            var badgeCls = im.roleTone ? 'is-' + im.roleTone : '';
-            if (state.spaceMode === 'group24' && item.fit !== 'group24') {
-              fitsBay = false;
-              badgeText = 'Too long (' + fmtDim(item.lengthMm) + ')';
-              badgeCls = 'is-warn';
-            } else if (state.spaceMode === 'group31' && item.fit !== 'group24' && item.fit !== 'group31') {
-              fitsBay = false;
-              badgeText = 'Too long (' + fmtDim(item.lengthMm) + ')';
-              badgeCls = 'is-warn';
-            } else if (state.spaceMode === 'measured' && (item.lengthMm > state.lenMm || item.widthMm > state.widMm || item.heightMm > state.heiMm)) {
-              fitsBay = false;
-              badgeText = 'Exceeds tray (' + fmtDim(item.lengthMm) + ')';
-              badgeCls = 'is-warn';
-            } else if (loadStats.peakW > item.outputW * state.series * item.maxParallel) {
-              fitsBay = false;
-              badgeText = 'Max ' + Math.round(item.outputW * state.series * item.maxParallel).toLocaleString() + 'W';
-              badgeCls = 'is-warn';
-            }
-            var itemUsable = Math.round(item.capacityWh * state.series * 0.85);
+            var badgeText = im.role || 'Compatible Fit';
+            var badgeCls = im.roleTone ? 'is-' + im.roleTone : 'is-fit';
+            var itemUsable = Math.round(item.capacityWh * state.series * core.PLANNING_FACTOR);
             var itemDays = loadStats.dailyWh > 0 ? (itemUsable / loadStats.dailyWh).toFixed(1) : '30+';
             return (
-              '<div class="sn-runnerup-card ' + (fitsBay ? '' : 'is-muted') + '">' +
+              '<div class="sn-runnerup-card">' +
                 '<img src="' + escapeHtml(im.image) + '" alt="' + escapeHtml(item.model) + '" width="54" height="54" loading="lazy">' +
                 '<div>' +
                   '<div class="sn-runnerup-card__top">' +
@@ -1274,25 +1278,31 @@
             : '<strong>Support note:</strong> ' + escapeHtml(jmeta.description);
         }
 
-        var othersJump = catalog.jump.filter(function (x) { return x.key !== jp.key; });
-        var sortedJump = othersJump.sort(function (a, b) {
-          var aFits = a[state.fuel] >= state.engine ? 0 : 1;
-          var bFits = b[state.fuel] >= state.engine ? 0 : 1;
+        var requiredLiters = jMatch && jplan.planningLiters
+          ? jplan.planningLiters
+          : state.engine * (state.jcond === 'demanding' ? 1.15 : state.jcond === 'cold' ? 1.08 : 1);
+        var sortedJump = catalog.jump.filter(function (item) {
+          return item.key !== jp.key && item.available !== false && item[state.fuel] >= requiredLiters;
+        }).sort(function (a, b) {
           var ap = a.priority && a.priority[state.jprio] != null ? a.priority[state.jprio] : 3;
           var bp = b.priority && b.priority[state.jprio] != null ? b.priority[state.jprio] : 3;
-          return aFits - bFits || ap - bp;
+          return ap - bp;
         });
 
-        if (els.runnerupTitle) els.runnerupTitle.textContent = 'Other Jump Starters to Consider';
-        if (els.runnerupSub) els.runnerupSub.textContent = sortedJump.length + ' other models';
+        var jumpRunnerHead = els.runnerupTitle && els.runnerupTitle.parentElement;
+        if (els.runnerupTitle) els.runnerupTitle.textContent = 'Other Compatible Jump Starters';
+        if (els.runnerupSub) {
+          els.runnerupSub.textContent = sortedJump.length + (sortedJump.length === 1 ? ' compatible alternative' : ' compatible alternatives');
+        }
+        if (jumpRunnerHead) jumpRunnerHead.hidden = sortedJump.length === 0;
         if (els.runnerupList) {
+          els.runnerupList.hidden = sortedJump.length === 0;
           els.runnerupList.innerHTML = sortedJump.map(function (item) {
             var im = prodMeta[item.key] || prodMeta['jump-a20'];
-            var fitsEngine = item[state.fuel] >= state.engine;
-            var badgeText = fitsEngine ? (im.role || '12V Starter') : ('Up to ' + item[state.fuel] + 'L ' + state.fuel);
-            var badgeCls = fitsEngine ? (im.roleTone ? 'is-' + im.roleTone : '') : 'is-warn';
+            var badgeText = im.role || '12V Starter';
+            var badgeCls = im.roleTone ? 'is-' + im.roleTone : 'is-fit';
             return (
-              '<div class="sn-runnerup-card ' + (fitsEngine ? '' : 'is-muted') + '">' +
+              '<div class="sn-runnerup-card">' +
                 '<img src="' + escapeHtml(im.image) + '" alt="' + escapeHtml(item.model) + '" width="54" height="54" loading="lazy">' +
                 '<div>' +
                   '<div class="sn-runnerup-card__top">' +
