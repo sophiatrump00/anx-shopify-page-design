@@ -5,270 +5,893 @@
   assign is_rv = false
   if col_handle == 'jump-starters'
     assign is_jump = true
+    assign series_key = 'jump'
+    assign series_short = '12V Jump Starters'
     assign eyebrow_text = '12V ROADSIDE & DIESEL BOOSTERS · HERFORD PARCEL DISPATCH'
     assign h1_text = '12V Jump Starters'
-    assign lead_text = 'Split cleanly between digital air-compressor units (B21AP, M7, C2), compact emergency boosters (A20, A3, U23, U32), and OBD2 / cooling utilities.VAT-inclusive EUR pricing with free parcel delivery from Herford, Germany.'
+    assign lead_text = 'Split cleanly between digital air-compressor units (B21AP, M7, C2), compact emergency boosters (A20, A3, U23, U32), and OBD2 / utility tools. VAT-inclusive EUR pricing with free parcel delivery from Herford, Germany.'
     assign cmp_title = 'Compare core 12V jump starters side-by-side'
     assign cmp_sub = 'Every unit includes reverse-polarity protection, EU VAT-inclusive pricing & 2-year booster warranty.'
     assign table_note = 'Code SN5 takes 5% off single-unit parcel orders €45+ at checkout. Compact A20 deliberately omits forced-short BOOST mode to safeguard vehicle electronics.'
+    assign fit_title = 'Find the right jump starter for your petrol or diesel engine'
+    assign fit_sub = 'Match engine displacement, cold-weather reserve & 150–160 PSI tire inflator'
+    assign fit_cta = 'Match My Vehicle'
   elsif col_handle == 'home-energy-storage'
     assign is_home = true
+    assign series_key = 'home'
+    assign series_short = '51.2V Home Storage'
     assign eyebrow_text = '51.2V RESIDENTIAL SOLAR RESERVE · UN3480 PALLET FREIGHT'
     assign h1_text = '51.2V Home Storage'
     assign lead_text = 'Modular wall & rack low-voltage and high-voltage LiFePO4 storage with CAN & RS485 BMS communications. Exceeds 31.5 kg parcel threshold — ships on pre-quoted EU tail-lift pallets from Herford, DE.'
     assign cmp_title = 'Compare residential storage architectures'
     assign cmp_sub = 'Confirm tail-lift pallet access & inverter BMS protocol compatibility prior to ordering.'
     assign table_note = 'WL5A, WL10B, and VH exceed 31.5 kg parcel weight limits and ship strictly as UN3480 Class 9 tail-lift pallet freight from Herford, Germany (quote confirmed pre-order).'
+    assign fit_title = 'Verify inverter BMS compatibility & UN3480 pallet delivery'
+    assign fit_sub = 'Units >31.5 kg ship via pre-quoted tail-lift freight from Herford, DE'
+    assign fit_cta = 'Check ESS Fit'
   else
     assign is_rv = true
+    assign series_key = 'rv'
+    assign series_short = '12.8V LiFePO4'
     assign eyebrow_text = '12.8V CAMPERVAN & MARINE LIFEPO4 · HERFORD PARCEL DISPATCH'
     assign h1_text = '12.8V LiFePO4 Batteries'
     assign lead_text = 'From compact 100Ah Group 24/31 (IP65 on Group 31) to 200A / 2,560W continuous 230Ah and 4,019Wh long-stay 314Ah. Shipped direct from Herford, DE across 7 EU countries with EU VAT included.'
     assign cmp_title = 'Compare 12.8V LiFePO4 models side-by-side'
     assign cmp_sub = 'Measure physical bay millimeters before ordering — do not assume DIN H6/H8 under-seat fit without measuring.'
     assign table_note = 'For RV auxiliary & off-grid service banks only (not for engine cranking). Only 12.8V · 100Ah Group 31 holds certified IP65 ingress protection; G24, 230Ah & 314Ah are splash-resistant only with 0±3 °C low-temp charge cutoff.'
+    assign fit_title = 'Find the right battery for your campervan bay & inverter'
+    assign fit_sub = 'Verify exact millimeter clearance first — enclosures are not DIN H6/H8'
+    assign fit_cta = 'Launch 3-Step Matcher'
   endif
+  assign total_count = collection.products.size
 -%}
 
-<main class="col-wrap">
-  <nav class="col-crumb" aria-label="Breadcrumb">
-    <a href="{{ routes.root_url }}">Home</a>
-    <span>/</span>
-    <span>{{ h1_text }}</span>
-  </nav>
+<div class="col-page" data-col-root data-series="{{ series_key }}">
+  <!-- Canyon Sticky Series Sub-Navigation -->
+  <div class="col-subnav">
+    <div class="col-subnav__inner">
+      <span class="col-subnav__title">{{ series_short }}</span>
+      <nav class="col-subnav__links" aria-label="EU series navigation">
+        <a class="col-subnav__link{% if is_rv %} is-active{% endif %}" href="/collections/rv-batteries">12.8V LiFePO4</a>
+        <a class="col-subnav__link{% if is_jump %} is-active{% endif %}" href="/collections/jump-starters">12V Jump Starters</a>
+        <a class="col-subnav__link{% if is_home %} is-active{% endif %}" href="/collections/home-energy-storage">51.2V Home Storage</a>
+        <a class="col-subnav__link" href="#compare">Compare</a>
+      </nav>
+      <button type="button" class="col-subnav__cta" data-col-open-matcher>Find your match</button>
+    </div>
+  </div>
 
-  <header class="col-head">
-    <div>
-      <span class="col-eyebrow">{{ eyebrow_text }}</span>
-      <h1 class="col-h1">{{ h1_text }}</h1>
-      <p class="col-lead">{{ lead_text | replace: '.VAT', '. VAT' }}</p>
+  <main class="col-wrap">
+    <nav class="col-crumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span>/</span>
+      <span>{{ h1_text }}</span>
+    </nav>
+
+    <header class="col-head">
+      <div>
+        <span class="col-eyebrow">{{ eyebrow_text }}</span>
+        <h1 class="col-h1">{{ h1_text }}</h1>
+        <p class="col-lead">{{ lead_text | replace: '.VAT', '. VAT' }}</p>
+      </div>
+
+      <div class="col-trust-strip" aria-label="European fulfillment &amp; warranty">
+        {%- if is_rv -%}
+          <span>Herford, DE Direct Dispatch (2–4 Business Days)</span>
+          <span>EU VAT Included · €0 Customs</span>
+          <span>5-Year EU Limited Warranty</span>
+        {%- elsif is_jump -%}
+          <span>Free EU Parcel Dispatch from Herford, DE</span>
+          <span>EU VAT Included · Code SN5 (−5% €45+)</span>
+          <span>2-Year EU Booster Warranty</span>
+        {%- else -%}
+          <span>UN3480 Class 9 Tail-Lift Pallet (Herford, DE)</span>
+          <span>CAN &amp; RS485 Inverter BMS</span>
+          <span>Pre-Order Freight Quote Confirmed</span>
+        {%- endif -%}
+      </div>
+    </header>
+
+    <!-- Canyon Toolbar: Active Filter Chips + Count / Sort / Toggle -->
+    <div class="col-toolbar">
+      <div class="col-toolbar__left" data-col-active-chips></div>
+      <div class="col-toolbar__right">
+        <span class="col-count" data-col-count>{{ total_count }} {% if total_count == 1 %}model{% else %}models{% endif %}</span>
+        <label class="col-sort-wrap">
+          <span class="col-sr-only">Sort products</span>
+          <select class="col-sort-select" data-col-sort aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="cap-desc">Capacity / Output: High to Low</option>
+          </select>
+        </label>
+        <button type="button" class="col-filter-toggle" data-col-toggle-filters aria-expanded="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+          <span data-col-toggle-label>Hide Filters</span>
+        </button>
+      </div>
     </div>
 
-    <div class="col-tabs" role="navigation" aria-label="Product collections">
-      <a class="col-pill{% if is_rv %} is-active{% endif %}" href="/collections/rv-batteries">12.8V LiFePO4</a>
-      <a class="col-pill{% if is_jump %} is-active{% endif %}" href="/collections/jump-starters">12V Jump Starters</a>
-      <a class="col-pill{% if is_home %} is-active{% endif %}" href="/collections/home-energy-storage">51.2V Home Storage</a>
-    </div>
-  </header>
+    <!-- Canyon Two-Column Workspace -->
+    <div class="col-layout" data-col-layout>
+      <aside class="col-sidebar" id="col-sidebar" aria-label="Filter models">
+        {%- if is_rv -%}
+          <div class="col-filter-card">
+            <h2 class="col-filter-card__title">Capacity</h2>
+            <div class="col-filter-pills">
+              <button type="button" class="col-fpill" data-filter-group="cap" data-filter-value="100ah" aria-pressed="false">100Ah</button>
+              <button type="button" class="col-fpill" data-filter-group="cap" data-filter-value="230ah" aria-pressed="false">230Ah</button>
+              <button type="button" class="col-fpill" data-filter-group="cap" data-filter-value="314ah" aria-pressed="false">314Ah</button>
+            </div>
+          </div>
 
-  {%- if is_jump -%}
-    <div class="col-subfilter" id="jump-subfilter">
-      <span style="font-size:12px;color:#767676;text-transform:uppercase;letter-spacing:0.06em;margin-right:4px;">Series split:</span>
-      <button type="button" class="col-pill is-active" data-jump-type="all">All Models</button>
-      <button type="button" class="col-pill" data-jump-type="compressor">With Air Compressor</button>
-      <button type="button" class="col-pill" data-jump-type="compact">Compact Boosters</button>
-      <button type="button" class="col-pill" data-jump-type="utility">OBD2 &amp; Utility</button>
-    </div>
-  {%- endif -%}
+          <div class="col-filter-card">
+            <h2 class="col-filter-card__title">Continuous Output</h2>
+            <div class="col-filter-checks">
+              <button type="button" class="col-fcheck" data-filter-group="out" data-filter-value="100a" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>1,280W / 100A</span>
+              </button>
+              <button type="button" class="col-fcheck" data-filter-group="out" data-filter-value="200a" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>2,010W–2,560W / 157A–200A</span>
+              </button>
+            </div>
+          </div>
 
-  <section class="col-grid" id="col-grid" aria-live="polite">
-    {%- for prod in collection.products -%}
-      {%- liquid
-        assign h = prod.handle
-        assign jtype = 'compact'
-        assign kicker = 'HERFORD PARCEL DISPATCH · INCL. EU VAT'
-        assign summary = prod.description | strip_html | truncate: 118
-        assign custom_img = blank
-        assign is_freight_sku = false
+          <div class="col-filter-card">
+            <h2 class="col-filter-card__title">Enclosure &amp; Protection</h2>
+            <div class="col-filter-checks">
+              <button type="button" class="col-fcheck" data-filter-group="enc" data-filter-value="compact" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>Compact ≤ 340 mm</span>
+              </button>
+              <button type="button" class="col-fcheck" data-filter-group="enc" data-filter-value="large" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>High-Capacity 522 mm</span>
+              </button>
+              <button type="button" class="col-fcheck" data-filter-group="enc" data-filter-value="ip65" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>Certified IP65 Waterproof</span>
+              </button>
+            </div>
+          </div>
+        {%- elsif is_jump -%}
+          <div class="col-filter-card">
+            <h2 class="col-filter-card__title">Series Split</h2>
+            <div class="col-filter-pills">
+              <button type="button" class="col-fpill" data-filter-group="split" data-filter-value="compressor" aria-pressed="false">With Air Compressor</button>
+              <button type="button" class="col-fpill" data-filter-group="split" data-filter-value="compact" aria-pressed="false">Compact Boosters</button>
+              <button type="button" class="col-fpill" data-filter-group="split" data-filter-value="utility" aria-pressed="false">OBD2 &amp; Utility</button>
+            </div>
+          </div>
 
-        case h
-          when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
-            assign kicker = 'GROUP 31 · CERTIFIED IP65 · 9.6 KG'
-            assign summary = '1,280Wh · 100A / 1,280W BMS · 339 × 185 × 218 mm · Bluetooth 5.0'
-            assign custom_img = 'suntneew-shop-white-g31.webp'
-          when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24'
-            assign kicker = 'COMPACT GROUP 24 · 9.4 KG'
-            assign summary = '1,280Wh · 100A / 1,280W BMS · 260 × 170 × 212 mm · 0±3 °C Cutoff'
-            assign custom_img = 'suntneew-shop-white-g24.webp'
-          when 'suntneew-12-8v-230ah-lifepo4-rv-battery'
-            assign kicker = 'HIGH OUTPUT · 200A JBD BMS · 20.6 KG'
-            assign summary = '2,944Wh · 200A / 2,560W Continuous · 522 × 268 × 222 mm · 3D Lab Inside'
-            assign custom_img = 'suntneew-canyon-cat-real-rv230.jpg'
-          when 'suntneew-12-8v-314ah-lifepo4-rv-battery'
-            assign kicker = 'MAX RESERVE · 4,019WH · 26.0 KG'
-            assign summary = '4,019.2Wh · 157A / 2,010W Continuous · 522 × 268 × 222 mm · 0±3 °C Cutoff'
-            assign custom_img = 'suntneew-shop-white-314ah.webp'
-          when 'suntneew-b21ap-5000a-jump-starter-air-compressor'
-            assign jtype = 'compressor'
-            assign kicker = 'HEAVY DIESEL · 160 PSI INFLATOR · PD 45W'
-            assign summary = '5,000A Peak · 20,000mAh · Up to 9.0L Petrol / 6.0L Diesel · Tractor-Tested'
-            assign custom_img = 'suntneew-canyon-cat-real-b21ap.jpg'
-          when 'suntneew-m7-4000a-jump-starter-air-compressor'
-            assign jtype = 'compressor'
-            assign kicker = 'LIGHTWEIGHT COMBO · 0.76 KG · UL94-V0'
-            assign summary = '4,000A Peak · 150 PSI Inflator · 0.76 kg · Up to 8.0L Petrol / 5.0L Diesel'
-            assign custom_img = 'suntneew-shop-white-m7.webp'
-          when 'suntneew-c2-jump-starter-air-compressor'
-            assign jtype = 'compressor'
-            assign kicker = '4-IN-1 HARD CASE · 150 PSI INFLATOR'
-            assign summary = '4,000A Peak · 12,000mAh · 22-Cyl 150 PSI Inflator + EVA Case'
-            assign custom_img = 'suntneew-shop-white-c2.webp'
-          when 'suntneew-a20-jump-starter-8000mah'
-            assign jtype = 'compact'
-            assign kicker = 'COMPACT BOOSTER · RED / SIGNAL ORANGE'
-            assign summary = '1,500A Peak · 8,000mAh · Up to 6.0L Petrol / 3.0L Diesel · Reverse-Polarity Guard'
-            assign custom_img = 'suntneew-shop-white-a20-red.webp'
-          when 'suntneew-a3-jump-starter-16000mah'
-            assign jtype = 'compact'
-            assign kicker = 'HIGH-CAPACITY COMPACT · PD 60W'
-            assign summary = '4,000A Peak · 16,000mAh · USB-C PD 60W · Up to 8.0L Petrol / 5.5L Diesel'
-            assign custom_img = 'suntneew-a3-gallery-01.webp'
-          when 'suntneew-u23-portable-car-jump-starter-8-000mah'
-            assign jtype = 'compact'
-            assign kicker = 'POCKET BOOSTER · 8,000MAH'
-            assign summary = '1,500A Peak · Glovebox-ready 12V car starter · Smart Clamp Guard'
-            assign custom_img = 'suntneew-shop-white-u23.webp'
-          when 'suntneew-u32-portable-car-jump-starter-10-000mah'
-            assign jtype = 'compact'
-            assign kicker = 'EVERYDAY BOOSTER · 10,000MAH'
-            assign summary = '2,000A Peak · Compact 12V booster with LED work light'
-            assign custom_img = 'suntneew-u32-gallery-01.webp'
-          when 'suntneew-oj02-obd2-jump-starter'
-            assign jtype = 'utility'
-            assign kicker = '2-IN-1 DIAGNOSTIC · OBD2 SCANNER'
-            assign summary = '12V Jump Starter + Integrated OBD2 Fault Code Reader'
-          when 'suntneew-kb700-fan-jump-starter-7-200mah'
-            assign jtype = 'utility'
-            assign kicker = 'UTILITY COMBO · AIR DUSTER + BOOSTER'
-            assign summary = '12V Jump Starter + High-Velocity Emergency Blower & LED Light'
-          when 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery'
-            assign is_freight_sku = true
-            assign kicker = 'MODULAR WALL / RACK · 5.12 KWH'
-            assign summary = '51.2V 100Ah · CAN & RS485 Inverter Bridge · >31.5 kg UN3480 Pallet Quote'
-            assign custom_img = 'suntneew-canyon-cat-real-wl5a.jpg'
-          when 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery'
-            assign is_freight_sku = true
-            assign kicker = 'WHOLE-HOME RESERVE · 10.24 KWH'
-            assign summary = '51.2V 200Ah · Parallel Ready · CAN & RS485 · >31.5 kg UN3480 Pallet Quote'
-            assign custom_img = 'suntneew-canyon-wl10b-clean-white.jpg'
-          when 'suntneew-vh-high-voltage-home-energy-storage-system'
-            assign is_freight_sku = true
-            assign kicker = 'HIGH-VOLTAGE STACK · 10–15 KWH'
-            assign summary = 'Modular HV Residential ESS · >31.5 kg UN3480 Pallet Freight Quote'
-            assign custom_img = 'suntneew-vh10-vh15-main-v4.webp'
-        endcase
-      -%}
-      <a class="col-card" href="{{ prod.url }}" data-col-card data-jtype="{{ jtype }}">
-        <div class="col-card__stage">
-          {%- if custom_img != blank -%}
-            <img src="{{ custom_img | asset_url }}" alt="{{ prod.title | escape }}" width="900" height="675" loading="lazy" />
-          {%- elsif prod.featured_image -%}
-            <img src="{{ prod.featured_image | image_url: width: 900 }}" alt="{{ prod.title | escape }}" width="900" height="675" loading="lazy" />
+          <div class="col-filter-card">
+            <h2 class="col-filter-card__title">Peak Output</h2>
+            <div class="col-filter-checks">
+              <button type="button" class="col-fcheck" data-filter-group="peak" data-filter-value="high" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>4,000A – 5,000A Peak</span>
+              </button>
+              <button type="button" class="col-fcheck" data-filter-group="peak" data-filter-value="mid" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>1,000A – 2,000A Peak</span>
+              </button>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="col-filter-card">
+            <h2 class="col-filter-card__title">Voltage Architecture</h2>
+            <div class="col-filter-pills">
+              <button type="button" class="col-fpill" data-filter-group="volt" data-filter-value="lv" aria-pressed="false">51.2V Low-Voltage</button>
+              <button type="button" class="col-fpill" data-filter-group="volt" data-filter-value="hv" aria-pressed="false">High-Voltage Stack</button>
+            </div>
+          </div>
+
+          <div class="col-filter-card">
+            <h2 class="col-filter-card__title">Capacity Tier</h2>
+            <div class="col-filter-checks">
+              <button type="button" class="col-fcheck" data-filter-group="kwh" data-filter-value="5kwh" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>5.12 kWh Modular</span>
+              </button>
+              <button type="button" class="col-fcheck" data-filter-group="kwh" data-filter-value="10kwh" aria-pressed="false">
+                <span class="col-fcheck__box"></span>
+                <span>10+ kWh Reserve</span>
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <!-- Embedded Canyon Helper Card -->
+        <div class="col-helper-box">
+          {%- if is_rv -%}
+            <p class="col-helper-box__title">Which battery fits?</p>
+            <p class="col-helper-box__sub">Check bay mm &amp; inverter load in 3 steps</p>
+          {%- elsif is_jump -%}
+            <p class="col-helper-box__title">Which booster fits?</p>
+            <p class="col-helper-box__sub">Match engine displacement &amp; inflator need</p>
+          {%- else -%}
+            <p class="col-helper-box__title">Sizing home storage?</p>
+            <p class="col-helper-box__sub">Match inverter voltage &amp; kWh reserve</p>
           {%- endif -%}
+          <button type="button" class="col-helper-box__btn" data-col-open-matcher>Start</button>
         </div>
-        <span class="col-card__kicker">{{ kicker }}</span>
-        <div class="col-card__top">
-          <h2 class="col-card__title">{{ prod.title | remove: 'SuntNeew ' }}</h2>
-          <span class="col-card__price">
-            {{ prod.price | money }}
-            {%- if is_freight_sku -%} excl. freight{%- endif -%}
-          </span>
-        </div>
-        <p class="col-card__specs">{{ summary }}</p>
-        <span class="col-card__cta">{% if is_freight_sku %}View specs &amp; request quote →{% else %}View full specifications →{% endif %}</span>
-      </a>
-    {%- endfor -%}
-  </section>
+      </aside>
 
-  <!-- Side-by-Side Metric Comparison -->
-  <section class="col-compare" id="compare">
-    <h2 class="col-compare__h2">{{ cmp_title }}</h2>
-    <p class="col-compare__sub">{{ cmp_sub }}</p>
-    <div class="col-table-wrap">
-      {%- if is_rv -%}
-        <table class="col-table">
-          <thead>
-            <tr>
-              <th>Specification</th>
-              <th>100Ah Group 31</th>
-              <th>100Ah Group 24</th>
-              <th>230Ah High-Output</th>
-              <th>314Ah Max Reserve</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Rated Energy</td><td>1,280Wh (12.8V)</td><td>1,280Wh (12.8V)</td><td>2,944Wh (12.8V)</td><td>4,019.2Wh (12.8V)</td></tr>
-            <tr><td>Continuous Output</td><td>100A / 1,280W</td><td>100A / 1,280W</td><td>200A / 2,560W JBD</td><td>157A / 2,010W</td></tr>
-            <tr><td>Enclosure (L × W × H)</td><td>339 × 185 × 218 mm</td><td>260 × 170 × 212 mm</td><td>522 × 268 × 222 mm</td><td>522 × 268 × 222 mm</td></tr>
-            <tr><td>Net Weight</td><td>9.6 kg</td><td>9.4 kg</td><td>20.6 kg</td><td>26.0 kg</td></tr>
-            <tr><td>Ingress &amp; Cold Rule</td><td><strong>Certified IP65</strong> · 0±3 °C</td><td>Splash-resistant · 0±3 °C</td><td>Splash-resistant · 0±3 °C</td><td>Splash-resistant · 0±3 °C</td></tr>
-            <tr><td>Product Page</td>
-              <td><a class="col-table__link" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">Open G31 PDP →</a></td>
-              <td><a class="col-table__link" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">Open G24 PDP →</a></td>
-              <td><a class="col-table__link" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Open 230Ah PDP →</a></td>
-              <td><a class="col-table__link" href="/products/suntneew-12-8v-314ah-lifepo4-rv-battery">Open 314Ah PDP →</a></td>
-            </tr>
-          </tbody>
-        </table>
-      {%- elsif is_jump -%}
-        <table class="col-table">
-          <thead>
-            <tr>
-              <th>Specification</th>
-              <th>SuntNeew B21AP</th>
-              <th>SuntNeew M7</th>
-              <th>SuntNeew C2</th>
-              <th>SuntNeew A20</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Peak Current</td><td>5,000A Peak</td><td>4,000A Peak</td><td>4,000A Peak</td><td>1,500A Peak</td></tr>
-            <tr><td>Engine Coverage</td><td>9.0L Petrol / 6.0L Diesel</td><td>8.0L Petrol / 5.0L Diesel</td><td>8.0L Petrol / 5.0L Diesel</td><td>6.0L Petrol / 3.0L Diesel</td></tr>
-            <tr><td>Air Compressor</td><td>160 PSI Auto-Stop</td><td>150 PSI Auto-Stop</td><td>150 PSI Digital (22-Cyl)</td><td>None (Glovebox Compact)</td></tr>
-            <tr><td>Key Feature</td><td>20,000mAh + USB-C PD 45W</td><td>0.76 kg · UL94-V0 Shell</td><td>4-in-1 EVA Hard Case</td><td>Crimson Red &amp; Signal Orange</td></tr>
-            <tr><td>Herford Dispatch</td><td>Free EU Parcel · €149.99</td><td>Free EU Parcel · €95.99</td><td>Free EU Parcel · €82.99</td><td>Free EU Parcel · €69.99+</td></tr>
-            <tr><td>Product Page</td>
-              <td><a class="col-table__link" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Open B21AP →</a></td>
-              <td><a class="col-table__link" href="/products/suntneew-m7-4000a-jump-starter-air-compressor">Open M7 →</a></td>
-              <td><a class="col-table__link" href="/products/suntneew-c2-jump-starter-air-compressor">Open C2 →</a></td>
-              <td><a class="col-table__link" href="/products/suntneew-a20-jump-starter-8000mah">Open A20 →</a></td>
-            </tr>
-          </tbody>
-        </table>
-      {%- else -%}
-        <table class="col-table">
-          <thead>
-            <tr>
-              <th>Specification</th>
-              <th>SuntNeew WL5A</th>
-              <th>SuntNeew WL10B</th>
-              <th>SuntNeew VH (HV)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Nominal Capacity</td><td>5.12 kWh (51.2V 100Ah)</td><td>10.24 kWh (51.2V 200Ah)</td><td>10.24 – 15.36 kWh Modular</td></tr>
-            <tr><td>Inverter Comms</td><td>CAN &amp; RS485 BMS Bridge</td><td>CAN &amp; RS485 BMS Bridge</td><td>HV BMS Inverter Bridge</td></tr>
-            <tr><td>Freight Class</td><td>&gt;31.5 kg UN3480 Pallet</td><td>&gt;31.5 kg UN3480 Pallet</td><td>&gt;31.5 kg UN3480 Pallet</td></tr>
-            <tr><td>Inquiry</td>
-              <td><a class="col-table__link" href="/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">Open WL5A &amp; Quote →</a></td>
-              <td><a class="col-table__link" href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">Open WL10B &amp; Quote →</a></td>
-              <td><a class="col-table__link" href="/products/suntneew-vh-high-voltage-home-energy-storage-system">Open VH &amp; Quote →</a></td>
-            </tr>
-          </tbody>
-        </table>
-      {%- endif -%}
+      <div class="col-main">
+        <!-- Thule-Style Top Architectural Fit Banner -->
+        <div class="col-fit-banner">
+          <div class="col-fit-banner__left">
+            <span class="col-fit-banner__icon" aria-hidden="true">
+              {%- if is_rv -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="22" height="14" rx="2"/><path d="M7 8V5h4v3M17 8V5h4v3"/><path d="M7 15h6M19 13v4M17 15h4"/></svg>
+              {%- elsif is_jump -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="16" height="20" rx="2.5"/><path d="M15 9l-4 5h4l-1 5 4-5h-4l1-5z"/></svg>
+              {%- else -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="18" height="20" rx="2"/><line x1="9" y1="10" x2="19" y2="10"/><circle cx="14" cy="17" r="2.2"/></svg>
+              {%- endif -%}
+            </span>
+            <div>
+              <p class="col-fit-banner__title">{{ fit_title }}</p>
+              <p class="col-fit-banner__sub">{{ fit_sub }}</p>
+            </div>
+          </div>
+          <button type="button" class="col-fit-banner__cta" data-col-open-matcher>
+            <span>{{ fit_cta }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Sonos-Style 2x2 Large-Canvas Grid -->
+        <section class="col-grid{% if is_jump %} col-grid--jump{% endif %}" id="col-grid" aria-live="polite">
+          {%- for prod in collection.products -%}
+            {%- liquid
+              assign h = prod.handle
+              assign badge_text = 'Herford DE Stock'
+              assign summary = prod.description | strip_html | truncate: 112
+              assign custom_img = blank
+              assign is_photo_stage = false
+              assign is_freight_sku = false
+              assign show_a20_swatches = false
+              assign cap_rank = 100
+
+              assign chip_1 = ''
+              assign chip_2 = ''
+              assign chip_3 = 'Herford DE Stock'
+
+              assign f_cap = ''
+              assign f_out = ''
+              assign f_enc = ''
+              assign f_split = 'compact'
+              assign f_peak = 'mid'
+              assign f_volt = 'lv'
+              assign f_kwh = '5kwh'
+
+              case h
+                when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+                  assign badge_text = 'Certified IP65'
+                  assign summary = '1,280Wh auxiliary battery built for wet lockers & compact EU campervans.'
+                  assign custom_img = 'suntneew-shop-white-g31.webp'
+                  assign chip_1 = '339 × 185 × 218 mm'
+                  assign chip_2 = '100A / 1,280W BMS'
+                  assign chip_3 = '9.6 kg · Bluetooth 5.0'
+                  assign f_cap = '100ah'
+                  assign f_out = '100a'
+                  assign f_enc = 'compact ip65'
+                  assign cap_rank = 100
+                when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24'
+                  assign badge_text = 'Most Compact'
+                  assign summary = 'Smallest 100Ah LiFePO4 footprint with 0±3 °C low-temp charge cutoff.'
+                  assign custom_img = 'suntneew-shop-white-g24.webp'
+                  assign chip_1 = '260 × 170 × 212 mm'
+                  assign chip_2 = '100A / 1,280W BMS'
+                  assign chip_3 = '9.4 kg · 0±3 °C Cutoff'
+                  assign f_cap = '100ah'
+                  assign f_out = '100a'
+                  assign f_enc = 'compact'
+                  assign cap_rank = 94
+                when 'suntneew-12-8v-230ah-lifepo4-rv-battery'
+                  assign badge_text = '200A Flagship'
+                  assign summary = '2,944Wh energy and full 200A / 2,560W continuous JBD BMS for 2,000W+ inverters.'
+                  assign custom_img = 'suntneew-shop-white-230ah.webp'
+                  assign chip_1 = '522 × 268 × 222 mm'
+                  assign chip_2 = '200A / 2,560W Continuous'
+                  assign chip_3 = '20.6 kg · 8G Tested'
+                  assign f_cap = '230ah'
+                  assign f_out = '200a'
+                  assign f_enc = 'large'
+                  assign cap_rank = 230
+                when 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+                  assign badge_text = 'Max 4,019Wh'
+                  assign summary = '4,019.2Wh single-box reserve in the same 522 mm case for multi-day off-grid autonomy.'
+                  assign custom_img = 'suntneew-shop-white-314ah.webp'
+                  assign chip_1 = '522 × 268 × 222 mm'
+                  assign chip_2 = '157A / 2,010W Continuous'
+                  assign chip_3 = '26.0 kg · Parcel <31.5 kg'
+                  assign f_cap = '314ah'
+                  assign f_out = '200a'
+                  assign f_enc = 'large'
+                  assign cap_rank = 314
+                when 'suntneew-b21ap-5000a-jump-starter-air-compressor'
+                  assign badge_text = '5,000A + 160 PSI'
+                  assign summary = 'Heavy-diesel cold cranker with 160 PSI auto-stop inflator and USB-C PD 45W.'
+                  assign custom_img = 'suntneew-shop-white-b21ap.webp'
+                  assign chip_1 = '9.0L Petrol / 6.0L Diesel'
+                  assign chip_2 = '20,000mAh · PD 45W'
+                  assign chip_3 = '160 PSI Compressor'
+                  assign f_split = 'compressor'
+                  assign f_peak = 'high'
+                  assign cap_rank = 5000
+                when 'suntneew-m7-4000a-jump-starter-air-compressor'
+                  assign badge_text = '0.76 kg Combo'
+                  assign summary = 'Lightweight 4,000A booster + 150 PSI digital tire inflator in a UL94-V0 shell.'
+                  assign custom_img = 'suntneew-shop-white-m7.webp'
+                  assign chip_1 = '8.0L Petrol / 5.0L Diesel'
+                  assign chip_2 = '0.76 kg · UL94-V0'
+                  assign chip_3 = '150 PSI Auto-Stop'
+                  assign f_split = 'compressor'
+                  assign f_peak = 'high'
+                  assign cap_rank = 4200
+                when 'suntneew-c2-jump-starter-air-compressor'
+                  assign badge_text = '4-in-1 Hard Case'
+                  assign summary = '4,000A booster paired with a 22-cylinder 150 PSI inflator and EVA storage case.'
+                  assign custom_img = 'suntneew-jump-card-c2.webp'
+                  assign is_photo_stage = true
+                  assign chip_1 = '8.0L Petrol / 5.0L Diesel'
+                  assign chip_2 = '12,000mAh · EVA Case'
+                  assign chip_3 = '150 PSI 22-Cyl'
+                  assign f_split = 'compressor'
+                  assign f_peak = 'high'
+                  assign cap_rank = 4000
+                when 'suntneew-a3-jump-starter-16000mah'
+                  assign badge_text = 'PD 60W'
+                  assign summary = 'High-capacity 4,000A compact booster with bidirectional USB-C PD 60W fast charging.'
+                  assign custom_img = 'suntneew-shop-white-a3.webp'
+                  assign chip_1 = '8.0L Petrol / 5.5L Diesel'
+                  assign chip_2 = '16,000mAh · PD 60W'
+                  assign chip_3 = '4,000A Peak'
+                  assign f_split = 'compact'
+                  assign f_peak = 'high'
+                  assign cap_rank = 4100
+                when 'suntneew-u32-portable-car-jump-starter-10-000mah'
+                  assign badge_text = 'Everyday 10,000mAh'
+                  assign summary = 'Large-display everyday 12V emergency booster with bright LED work light.'
+                  assign custom_img = 'suntneew-shop-white-u32.webp'
+                  assign chip_1 = '6.5L Petrol / 3.5L Diesel'
+                  assign chip_2 = '10,000mAh Reserve'
+                  assign chip_3 = '2,000A Peak'
+                  assign f_split = 'compact'
+                  assign f_peak = 'mid'
+                  assign cap_rank = 2000
+                when 'suntneew-a20-jump-starter-8000mah'
+                  assign badge_text = '2 Colours'
+                  assign summary = 'Glovebox booster with reverse-polarity guard and intentionally zero forced-short BOOST.'
+                  assign custom_img = 'suntneew-shop-white-a20-red.webp'
+                  assign show_a20_swatches = true
+                  assign chip_1 = '6.0L Petrol / 3.0L Diesel'
+                  assign chip_2 = '8,000mAh · 1,500A Peak'
+                  assign chip_3 = 'Red / Signal Orange'
+                  assign f_split = 'compact'
+                  assign f_peak = 'mid'
+                  assign cap_rank = 1500
+                when 'suntneew-u23-portable-car-jump-starter-8-000mah'
+                  assign badge_text = 'Pocket 8,000mAh'
+                  assign summary = 'Ultra-compact glovebox 12V car starter with digital display and smart clamp guard.'
+                  assign custom_img = 'suntneew-shop-white-u23.webp'
+                  assign chip_1 = '6.0L Petrol / 3.0L Diesel'
+                  assign chip_2 = '8,000mAh Reserve'
+                  assign chip_3 = '1,500A Peak'
+                  assign f_split = 'compact'
+                  assign f_peak = 'mid'
+                  assign cap_rank = 1450
+                when 'suntneew-oj02-obd2-jump-starter'
+                  assign badge_text = 'OBD2 Scanner'
+                  assign summary = '2-in-1 roadside diagnostic unit combining 12V jump starting with an OBD2 code reader.'
+                  assign custom_img = 'suntneew-shop-white-oj02.webp'
+                  assign chip_1 = '6.0L Petrol / 3.0L Diesel'
+                  assign chip_2 = 'OBD2 Fault Reader'
+                  assign chip_3 = '8,000mAh · 1,500A Peak'
+                  assign f_split = 'utility'
+                  assign f_peak = 'mid'
+                  assign cap_rank = 1400
+                when 'suntneew-kb700-fan-jump-starter-7-200mah'
+                  assign badge_text = 'Air Duster Combo'
+                  assign summary = 'Three-speed high-velocity air duster integrated with a 12V jump starter and 2W LED.'
+                  assign custom_img = 'suntneew-shop-white-kb700.webp'
+                  assign chip_1 = '6.0L Petrol / 3.0L Diesel'
+                  assign chip_2 = '3-Speed Air Duster'
+                  assign chip_3 = '7,200mAh · 1,000A Peak'
+                  assign f_split = 'utility'
+                  assign f_peak = 'mid'
+                  assign cap_rank = 1000
+                when 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery'
+                  assign is_freight_sku = true
+                  assign badge_text = '5.12 kWh Modular'
+                  assign summary = 'Wall or rack 51.2V 100Ah residential solar battery with closed-loop CAN & RS485 BMS.'
+                  assign custom_img = 'suntneew-canyon-cat-real-wl5a.jpg'
+                  assign chip_1 = '51.2V 100Ah LV'
+                  assign chip_2 = 'CAN & RS485 BMS'
+                  assign chip_3 = 'UN3480 Pallet Freight'
+                  assign f_volt = 'lv'
+                  assign f_kwh = '5kwh'
+                  assign cap_rank = 512
+                when 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery'
+                  assign is_freight_sku = true
+                  assign badge_text = '10.24 kWh Cabinet'
+                  assign summary = 'Whole-home 51.2V 200Ah residential reserve inside one slim parallel-ready cabinet.'
+                  assign custom_img = 'suntneew-canyon-wl10b-clean-white.jpg'
+                  assign chip_1 = '51.2V 200Ah LV'
+                  assign chip_2 = 'Parallel Expandable'
+                  assign chip_3 = 'UN3480 Pallet Freight'
+                  assign f_volt = 'lv'
+                  assign f_kwh = '10kwh'
+                  assign cap_rank = 1024
+                when 'suntneew-vh-high-voltage-home-energy-storage-system'
+                  assign is_freight_sku = true
+                  assign badge_text = '10–15 kWh HV'
+                  assign summary = 'Modular high-voltage residential stack engineered for European three-phase inverters.'
+                  assign custom_img = 'suntneew-vh10-vh15-main-v4.webp'
+                  assign chip_1 = 'High-Voltage Stack'
+                  assign chip_2 = '10.24 – 15.36 kWh'
+                  assign chip_3 = 'UN3480 Pallet Freight'
+                  assign f_volt = 'hv'
+                  assign f_kwh = '10kwh'
+                  assign cap_rank = 1500
+              endcase
+            -%}
+
+            <article
+              class="col-card"
+              data-col-card
+              data-handle="{{ h }}"
+              data-title="{{ prod.title | remove: 'SuntNeew ' | escape }}"
+              data-url="{{ prod.url }}"
+              data-price="{{ prod.price }}"
+              data-order="{{ forloop.index0 }}"
+              data-cap-rank="{{ cap_rank }}"
+              {%- if is_rv -%}
+                data-f-cap="{{ f_cap }}"
+                data-f-out="{{ f_out }}"
+                data-f-enc="{{ f_enc }}"
+              {%- elsif is_jump -%}
+                data-f-split="{{ f_split }}"
+                data-f-peak="{{ f_peak }}"
+              {%- else -%}
+                data-f-volt="{{ f_volt }}"
+                data-f-kwh="{{ f_kwh }}"
+              {%- endif -%}
+            >
+              <div class="col-card__stage{% if is_photo_stage %} col-card__stage--photo{% endif %}">
+                <button type="button" class="col-card__cmp-btn" data-col-cmp="{{ h }}" aria-pressed="false">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3.5" width="7" height="9" rx="1.2"/><path d="M5.5 3.5V2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1.5"/></svg>
+                  <span>Compare</span>
+                </button>
+                <span class="col-card__badge">{{ badge_text }}</span>
+
+                <a class="col-card__img-link" href="{{ prod.url }}" aria-label="{{ prod.title | escape }}">
+                  {%- if custom_img != blank -%}
+                    <img
+                      src="{{ custom_img | asset_url }}"
+                      alt="{{ prod.title | escape }}"
+                      width="900"
+                      height="675"
+                      loading="lazy"
+                      {%- if show_a20_swatches %} data-a20-img{% endif -%}
+                    />
+                  {%- elsif prod.featured_image -%}
+                    <img
+                      src="{{ prod.featured_image | image_url: width: 900 }}"
+                      alt="{{ prod.title | escape }}"
+                      width="900"
+                      height="675"
+                      loading="lazy"
+                    />
+                  {%- endif -%}
+                </a>
+
+                {%- if show_a20_swatches -%}
+                  <div class="col-card__swatches" role="group" aria-label="Finish colour">
+                    <button
+                      type="button"
+                      class="col-swatch is-active"
+                      style="background:#b8292f;"
+                      data-swatch-src="{{ 'suntneew-shop-white-a20-red.webp' | asset_url }}"
+                      aria-label="Crimson Red"
+                      title="Crimson Red"
+                      aria-pressed="true"
+                    ></button>
+                    <button
+                      type="button"
+                      class="col-swatch"
+                      style="background:#e6601a;"
+                      data-swatch-src="{{ 'suntneew-shop-white-a20.webp' | asset_url }}"
+                      aria-label="Signal Orange"
+                      title="Signal Orange"
+                      aria-pressed="false"
+                    ></button>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="col-card__body">
+                <div class="col-card__top">
+                  <h2 class="col-card__title">
+                    <a href="{{ prod.url }}">{{ prod.title | remove: 'SuntNeew ' }}</a>
+                  </h2>
+                  <div class="col-card__price-wrap">
+                    <span class="col-card__price">{{ prod.price | money }}</span>
+                    <span class="col-card__vat">{% if is_freight_sku %}excl. pallet freight{% else %}incl. EU VAT{% endif %}</span>
+                  </div>
+                </div>
+
+                <p class="col-card__specs">{{ summary }}</p>
+
+                <div class="col-card__chips">
+                  {%- if chip_1 != blank -%}<span>{{ chip_1 }}</span>{%- endif -%}
+                  {%- if chip_2 != blank -%}<span>{{ chip_2 }}</span>{%- endif -%}
+                  {%- if chip_3 != blank -%}<span>{{ chip_3 }}</span>{%- endif -%}
+                </div>
+
+                <a class="col-card__cta" href="{{ prod.url }}">
+                  {%- if is_freight_sku -%}View specs &amp; request quote →{%- else -%}View full specifications →{%- endif -%}
+                </a>
+              </div>
+            </article>
+          {%- endfor -%}
+
+          {%- if is_home -%}
+            <!-- 4th Dark Editorial Tile completing balanced 2x2 grid for Home Storage -->
+            <div class="col-editorial-card" data-col-editorial>
+              <img
+                src="{{ 'suntneew-canyon-editorial-home-wall.jpg' | asset_url }}"
+                alt="European wall-mounted residential LiFePO4 battery installation"
+                width="1400"
+                height="787"
+                loading="lazy"
+              />
+              <div class="col-editorial-card__scrim"></div>
+              <div class="col-editorial-card__content">
+                <span class="col-editorial-card__eyebrow">EU FREIGHT &amp; COMMISSIONING</span>
+                <h2 class="col-editorial-card__title">UN3480 Pallet Freight &amp; BMS Pairing</h2>
+                <p class="col-editorial-card__desc">Pre-quoted tail-lift delivery from Herford, DE with CAN &amp; RS485 inverter support. Confirm tariff and protocol before payment capture.</p>
+                <div class="col-editorial-card__actions">
+                  <button type="button" class="col-editorial-card__btn" data-col-open-matcher>Check ESS Fit →</button>
+                  <a class="col-editorial-card__link" href="/pages/contact-us">Request Pallet Quote</a>
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+        </section>
+
+        <div class="col-empty" id="col-empty-state" hidden>
+          <p>No models match the active filter combination.</p>
+          <button type="button" class="col-pill is-active" data-col-reset-filters>Reset filters</button>
+        </div>
+
+        {%- if is_rv -%}
+          <!-- Canyon 2-Column Architectural Proof Strip -->
+          <section class="col-proof-band" aria-label="12.8V LiFePO4 engineering highlights">
+            <div class="col-proof-tile">
+              <img src="{{ 'suntneew-canyon-pure-power-3d-poster.jpg' | asset_url }}" alt="Internal LiFePO4 mechanical frame and JBD BMS" width="1600" height="900" loading="lazy" />
+              <div class="col-proof-tile__scrim"></div>
+              <div class="col-proof-tile__content">
+                <span class="col-proof-tile__eyebrow">INTERNAL ARCHITECTURE</span>
+                <h3 class="col-proof-tile__title">8G Structural Frame &amp; JBD BMS</h3>
+                <p class="col-proof-tile__desc">Prismatic Grade-A LiFePO4 cells with 0±3 °C passive low-temp charge cutoff (no heating pads) and Bluetooth 5.0 telemetry.</p>
+              </div>
+            </div>
+
+            <div class="col-proof-tile">
+              <img src="{{ 'suntneew-canyon-guide-rv-230ah-bay.jpg' | asset_url }}" alt="RV battery inside campervan electrical bay" width="1400" height="875" loading="lazy" />
+              <div class="col-proof-tile__scrim"></div>
+              <div class="col-proof-tile__content">
+                <span class="col-proof-tile__eyebrow">MILLIMETER FIT CHECK</span>
+                <h3 class="col-proof-tile__title">Measure Your Bay First</h3>
+                <p class="col-proof-tile__desc">Group 24 (260 mm), Group 31 (339 mm), and 230Ah/314Ah (522 mm) are not DIN H6/H8 under-seat boxes — verify physical mm before ordering.</p>
+                <button type="button" class="col-proof-tile__btn" data-col-open-matcher>Open 3-Step Matcher →</button>
+              </div>
+            </div>
+          </section>
+        {%- elsif is_jump -%}
+          <!-- Single Horizontal Proof Banner for Jump Starters -->
+          <section class="col-proof-banner" aria-label="Winter cranking proof">
+            <img src="{{ 'suntneew-canyon-bento-tractor-poster.jpg' | asset_url }}" alt="Field test cold cranking dead battery" width="1400" height="787" loading="lazy" />
+            <div class="col-proof-tile__scrim"></div>
+            <div class="col-proof-banner__content">
+              <span class="col-proof-tile__eyebrow">WINTER FIELD PROOF</span>
+              <h3 class="col-proof-tile__title">Tested on Cold European Diesel &amp; Petrol Engines</h3>
+              <p class="col-proof-tile__desc">From glovebox 1,500A boosters (A20) to 5,000A heavy-diesel inflator units (B21AP) — VAT-inclusive free EU parcel delivery from Herford, DE.</p>
+            </div>
+          </section>
+        {%- endif -%}
+      </div>
     </div>
-    <p class="col-note">{{ table_note }}</p>
-  </section>
-</main>
 
-{%- if is_jump -%}
-<script>
-  (() => {
-    const btns = [...document.querySelectorAll('[data-jump-type]')];
-    const cards = [...document.querySelectorAll('[data-col-card]')];
-    btns.forEach((b) => {
-      b.addEventListener('click', () => {
-        const type = b.dataset.jumpType;
-        btns.forEach((x) => x.classList.toggle('is-active', x === b));
-        cards.forEach((c) => {
-          c.hidden = type !== 'all' && c.dataset.jtype !== type;
-        });
-      });
-    });
-  })();
-</script>
-{%- endif -%}
+    <!-- Side-by-Side Metric Comparison -->
+    <section class="col-compare" id="compare">
+      <div class="col-compare__head">
+        <div>
+          <h2 class="col-compare__h2">{{ cmp_title }}</h2>
+          <p class="col-compare__sub">{{ cmp_sub }}</p>
+        </div>
+        <button type="button" class="col-pill" data-col-cmp-filter hidden>Show selected only</button>
+      </div>
+
+      <div class="col-table-wrap">
+        {%- if is_rv -%}
+          <table class="col-table" data-col-cmp-table>
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">100Ah Group 31</th>
+                <th data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">100Ah Group 24</th>
+                <th data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery">230Ah High-Output</th>
+                <th data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery">314Ah Max Reserve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rated Energy</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">1,280Wh (12.8V)</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">1,280Wh (12.8V)</td>
+                <td data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery">2,944Wh (12.8V)</td>
+                <td data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery">4,019.2Wh (12.8V)</td>
+              </tr>
+              <tr>
+                <td>Continuous Output</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">100A / 1,280W</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">100A / 1,280W</td>
+                <td data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery">200A / 2,560W JBD</td>
+                <td data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery">157A / 2,010W</td>
+              </tr>
+              <tr>
+                <td>Enclosure (L × W × H)</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">339 × 185 × 218 mm</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">260 × 170 × 212 mm</td>
+                <td data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery">522 × 268 × 222 mm</td>
+                <td data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery">522 × 268 × 222 mm</td>
+              </tr>
+              <tr>
+                <td>Net Weight</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">9.6 kg</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">9.4 kg</td>
+                <td data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery">20.6 kg</td>
+                <td data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery">26.0 kg</td>
+              </tr>
+              <tr>
+                <td>Ingress &amp; Cold Rule</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31"><strong>Certified IP65</strong> · 0±3 °C</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">Splash-resistant · 0±3 °C</td>
+                <td data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery">Splash-resistant · 0±3 °C</td>
+                <td data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery">Splash-resistant · 0±3 °C</td>
+              </tr>
+              <tr>
+                <td>Product Page</td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31"><a class="col-table__link" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">Open G31 PDP →</a></td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24"><a class="col-table__link" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">Open G24 PDP →</a></td>
+                <td data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery"><a class="col-table__link" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Open 230Ah PDP →</a></td>
+                <td data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery"><a class="col-table__link" href="/products/suntneew-12-8v-314ah-lifepo4-rv-battery">Open 314Ah PDP →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        {%- elsif is_jump -%}
+          <table class="col-table" data-col-cmp-table>
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th data-cmp-col="suntneew-b21ap-5000a-jump-starter-air-compressor">SuntNeew B21AP</th>
+                <th data-cmp-col="suntneew-m7-4000a-jump-starter-air-compressor">SuntNeew M7</th>
+                <th data-cmp-col="suntneew-c2-jump-starter-air-compressor">SuntNeew C2</th>
+                <th data-cmp-col="suntneew-a3-jump-starter-16000mah">SuntNeew A3</th>
+                <th data-cmp-col="suntneew-u32-portable-car-jump-starter-10-000mah">SuntNeew U32</th>
+                <th data-cmp-col="suntneew-a20-jump-starter-8000mah">SuntNeew A20</th>
+                <th data-cmp-col="suntneew-u23-portable-car-jump-starter-8-000mah">SuntNeew U23</th>
+                <th data-cmp-col="suntneew-oj02-obd2-jump-starter">SuntNeew OJ02</th>
+                <th data-cmp-col="suntneew-kb700-fan-jump-starter-7-200mah">SuntNeew KB700</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Peak Current</td>
+                <td data-cmp-col="suntneew-b21ap-5000a-jump-starter-air-compressor">5,000A Peak</td>
+                <td data-cmp-col="suntneew-m7-4000a-jump-starter-air-compressor">4,000A Peak</td>
+                <td data-cmp-col="suntneew-c2-jump-starter-air-compressor">4,000A Peak</td>
+                <td data-cmp-col="suntneew-a3-jump-starter-16000mah">4,000A Peak</td>
+                <td data-cmp-col="suntneew-u32-portable-car-jump-starter-10-000mah">2,000A Peak</td>
+                <td data-cmp-col="suntneew-a20-jump-starter-8000mah">1,500A Peak</td>
+                <td data-cmp-col="suntneew-u23-portable-car-jump-starter-8-000mah">1,500A Peak</td>
+                <td data-cmp-col="suntneew-oj02-obd2-jump-starter">1,500A Peak</td>
+                <td data-cmp-col="suntneew-kb700-fan-jump-starter-7-200mah">1,000A Peak</td>
+              </tr>
+              <tr>
+                <td>Engine Coverage</td>
+                <td data-cmp-col="suntneew-b21ap-5000a-jump-starter-air-compressor">9.0L Petrol / 6.0L Diesel</td>
+                <td data-cmp-col="suntneew-m7-4000a-jump-starter-air-compressor">8.0L Petrol / 5.0L Diesel</td>
+                <td data-cmp-col="suntneew-c2-jump-starter-air-compressor">8.0L Petrol / 5.0L Diesel</td>
+                <td data-cmp-col="suntneew-a3-jump-starter-16000mah">8.0L Petrol / 5.5L Diesel</td>
+                <td data-cmp-col="suntneew-u32-portable-car-jump-starter-10-000mah">6.5L Petrol / 3.5L Diesel</td>
+                <td data-cmp-col="suntneew-a20-jump-starter-8000mah">6.0L Petrol / 3.0L Diesel</td>
+                <td data-cmp-col="suntneew-u23-portable-car-jump-starter-8-000mah">6.0L Petrol / 3.0L Diesel</td>
+                <td data-cmp-col="suntneew-oj02-obd2-jump-starter">6.0L Petrol / 3.0L Diesel</td>
+                <td data-cmp-col="suntneew-kb700-fan-jump-starter-7-200mah">6.0L Petrol / 3.0L Diesel</td>
+              </tr>
+              <tr>
+                <td>Air Compressor / Utility</td>
+                <td data-cmp-col="suntneew-b21ap-5000a-jump-starter-air-compressor">160 PSI Auto-Stop</td>
+                <td data-cmp-col="suntneew-m7-4000a-jump-starter-air-compressor">150 PSI Auto-Stop</td>
+                <td data-cmp-col="suntneew-c2-jump-starter-air-compressor">150 PSI Digital (22-Cyl)</td>
+                <td data-cmp-col="suntneew-a3-jump-starter-16000mah">USB-C PD 60W</td>
+                <td data-cmp-col="suntneew-u32-portable-car-jump-starter-10-000mah">Large Display + LED</td>
+                <td data-cmp-col="suntneew-a20-jump-starter-8000mah">Glovebox Compact</td>
+                <td data-cmp-col="suntneew-u23-portable-car-jump-starter-8-000mah">Pocket Compact</td>
+                <td data-cmp-col="suntneew-oj02-obd2-jump-starter">Integrated OBD2 Scanner</td>
+                <td data-cmp-col="suntneew-kb700-fan-jump-starter-7-200mah">3-Speed Air Duster</td>
+              </tr>
+              <tr>
+                <td>Key Highlight</td>
+                <td data-cmp-col="suntneew-b21ap-5000a-jump-starter-air-compressor">20,000mAh · USB-C PD 45W</td>
+                <td data-cmp-col="suntneew-m7-4000a-jump-starter-air-compressor">0.76 kg · UL94-V0 Shell</td>
+                <td data-cmp-col="suntneew-c2-jump-starter-air-compressor">4-in-1 EVA Hard Case</td>
+                <td data-cmp-col="suntneew-a3-jump-starter-16000mah">16,000mAh · PD 60W</td>
+                <td data-cmp-col="suntneew-u32-portable-car-jump-starter-10-000mah">10,000mAh Everyday</td>
+                <td data-cmp-col="suntneew-a20-jump-starter-8000mah">Red &amp; Signal Orange</td>
+                <td data-cmp-col="suntneew-u23-portable-car-jump-starter-8-000mah">8,000mAh · Smart Clamps</td>
+                <td data-cmp-col="suntneew-oj02-obd2-jump-starter">Read &amp; Clear Fault Codes</td>
+                <td data-cmp-col="suntneew-kb700-fan-jump-starter-7-200mah">7,200mAh + 2W Light</td>
+              </tr>
+              <tr>
+                <td>Product Page</td>
+                <td data-cmp-col="suntneew-b21ap-5000a-jump-starter-air-compressor"><a class="col-table__link" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Open B21AP →</a></td>
+                <td data-cmp-col="suntneew-m7-4000a-jump-starter-air-compressor"><a class="col-table__link" href="/products/suntneew-m7-4000a-jump-starter-air-compressor">Open M7 →</a></td>
+                <td data-cmp-col="suntneew-c2-jump-starter-air-compressor"><a class="col-table__link" href="/products/suntneew-c2-jump-starter-air-compressor">Open C2 →</a></td>
+                <td data-cmp-col="suntneew-a3-jump-starter-16000mah"><a class="col-table__link" href="/products/suntneew-a3-jump-starter-16000mah">Open A3 →</a></td>
+                <td data-cmp-col="suntneew-u32-portable-car-jump-starter-10-000mah"><a class="col-table__link" href="/products/suntneew-u32-portable-car-jump-starter-10-000mah">Open U32 →</a></td>
+                <td data-cmp-col="suntneew-a20-jump-starter-8000mah"><a class="col-table__link" href="/products/suntneew-a20-jump-starter-8000mah">Open A20 →</a></td>
+                <td data-cmp-col="suntneew-u23-portable-car-jump-starter-8-000mah"><a class="col-table__link" href="/products/suntneew-u23-portable-car-jump-starter-8-000mah">Open U23 →</a></td>
+                <td data-cmp-col="suntneew-oj02-obd2-jump-starter"><a class="col-table__link" href="/products/suntneew-oj02-obd2-jump-starter">Open OJ02 →</a></td>
+                <td data-cmp-col="suntneew-kb700-fan-jump-starter-7-200mah"><a class="col-table__link" href="/products/suntneew-kb700-fan-jump-starter-7-200mah">Open KB700 →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        {%- else -%}
+          <table class="col-table" data-col-cmp-table>
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th data-cmp-col="suntneew-wl5a-5-12-kwh-low-voltage-home-battery">SuntNeew WL5A</th>
+                <th data-cmp-col="suntneew-wl10b-10-24-kwh-low-voltage-home-battery">SuntNeew WL10B</th>
+                <th data-cmp-col="suntneew-vh-high-voltage-home-energy-storage-system">SuntNeew VH (HV)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nominal Capacity</td>
+                <td data-cmp-col="suntneew-wl5a-5-12-kwh-low-voltage-home-battery">5.12 kWh (51.2V 100Ah)</td>
+                <td data-cmp-col="suntneew-wl10b-10-24-kwh-low-voltage-home-battery">10.24 kWh (51.2V 200Ah)</td>
+                <td data-cmp-col="suntneew-vh-high-voltage-home-energy-storage-system">10.24 – 15.36 kWh Modular</td>
+              </tr>
+              <tr>
+                <td>Inverter Comms</td>
+                <td data-cmp-col="suntneew-wl5a-5-12-kwh-low-voltage-home-battery">CAN &amp; RS485 BMS Bridge</td>
+                <td data-cmp-col="suntneew-wl10b-10-24-kwh-low-voltage-home-battery">CAN &amp; RS485 BMS Bridge</td>
+                <td data-cmp-col="suntneew-vh-high-voltage-home-energy-storage-system">HV BMS Inverter Bridge</td>
+              </tr>
+              <tr>
+                <td>Freight Class</td>
+                <td data-cmp-col="suntneew-wl5a-5-12-kwh-low-voltage-home-battery">&gt;31.5 kg UN3480 Pallet</td>
+                <td data-cmp-col="suntneew-wl10b-10-24-kwh-low-voltage-home-battery">&gt;31.5 kg UN3480 Pallet</td>
+                <td data-cmp-col="suntneew-vh-high-voltage-home-energy-storage-system">&gt;31.5 kg UN3480 Pallet</td>
+              </tr>
+              <tr>
+                <td>Inquiry</td>
+                <td data-cmp-col="suntneew-wl5a-5-12-kwh-low-voltage-home-battery"><a class="col-table__link" href="/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">Open WL5A &amp; Quote →</a></td>
+                <td data-cmp-col="suntneew-wl10b-10-24-kwh-low-voltage-home-battery"><a class="col-table__link" href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">Open WL10B &amp; Quote →</a></td>
+                <td data-cmp-col="suntneew-vh-high-voltage-home-energy-storage-system"><a class="col-table__link" href="/products/suntneew-vh-high-voltage-home-energy-storage-system">Open VH &amp; Quote →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        {%- endif -%}
+      </div>
+      <p class="col-note">{{ table_note }}</p>
+    </section>
+  </main>
+
+  <!-- Floating Compare Pill Bar -->
+  <div class="col-cmp-bar" id="col-cmp-bar" hidden role="region" aria-label="Selected models for comparison">
+    <span class="col-cmp-bar__count" data-col-cmp-count>0 models selected</span>
+    <div class="col-cmp-bar__actions">
+      <button type="button" class="col-cmp-bar__go" data-col-cmp-go>Compare side-by-side ↓</button>
+      <button type="button" class="col-cmp-bar__clear" data-col-cmp-clear>Clear</button>
+    </div>
+  </div>
+
+  <!-- Inline 3-Step Fit Matcher Modal -->
+  <div class="col-matcher-modal" id="col-matcher-modal" hidden role="dialog" aria-modal="true" aria-labelledby="col-matcher-title">
+    <div class="col-matcher-panel">
+      <div class="col-matcher-panel__head">
+        <div>
+          <span class="col-eyebrow" style="margin-bottom:4px;">EUROPEAN FIT MATCHER</span>
+          <h2 class="col-matcher-panel__title" id="col-matcher-title">
+            {%- if is_rv -%}Match your campervan bay &amp; inverter{%- elsif is_jump -%}Match your vehicle &amp; roadside needs{%- else -%}Match your residential inverter &amp; reserve{%- endif -%}
+          </h2>
+        </div>
+        <button type="button" class="col-matcher-close" data-col-close-matcher aria-label="Close matcher">×</button>
+      </div>
+
+      <div class="col-matcher-steps">
+        {%- if is_rv -%}
+          <div class="col-mstep">
+            <span class="col-mstep__lbl">1. Physical Bay Length Available (measure in mm — not DIN H6/H8)</span>
+            <div class="col-mstep__opts" data-m-group="bay">
+              <button type="button" class="col-mopt is-active" data-m-val="260">≤ 270 mm (Compact G24)</button>
+              <button type="button" class="col-mopt" data-m-val="340">≤ 350 mm (Standard G31)</button>
+              <button type="button" class="col-mopt" data-m-val="525">≥ 525 mm (Large Bay)</button>
+            </div>
+          </div>
+
+          <div class="col-mstep">
+            <span class="col-mstep__lbl">2. Peak Continuous Inverter / Appliance Load</span>
+            <div class="col-mstep__opts" data-m-group="load">
+              <button type="button" class="col-mopt is-active" data-m-val="1200">≤ 1,200W (Fridge, Diesel Heater, LED)</button>
+              <button type="button" class="col-mopt" data-m-val="1800">1,500W – 2,000W (Coffee Maker / Hairdryer)</button>
+              <button type="button" class="col-mopt" data-m-val="2500">2,000W – 2,560W (Induction / 2,000W+ Inverter)</button>
+            </div>
+          </div>
+
+          <div class="col-mstep">
+            <span class="col-mstep__lbl">3. Primary Priority</span>
+            <div class="col-mstep__opts" data-m-group="prio">
+              <button type="button" class="col-mopt is-active" data-m-val="compact">Lightest Weight &amp; Compact Fit</button>
+              <button type="button" class="col-mopt" data-m-val="ip65">Certified IP65 Waterproof Enclosure</button>
+              <button type="button" class="col-mopt" data-m-val="output">Max Continuous Output (200A)</button>
+              <button type="button" class="col-mopt" data-m-val="reserve">Max Off-Grid Reserve (4,019Wh)</button>
+            </div>
+          </div>
+        {%- elsif is_jump -%}
+          <div class="col-mstep">
+            <span class="col-mstep__lbl">1. Vehicle Engine Displacement</span>
+            <div class="col-mstep__opts" data-m-group="engine">
+              <button type="button" class="col-mopt is-active" data-m-val="small">Petrol ≤ 6.0L / Diesel ≤ 3.0L (Passenger Car)</button>
+              <button type="button" class="col-mopt" data-m-val="medium">Petrol ≤ 8.0L / Diesel ≤ 5.5L (SUV / Van)</button>
+              <button type="button" class="col-mopt" data-m-val="heavy">Heavy Diesel / Motorhome / Tractor ≤ 6.0L+</button>
+            </div>
+          </div>
+
+          <div class="col-mstep">
+            <span class="col-mstep__lbl">2. Preferred Feature Set</span>
+            <div class="col-mstep__opts" data-m-group="feature">
+              <button type="button" class="col-mopt is-active" data-m-val="compressor">With Digital Air Compressor (150–160 PSI)</button>
+              <button type="button" class="col-mopt" data-m-val="compact">Compact Glovebox Booster</button>
+              <button type="button" class="col-mopt" data-m-val="utility">OBD2 Diagnostics / Air Duster Utility</button>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="col-mstep">
+            <span class="col-mstep__lbl">1. Hybrid Inverter Battery Voltage</span>
+            <div class="col-mstep__opts" data-m-group="essvolt">
+              <button type="button" class="col-mopt is-active" data-m-val="lv">51.2V Low-Voltage (CAN &amp; RS485)</button>
+              <button type="button" class="col-mopt" data-m-val="hv">High-Voltage Three-Phase Stack</button>
+            </div>
+          </div>
+
+          <div class="col-mstep">
+            <span class="col-mstep__lbl">2. Target Residential Reserve</span>
+            <div class="col-mstep__opts" data-m-group="esskwh">
+              <button type="button" class="col-mopt is-active" data-m-val="5">~5 kWh Modular Wall / Rack</button>
+              <button type="button" class="col-mopt" data-m-val="10">10+ kWh Whole-Home Reserve</button>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="col-matcher-result" id="col-matcher-result" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'suntneew-canyon-collection.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
