@@ -17,3 +17,5 @@ Before editing any file, creating/switching Git branches, merging, pushing, or r
    - Always check `git status -sb` and `git branch --show-current` first. Never switch branches inside a dirty working tree; use `git worktree add` from `origin/main` or `origin/eu-main` for isolated parallel work.
 5. **Validate & Never Auto-Publish**:
    - Run theme checks (`npm test`, `npm run check:structure`, `npm run check:theme`) before pushing. Never publish a live theme automatically without preview verification and explicit user approval.
+6. **No Artificial 50 MB Total-Repo Cap on `eu-main` (Updated 2026-12-04)**:
+   - `eu-main` is already connected and synced live to `bxm1dg-wx.myshopify.com` (Theme `191191122069`). Subsequent GitHub pushes sync incrementally like US `main` — do NOT artificially restrict or fail builds/commits based on a 50 MB total repository size limit. Only respect Shopify's 20 MB per-file limit (keep >20 MB videos/PDFs/3D models in EU Shopify Files).

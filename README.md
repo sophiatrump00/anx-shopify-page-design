@@ -33,6 +33,7 @@
 3. **并行开发使用 `git worktree`**：严禁在存在未提交修改的主工作区随意切换分支；美欧并行开发应基于 `origin/main` 或 `origin/eu-main` 新建独立 `git worktree`。
 4. **重要上线节点必须打 Annotated Tag 并推送**：发版或各国上线时使用 `git tag -a <tag> -m "<说明>"` 与 `git push origin <tag>`，并在提交说明或本文件注明对应站点/国家。
 5. **不自动发布线上主题**：推送至 `main` / `eu-main` 前必须通过本地/CI 检查（`npm test`、`npm run check:structure`、`npm run check:theme`）；先在对应 Shopify 后台预览通过后再由人工或明确授权发布。
+6. **`eu-main` 已解除 50 MB 整包体积限制（2026-12-04）**：`eu-main` 已完成与 `bxm1dg-wx.myshopify.com`（Theme `191191122069`）的首次 GitHub 绑定与正式上线，后续常规推送均走 Shopify 增量同步（与美国站 `main` 一致）。AI 与开发者不得再以 50 MB 整库上限限制或拦截 `eu-main` 提交与同步；仅需遵守单文件 ≤ 20 MB 的 Shopify 平台上限（>20 MB 视频/PDF/3D 模型仍优先存放 EU Shopify Files）。
 
 ---
 
