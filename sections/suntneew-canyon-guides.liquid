@@ -1,0 +1,128 @@
+<!-- Screen 6 (Locked onto Option 2): 3-Column Editorial Buying Guides (ZERO Homepage FAQ) -->
+<section id="closing-showcase" class="cn-closing-showcase">
+  <div class="cn-guides-head">
+    <h2 class="cn-section-h2">Sizing &amp; buying guides</h2>
+    <span style="font-size:13.5px;color:#555555;">Direct engineering notes for European routes</span>
+  </div>
+  <div class="cn-guides-grid">
+    <article class="cn-guide-card" data-open-guide="boosters">
+      <div class="cn-guide-card__media">
+        <img src="{{ 'suntneew-canyon-guide-b21ap-vs-m7.jpg' | asset_url }}" alt="SuntNeew B21AP and M7 jump starter comparison" width="1400" height="875" loading="lazy" />
+      </div>
+      <span class="cn-guide-card__kicker">12V BOOSTERS · COMPARISON</span>
+      <h3 class="cn-guide-card__title">B21AP vs. M7: Choosing between 5,000A diesel reserve and 0.76 kg portability</h3>
+      <span class="cn-guide-card__link">Read comparison →</span>
+    </article>
+
+    <article class="cn-guide-card" data-open-guide="rv">
+      <div class="cn-guide-card__media">
+        <img src="{{ 'suntneew-canyon-guide-rv-230ah-bay.jpg' | asset_url }}" alt="SuntNeew 230Ah LiFePO4 fitted inside campervan electrical bay" width="1400" height="875" loading="lazy" />
+      </div>
+      <span class="cn-guide-card__kicker">12.8V LIFEPO4 · BAY SIZING</span>
+      <h3 class="cn-guide-card__title">100Ah vs. 230Ah vs. 314Ah: Millimeter bay fit, weight savings &amp; 2,560W inverters</h3>
+      <span class="cn-guide-card__link">Read sizing guide →</span>
+    </article>
+
+    <article class="cn-guide-card" data-open-guide="logistics">
+      <div class="cn-guide-card__media">
+        <img src="{{ 'suntneew-canyon-home-daylight.jpg' | asset_url }}" alt="Daylight European garage with dual SuntNeew wall storage units" width="1600" height="1000" loading="lazy" />
+      </div>
+      <span class="cn-guide-card__kicker">HERFORD DISPATCH · UN3480</span>
+      <h3 class="cn-guide-card__title">Parcel vs. tail-lift pallet: How EU VAT-inclusive and &gt;31.5 kg home battery delivery works</h3>
+      <span class="cn-guide-card__link">Read delivery guide →</span>
+    </article>
+  </div>
+</section>
+
+<!-- Guide Reader Modal -->
+<div class="cn-vmodal" id="guide-modal" hidden>
+  <div class="cn-vmodal__panel cn-vmodal__panel--toolkit" style="max-width:min(760px,94vw);">
+    <div class="cn-lab__head">
+      <span class="pdp-eyebrow" id="gm-kicker" style="margin:0;">BUYING GUIDE</span>
+      <button type="button" class="cn-lab-close" id="close-guide-modal-btn">Close ×</button>
+    </div>
+    <h2 class="cn-section-h2" id="gm-title" style="font-size:26px;"></h2>
+    <p id="gm-lead" style="margin:0;font-size:14.5px;line-height:1.6;color:#555555;"></p>
+    <div id="gm-table"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
+      <a class="cn-pill cn-pill--dark" id="gm-cta-link" href="/collections/rv-batteries">Explore Lineup →</a>
+      <a class="cn-pill cn-pill--outline-dark" href="/pages/power-calculator">Open Power Planner</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const guideModal = document.getElementById('guide-modal');
+    const closeBtn = document.getElementById('close-guide-modal-btn');
+    if (!guideModal) return;
+
+    const GUIDES = {
+      boosters: {
+        kicker: '12V BOOSTERS · COMPARISON',
+        title: 'B21AP vs. M7: Choosing between 5,000A diesel reserve and 0.76 kg portability',
+        lead: 'Both pack high-rate lithium starting plus digital auto-stop inflation. Pick M7 for compact urban/SUV trunk storage, or step up to B21AP when winter diesel engines, 20,000mAh USB-C PD 45W backup, or 160 PSI tires matter.',
+        rows: [
+          ['SuntNeew M7', '€95.99 incl. VAT', '4,000A Peak · 150 PSI · 0.76 kg · Up to 8.0L Petrol / 5.0L Diesel'],
+          ['SuntNeew B21AP', '€149.99 incl. VAT', '5,000A Peak · 160 PSI · 20,000mAh + PD 45W · Up to 9.0L Petrol / 6.0L Diesel']
+        ],
+        ctaLabel: 'Shop 12V Jump Starters →',
+        ctaHref: '/collections/jump-starters'
+      },
+      rv: {
+        kicker: '12.8V LIFEPO4 · BAY SIZING',
+        title: '100Ah vs. 230Ah vs. 314Ah: Millimeter bay fit & inverter surge guide',
+        lead: 'Always measure battery bay L × W × H in millimeters first rather than assuming standard European DIN H6/H8 under-seat fitment. Pick 230Ah if running 2,000W+ inverters via its 200A JBD BMS.',
+        rows: [
+          ['12.8V · 100Ah (G31)', '€329.99', '339 × 185 × 218 mm · 9.6 kg · 100A BMS · Certified IP65'],
+          ['12.8V · 230Ah', '€589.99', '522 × 268 × 222 mm · 20.6 kg · 200A / 2,560W JBD BMS'],
+          ['12.8V · 314Ah', '€689.99', '522 × 268 × 222 mm · 26.0 kg · 4,019.2Wh Reserve · 157A Limit']
+        ],
+        ctaLabel: 'Compare RV LiFePO4 Batteries →',
+        ctaHref: '/collections/rv-batteries'
+      },
+      logistics: {
+        kicker: 'HERFORD DISPATCH · UN3480',
+        title: 'Parcel vs. tail-lift pallet: Duty-free EU delivery explained',
+        lead: 'Jump starters and all 12.8V RV LiFePO4 batteries up to 314Ah ship free from Herford, Germany (2 working days handling + 2–5 parcel transit, VAT included, €0 customs). Residential WL5A/WL10B exceed 31.5 kg UN3480 limits and ship on pre-quoted tail-lift pallets.',
+        rows: [
+          ['Parcel Dispatch (≤31.5 kg)', 'Free (incl. VAT)', 'DE, AT, NL, BE, FR, IT, ES · Code SN5 takes 5% off €45+'],
+          ['Tail-Lift Pallet (>31.5 kg)', 'Quote Pre-Order', 'WL5A (5.12 kWh) & WL10B (10.24 kWh) UN3480 Class 9 Freight']
+        ],
+        ctaLabel: 'Read EU Shipping Policy →',
+        ctaHref: '/pages/shipping-policy'
+      }
+    };
+
+    const openGuide = (key) => {
+      const g = GUIDES[key] || GUIDES.rv;
+      document.getElementById('gm-kicker').textContent = g.kicker;
+      document.getElementById('gm-title').textContent = g.title;
+      document.getElementById('gm-lead').textContent = g.lead;
+      document.getElementById('gm-table').innerHTML = `<table class="cn-tk-table"><tbody>${g.rows.map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`;
+      const cta = document.getElementById('gm-cta-link');
+      cta.textContent = g.ctaLabel;
+      cta.href = g.ctaHref;
+      guideModal.hidden = false;
+    };
+
+    window.__openGuide = openGuide;
+    document.querySelectorAll('[data-open-guide]').forEach((el) => {
+      el.addEventListener('click', () => openGuide(el.dataset.openGuide));
+    });
+    closeBtn?.addEventListener('click', () => { guideModal.hidden = true; });
+    guideModal.addEventListener('click', (e) => { if (e.target === guideModal) guideModal.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !guideModal.hidden) guideModal.hidden = true; });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Canyon EU Buying Guides",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    { "name": "Canyon EU Buying Guides" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,749 @@
+{%- liquid
+  assign ph = product.handle | default: 'suntneew-12-8v-230ah-lifepo4-rv-battery'
+  assign cur_var = product.selected_or_first_available_variant
+
+  assign cat_key = 'jump'
+  assign cat_label = '12V Jump Starters'
+  assign cat_url = '/collections/jump-starters'
+  assign is_freight = false
+  assign show_3d_btn = false
+  assign lab_mode = 'jump'
+  assign warranty_label = 'Up to 2-year EU booster warranty'
+
+  assign eyebrow_text = '12V ROADSIDE & DIESEL BOOSTER · HERFORD PARCEL'
+  assign sub_text = product.description | strip_html | strip_newlines | truncate: 220
+  assign hl_lead = 'Engineered for European winter cranking, smart reverse-polarity clamping & VAT-inclusive dispatch from Herford, Germany.'
+  assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en.pdf?v=1796095965'
+  assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955'
+  assign extra_pdf_label = ''
+  assign extra_pdf_url = ''
+  assign ce_pdf_label = ''
+  assign ce_pdf_url = ''
+
+  assign film_3d_url = 'https://cdn.shopify.com/videos/c/vp/7448a4f5a7c947759dfd9ac9a5417fc3/7448a4f5a7c947759dfd9ac9a5417fc3.HD-1080p-7.2Mbps-103849373.mp4'
+  assign cycle_3d_url = 'https://cdn.shopify.com/videos/c/vp/231ac56380914ee29aba00fa4c5169c7/231ac56380914ee29aba00fa4c5169c7.SD-480p-1.5Mbps-103849377.mp4'
+  assign tractor_loop_url = 'https://cdn.shopify.com/videos/c/vp/52c41337fdc240c5874db5a51d3de180/52c41337fdc240c5874db5a51d3de180.HD-720p-2.1Mbps-103849375.mp4'
+
+  if ph contains 'lifepo4-rv-battery'
+    assign cat_key = 'rv'
+    assign cat_label = '12.8V LiFePO4 Batteries'
+    assign cat_url = '/collections/rv-batteries'
+    assign show_3d_btn = true
+    assign lab_mode = 'rv'
+    assign warranty_label = '5-year EU RV LiFePO4 limited warranty'
+  elsif ph contains 'wl5a' or ph contains 'wl10b' or ph contains '-vh-'
+    assign cat_key = 'home'
+    assign cat_label = '51.2V Home Storage'
+    assign cat_url = '/collections/home-energy-storage'
+    assign is_freight = true
+    assign lab_mode = 'home'
+    assign warranty_label = 'EU residential ESS warranty & pre-order pallet terms'
+  endif
+
+  case ph
+    when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+      assign eyebrow_text = '12.8V GROUP 31 · CERTIFIED IP65 · HERFORD PARCEL'
+      assign sub_text = 'Drop-in 1,280Wh Group 31 auxiliary battery engineered for compact European vans, marine compartments & IP65 wet-bay protection.'
+      assign hl_lead = 'The only IP65-certified model in the 12.8V RV series, built around 9.6 kg portability and Grade-A UL 1642 prismatic cells.'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g31-manual-en.pdf?v=1796096256'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g31-manual-en-fr-de.pdf?v=1796096247'
+      assign extra_pdf_label = 'IP65 Protection Certificate (PDF)'
+      assign extra_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g31-ip65-certificate-public.pdf?v=1796096238'
+      assign ce_pdf_label = 'CE-EMC Certificate (G24 / G31)'
+      assign ce_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g24-g31-emc-certificate-public.pdf?v=1796096185'
+    when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24'
+      assign eyebrow_text = '12.8V COMPACT GROUP 24 · 9.4 KG · HERFORD PARCEL'
+      assign sub_text = 'Compact 260 × 170 × 212 mm Group 24 100Ah auxiliary battery (1,280Wh · 9.4 kg) with Bluetooth 5.0 and 0±3 °C low-temp charge cutoff.'
+      assign hl_lead = 'Smallest 12.8V 100Ah footprint (260 × 170 × 212 mm) for tight European van & marine lockers.'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g24-manual-en.pdf?v=1796096217'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g24-manual-en-fr-de.pdf?v=1796096207'
+      assign ce_pdf_label = 'CE-EMC Certificate (G24 / G31)'
+      assign ce_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g24-g31-emc-certificate-public.pdf?v=1796096185'
+    when 'suntneew-12-8v-230ah-lifepo4-rv-battery'
+      assign eyebrow_text = '12.8V CAMPERVAN FLAGSHIP · 200A JBD BMS · 8G TESTED'
+      assign sub_text = '2,944Wh energy and full 200A / 2,560W continuous discharge at 20.6 kg — engineered for EU induction hobs, espresso machines and 2,000W+ inverters.'
+      assign hl_lead = '5.4 kg lighter than our 314Ah model in the exact same 522 × 268 × 222 mm footprint — built around a full 200A / 2,560W JBD BMS ceiling.'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230ah-manual-en.pdf?v=1796096152'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230ah-manual-en-fr-de.pdf?v=1796096144'
+      assign extra_pdf_label = 'RoHS Compliance Summary (RV Series)'
+      assign extra_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-series-rohs-test-report-public-excerpt.pdf?v=1796096267'
+      assign ce_pdf_label = 'CE-EMC Certificate (230Ah / 314Ah)'
+      assign ce_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230-314-emc-certificate-public.pdf?v=1796096124'
+    when 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+      assign eyebrow_text = '4.02 KWH SINGLE-BOX RESERVE · 522 × 268 × 222 MM'
+      assign sub_text = 'Packs 4,019.2Wh (+36.5% energy vs. 230Ah) into the exact same 522 × 268 × 222 mm enclosure for multi-day overcast European off-grid autonomy.'
+      assign hl_lead = 'Choose 314Ah when overcast days or stationary autonomy demand 4kWh+ in a single parcel-shippable 26.0 kg enclosure.'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-314ah-manual-en.pdf?v=1796096174'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-314ah-manual-en-fr-de.pdf?v=1796096161'
+      assign extra_pdf_label = 'RoHS Compliance Summary (RV Series)'
+      assign extra_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-series-rohs-test-report-public-excerpt.pdf?v=1796096267'
+      assign ce_pdf_label = 'CE-EMC Certificate (230Ah / 314Ah)'
+      assign ce_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230-314-emc-certificate-public.pdf?v=1796096124'
+    when 'suntneew-b21ap-5000a-jump-starter-air-compressor'
+      assign eyebrow_text = 'FLAGSHIP 12V BOOSTER · 5,000A · 160 PSI COMPRESSOR · PD 45W'
+      assign sub_text = '5,000A peak heavy-diesel emergency starter paired with a 160 PSI auto-stop digital tire compressor and 20,000mAh USB-C PD 45W power bank.'
+      assign hl_lead = 'Verified in sub-zero field tests on dead diesel tractor batteries — built for diesels, camper vans, trailers and winter Alpine passes.'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en.pdf?v=1796095965'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955'
+    when 'suntneew-m7-4000a-jump-starter-air-compressor'
+      assign eyebrow_text = '0.76 KG COMBO · 4,000A · 150 PSI · UL94-V0 SHELL'
+      assign sub_text = '4,000A peak jump starter + 150 PSI digital tire inflator weighing just 0.76 kg inside a UL94-V0 flame-retardant enclosure.'
+      assign hl_lead = 'Daily-driver 0.76 kg weight without sacrificing a 150 PSI auto-stop inflator or 4,000A cranking reserve.'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-m7-user-manual-en.pdf?v=1796096029'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-m7-user-manual-en-fr-de.pdf?v=1796096015'
+    when 'suntneew-c2-jump-starter-air-compressor'
+      assign eyebrow_text = '4-IN-1 ROADSIDE KIT · 4,000A · 150 PSI · EVA CASE'
+      assign sub_text = 'Combines a 4,000A peak 12V jump starter (12,000mAh / 44.4Wh) with a 22-cylinder 150 PSI digital inflator and EVA hard case.'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-c2-user-manual-en-fr-de.pdf?v=1796095977'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-c2-user-manual-en-fr-de.pdf?v=1796095977'
+    when 'suntneew-a20-jump-starter-8000mah'
+      assign eyebrow_text = 'COMPACT 12V BOOSTER · CRIMSON RED / SIGNAL ORANGE'
+      assign sub_text = 'Glovebox-sized emergency starter in Crimson Red or Signal Orange — built with reverse-polarity protection and intentionally zero forced-short BOOST mode.'
+      assign hl_lead = 'Deliberately omits unsafe forced-short override modes so everyday drivers never risk ECU or clamp wiring mistakes.'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a20-user-manual-en-fr-de.pdf?v=1796095833'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a20-user-manual-en-fr-de.pdf?v=1796095833'
+    when 'suntneew-a3-jump-starter-16000mah'
+      assign eyebrow_text = '16,000MAH · 4,000A · USB-C PD 60W BOOSTER'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a3-user-manual-en-fr-de.pdf?v=1796095945'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a3-user-manual-en-fr-de.pdf?v=1796095945'
+      assign ce_pdf_label = 'CE-EMC & RoHS Dossier (A3)'
+      assign ce_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a3-ce-emc-v20.pdf?v=1796095850'
+    when 'suntneew-u23-portable-car-jump-starter-8-000mah'
+      assign eyebrow_text = 'ULTRA-COMPACT · 8,000MAH · GLOVEBOX BOOSTER'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u23-user-manual-en.pdf?v=1796096297'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u23-user-manual-en-fr-de.pdf?v=1796096287'
+    when 'suntneew-u32-portable-car-jump-starter-10-000mah'
+      assign eyebrow_text = 'EVERYDAY COMPACT · 10,000MAH · 12V BOOSTER'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-user-manual-en.pdf?v=1796096328'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-user-manual-en-fr-de.pdf?v=1796096317'
+    when 'suntneew-oj02-obd2-jump-starter'
+      assign eyebrow_text = '2-IN-1 ROADSIDE DIAGNOSTIC · OBD2 SCANNER + BOOSTER'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-user-manual-en.pdf?v=1796096115'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-user-manual-en-fr-de.pdf?v=1796096104'
+      assign ce_pdf_label = 'CE-EMC Certificate (OJ02)'
+      assign ce_pdf_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-ce-emc-certificate.pdf?v=1796096038'
+    when 'suntneew-kb700-fan-jump-starter-7-200mah'
+      assign eyebrow_text = 'UTILITY COMBO · 7,200MAH BOOSTER + AIR DUSTER'
+      assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-user-manual-en.pdf?v=1796096003'
+      assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-user-manual-en-fr-de.pdf?v=1796095994'
+    when 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery'
+      assign eyebrow_text = '51.2V 100AH · 5.12 KWH · UN3480 TAIL-LIFT PALLET'
+      assign sub_text = 'Modular 51.2V 100Ah wall/rack residential solar reserve with CAN & RS485 inverter BMS communications. Ships via pre-quoted UN3480 pallet freight from Herford, DE.'
+      assign hl_lead = 'Architectural 5.12 kWh lithium storage sized for European hybrid solar arrays and licensed electrical commissioning.'
+    when 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery'
+      assign eyebrow_text = '51.2V 200AH · 10.24 KWH · UN3480 TAIL-LIFT PALLET'
+      assign sub_text = 'High-capacity 51.2V 200Ah whole-home reserve (10.24 kWh) with CAN/RS485 inverter BMS and multi-unit parallel scalability.'
+      assign hl_lead = 'Consolidates 10.24 kWh inside one slim residential cabinet before parallel expansion.'
+    when 'suntneew-vh-high-voltage-home-energy-storage-system'
+      assign eyebrow_text = 'HIGH-VOLTAGE MODULAR ESS · 10–15 KWH · UN3480 PALLET'
+      assign sub_text = 'Modular high-voltage residential energy storage stack for European three-phase hybrid inverters. Freight & technical compatibility quoted prior to dispatch.'
+      assign hl_lead = 'High-voltage stackable architecture for residential solar & commercial storage commissioning.'
+  endcase
+-%}
+
+<div class="pdp-wrap" data-cn-pdp data-handle="{{ ph }}">
+  <nav class="pdp-crumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span>/</span>
+    <a href="{{ cat_url }}">{{ cat_label }}</a>
+    <span>/</span>
+    <span>{{ product.title | escape }}</span>
+  </nav>
+
+  <!-- Section 1: Canyon 60/40 Buy Box -->
+  <section class="pdp-buybox">
+    <div>
+      <div class="pdp-stage">
+        {%- if product.featured_image -%}
+          <img
+            id="pdp-main-img"
+            src="{{ product.featured_image | image_url: width: 1400 }}"
+            alt="{{ product.title | escape }}"
+            width="1200"
+            height="900"
+            loading="eager"
+          />
+        {%- elsif cat_key == 'rv' -%}
+          <img id="pdp-main-img" src="{{ 'suntneew-canyon-cat-real-rv230.jpg' | asset_url }}" alt="{{ product.title | escape }}" width="900" height="675" />
+        {%- else -%}
+          <img id="pdp-main-img" src="{{ 'suntneew-canyon-cat-real-b21ap.jpg' | asset_url }}" alt="{{ product.title | escape }}" width="900" height="675" />
+        {%- endif -%}
+        {%- if show_3d_btn -%}
+          <a class="pdp-stage__3d-cta" href="#pdp-3d-lab">Inspect 3D Architecture ↓</a>
+        {%- endif -%}
+      </div>
+
+      {%- if product.images.size > 1 -%}
+        <div class="pdp-thumbs" id="pdp-thumbs">
+          {%- for img in product.images limit: 4 -%}
+            <button
+              type="button"
+              class="pdp-thumb{% if forloop.first %} is-active{% endif %}"
+              data-pdp-thumb="{{ img | image_url: width: 1400 }}"
+              aria-label="View image {{ forloop.index }}"
+            >
+              <img src="{{ img | image_url: width: 320 }}" alt="{{ img.alt | default: product.title | escape }}" width="320" height="240" loading="lazy" />
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp-info">
+      <span class="pdp-eyebrow">{{ eyebrow_text }}</span>
+      <h1 class="pdp-h1">{{ product.title | escape }}</h1>
+      <p class="pdp-sub">{{ sub_text }}</p>
+
+      <div class="pdp-price-row">
+        <span class="pdp-price" id="pdp-live-price">{{ cur_var.price | money }}</span>
+        <span class="pdp-vat-note">
+          {%- if is_freight -%}excl. UN3480 pallet freight{%- else -%}incl. EU VAT · Free Herford DE parcel · Code SN5 −5%{%- endif -%}
+        </span>
+      </div>
+
+      <!-- Sibling Series Switcher (Real Shopify URLs) -->
+      <span class="pdp-lbl">Explore sibling models in this series</span>
+      <div class="pdp-variants">
+        {%- if cat_key == 'rv' -%}
+          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' %} is-active{% endif %}" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">100Ah (G31)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' %} is-active{% endif %}" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">100Ah (G24)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-230ah-lifepo4-rv-battery' %} is-active{% endif %}" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">230Ah High-Output</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-314ah-lifepo4-rv-battery' %} is-active{% endif %}" href="/products/suntneew-12-8v-314ah-lifepo4-rv-battery">314Ah Max Reserve</a>
+        {%- elsif cat_key == 'home' -%}
+          <a class="pdp-var-btn{% if ph == 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery' %} is-active{% endif %}" href="/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">WL5A (5.12 kWh)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery' %} is-active{% endif %}" href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">WL10B (10.24 kWh)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-vh-high-voltage-home-energy-storage-system' %} is-active{% endif %}" href="/products/suntneew-vh-high-voltage-home-energy-storage-system">VH High-Voltage</a>
+        {%- else -%}
+          <a class="pdp-var-btn{% if ph == 'suntneew-b21ap-5000a-jump-starter-air-compressor' %} is-active{% endif %}" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">B21AP (5,000A)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-m7-4000a-jump-starter-air-compressor' %} is-active{% endif %}" href="/products/suntneew-m7-4000a-jump-starter-air-compressor">M7 (4,000A)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-c2-jump-starter-air-compressor' %} is-active{% endif %}" href="/products/suntneew-c2-jump-starter-air-compressor">C2 (4,000A)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-a20-jump-starter-8000mah' %} is-active{% endif %}" href="/products/suntneew-a20-jump-starter-8000mah">A20 Compact</a>
+        {%- endif -%}
+      </div>
+
+      <!-- Multi-Variant Shopify Picker (e.g. A20 Red/Orange/mAh, VH10A/VH15A) -->
+      {%- unless product.has_only_default_variant -%}
+        {%- for opt in product.options_with_values -%}
+          <span class="pdp-lbl">{{ opt.name }}</span>
+          <div class="pdp-variants" data-opt-index="{{ forloop.index0 }}">
+            {%- for val in opt.values -%}
+              <button
+                type="button"
+                class="pdp-var-btn{% if opt.selected_value == val %} is-active{% endif %}"
+                data-opt-val="{{ val | escape }}"
+              >{{ val | escape }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      <ul class="pdp-bullets">
+        {%- if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' -%}
+          <li>339 × 185 × 218 mm (9.6 kg)</li>
+          <li>100A / 1,280W Continuous BMS</li>
+          <li>Certified IP65 Sealed Enclosure</li>
+          <li>0±3 °C Cutoff · Bluetooth 5.0</li>
+        {%- elsif ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' -%}
+          <li>260 × 170 × 212 mm (9.4 kg)</li>
+          <li>100A / 1,280W Continuous BMS</li>
+          <li>0±3 °C Low-Temp Cutoff</li>
+          <li>Bluetooth 5.0 · 4S4P</li>
+        {%- elsif ph == 'suntneew-12-8v-230ah-lifepo4-rv-battery' -%}
+          <li>2,944Wh · 200A / 2,560W BMS</li>
+          <li>522 × 268 × 222 mm · 20.6 kg</li>
+          <li>8G · 12h 3-Axis Vibration Tested</li>
+          <li>0±3 °C Cutoff · Bluetooth 5.0</li>
+        {%- elsif ph == 'suntneew-12-8v-314ah-lifepo4-rv-battery' -%}
+          <li>4,019.2Wh (+36.5% vs 230Ah)</li>
+          <li>157A / 2,010W Continuous</li>
+          <li>522 × 268 × 222 mm · 26.0 kg</li>
+          <li>Free Standard EU Parcel</li>
+        {%- elsif cat_key == 'home' -%}
+          <li>51.2V / HV Residential ESS</li>
+          <li>CAN &amp; RS485 Inverter Comms</li>
+          <li>Tail-Lift UN3480 Pallet Quote</li>
+          <li>Herford Germany Dispatch</li>
+        {%- else -%}
+          <li>12V Engine Emergency Booster</li>
+          <li>Reverse-Polarity Smart Clamps</li>
+          <li>Herford DE Free Parcel</li>
+          <li>2-Year EU Booster Warranty</li>
+        {%- endif -%}
+      </ul>
+
+      <div class="pdp-cta-row">
+        {%- if is_freight -%}
+          <a class="cn-pill cn-pill--dark" href="/pages/contact-us?sku={{ ph }}">Request UN3480 Pallet Quote</a>
+          <a class="cn-pill cn-pill--outline" href="#pdp-specs">View Inverter Specs</a>
+        {%- else -%}
+          <div class="pdp-qty-row" aria-label="Quantity">
+            <button type="button" class="pdp-qty-btn" id="pdp-qty-minus" aria-label="Decrease quantity">−</button>
+            <input type="text" class="pdp-qty-input" id="pdp-qty-val" value="1" readonly aria-label="Quantity value" />
+            <button type="button" class="pdp-qty-btn" id="pdp-qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button
+            type="button"
+            class="cn-pill cn-pill--dark"
+            id="pdp-add-bag-btn"
+            data-variant-id="{{ cur_var.id }}"
+            {% unless cur_var.available %}disabled{% endunless %}
+          >{% if cur_var.available %}Add to EU Bag{% else %}Out of Stock{% endif %}</button>
+          <a class="cn-pill cn-pill--outline" href="#pdp-compare">Compare Series</a>
+        {%- endif -%}
+      </div>
+
+      <div class="pdp-trust">
+        <div><span>✓</span><span><strong>Herford, Germany Warehouse:</strong> {% if is_freight %}UN3480 Class 9 tail-lift pallet confirmed pre-order across 7 EU countries.{% else %}2 working days handling + 2–5 working days parcel across DE, AT, NL, BE, FR, IT, ES (€0 customs).{% endif %}</span></div>
+        <div><span>✓</span><span><strong>Warranty &amp; Return:</strong> {{ warranty_label }} · 14-day EU statutory withdrawal right.</span></div>
+        <div><span>✓</span><span><strong>EU-REP Registered:</strong> VAT SPEED SL (Madrid, ES){% unless is_freight %} · Code SN5 saves 5% on €45+{% endunless %}.</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Section 2: Engineering Highlights -->
+<section class="pdp-sec" id="pdp-highlights">
+  <div class="pdp-sec__head">
+    <span class="pdp-eyebrow">{{ cat_label | upcase }} · ENGINEERING DETAILS</span>
+    <h2 class="pdp-sec__h2">Built for demanding European routes.</h2>
+    <p class="pdp-sec__lead">{{ hl_lead }}</p>
+  </div>
+
+  <div class="pdp-hl-grid">
+    {%- if cat_key == 'rv' -%}
+      <article class="pdp-hl-card">
+        <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-guide-rv-230ah-bay.jpg' | asset_url }}" alt="RV battery inside campervan electrical bay" width="1400" height="875" loading="lazy" /></div>
+        <span class="pdp-hl-card__kicker">SCREW-LOCKED 8G ARCHITECTURE</span>
+        <h3 class="pdp-hl-card__title">Measured in exact millimeters</h3>
+        <p class="pdp-hl-card__body">Always verify L × W × H bay clearance in millimeters rather than assuming DIN H6/H8 under-seat fitment.</p>
+      </article>
+      <article class="pdp-hl-card">
+        <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-pure-power-3d-poster.jpg' | asset_url }}" alt="Internal LiFePO4 mechanical frame" width="1600" height="900" loading="lazy" /></div>
+        <span class="pdp-hl-card__kicker">JBD SMART BMS PROTECTION</span>
+        <h3 class="pdp-hl-card__title">0±3 °C cold-charge cutoff + Bluetooth 5.0</h3>
+        <p class="pdp-hl-card__body">Halts charging below freezing to protect Grade-A UL 1642 prismatic cells while delivering ≥90% discharge down to −20 °C.</p>
+      </article>
+      <article class="pdp-hl-card">
+        <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-hero-g31-master.jpg' | asset_url }}" alt="Campervan daylight off-grid installation" width="1920" height="1071" loading="lazy" /></div>
+        <span class="pdp-hl-card__kicker">INGRESS CLARITY</span>
+        <h3 class="pdp-hl-card__title">{% if ph contains 'group-31' %}Certified IP65 Waterproof Enclosure{% else %}Daily Splash-Resistant Enclosure{% endif %}</h3>
+        <p class="pdp-hl-card__body">{% if ph contains 'group-31' %}Only our 12.8V · 100Ah Group 31 carries certified IP65 dust &amp; water-jet sealing.{% else %}Daily splash-resistant ABS housing (note: certified IP65 applies exclusively to our G31 100Ah model).{% endif %}</p>
+      </article>
+      <article class="pdp-hl-card">
+        <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-bento-photo-rv230.jpg' | asset_url }}" alt="European fjord campervan adventure" width="1400" height="787" loading="lazy" /></div>
+        <span class="pdp-hl-card__kicker">HERFORD DE PARCEL DISPATCH</span>
+        <h3 class="pdp-hl-card__title">4P4S expandable · Ships €0 customs</h3>
+        <p class="pdp-hl-card__body">Expand identical units up to 4S4P and receive VAT-inclusive German warehouse delivery across 7 EU countries.</p>
+      </article>
+    {%- elsif cat_key == 'home' -%}
+      <article class="pdp-hl-card">
+        <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-home-daylight.jpg' | asset_url }}" alt="Daylight European garage wall battery installation" width="1600" height="1000" loading="lazy" /></div>
+        <span class="pdp-hl-card__kicker">EUROPEAN RESIDENTIAL ARCHITECTURE</span>
+        <h3 class="pdp-hl-card__title">CAN &amp; RS485 inverter BMS communications</h3>
+        <p class="pdp-hl-card__body">Closed-loop hybrid inverter protocol support for residential solar storage and backup loads.</p>
+      </article>
+      <article class="pdp-hl-card">
+        <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-editorial-home-wall.jpg' | asset_url }}" alt="Wall mounted LiFePO4 battery system" width="1400" height="787" loading="lazy" /></div>
+        <span class="pdp-hl-card__kicker">UN3480 TAIL-LIFT PALLET</span>
+        <h3 class="pdp-hl-card__title">Confirmed tariff before payment capture</h3>
+        <p class="pdp-hl-card__body">Over-31.5 kg lithium cabinets ship cleanly via scheduled Class 9 pallet carriers direct from Herford, Germany.</p>
+      </article>
+    {%- else -%}
+      <article class="pdp-hl-card">
+        <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-bento-tractor-poster.jpg' | asset_url }}" alt="Winter tractor cold crank field proof" width="1400" height="787" loading="lazy" /></div>
+        <span class="pdp-hl-card__kicker">SUB-ZERO CRANKING PROOF</span>
+        <h3 class="pdp-hl-card__title">Proven on dead winter diesel engines</h3>
+        <p class="pdp-hl-card__body">High-discharge cells paired with smart spark-free clamping reliably wake up deeply discharged 12V batteries.</p>
+      </article>
+      <article class="pdp-hl-card">
+        <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-guide-b21ap-vs-m7.jpg' | asset_url }}" alt="B21AP and M7 jump starter comparison" width="1400" height="875" loading="lazy" /></div>
+        <span class="pdp-hl-card__kicker">SMART CLAMP PROTECTION</span>
+        <h3 class="pdp-hl-card__title">Reverse-polarity &amp; thermal safeguards</h3>
+        <p class="pdp-hl-card__body">Audible &amp; visual polarity checks protect modern 12V automotive ECUs before energizing cables.</p>
+      </article>
+    {%- endif -%}
+  </div>
+</section>
+
+<!-- Section 3: Embedded Inside the Cell Dark 3D Lab / Field Proof Stage -->
+<section class="pdp-lab-dark" id="pdp-3d-lab">
+  <div class="pdp-lab-dark__inner">
+    <div class="pdp-lab-dark__top">
+      <div>
+        {%- if lab_mode == 'rv' -%}
+          <span class="pdp-eyebrow" style="color:rgba(255,255,255,0.68);">INSIDE THE CELL · 3D ENGINEERING LAB</span>
+          <h2 class="pdp-sec__h2" style="color:#ffffff;margin-bottom:6px;">Inspect the 8G internal architecture before installation.</h2>
+          <p class="pdp-sec__lead" style="color:rgba(255,255,255,0.74);">48-part Blender CAD raytraced teardown, 4,000+ cycle animation &amp; interactive 4-layer engineering cutaway.</p>
+        {%- elsif lab_mode == 'jump' -%}
+          <span class="pdp-eyebrow" style="color:rgba(255,255,255,0.68);">WINTER DIESEL FIELD PROOF · UNEDITED FOOTAGE</span>
+          <h2 class="pdp-sec__h2" style="color:#ffffff;margin-bottom:6px;">Proven under real winter tractor cranking loads.</h2>
+          <p class="pdp-sec__lead" style="color:rgba(255,255,255,0.74);">Continuous cold-start footage demonstrating safe clamp latching and peak cranking reserve.</p>
+        {%- else -%}
+          <span class="pdp-eyebrow" style="color:rgba(255,255,255,0.68);">RESIDENTIAL COMMISSIONING · CAN &amp; RS485 BMS</span>
+          <h2 class="pdp-sec__h2" style="color:#ffffff;margin-bottom:6px;">Engineered for wall or rack European hybrid solar arrays.</h2>
+          <p class="pdp-sec__lead" style="color:rgba(255,255,255,0.74);">Pre-order UN3480 tail-lift pallet scheduling from Herford, Germany.</p>
+        {%- endif -%}
+      </div>
+
+      {%- if lab_mode == 'rv' -%}
+        <div class="pdp-lab-tabs" role="tablist">
+          <button type="button" class="pdp-lab-tab is-active" data-pdp-lab="film">3D Teardown Film</button>
+          <button type="button" class="pdp-lab-tab" data-pdp-lab="cycle">4,000+ Cycle Animation</button>
+          <button type="button" class="pdp-lab-tab" data-pdp-lab="layers">4-Layer Cutaway Inspector</button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp-lab-stage">
+      {%- if lab_mode == 'rv' -%}
+        <video id="pdp-lab-video" src="{{ film_3d_url }}" poster="{{ 'suntneew-canyon-pure-power-3d-poster.jpg' | asset_url }}" autoplay muted loop playsinline controls></video>
+        <div id="pdp-lab-layers" class="pdp-layers-pane" hidden>
+          <div class="pdp-layer-list">
+            <button type="button" class="pdp-layer-btn is-active" data-layer-idx="0">
+              <span>01</span>
+              <div><strong>Screw-Locked ABS Chassis · Zero Glue</strong><span>Mechanical fasteners &amp; structural ribs survive 12h 8G 3-axis sweep vibration tests.</span></div>
+            </button>
+            <button type="button" class="pdp-layer-btn" data-layer-idx="1">
+              <span>02</span>
+              <div><strong>Corner Brackets &amp; Dual Tension Straps</strong><span>Four extruded brackets + twin straps keep Grade-A cells under constant compression.</span></div>
+            </button>
+            <button type="button" class="pdp-layer-btn" data-layer-idx="2">
+              <span>03</span>
+              <div><strong>UL 1642 Prismatic Cells &amp; FR-4 Barriers</strong><span>≥4,000–6,000 cycle prismatic chemistry insulated with FR-4 epoxy glass barriers.</span></div>
+            </button>
+            <button type="button" class="pdp-layer-btn" data-layer-idx="3">
+              <span>04</span>
+              <div><strong>JBD Smart BMS &amp; 0±3 °C Low-Temp Cutoff</strong><span>&lt;0.9 ms short-circuit protection, Bluetooth 5.0 live SoC &amp; automatic freeze charging block.</span></div>
+            </button>
+          </div>
+          <div class="pdp-layer-stage">
+            <img src="{{ 'suntneew-rv-tech-bg-desktop.webp' | asset_url }}" alt="SuntNeew 4-layer LiFePO4 architecture stage" width="1440" height="720" loading="lazy" />
+            <button type="button" class="pdp-layer-pin is-active" style="left:64%;top:28%;" data-layer-pin="0">01</button>
+            <button type="button" class="pdp-layer-pin" style="left:52%;top:48%;" data-layer-pin="1">02</button>
+            <button type="button" class="pdp-layer-pin" style="left:70%;top:62%;" data-layer-pin="2">03</button>
+            <button type="button" class="pdp-layer-pin" style="left:45%;top:34%;" data-layer-pin="3">04</button>
+            <div class="pdp-layer-readout">
+              <div style="font-size:11px;letter-spacing:0.08em;color:#9ca3af;margin-bottom:4px;" id="pdp-layer-code">LAYER 01 · ARCHITECTURE</div>
+              <div style="font-size:13.5px;line-height:1.5;color:#ffffff;" id="pdp-layer-text">Mechanical fasteners &amp; structural ribs survive 12h 8G 3-axis sweep vibration tests.</div>
+            </div>
+          </div>
+        </div>
+      {%- elsif lab_mode == 'jump' -%}
+        <video src="{{ tractor_loop_url }}" poster="{{ 'suntneew-canyon-bento-tractor-poster.jpg' | asset_url }}" autoplay muted loop playsinline controls></video>
+      {%- else -%}
+        <img class="pdp-lab-still" src="{{ 'suntneew-canyon-home-daylight.jpg' | asset_url }}" alt="European residential home battery installation" width="1600" height="1000" loading="lazy" />
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Full Metric Specifications + EU Compliance & Manuals -->
+<section class="pdp-sec" id="pdp-specs">
+  <div class="pdp-sec__head">
+    <span class="pdp-eyebrow">TECHNICAL DATA SHEET · METRIC STANDARD</span>
+    <h2 class="pdp-sec__h2">Complete specifications &amp; EU compliance dossiers.</h2>
+  </div>
+
+  <div class="pdp-specs-grid">
+    <table class="pdp-spec-table">
+      <tbody>
+        {%- if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' -%}
+          <tr><td>Nominal Voltage &amp; Capacity</td><td>12.8V · 100Ah (1,280Wh)</td></tr>
+          <tr><td>Continuous Output</td><td>100A / 1,280W JBD Smart BMS</td></tr>
+          <tr><td>Dimensions (L × W × H)</td><td>339 × 185 × 218 mm (Measure bay first)</td></tr>
+          <tr><td>Net Weight</td><td>9.6 kg</td></tr>
+          <tr><td>Ingress Protection</td><td><strong>Certified IP65</strong></td></tr>
+          <tr><td>Low-Temp Charge Cutoff</td><td>0±3 °C cutoff (no self-heating; −20 °C discharge)</td></tr>
+          <tr><td>Expansion &amp; Cycle Life</td><td>Up to 4S4P · ≥4,000 cycles UL 1642 Grade-A</td></tr>
+        {%- elsif ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' -%}
+          <tr><td>Nominal Voltage &amp; Capacity</td><td>12.8V · 100Ah (1,280Wh)</td></tr>
+          <tr><td>Continuous Output</td><td>100A / 1,280W Smart BMS</td></tr>
+          <tr><td>Dimensions (L × W × H)</td><td>260 × 170 × 212 mm (Group 24)</td></tr>
+          <tr><td>Net Weight</td><td>9.4 kg</td></tr>
+          <tr><td>Ingress Boundary</td><td>Daily splash-resistant ABS (IP65 is G31 only)</td></tr>
+          <tr><td>Low-Temp Charge Cutoff</td><td>0±3 °C cutoff (resumes &gt;5 °C)</td></tr>
+        {%- elsif ph == 'suntneew-12-8v-230ah-lifepo4-rv-battery' -%}
+          <tr><td>Nominal Voltage &amp; Capacity</td><td>12.8V · 230Ah (2,944Wh)</td></tr>
+          <tr><td>Continuous Output</td><td>200A / 2,560W JBD Smart BMS</td></tr>
+          <tr><td>Dimensions (L × W × H)</td><td>522 × 268 × 222 mm</td></tr>
+          <tr><td>Net Weight</td><td>20.6 kg (5.4 kg lighter vs 314Ah)</td></tr>
+          <tr><td>Charge Voltage &amp; Rate</td><td>14.4V ± 0.2V CC/CV · 46A rec / 115A max</td></tr>
+          <tr><td>Mechanical Vibration</td><td>8G peak · 12h 3-axis (7–200Hz sweep)</td></tr>
+          <tr><td>Ingress &amp; Cold Rule</td><td>Daily splash-resistant ABS · 0±3 °C cutoff · 12–14 N·m M8</td></tr>
+        {%- elsif ph == 'suntneew-12-8v-314ah-lifepo4-rv-battery' -%}
+          <tr><td>Nominal Voltage &amp; Capacity</td><td>12.8V · 314Ah (4,019.2Wh)</td></tr>
+          <tr><td>Continuous Output</td><td>157A / 2,010W Continuous</td></tr>
+          <tr><td>Dimensions (L × W × H)</td><td>522 × 268 × 222 mm</td></tr>
+          <tr><td>Net Weight</td><td>26.0 kg (Free standard parcel &lt; 31.5 kg)</td></tr>
+          <tr><td>Ingress &amp; Cold Rule</td><td>Daily splash-resistant ABS · 0±3 °C cutoff · Bluetooth 5.0</td></tr>
+        {%- elsif ph contains 'b21ap' -%}
+          <tr><td>Peak Cranking Current</td><td>5,000A Peak (Up to 9.0L Petrol / 6.0L Diesel)</td></tr>
+          <tr><td>Air Compressor</td><td>160 PSI Max Auto-Stop Digital (BAR / PSI / kPa)</td></tr>
+          <tr><td>Battery Capacity &amp; USB-C</td><td>20,000mAh High-Rate Lithium · USB-C PD 45W</td></tr>
+          <tr><td>Herford Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
+        {%- elsif ph contains 'm7' -%}
+          <tr><td>Peak Cranking Current</td><td>4,000A Peak (Up to 8.0L Petrol / 5.0L Diesel)</td></tr>
+          <tr><td>Air Compressor</td><td>150 PSI Auto-Stop Digital Tire Inflator</td></tr>
+          <tr><td>Weight &amp; Housing</td><td>0.76 kg · UL94-V0 Flame-Retardant ABS</td></tr>
+          <tr><td>Herford Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
+        {%- elsif ph contains 'a20' -%}
+          <tr><td>Peak Cranking Current</td><td>1,500A Peak (Up to 6.0L Petrol / 3.0L Diesel)</td></tr>
+          <tr><td>Finishes</td><td>Crimson Red &amp; Signal Orange</td></tr>
+          <tr><td>Safety Architecture</td><td>Reverse-polarity guard · No forced-short BOOST</td></tr>
+          <tr><td>Herford Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
+        {%- elsif cat_key == 'home' -%}
+          <tr><td>SKU / Architecture</td><td>{{ cur_var.sku | default: ph }} · {{ cat_label }}</td></tr>
+          <tr><td>Inverter Communications</td><td>CAN &amp; RS485 Closed-Loop BMS Bridge</td></tr>
+          <tr><td>EU Logistics Class</td><td>&gt;31.5 kg UN3480 Class 9 Tail-Lift Pallet Freight</td></tr>
+          <tr><td>Origin &amp; Warehouse</td><td>Made in China · Stocked in Herford, Germany</td></tr>
+        {%- else -%}
+          <tr><td>Model SKU</td><td>{{ cur_var.sku | default: ph }}</td></tr>
+          <tr><td>Application</td><td>12V Vehicle Roadside Booster (Herford DE Dispatch)</td></tr>
+          <tr><td>Compliance</td><td>UN38.3 · MSDS · CE-EMC · RoHS · EU-REP Madrid</td></tr>
+          <tr><td>Warranty</td><td>2-Year EU Booster Limited Warranty · 14-Day Return</td></tr>
+        {%- endif -%}
+      </tbody>
+    </table>
+
+    <aside class="pdp-dossier-box">
+      <span class="pdp-eyebrow" style="margin-bottom:0;">EU SAFETY DOSSIERS &amp; MANUALS</span>
+      <h3 style="margin:0;font-size:20px;font-weight:500;">Verified Open Technical Records</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.55;color:#444444;">Download verified EU manuals &amp; safety files for {{ product.title | escape }}.</p>
+
+      <div class="pdp-pdf-links">
+        {%- if manual_multi != blank -%}
+          <a class="pdp-pdf-link" href="{{ manual_multi }}" target="_blank" rel="noopener">
+            <span>User Manual (EN · DE · FR PDF)</span><span>Download ↗</span>
+          </a>
+        {%- endif -%}
+        {%- if manual_en != blank and manual_en != manual_multi -%}
+          <a class="pdp-pdf-link" href="{{ manual_en }}" target="_blank" rel="noopener">
+            <span>User Manual (English PDF)</span><span>Download ↗</span>
+          </a>
+        {%- endif -%}
+        {%- if ce_pdf_url != blank -%}
+          <a class="pdp-pdf-link" href="{{ ce_pdf_url }}" target="_blank" rel="noopener">
+            <span>{{ ce_pdf_label }}</span><span>Download ↗</span>
+          </a>
+        {%- endif -%}
+        {%- if extra_pdf_url != blank -%}
+          <a class="pdp-pdf-link" href="{{ extra_pdf_url }}" target="_blank" rel="noopener">
+            <span>{{ extra_pdf_label }}</span><span>Download ↗</span>
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div style="font-size:13px;line-height:1.55;color:#2c2c2c;border-top:1px solid #dddddd;padding-top:14px;">
+        <strong>EU Responsible Person (GPSR Regulation (EU) 2023/988):</strong><br />
+        VAT SPEED SL · Calle Antonio Salvador N99.1, 28026 Madrid, Spain · services@vatspeed-eu.com
+      </div>
+
+      <div>
+        <a class="cn-pill cn-pill--outline" href="/pages/support" style="min-height:38px;font-size:13px;">Open Service Center &amp; Archives →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Section 5: Series Comparison & Concise PDP FAQ -->
+<section class="pdp-sec" id="pdp-compare">
+  <div class="pdp-sec__head">
+    <span class="pdp-eyebrow">SERIES MATRIX</span>
+    <h2 class="pdp-sec__h2">Compare across the series</h2>
+    <p class="pdp-sec__lead">Click any model header to open its dedicated specification sheet.</p>
+  </div>
+
+  <div class="pdp-table-wrap">
+    {%- if cat_key == 'rv' -%}
+      <table class="pdp-cmp-table">
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th><a href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">100Ah Group 31</a></th>
+            <th><a href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">100Ah Group 24</a></th>
+            <th><a href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">230Ah High-Output</a></th>
+            <th><a href="/products/suntneew-12-8v-314ah-lifepo4-rv-battery">314Ah Max Reserve</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>EU Price</td><td>€329.99 incl. VAT</td><td>€319.99 incl. VAT</td><td>€589.99 incl. VAT</td><td>€689.99 incl. VAT</td></tr>
+          <tr><td>Energy</td><td>1,280Wh</td><td>1,280Wh</td><td>2,944Wh</td><td>4,019.2Wh</td></tr>
+          <tr><td>Continuous BMS</td><td>100A / 1,280W</td><td>100A / 1,280W</td><td>200A / 2,560W</td><td>157A / 2,010W</td></tr>
+          <tr><td>Dimensions</td><td>339 × 185 × 218 mm</td><td>260 × 170 × 212 mm</td><td>522 × 268 × 222 mm</td><td>522 × 268 × 222 mm</td></tr>
+          <tr><td>Weight</td><td>9.6 kg</td><td>9.4 kg</td><td>20.6 kg</td><td>26.0 kg</td></tr>
+        </tbody>
+      </table>
+    {%- elsif cat_key == 'home' -%}
+      <table class="pdp-cmp-table">
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th><a href="/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">WL5A (5.12 kWh)</a></th>
+            <th><a href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">WL10B (10.24 kWh)</a></th>
+            <th><a href="/products/suntneew-vh-high-voltage-home-energy-storage-system">VH High-Voltage</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>List Price</td><td>€1,599.00 excl. freight</td><td>€2,799.00 excl. freight</td><td>€1,799.00+ excl. freight</td></tr>
+          <tr><td>Architecture</td><td>51.2V 100Ah LV</td><td>51.2V 200Ah LV</td><td>HV Stackable ESS</td></tr>
+          <tr><td>Dispatch</td><td>&gt;31.5 kg UN3480 Pallet</td><td>&gt;31.5 kg UN3480 Pallet</td><td>&gt;31.5 kg UN3480 Pallet</td></tr>
+        </tbody>
+      </table>
+    {%- else -%}
+      <table class="pdp-cmp-table">
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th><a href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">SuntNeew B21AP</a></th>
+            <th><a href="/products/suntneew-m7-4000a-jump-starter-air-compressor">SuntNeew M7</a></th>
+            <th><a href="/products/suntneew-c2-jump-starter-air-compressor">SuntNeew C2</a></th>
+            <th><a href="/products/suntneew-a20-jump-starter-8000mah">SuntNeew A20</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>EU Price</td><td>€149.99 incl. VAT</td><td>€95.99 incl. VAT</td><td>€82.99 incl. VAT</td><td>€69.99+ incl. VAT</td></tr>
+          <tr><td>Peak Current</td><td>5,000A</td><td>4,000A</td><td>4,000A</td><td>1,500A</td></tr>
+          <tr><td>Air Inflator</td><td>160 PSI Auto-Stop</td><td>150 PSI Auto-Stop</td><td>150 PSI Digital</td><td>None (Glovebox)</td></tr>
+          <tr><td>Max Engine</td><td>9.0L P / 6.0L D</td><td>8.0L P / 5.0L D</td><td>8.0L P / 5.0L D</td><td>6.0L P / 3.0L D</td></tr>
+        </tbody>
+      </table>
+    {%- endif -%}
+  </div>
+
+  <div class="pdp-faq">
+    <h3 style="margin:36px 0 10px;font-size:22px;font-weight:400;">Frequently asked engineering questions</h3>
+    {%- if cat_key == 'rv' -%}
+      <details><summary>Will this battery fit under a European Fiat Ducato / VW T6 / Sprinter seat?</summary><p>Always measure physical compartment L × W × H in millimeters first: 100Ah (G31) is 339 × 185 × 218 mm, Group 24 is 260 × 170 × 212 mm, and 230Ah / 314Ah are 522 × 268 × 222 mm — these are not European DIN H6/H8 enclosures.</p></details>
+      <details><summary>Which RV LiFePO4 model holds certified IP65 protection?</summary><p>Only the 12.8V · 100Ah Group 31 carries certified IP65 ingress protection. G24, 230Ah and 314Ah are sealed for daily dust and splash resistance only — do not submerge.</p></details>
+      <details><summary>Does it have internal heating or low-temperature charge cutoff?</summary><p>It uses passive JBD BMS 0±3 °C low-temperature charge cutoff (halting charging below 0±3 °C and resuming above 5 °C) rather than internal heating pads. Discharge operates reliably down to −20 °C.</p></details>
+    {%- elsif cat_key == 'home' -%}
+      <details><summary>Why do home storage systems ship via freight quote?</summary><p>Units exceed 31.5 kg parcel courier thresholds and require UN3480 Class 9 tail-lift pallet delivery scheduled directly with the buyer.</p></details>
+      <details><summary>Which inverter protocols are supported?</summary><p>Closed-loop CAN and RS485 BMS communications are integrated for compatible European hybrid solar inverters.</p></details>
+    {%- else -%}
+      <details><summary>How fast does shipping from Herford, Germany take?</summary><p>Parcel units dispatch within 2 working days (Mon–Fri) from Herford, DE and deliver in 2–5 working days across DE, AT, NL, BE, FR, IT &amp; ES with €0 import customs.</p></details>
+      <details><summary>What warranty covers jump starters in Europe?</summary><p>All SuntNeew 12V jump starters carry a 2-year EU limited warranty plus a 14-day statutory EU return window.</p></details>
+    {%- endif -%}
+  </div>
+</section>
+
+<script type="application/json" id="pdp-variants-json">{{ product.variants | json }}</script>
+<script>
+  (() => {
+    const mainImg = document.getElementById('pdp-main-img');
+    document.querySelectorAll('[data-pdp-thumb]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (mainImg) mainImg.src = btn.dataset.pdpThumb;
+        document.querySelectorAll('[data-pdp-thumb]').forEach((x) => x.classList.toggle('is-active', x === btn));
+      });
+    });
+
+    /* Variants JSON matcher for multi-option products (e.g. A20 Red/Orange/mAh, VH10A/VH15A) */
+    const variantsEl = document.getElementById('pdp-variants-json');
+    const addBtn = document.getElementById('pdp-add-bag-btn');
+    const priceEl = document.getElementById('pdp-live-price');
+    let selectedOptions = [];
+    const optGroups = [...document.querySelectorAll('[data-opt-index]')];
+    optGroups.forEach((g) => {
+      const idx = Number(g.dataset.optIndex);
+      const active = g.querySelector('.pdp-var-btn.is-active');
+      selectedOptions[idx] = active ? active.dataset.optVal : null;
+    });
+
+    if (variantsEl && optGroups.length) {
+      const variants = JSON.parse(variantsEl.textContent || '[]');
+      optGroups.forEach((g) => {
+        const idx = Number(g.dataset.optIndex);
+        g.querySelectorAll('[data-opt-val]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedOptions[idx] = btn.dataset.optVal;
+            g.querySelectorAll('[data-opt-val]').forEach((x) => x.classList.toggle('is-active', x === btn));
+            const match = variants.find((v) =>
+              v.options.every((val, vi) => !selectedOptions[vi] || val === selectedOptions[vi])
+            );
+            if (match) {
+              if (priceEl) priceEl.textContent = '€' + (Number(match.price) / 100).toFixed(2);
+              if (mainImg && match.featured_image?.src) mainImg.src = match.featured_image.src;
+              if (addBtn) {
+                addBtn.dataset.variantId = String(match.id);
+                addBtn.disabled = !match.available;
+                addBtn.textContent = match.available ? 'Add to EU Bag' : 'Out of Stock';
+              }
+            }
+          });
+        });
+      });
+    }
+
+    /* Qty + Real Shopify Ajax Add to Bag */
+    const qtyInput = document.getElementById('pdp-qty-val');
+    document.getElementById('pdp-qty-minus')?.addEventListener('click', () => {
+      if (qtyInput) qtyInput.value = String(Math.max(1, Number(qtyInput.value || 1) - 1));
+    });
+    document.getElementById('pdp-qty-plus')?.addEventListener('click', () => {
+      if (qtyInput) qtyInput.value = String(Math.min(20, Number(qtyInput.value || 1) + 1));
+    });
+    addBtn?.addEventListener('click', () => {
+      const varId = addBtn.dataset.variantId;
+      const qty = Number(qtyInput?.value || 1);
+      if (varId && window.SuntNeewCart) {
+        window.SuntNeewCart.add(varId, qty);
+      }
+    });
+
+    /* Embedded 3D Lab Tabs + 4-Layer Cutaway Inspector */
+    const labTabs = [...document.querySelectorAll('[data-pdp-lab]')];
+    const labVid = document.getElementById('pdp-lab-video');
+    const labLayers = document.getElementById('pdp-lab-layers');
+    const FILM_SRC = {{ film_3d_url | json }};
+    const CYCLE_SRC = {{ cycle_3d_url | json }};
+
+    labTabs.forEach((b) => {
+      b.addEventListener('click', () => {
+        const mode = b.dataset.pdpLab;
+        labTabs.forEach((x) => x.classList.toggle('is-active', x === b));
+        if (mode === 'layers') {
+          if (labVid) { labVid.pause(); labVid.hidden = true; }
+          if (labLayers) labLayers.hidden = false;
+        } else {
+          if (labLayers) labLayers.hidden = true;
+          if (labVid) {
+            labVid.hidden = false;
+            const target = mode === 'cycle' ? CYCLE_SRC : FILM_SRC;
+            if (labVid.src !== target) labVid.src = target;
+            labVid.play().catch(() => {});
+          }
+        }
+      });
+    });
+
+    const LAYER_DETAILS = [
+      ['LAYER 01 · ZERO GLUE CHASSIS', 'Mechanical fasteners & structural ribs survive 12h 8G 3-axis sweep vibration tests.'],
+      ['LAYER 02 · DUAL COMPRESSION STRAPS', 'Four extruded corner brackets + twin tension straps hold Grade-A cells under constant compression.'],
+      ['LAYER 03 · UL 1642 GRADE-A CELLS', '≥4,000–6,000 cycle prismatic chemistry insulated with FR-4 epoxy glass barriers.'],
+      ['LAYER 04 · JBD BMS & 0±3 °C CUTOFF', '<0.9 ms short-circuit protection, Bluetooth 5.0 live SoC & automatic freeze charging block.']
+    ];
+    const layerBtns = [...document.querySelectorAll('[data-layer-idx]')];
+    const layerPins = [...document.querySelectorAll('[data-layer-pin]')];
+    const activateLayer = (idx) => {
+      layerBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+      layerPins.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+      const d = LAYER_DETAILS[idx];
+      if (d) {
+        const cEl = document.getElementById('pdp-layer-code');
+        const tEl = document.getElementById('pdp-layer-text');
+        if (cEl) cEl.textContent = d[0];
+        if (tEl) tEl.textContent = d[1];
+      }
+    };
+    layerBtns.forEach((b) => b.addEventListener('click', () => activateLayer(Number(b.dataset.layerIdx))));
+    layerPins.forEach((p) => p.addEventListener('click', () => activateLayer(Number(p.dataset.layerPin))));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Canyon EU Flagship PDP",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

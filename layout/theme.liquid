@@ -80,8 +80,13 @@
       {{- 'suntneew-home.css' | asset_url | stylesheet_tag -}}
     {%- endunless -%}
     {{- 'suntneew-promo-bar.css' | asset_url | stylesheet_tag -}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    {{- 'suntneew-canyon.css' | asset_url | stylesheet_tag: preload: true -}}
     <script src="{{ 'suntneew-promo-bar.js' | asset_url }}" defer></script>
     <script src="{{ 'suntneew-motion.js' | asset_url }}" defer></script>
+    <script src="{{ 'suntneew-canyon-core.js' | asset_url }}" defer></script>
     {%- if request.page_type == 'index' -%}
       <script src="{{ 'suntneew-home.js' | asset_url }}" defer></script>
     {%- endif -%}

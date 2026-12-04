@@ -1,0 +1,64 @@
+{%- liquid
+  assign highway_url = 'https://cdn.shopify.com/videos/c/vp/5496c65bf81e4ef79b927342ddd0a057/5496c65bf81e4ef79b927342ddd0a057.HD-1080p-4.8Mbps-103849372.mp4'
+  assign teardown_3d_url = 'https://cdn.shopify.com/videos/c/vp/7448a4f5a7c947759dfd9ac9a5417fc3/7448a4f5a7c947759dfd9ac9a5417fc3.HD-1080p-7.2Mbps-103849373.mp4'
+-%}
+
+<!-- Screen 4: Locked onto Method 2 Dual-Lens Capsule (On the Road <-> Inside the Cell) -->
+<section id="pure-power" class="cn-statement">
+  <div class="cn-statement__frame">
+    <video id="pure-power-video-a" class="cn-statement__video is-active" src="{{ highway_url }}" poster="{{ 'suntneew-canyon-pure-power-highway-poster.jpg' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video>
+    <video id="pure-power-video-b" class="cn-statement__video" src="{{ teardown_3d_url }}" poster="{{ 'suntneew-canyon-pure-power-3d-poster.jpg' | asset_url }}" muted loop playsinline preload="none"></video>
+    <div class="cn-statement__scrim"></div>
+    <div class="cn-statement__text">
+      <h2 class="cn-statement__h2">Pure Power</h2>
+      <p class="cn-statement__sub" id="pure-power-sub">Leave the noise behind. Quiet autonomy that goes further.</p>
+    </div>
+    <div class="cn-statement__lens" id="pp-lens-capsule" role="tablist" aria-label="Visual perspective selector">
+      <button type="button" class="cn-statement__lens-btn is-active" role="tab" aria-selected="true" data-pp-lens="highway"><span class="cn-statement__lens-dot"></span>On the Road</button>
+      <button type="button" class="cn-statement__lens-btn" role="tab" aria-selected="false" data-pp-lens="3d"><span class="cn-statement__lens-dot"></span>Inside the Cell</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const ppSec = document.getElementById('pure-power');
+    const vidA = document.getElementById('pure-power-video-a');
+    const vidB = document.getElementById('pure-power-video-b');
+    const subEl = document.getElementById('pure-power-sub');
+    const btns = [...document.querySelectorAll('[data-pp-lens]')];
+    if (!ppSec || !vidA || !vidB || !subEl) return;
+
+    const LENSES = {
+      highway: { vid: vidA, other: vidB, sub: 'Leave the noise behind. Quiet autonomy that goes further.' },
+      '3d': { vid: vidB, other: vidA, sub: '4,000+ cycles. 200A precision BMS. Engineered from the cell up.' }
+    };
+
+    const setLens = (nextLens) => {
+      const cfg = LENSES[nextLens === '3d' ? '3d' : 'highway'];
+      btns.forEach((b) => {
+        const on = b.dataset.ppLens === (nextLens === '3d' ? '3d' : 'highway');
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      cfg.other.classList.remove('is-active');
+      cfg.other.pause();
+      cfg.vid.classList.add('is-active');
+      subEl.textContent = cfg.sub;
+      cfg.vid.play().catch(() => {});
+    };
+
+    btns.forEach((b) => b.addEventListener('click', () => setLens(b.dataset.ppLens)));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Canyon EU Statement",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    { "name": "Canyon EU Statement" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,176 @@
+{%- liquid
+  assign tractor_loop_url = 'https://cdn.shopify.com/videos/c/vp/52c41337fdc240c5874db5a51d3de180/52c41337fdc240c5874db5a51d3de180.HD-720p-2.1Mbps-103849375.mp4'
+  assign tractor_full_url = 'https://cdn.shopify.com/videos/c/vp/cf81d9d6a4944db0aaa15b40e764308d/cf81d9d6a4944db0aaa15b40e764308d.HD-1080p-3.3Mbps-103849376.mp4'
+-%}
+
+<!-- Screen 2: Borderless White 5-Column Category Strip -->
+<section id="categories" class="cn-cat-strip">
+  <a class="cn-cat-item" href="/collections/jump-starters">
+    <div class="cn-cat-item__media">
+      <img src="{{ 'suntneew-canyon-cat-real-jump.jpg' | asset_url }}" alt="12V Jump Starters" width="900" height="506" loading="lazy" />
+    </div>
+    <h4 class="cn-cat-item__title">Jump Starters</h4>
+  </a>
+
+  <a class="cn-cat-item" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">
+    <div class="cn-cat-item__media">
+      <img src="{{ 'suntneew-canyon-cat-real-b21ap.jpg' | asset_url }}" alt="Inflator Boosters" width="900" height="506" loading="lazy" />
+    </div>
+    <h4 class="cn-cat-item__title">Inflator Boosters</h4>
+  </a>
+
+  <a class="cn-cat-item" href="/collections/rv-batteries">
+    <div class="cn-cat-item__media">
+      <img src="{{ 'suntneew-canyon-cat-real-rv230.jpg' | asset_url }}" alt="RV LiFePO4 Batteries" width="900" height="506" loading="lazy" />
+    </div>
+    <h4 class="cn-cat-item__title">RV LiFePO4</h4>
+  </a>
+
+  <a class="cn-cat-item" href="/collections/home-energy-storage">
+    <div class="cn-cat-item__media">
+      <img src="{{ 'suntneew-canyon-cat-real-wl5a.jpg' | asset_url }}" alt="Home Storage Systems" width="900" height="506" loading="lazy" />
+    </div>
+    <h4 class="cn-cat-item__title">Home Storage</h4>
+  </a>
+
+  <a class="cn-cat-item" href="/pages/power-calculator">
+    <div class="cn-cat-item__media">
+      <svg class="cn-cat-item__svg" viewBox="0 0 96 96" fill="none" stroke="#222222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 32h22c8 0 12 8 18 16s10 16 18 16h2" />
+        <path d="M18 64h22c8 0 12-8 18-16s10-16 18-16h2" />
+        <path d="M71 25l7 7-7 7" />
+        <path d="M71 57l7 7-7 7" />
+      </svg>
+    </div>
+    <h4 class="cn-cat-item__title">Help me decide</h4>
+  </a>
+</section>
+
+<!-- Screen 3: 2x2 Checkerboard Editorial Bento Grid -->
+<section class="cn-bento">
+  <!-- Top-Left: B21AP Studio Cutout -->
+  <div class="cn-bento__tile cn-bento__tile--studio">
+    <img class="cn-bento__studio-img" src="{{ 'suntneew-canyon-bento-studio-b21ap.jpg' | asset_url }}" alt="SuntNeew B21AP 5000A Jump Starter &amp; 160 PSI Inflator" width="1200" height="900" loading="lazy" />
+    <div class="cn-bento__content">
+      <h3 class="cn-bento__title">Featured Pick: B21AP</h3>
+      <p class="cn-bento__desc">€149.99 incl. VAT · 5,000A heavy-diesel boost, 160 PSI digital inflator &amp; PD 45W.</p>
+      <div class="cn-bento__btns">
+        <a class="cn-pill cn-pill--dark" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Shop B21AP</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Right: Real 11s Tractor Field-Test Video -->
+  <div class="cn-bento__tile cn-bento__tile--photo" id="bento-tractor-tile">
+    <video id="bento-tractor-video" class="cn-bento__bg-video" src="{{ tractor_loop_url }}" poster="{{ 'suntneew-canyon-bento-tractor-poster.jpg' | asset_url }}" autoplay muted loop playsinline preload="metadata"></video>
+    <span class="cn-bento__live-pill"><span class="cn-bento__live-dot"></span>11s Field Cut · 12V Tractor Crank</span>
+    <div class="cn-bento__scrim"></div>
+    <div class="cn-bento__bar">
+      <div class="cn-bento__content">
+        <h3 class="cn-bento__title">12V Cold-Crank Series</h3>
+        <p class="cn-bento__desc">Real tractor &amp; roadside starts from €62.99. Save 5% with code SN5 (€45+).</p>
+        <div class="cn-bento__btns">
+          <a class="cn-pill cn-pill--white" href="/collections/jump-starters">Shop All Boosters</a>
+          <a class="cn-pill cn-pill--ghost-white" href="/products/suntneew-a20-jump-starter-8000mah">A20 · €69.99</a>
+        </div>
+      </div>
+      <div class="cn-bento__media-ctrls" aria-label="Field test video controls">
+        <button type="button" class="cn-bento__ctrl-btn" id="bento-tractor-mute-btn" aria-label="Unmute tractor engine audio" title="Sound On / Off">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button type="button" class="cn-bento__ctrl-btn" id="bento-tractor-play-btn" aria-label="Pause field test video" title="Pause / Play">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button type="button" class="cn-bento__ctrl-btn" id="bento-tractor-expand-btn" aria-label="Watch full 0:52 unedited proof" title="Watch full 0:52 proof">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Left: 230Ah Off-Grid Fjord Campervan -->
+  <div class="cn-bento__tile cn-bento__tile--photo">
+    <img class="cn-bento__bg-img" src="{{ 'suntneew-canyon-bento-photo-rv230.jpg' | asset_url }}" alt="SuntNeew 12.8V 230Ah LiFePO4 inside European campervan overlooking fjord" width="1400" height="787" loading="lazy" />
+    <div class="cn-bento__scrim"></div>
+    <div class="cn-bento__content">
+      <h3 class="cn-bento__title">12.8V · 230Ah Off-Grid</h3>
+      <p class="cn-bento__desc">2,944Wh · 2,560W continuous output at 20.6 kg. Ships free by DE parcel.</p>
+      <div class="cn-bento__btns">
+        <a class="cn-pill cn-pill--white" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Shop 230Ah · €589.99</a>
+        <a class="cn-pill cn-pill--ghost-white" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-3d-lab">Inspect 3D Internals</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right: WL10B Residential Quote-Only Tile -->
+  <div class="cn-bento__tile cn-bento__tile--studio">
+    <img class="cn-bento__studio-img" src="{{ 'suntneew-canyon-bento-studio-wl10b.jpg' | asset_url }}" alt="SuntNeew WL10B 10.24 kWh Whole-Home Storage" width="1200" height="900" loading="lazy" />
+    <div class="cn-bento__content">
+      <h3 class="cn-bento__title">WL10B · 10.24 kWh</h3>
+      <p class="cn-bento__desc">€2,799.00 excl. freight · 51.2V 200Ah whole-home reserve with CAN/RS485 comms.</p>
+      <div class="cn-bento__btns">
+        <a class="cn-pill cn-pill--dark" href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">Explore WL10B</a>
+        <a class="cn-pill cn-pill--outline-dark" href="/pages/contact-us?sku=wl10b">Freight quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Full 0:52 Tractor Field Proof Lightbox Modal -->
+<div class="cn-vmodal" id="tractor-video-modal" hidden>
+  <div class="cn-vmodal__panel">
+    <div class="cn-vmodal__head">
+      <span style="font-size:13.5px;font-weight:500;">SuntNeew Cold-Crank Proof · Farm Tractor Start (0:52 Unedited)</span>
+      <button type="button" class="cn-vmodal__close" id="close-tractor-modal-btn">Close ×</button>
+    </div>
+    <video id="tractor-modal-video" class="cn-vmodal__video" src="{{ tractor_full_url }}" poster="{{ 'suntneew-canyon-bento-tractor-poster.jpg' | asset_url }}" controls playsinline preload="none"></video>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const vid = document.getElementById('bento-tractor-video');
+    const muteBtn = document.getElementById('bento-tractor-mute-btn');
+    const playBtn = document.getElementById('bento-tractor-play-btn');
+    const expandBtn = document.getElementById('bento-tractor-expand-btn');
+    const modal = document.getElementById('tractor-video-modal');
+    const modalVid = document.getElementById('tractor-modal-video');
+    const closeModalBtn = document.getElementById('close-tractor-modal-btn');
+    if (!vid || !modal || !modalVid) return;
+
+    muteBtn?.addEventListener('click', () => {
+      vid.muted = !vid.muted;
+      muteBtn.classList.toggle('is-unmuted', !vid.muted);
+    });
+    playBtn?.addEventListener('click', () => {
+      if (vid.paused) vid.play().catch(() => {});
+      else vid.pause();
+    });
+    const closeModal = () => {
+      modalVid.pause();
+      modal.hidden = true;
+      vid.play().catch(() => {});
+    };
+    expandBtn?.addEventListener('click', () => {
+      vid.muted = true;
+      vid.pause();
+      modal.hidden = false;
+      modalVid.currentTime = 0;
+      modalVid.play().catch(() => {});
+    });
+    closeModalBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Canyon EU Catalog Bento",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    { "name": "Canyon EU Catalog Bento" }
+  ]
+}
+{% endschema %}

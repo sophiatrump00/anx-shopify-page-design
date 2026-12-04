@@ -1,78 +1,13 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "header",
   "name": "Header group",
   "sections": {
-    "announcement-bar": {
-      "type": "announcement-bar",
-      "blocks": {
-        "bf_2026": {
-          "type": "message",
-          "settings": {
-            "text": "Germany Warehouse Dispatch · VAT-Inclusive EUR Pricing · 7 Core EU Countries",
-            "url": "shopify://pages/shipping-policy"
-          }
-        }
-      },
-      "block_order": [
-        "bf_2026"
-      ],
-      "settings": {
-        "enable_sticky": false,
-        "show_on_homepage_only": false,
-        "navigation_mode": "arrows",
-        "autoplay": false,
-        "cycle_speed": 6,
-        "scrolling_speed": 12,
-        "text_size": "text-xs",
-        "background": "#0E1013",
-        "background_gradient": "",
-        "text_color": "#D1D5DB"
-      }
-    },
     "header": {
-      "type": "header",
-      "settings": {
-        "member_drops_entry": false,
-        "member_drops_page": "member-drops",
-        "member_drops_label": "Member Drops",
-        "enable_sticky": true,
-        "hide_on_scroll": true,
-        "logo": "{{shop.brand.logo}}",
-        "logo_asset": "suntneew-logo-ai-dark.png",
-        "transparent_logo_asset": "suntneew-logo-ai-white.png",
-        "logo_asset_aspect_ratio": 5.9,
-        "logo_max_width": 165,
-        "logo_mobile_max_width": 110,
-        "menu": "suntneew-main-menu-0811",
-        "sidebar_menu": "",
-        "secondary_menu": "",
-        "customer_account_menu": "",
-        "menu_open_trigger": "hover",
-        "opening_from": "bottom",
-        "layout": "logo_left_navigation_center",
-        "show_social_media": true,
-        "show_locale_selector": true,
-        "show_country_selector": false,
-        "show_country_flag": true,
-        "show_country_name": false,
-        "transparent_header_text_color": "#FFFFFF",
-        "reduce_padding": true,
-        "background_opacity": 100,
-        "background_blur_radius": 0
-      }
+      "type": "suntneew-canyon-header",
+      "settings": {}
     }
   },
   "order": [
-    "announcement-bar",
     "header"
   ]
 }

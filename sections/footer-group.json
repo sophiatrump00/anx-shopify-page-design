@@ -1,80 +1,10 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "footer",
   "name": "Footer group",
   "sections": {
     "footer": {
-      "type": "footer",
-      "blocks": {
-        "products": {
-          "type": "links",
-          "settings": {
-            "menu": "suntneew-footer-products",
-            "show_menu_title": true,
-            "menu_title": "Products"
-          }
-        },
-        "explore": {
-          "type": "links",
-          "settings": {
-            "menu": "suntneew-footer-explore",
-            "show_menu_title": true,
-            "menu_title": "Explore"
-          }
-        },
-        "support": {
-          "type": "links",
-          "settings": {
-            "menu": "suntneew-footer-support",
-            "show_menu_title": true,
-            "menu_title": "Support"
-          }
-        },
-        "company": {
-          "type": "links",
-          "settings": {
-            "menu": "suntneew-footer-company",
-            "show_menu_title": true,
-            "menu_title": "Company"
-          }
-        },
-        "brand": {
-          "type": "text",
-          "settings": {
-            "title": "SuntNeew",
-            "content": "<p>Power for life,<br>on the road<br>&amp; beyond.<\/p>",
-            "contact_email": "info@suntneew.com",
-            "contact_phone": "",
-            "contact_address": "SuntNeew Europe · Legal & Impressum: /pages/impressum",
-            "enable_follow_on_shop": false
-          }
-        }
-      },
-      "block_order": [
-        "products",
-        "explore",
-        "support",
-        "company",
-        "brand"
-      ],
-      "settings": {
-        "show_social_media": true,
-        "show_payment_icons": true,
-        "show_powered_by_shopify": false,
-        "show_policy_links": false,
-        "show_country_selector": false,
-        "show_country_flag": true,
-        "show_country_name": true,
-        "show_locale_selector": true
-      }
+      "type": "suntneew-canyon-footer",
+      "settings": {}
     }
   },
   "order": [

@@ -1,0 +1,214 @@
+<!-- Canyon DE Service Center (/kundenservice/ style) -->
+<section class="sc-banner" aria-label="Service Center Banner">
+  <img class="sc-banner__img" src="{{ 'suntneew-canyon-guide-rv-230ah-bay.jpg' | asset_url }}" alt="SuntNeew European electrical installation bay" width="1400" height="875" loading="eager" />
+  <div class="sc-banner__inner">
+    <h1 class="sc-banner__title">Service Center</h1>
+    <label class="sc-search-box" aria-label="Search support topics">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#555" stroke-width="1.8"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l4 4"/></svg>
+      <input type="search" id="support-search" placeholder="Search topics (IP65, EU-REP, UN3480, 230Ah, SN5)..." />
+    </label>
+    <div></div>
+  </div>
+</section>
+
+<main class="sc-main">
+  <h2 class="sc-h2">Support for your SuntNeew systems</h2>
+
+  <div class="sc-grid">
+    <!-- Card 1: EU Customer Portal -->
+    <article class="sc-card">
+      <p class="sc-card__p">Log in to view your registered batteries &amp; boosters, download order invoices, and track Herford parcel shipments.</p>
+      <a class="sc-pill-btn" href="{{ routes.account_url }}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Log in / Orders
+      </a>
+    </article>
+
+    <!-- Card 2: Herford DE Dispatch -->
+    <article class="sc-card">
+      <p class="sc-card__p">Inspect Herford, Germany parcel lead times (7 EU countries, €0 customs), 14-day EU statutory returns, or &gt;31.5 kg UN3480 freight.</p>
+      <button type="button" class="sc-pill-btn" data-cat-btn="dispatch">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Herford Dispatch &amp; Freight
+      </button>
+    </article>
+
+    <!-- Card 3: Category filter pills -->
+    <article class="sc-card">
+      <p class="sc-card__p">Find support by category:</p>
+      <div class="sc-cat-pills" role="tablist" aria-label="Support categories">
+        <button type="button" class="sc-pill-btn is-active" data-cat-btn="lifepo4" role="tab" aria-selected="true">12.8V LiFePO4</button>
+        <button type="button" class="sc-pill-btn" data-cat-btn="boosters" role="tab" aria-selected="false">Jump Starters</button>
+        <button type="button" class="sc-pill-btn" data-cat-btn="home" role="tab" aria-selected="false">Home Storage 51.2V</button>
+        <button type="button" class="sc-pill-btn" data-cat-btn="compliance" role="tab" aria-selected="false">EU-REP &amp; Compliance</button>
+        <button type="button" class="sc-pill-btn" data-cat-btn="dispatch" role="tab" aria-selected="false">Warranty &amp; Returns</button>
+      </div>
+    </article>
+
+    <!-- Row 2 Wide Card: SuntNeew Bluetooth App & Manuals -->
+    <article class="sc-card sc-card--wide" id="manuals">
+      <div>
+        <h3 class="sc-wide-title">SuntNeew Bluetooth 5.0 App &amp; Technical Manuals</h3>
+        <p class="sc-card__p">Everything your battery system needs, in one place.</p>
+        <ul class="sc-checklist">
+          <li><span>✓</span><span>Check live cell voltage, current draw &amp; 0±3 °C cold-charge protection status</span></li>
+          <li><span>✓</span><span>Open EN · DE · FR user manuals, UN38.3 / MSDS files &amp; terminal torque rules</span></li>
+          <li><span>✓</span><span>Verify EU-REP contact (VAT SPEED SL, Madrid) &amp; up to 5-year LiFePO4 warranty terms</span></li>
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a class="sc-pill-btn" href="/pages/manuals-certifications">All Manuals &amp; CE/FCC Files →</a>
+          <a class="sc-pill-btn" href="/pages/contact-us">Contact EU Support Desk</a>
+        </div>
+      </div>
+
+      <div class="sc-app-visual" aria-hidden="true">
+        <svg width="86" height="148" viewBox="0 0 86 148" fill="none">
+          <rect x="2" y="2" width="82" height="144" rx="14" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+          <rect x="28" y="8" width="30" height="4" rx="2" fill="#d8d8d8"/>
+          <text x="12" y="34" font-family="sans-serif" font-size="8" font-weight="600" fill="#181818">SuntNeew BMS</text>
+          <text x="12" y="45" font-family="sans-serif" font-size="7" fill="#666666">12.8V 230Ah</text>
+          <rect x="12" y="54" width="62" height="32" rx="4" fill="#f3f3f3"/>
+          <text x="18" y="74" font-family="sans-serif" font-size="14" font-weight="600" fill="#181818">98%</text>
+          <rect x="12" y="94" width="62" height="16" rx="3" fill="#f7f7f7"/>
+          <text x="16" y="105" font-family="sans-serif" font-size="7" fill="#333333">13.3V · 0°C OK</text>
+          <rect x="12" y="116" width="62" height="16" rx="3" fill="#f7f7f7"/>
+          <text x="16" y="127" font-family="sans-serif" font-size="7" fill="#333333">JBD &lt;0.9ms BMS</text>
+        </svg>
+        <div style="text-align:center;">
+          <svg width="84" height="84" viewBox="0 0 21 21" fill="#181818" style="background:#ffffff;padding:6px;border:1px solid #dddddd;">
+            <path d="M1 1h7v7H1V1zm2 2v3h3V3H3zm10-2h7v7h-7V1zm2 2v3h3V3h-3zM1 13h7v7H1v-7zm2 2v3h3v-3H3zm6-11h2v2H9V4zm0 4h2v2H9V8zm2 2h2v2h-2v-2zm2-2h2v2h-2V8zm2 2h2v2h-2v-2zm-4 3h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h2v2h-2v-2zm-6 3h2v2h-2v-2zm4 0h2v2h-2v-2z"/>
+          </svg>
+          <div style="font-size:10.5px;color:#666666;margin-top:4px;">Manuals &amp; BMS</div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Interactive Support Knowledge & Compliance Panel -->
+  <section class="sc-detail" id="support-detail-panel" aria-live="polite">
+    <div class="sc-detail__head">
+      <div>
+        <span class="sc-detail__eyebrow" id="sc-detail-eyebrow">12.8V CAMPERVAN &amp; MARINE LIFEPO4</span>
+        <h3 style="margin:6px 0 0;font-size:22px;font-weight:500;" id="sc-detail-title">Millimeter dimensions, IP65 boundaries &amp; BMS protection</h3>
+      </div>
+      <button type="button" class="sc-pill-btn" id="sc-reset-search-btn" hidden>Clear search</button>
+    </div>
+
+    <div class="sc-detail__rows" id="sc-detail-rows">
+      <div class="sc-detail__row" data-topic-cat="lifepo4">
+        <strong>Exact millimeter dimensions (Check before fitting under European seats)</strong>
+        <p>12.8V · 100Ah (G31) measures 339 × 185 × 218 mm (9.6 kg). Group 24 measures 260 × 170 × 212 mm (9.4 kg). Both 230Ah (20.6 kg) and 314Ah (26.0 kg) measure 522 × 268 × 222 mm. Always measure bay L × W × H in millimeters first — these are not standard European DIN H6/H8 enclosures.</p>
+        <span class="sc-detail__badge">Bay Sizing</span>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="lifepo4">
+        <strong>IP65 &amp; daily splash boundaries</strong>
+        <p>Only 12.8V · 100Ah (Group 31) holds certified IP65 ingress protection. G24, 230Ah and 314Ah housings are sealed for daily dust and splash resistance only — do not submerge or pressure-wash.</p>
+        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g31-ip65-certificate-public.pdf?v=1796096238" target="_blank" rel="noopener">G31 IP65 PDF ↗</a>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="lifepo4">
+        <strong>0±3 °C low-temp charging cutoff &amp; −20 °C discharge</strong>
+        <p>Built-in JBD Smart BMS cuts charging below 0±3 °C to protect Grade-A UL 1642 prismatic cells (passive cutoff only — not self-heating) while delivering reliable discharge down to −20 °C.</p>
+        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230ah-manual-en-fr-de.pdf?v=1796096144" target="_blank" rel="noopener">230Ah Manual ↗</a>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="boosters">
+        <strong>B21AP (5,000A) vs. M7 / C2 air-compressor jump starters</strong>
+        <p>B21AP delivers 5,000A peak, 160 PSI auto-stop inflation and 20,000mAh USB-C PD 45W output (up to 9.0L petrol / 6.0L diesel). M7 (0.76 kg) and C2 provide 4,000A peak with 150 PSI digital auto-stop.</p>
+        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955" target="_blank" rel="noopener">B21AP Manual ↗</a>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="boosters" hidden>
+        <strong>A20 reverse-polarity safety &amp; Crimson Red / Signal Orange</strong>
+        <p>Compact A20 (1,500A) is stocked in Crimson Red and Signal Orange and intentionally omits forced-short BOOST mode to safeguard vehicle electronics against clamp misconnection.</p>
+        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a20-user-manual-en-fr-de.pdf?v=1796095833" target="_blank" rel="noopener">A20 Manual ↗</a>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="home" hidden>
+        <strong>51.2V WL5A (5.12 kWh), WL10B (10.24 kWh) &amp; VH pallet logistics</strong>
+        <p>Residential storage units exceed 31.5 kg parcel weight limits and ship as UN3480 Class 9 freight on pre-quoted tail-lift pallets with CAN &amp; RS485 BMS inverter bridge.</p>
+        <a class="sc-pill-btn" href="/pages/contact-us?topic=freight">Request Pallet Quote →</a>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="compliance" id="compliance" hidden>
+        <strong>EU Responsible Person (GPSR Regulation (EU) 2023/988)</strong>
+        <p>Verified EU-REP: VAT SPEED SL · Calle Antonio Salvador N99.1, 28026 Madrid, Spain · services@vatspeed-eu.com. Retailer: Shanghai Shunxiangze Clean Energy Technology Co., Ltd. (VAT DE466377542).</p>
+        <a class="sc-pill-btn" href="/pages/impressum">Legal Notice (Impressum) →</a>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="compliance" hidden>
+        <strong>Open Safety Dossiers &amp; EN · DE · FR Manuals</strong>
+        <p>Download CE-EMC, RoHS 2, IP65 (G31) and EN/DE/FR user manuals across RV batteries and jump starters.</p>
+        <a class="sc-pill-btn" href="/pages/manuals-certifications">All Certificates &amp; PDFs →</a>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="dispatch" hidden>
+        <strong>Herford DE dispatch, 7 EU countries &amp; VAT terms</strong>
+        <p>Ships direct from Herford, Germany to DE, AT, NL, BE, FR, IT and ES: 2 working days handling + 2–5 working days parcel transit, standard EU VAT included, €0 customs charges.</p>
+        <a class="sc-pill-btn" href="/pages/shipping-policy">EU Shipping Policy →</a>
+      </div>
+      <div class="sc-detail__row" data-topic-cat="dispatch" hidden>
+        <strong>5-Yr LiFePO4 / 2-Yr Booster Warranty &amp; 14-day EU withdrawal</strong>
+        <p>12.8V LiFePO4 batteries carry up to 5-year limited coverage; jump starters carry 2-year limited coverage; 14-day EU statutory return window. Code SN5 saves 5% on parcels €45+.</p>
+        <a class="sc-pill-btn" href="/pages/warranty">Warranty Terms →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  (() => {
+    const CAT_META = {
+      lifepo4: { eyebrow: '12.8V CAMPERVAN & MARINE LIFEPO4', title: 'Millimeter dimensions, IP65 boundaries & BMS protection' },
+      boosters: { eyebrow: '12V ROADSIDE & DIESEL JUMP STARTERS', title: 'B21AP, M7, C2 compressor specs & A20 polarity safety' },
+      home: { eyebrow: '51.2V RESIDENTIAL HOME STORAGE', title: 'WL5A / WL10B / VH inverter comms & UN3480 pallet freight' },
+      compliance: { eyebrow: 'EU-REP & TECHNICAL ARCHIVES', title: 'GPSR Madrid representation, safety dossiers & manuals' },
+      dispatch: { eyebrow: 'HERFORD DE DISPATCH, WARRANTY & RETURNS', title: 'Shipping across 7 EU countries, warranty periods & code SN5' }
+    };
+
+    let activeCat = window.location.hash === '#compliance' ? 'compliance' : 'lifepo4';
+    const rows = [...document.querySelectorAll('.sc-detail__row[data-topic-cat]')];
+    const catBtns = [...document.querySelectorAll('[data-cat-btn]')];
+    const searchEl = document.getElementById('support-search');
+    const resetBtn = document.getElementById('sc-reset-search-btn');
+    const eyebrowEl = document.getElementById('sc-detail-eyebrow');
+    const titleEl = document.getElementById('sc-detail-title');
+
+    const renderSupport = () => {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      catBtns.forEach((b) => {
+        const on = !q && b.dataset.catBtn === activeCat;
+        b.classList.toggle('is-active', on);
+        if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', String(on));
+      });
+      if (resetBtn) resetBtn.hidden = !q;
+
+      let matches = 0;
+      rows.forEach((r) => {
+        const show = q ? r.textContent.toLowerCase().includes(q) : r.dataset.topicCat === activeCat;
+        r.hidden = !show;
+        if (show) matches += 1;
+      });
+
+      if (q) {
+        eyebrowEl.textContent = 'SEARCH RESULTS · "' + searchEl.value.trim().toUpperCase() + '"';
+        titleEl.textContent = matches ? `${matches} matching support records` : 'No matching records — try IP65, EU-REP, UN3480, 230Ah or SN5';
+      } else {
+        const meta = CAT_META[activeCat] || CAT_META.lifepo4;
+        eyebrowEl.textContent = meta.eyebrow;
+        titleEl.textContent = meta.title;
+      }
+    };
+
+    catBtns.forEach((b) => b.addEventListener('click', () => {
+      activeCat = b.dataset.catBtn;
+      if (searchEl) searchEl.value = '';
+      renderSupport();
+      document.getElementById('support-detail-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }));
+    searchEl?.addEventListener('input', renderSupport);
+    resetBtn?.addEventListener('click', () => { if (searchEl) searchEl.value = ''; renderSupport(); });
+    renderSupport();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Canyon EU Support Center",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

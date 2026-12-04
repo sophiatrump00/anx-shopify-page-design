@@ -1,48 +1,11 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "banner": {
-      "type": "collection-banner",
-      "settings": {
-        "full_width": true,
-        "allow_transparent_header": false,
-        "enable_parallax": false,
-        "show_collection_title": true,
-        "show_collection_description": true,
-        "show_collection_image": true,
-        "collection_title_size": "h0",
-        "image_size": "md",
-        "asset_image": "suntneew-hero-home-light-desktop.webp",
-        "asset_image_alt": "SuntNeew home energy storage beside a solar-powered home",
-        "mobile_text_position": "place-self-center-start text-start",
-        "desktop_text_position": "sm:place-self-center-start sm:text-start",
-        "text_color": "#132330",
-        "overlay_color": "#F6FBFD",
-        "overlay_opacity": 20
-      }
-    },
     "main": {
-      "type": "main-collection",
-      "settings": {
-        "products_per_page": 12,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 3,
-        "filter_layout": "drawer",
-        "show_sort_by": false,
-        "show_filters": false,
-        "show_filter_group_name": false,
-        "show_filter_values_count": false,
-        "open_first_filter_group": false
-      }
+      "type": "suntneew-canyon-collection",
+      "settings": {}
     }
   },
-  "order": ["banner", "main"]
+  "order": [
+    "main"
+  ]
 }

@@ -1,0 +1,189 @@
+<!-- Non-sticky 34px dark bar placed in content flow so sticky 62px white header pins smoothly on scroll -->
+<div class="cn-util-bar">
+  <button type="button" id="cn-util-toggle">Direct from Herford, Germany · Free EU parcel delivery ⌄</button>
+</div>
+
+<section id="top" class="cn-hero">
+  <img
+    id="hero-still"
+    class="cn-hero__media"
+    src="{{ 'suntneew-canyon-hero-g31-master.jpg' | asset_url }}"
+    alt="SuntNeew Group 31 100Ah LiFePO4 installed in European campervan"
+    width="1920"
+    height="1071"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <canvas id="hero-canvas" class="cn-hero__media"></canvas>
+  <div class="cn-hero__scrim"></div>
+  <div class="cn-hero__inner">
+    <div class="cn-hero__bottom">
+      <div class="cn-hero__copy">
+        <h1 class="cn-hero__h1" id="hero-title">12.8V · 100Ah</h1>
+        <p class="cn-hero__sub" id="hero-sub">Drop-in 12.8V autonomy. Wired for the road.</p>
+        <div class="cn-hero__actions">
+          <a class="cn-pill cn-pill--white" id="hero-cta-primary" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">Shop 100Ah</a>
+          <a class="cn-pill cn-pill--ghost-white" id="hero-cta-secondary" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-3d-lab">Learn more</a>
+        </div>
+      </div>
+
+      <div class="cn-hero__dots" aria-label="Slide selector">
+        <button type="button" class="cn-hero__dot" data-slide="0" aria-label="Slide 1"><span class="cn-hero__dot-fill" id="dot-fill-0"></span></button>
+        <button type="button" class="cn-hero__dot" data-slide="1" aria-label="Slide 2"><span class="cn-hero__dot-fill" id="dot-fill-1"></span></button>
+        <button type="button" class="cn-hero__dot" data-slide="2" aria-label="Slide 3"><span class="cn-hero__dot-fill" id="dot-fill-2"></span></button>
+      </div>
+
+      <div class="cn-hero__arrows">
+        <button type="button" class="cn-arrow-btn" id="hero-pause" aria-label="Pause ambient motion">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" id="pause-icon"><rect x="2.5" y="1.5" width="2.4" height="11" rx="0.6"/><rect x="8.8" y="1.5" width="2.4" height="11" rx="0.6"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" id="play-icon" hidden><path d="M3 1.5l9 5.5-9 5.5z"/></svg>
+        </button>
+        <button type="button" class="cn-arrow-btn" id="hero-prev" aria-label="Previous model">←</button>
+        <button type="button" class="cn-arrow-btn" id="hero-next" aria-label="Next model">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cn-anchor-bar" aria-label="Herford fulfillment metrics">
+  <span class="cn-anchor-bar__strong">Direct from Herford, DE</span>
+  <span><span class="cn-anchor-bar__num">02</span><span class="cn-anchor-bar__lbl">working days handling</span></span>
+  <span><span class="cn-anchor-bar__num">2–5</span><span class="cn-anchor-bar__lbl">days EU transit</span></span>
+  <span><span class="cn-anchor-bar__num">SN5</span><span class="cn-anchor-bar__lbl">5% off €45+</span></span>
+</div>
+
+<script type="module">
+  import { createHeroCinemagraph } from '{{ "suntneew-canyon-hero-cinemagraph.js" | asset_url }}';
+
+  (() => {
+    const SLIDES = [
+      {
+        title: '12.8V · 100Ah',
+        sub: 'Drop-in 12.8V autonomy. Wired for the road.',
+        cta: 'Shop 100Ah',
+        primaryHref: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31',
+        secondaryLabel: 'Inspect 3D Lab',
+        href: '/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-3d-lab',
+        alt: 'SuntNeew Group 31 100Ah LiFePO4 installed in European campervan',
+        photoSrc: '{{ "suntneew-canyon-hero-g31-master.jpg" | asset_url }}',
+        maskSrc: '{{ "suntneew-canyon-hero-g31-mask.png" | asset_url }}',
+        focus: [0.5, 0.5],
+        mistColor: [0.714, 0.780, 0.843],
+        mistAmp: 0.075,
+        dappleAmp: 0.055,
+        goboScale: 2.4
+      },
+      {
+        title: 'B21AP · 5000A',
+        sub: 'Heavy diesel boost. 160 PSI digital inflator.',
+        cta: 'Shop B21AP',
+        primaryHref: '/products/suntneew-b21ap-5000a-jump-starter-air-compressor',
+        secondaryLabel: 'All Jump Starters',
+        href: '/collections/jump-starters',
+        alt: 'SuntNeew B21AP 5000A jump starter and tire inflator on European Alpine pass',
+        photoSrc: '{{ "suntneew-canyon-hero-b21ap-master.jpg" | asset_url }}',
+        maskSrc: '{{ "suntneew-canyon-hero-b21ap-mask.png" | asset_url }}',
+        focus: [0.5, 0.68],
+        mistColor: [0.757, 0.839, 0.918],
+        mistAmp: 0.068,
+        dappleAmp: 0.048,
+        goboScale: 2.2
+      },
+      {
+        title: 'WL5A · 5.12 kWh',
+        sub: 'Modular 51.2V home storage. Architectural quiet.',
+        cta: 'Explore WL5A',
+        primaryHref: '/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery',
+        secondaryLabel: 'Freight quote',
+        href: '/pages/contact-us?sku=wl5a',
+        alt: 'SuntNeew WL5A 5.12 kWh wall-mounted home energy storage in European residence',
+        photoSrc: '{{ "suntneew-canyon-hero-wl5a-master.jpg" | asset_url }}',
+        maskSrc: '{{ "suntneew-canyon-hero-wl5a-mask.png" | asset_url }}',
+        focus: [0.5, 0.5],
+        mistColor: [0.780, 0.820, 0.790],
+        mistAmp: 0.052,
+        dappleAmp: 0.082,
+        goboScale: 5.4
+      }
+    ];
+
+    const stillImg = document.getElementById('hero-still');
+    const canvas = document.getElementById('hero-canvas');
+    const titleEl = document.getElementById('hero-title');
+    const subEl = document.getElementById('hero-sub');
+    const ctaPrimary = document.getElementById('hero-cta-primary');
+    const ctaSecondary = document.getElementById('hero-cta-secondary');
+    const fills = [
+      document.getElementById('dot-fill-0'),
+      document.getElementById('dot-fill-1'),
+      document.getElementById('dot-fill-2')
+    ];
+    const pauseIcon = document.getElementById('pause-icon');
+    const playIcon = document.getElementById('play-icon');
+    if (!stillImg || !canvas) return;
+
+    let active = 0;
+    let paused = false;
+    let renderer = null;
+
+    const syncBars = (pct = 2) => {
+      fills.forEach((f, i) => {
+        if (!f) return;
+        f.style.width = i === active ? `${Math.max(2, pct).toFixed(1)}%` : '0%';
+      });
+    };
+
+    const setSlide = async (idx, opts = {}) => {
+      active = ((idx % SLIDES.length) + SLIDES.length) % SLIDES.length;
+      const m = SLIDES[active];
+      titleEl.textContent = m.title;
+      subEl.textContent = m.sub;
+      ctaPrimary.textContent = m.cta;
+      ctaPrimary.setAttribute('href', m.primaryHref);
+      ctaSecondary.textContent = m.secondaryLabel;
+      ctaSecondary.setAttribute('href', m.href);
+      stillImg.src = m.photoSrc;
+      stillImg.alt = m.alt;
+      stillImg.style.objectPosition = `${(m.focus[0] * 100).toFixed(0)}% ${(m.focus[1] * 100).toFixed(0)}%`;
+      syncBars(2);
+      if (renderer) await renderer.setSlide(active, opts);
+    };
+
+    document.getElementById('hero-pause')?.addEventListener('click', () => {
+      paused = !paused;
+      if (renderer) renderer.setPaused(paused);
+      if (pauseIcon) pauseIcon.hidden = paused;
+      if (playIcon) playIcon.hidden = !paused;
+    });
+    document.querySelectorAll('.cn-hero__dot').forEach((btn) => {
+      btn.addEventListener('click', () => setSlide(Number(btn.dataset.slide)));
+    });
+    document.getElementById('hero-prev')?.addEventListener('click', () => setSlide(active - 1));
+    document.getElementById('hero-next')?.addEventListener('click', () => setSlide(active + 1));
+
+    syncBars(2);
+    createHeroCinemagraph({
+      canvas,
+      slides: SLIDES,
+      onProgress(slideIdx, pct) { if (slideIdx === active) syncBars(pct); },
+      onSlideAuto(nextIdx) { setSlide(nextIdx); },
+      onFallback() { canvas.hidden = true; }
+    }).then((inst) => {
+      if (!inst) { canvas.hidden = true; return; }
+      renderer = inst;
+      renderer.setVisible(true);
+      renderer.setPaused(paused);
+    }).catch(() => { canvas.hidden = true; });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Canyon EU Hero",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    { "name": "Canyon EU Hero" }
+  ]
+}
+{% endschema %}

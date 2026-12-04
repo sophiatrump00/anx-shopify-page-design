@@ -1,0 +1,279 @@
+{%- liquid
+  assign col_handle = collection.handle | default: 'rv-batteries'
+  assign is_jump = false
+  assign is_home = false
+  assign is_rv = false
+  if col_handle == 'jump-starters'
+    assign is_jump = true
+    assign eyebrow_text = '12V ROADSIDE & DIESEL BOOSTERS · HERFORD PARCEL DISPATCH'
+    assign h1_text = '12V Jump Starters'
+    assign lead_text = 'Split cleanly between digital air-compressor units (B21AP, M7, C2), compact emergency boosters (A20, A3, U23, U32), and OBD2 / cooling utilities.VAT-inclusive EUR pricing with free parcel delivery from Herford, Germany.'
+    assign cmp_title = 'Compare core 12V jump starters side-by-side'
+    assign cmp_sub = 'Every unit includes reverse-polarity protection, EU VAT-inclusive pricing & 2-year booster warranty.'
+    assign table_note = 'Code SN5 takes 5% off single-unit parcel orders €45+ at checkout. Compact A20 deliberately omits forced-short BOOST mode to safeguard vehicle electronics.'
+  elsif col_handle == 'home-energy-storage'
+    assign is_home = true
+    assign eyebrow_text = '51.2V RESIDENTIAL SOLAR RESERVE · UN3480 PALLET FREIGHT'
+    assign h1_text = '51.2V Home Storage'
+    assign lead_text = 'Modular wall & rack low-voltage and high-voltage LiFePO4 storage with CAN & RS485 BMS communications. Exceeds 31.5 kg parcel threshold — ships on pre-quoted EU tail-lift pallets from Herford, DE.'
+    assign cmp_title = 'Compare residential storage architectures'
+    assign cmp_sub = 'Confirm tail-lift pallet access & inverter BMS protocol compatibility prior to ordering.'
+    assign table_note = 'WL5A, WL10B, and VH exceed 31.5 kg parcel weight limits and ship strictly as UN3480 Class 9 tail-lift pallet freight from Herford, Germany (quote confirmed pre-order).'
+  else
+    assign is_rv = true
+    assign eyebrow_text = '12.8V CAMPERVAN & MARINE LIFEPO4 · HERFORD PARCEL DISPATCH'
+    assign h1_text = '12.8V LiFePO4 Batteries'
+    assign lead_text = 'From compact 100Ah Group 24/31 (IP65 on Group 31) to 200A / 2,560W continuous 230Ah and 4,019Wh long-stay 314Ah. Shipped direct from Herford, DE across 7 EU countries with EU VAT included.'
+    assign cmp_title = 'Compare 12.8V LiFePO4 models side-by-side'
+    assign cmp_sub = 'Measure physical bay millimeters before ordering — do not assume DIN H6/H8 under-seat fit without measuring.'
+    assign table_note = 'For RV auxiliary & off-grid service banks only (not for engine cranking). Only 12.8V · 100Ah Group 31 holds certified IP65 ingress protection; G24, 230Ah & 314Ah are splash-resistant only with 0±3 °C low-temp charge cutoff.'
+  endif
+-%}
+
+<main class="col-wrap">
+  <nav class="col-crumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span>/</span>
+    <span>{{ h1_text }}</span>
+  </nav>
+
+  <header class="col-head">
+    <div>
+      <span class="col-eyebrow">{{ eyebrow_text }}</span>
+      <h1 class="col-h1">{{ h1_text }}</h1>
+      <p class="col-lead">{{ lead_text | replace: '.VAT', '. VAT' }}</p>
+    </div>
+
+    <div class="col-tabs" role="navigation" aria-label="Product collections">
+      <a class="col-pill{% if is_rv %} is-active{% endif %}" href="/collections/rv-batteries">12.8V LiFePO4</a>
+      <a class="col-pill{% if is_jump %} is-active{% endif %}" href="/collections/jump-starters">12V Jump Starters</a>
+      <a class="col-pill{% if is_home %} is-active{% endif %}" href="/collections/home-energy-storage">51.2V Home Storage</a>
+    </div>
+  </header>
+
+  {%- if is_jump -%}
+    <div class="col-subfilter" id="jump-subfilter">
+      <span style="font-size:12px;color:#767676;text-transform:uppercase;letter-spacing:0.06em;margin-right:4px;">Series split:</span>
+      <button type="button" class="col-pill is-active" data-jump-type="all">All Models</button>
+      <button type="button" class="col-pill" data-jump-type="compressor">With Air Compressor</button>
+      <button type="button" class="col-pill" data-jump-type="compact">Compact Boosters</button>
+      <button type="button" class="col-pill" data-jump-type="utility">OBD2 &amp; Utility</button>
+    </div>
+  {%- endif -%}
+
+  <section class="col-grid" id="col-grid" aria-live="polite">
+    {%- for prod in collection.products -%}
+      {%- liquid
+        assign h = prod.handle
+        assign jtype = 'compact'
+        assign kicker = 'HERFORD PARCEL DISPATCH · INCL. EU VAT'
+        assign summary = prod.description | strip_html | truncate: 118
+        assign custom_img = blank
+        assign is_freight_sku = false
+
+        case h
+          when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+            assign kicker = 'GROUP 31 · CERTIFIED IP65 · 9.6 KG'
+            assign summary = '1,280Wh · 100A / 1,280W BMS · 339 × 185 × 218 mm · Bluetooth 5.0'
+            assign custom_img = 'suntneew-shop-white-g31.webp'
+          when 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24'
+            assign kicker = 'COMPACT GROUP 24 · 9.4 KG'
+            assign summary = '1,280Wh · 100A / 1,280W BMS · 260 × 170 × 212 mm · 0±3 °C Cutoff'
+            assign custom_img = 'suntneew-shop-white-g24.webp'
+          when 'suntneew-12-8v-230ah-lifepo4-rv-battery'
+            assign kicker = 'HIGH OUTPUT · 200A JBD BMS · 20.6 KG'
+            assign summary = '2,944Wh · 200A / 2,560W Continuous · 522 × 268 × 222 mm · 3D Lab Inside'
+            assign custom_img = 'suntneew-canyon-cat-real-rv230.jpg'
+          when 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+            assign kicker = 'MAX RESERVE · 4,019WH · 26.0 KG'
+            assign summary = '4,019.2Wh · 157A / 2,010W Continuous · 522 × 268 × 222 mm · 0±3 °C Cutoff'
+            assign custom_img = 'suntneew-shop-white-314ah.webp'
+          when 'suntneew-b21ap-5000a-jump-starter-air-compressor'
+            assign jtype = 'compressor'
+            assign kicker = 'HEAVY DIESEL · 160 PSI INFLATOR · PD 45W'
+            assign summary = '5,000A Peak · 20,000mAh · Up to 9.0L Petrol / 6.0L Diesel · Tractor-Tested'
+            assign custom_img = 'suntneew-canyon-cat-real-b21ap.jpg'
+          when 'suntneew-m7-4000a-jump-starter-air-compressor'
+            assign jtype = 'compressor'
+            assign kicker = 'LIGHTWEIGHT COMBO · 0.76 KG · UL94-V0'
+            assign summary = '4,000A Peak · 150 PSI Inflator · 0.76 kg · Up to 8.0L Petrol / 5.0L Diesel'
+            assign custom_img = 'suntneew-shop-white-m7.webp'
+          when 'suntneew-c2-jump-starter-air-compressor'
+            assign jtype = 'compressor'
+            assign kicker = '4-IN-1 HARD CASE · 150 PSI INFLATOR'
+            assign summary = '4,000A Peak · 12,000mAh · 22-Cyl 150 PSI Inflator + EVA Case'
+            assign custom_img = 'suntneew-shop-white-c2.webp'
+          when 'suntneew-a20-jump-starter-8000mah'
+            assign jtype = 'compact'
+            assign kicker = 'COMPACT BOOSTER · RED / SIGNAL ORANGE'
+            assign summary = '1,500A Peak · 8,000mAh · Up to 6.0L Petrol / 3.0L Diesel · Reverse-Polarity Guard'
+            assign custom_img = 'suntneew-shop-white-a20-red.webp'
+          when 'suntneew-a3-jump-starter-16000mah'
+            assign jtype = 'compact'
+            assign kicker = 'HIGH-CAPACITY COMPACT · PD 60W'
+            assign summary = '4,000A Peak · 16,000mAh · USB-C PD 60W · Up to 8.0L Petrol / 5.5L Diesel'
+            assign custom_img = 'suntneew-a3-gallery-01.webp'
+          when 'suntneew-u23-portable-car-jump-starter-8-000mah'
+            assign jtype = 'compact'
+            assign kicker = 'POCKET BOOSTER · 8,000MAH'
+            assign summary = '1,500A Peak · Glovebox-ready 12V car starter · Smart Clamp Guard'
+            assign custom_img = 'suntneew-shop-white-u23.webp'
+          when 'suntneew-u32-portable-car-jump-starter-10-000mah'
+            assign jtype = 'compact'
+            assign kicker = 'EVERYDAY BOOSTER · 10,000MAH'
+            assign summary = '2,000A Peak · Compact 12V booster with LED work light'
+            assign custom_img = 'suntneew-u32-gallery-01.webp'
+          when 'suntneew-oj02-obd2-jump-starter'
+            assign jtype = 'utility'
+            assign kicker = '2-IN-1 DIAGNOSTIC · OBD2 SCANNER'
+            assign summary = '12V Jump Starter + Integrated OBD2 Fault Code Reader'
+          when 'suntneew-kb700-fan-jump-starter-7-200mah'
+            assign jtype = 'utility'
+            assign kicker = 'UTILITY COMBO · AIR DUSTER + BOOSTER'
+            assign summary = '12V Jump Starter + High-Velocity Emergency Blower & LED Light'
+          when 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery'
+            assign is_freight_sku = true
+            assign kicker = 'MODULAR WALL / RACK · 5.12 KWH'
+            assign summary = '51.2V 100Ah · CAN & RS485 Inverter Bridge · >31.5 kg UN3480 Pallet Quote'
+            assign custom_img = 'suntneew-canyon-cat-real-wl5a.jpg'
+          when 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery'
+            assign is_freight_sku = true
+            assign kicker = 'WHOLE-HOME RESERVE · 10.24 KWH'
+            assign summary = '51.2V 200Ah · Parallel Ready · CAN & RS485 · >31.5 kg UN3480 Pallet Quote'
+            assign custom_img = 'suntneew-canyon-wl10b-clean-white.jpg'
+          when 'suntneew-vh-high-voltage-home-energy-storage-system'
+            assign is_freight_sku = true
+            assign kicker = 'HIGH-VOLTAGE STACK · 10–15 KWH'
+            assign summary = 'Modular HV Residential ESS · >31.5 kg UN3480 Pallet Freight Quote'
+            assign custom_img = 'suntneew-vh10-vh15-main-v4.webp'
+        endcase
+      -%}
+      <a class="col-card" href="{{ prod.url }}" data-col-card data-jtype="{{ jtype }}">
+        <div class="col-card__stage">
+          {%- if custom_img != blank -%}
+            <img src="{{ custom_img | asset_url }}" alt="{{ prod.title | escape }}" width="900" height="675" loading="lazy" />
+          {%- elsif prod.featured_image -%}
+            <img src="{{ prod.featured_image | image_url: width: 900 }}" alt="{{ prod.title | escape }}" width="900" height="675" loading="lazy" />
+          {%- endif -%}
+        </div>
+        <span class="col-card__kicker">{{ kicker }}</span>
+        <div class="col-card__top">
+          <h2 class="col-card__title">{{ prod.title | remove: 'SuntNeew ' }}</h2>
+          <span class="col-card__price">
+            {{ prod.price | money }}
+            {%- if is_freight_sku -%} excl. freight{%- endif -%}
+          </span>
+        </div>
+        <p class="col-card__specs">{{ summary }}</p>
+        <span class="col-card__cta">{% if is_freight_sku %}View specs &amp; request quote →{% else %}View full specifications →{% endif %}</span>
+      </a>
+    {%- endfor -%}
+  </section>
+
+  <!-- Side-by-Side Metric Comparison -->
+  <section class="col-compare" id="compare">
+    <h2 class="col-compare__h2">{{ cmp_title }}</h2>
+    <p class="col-compare__sub">{{ cmp_sub }}</p>
+    <div class="col-table-wrap">
+      {%- if is_rv -%}
+        <table class="col-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>100Ah Group 31</th>
+              <th>100Ah Group 24</th>
+              <th>230Ah High-Output</th>
+              <th>314Ah Max Reserve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Rated Energy</td><td>1,280Wh (12.8V)</td><td>1,280Wh (12.8V)</td><td>2,944Wh (12.8V)</td><td>4,019.2Wh (12.8V)</td></tr>
+            <tr><td>Continuous Output</td><td>100A / 1,280W</td><td>100A / 1,280W</td><td>200A / 2,560W JBD</td><td>157A / 2,010W</td></tr>
+            <tr><td>Enclosure (L × W × H)</td><td>339 × 185 × 218 mm</td><td>260 × 170 × 212 mm</td><td>522 × 268 × 222 mm</td><td>522 × 268 × 222 mm</td></tr>
+            <tr><td>Net Weight</td><td>9.6 kg</td><td>9.4 kg</td><td>20.6 kg</td><td>26.0 kg</td></tr>
+            <tr><td>Ingress &amp; Cold Rule</td><td><strong>Certified IP65</strong> · 0±3 °C</td><td>Splash-resistant · 0±3 °C</td><td>Splash-resistant · 0±3 °C</td><td>Splash-resistant · 0±3 °C</td></tr>
+            <tr><td>Product Page</td>
+              <td><a class="col-table__link" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">Open G31 PDP →</a></td>
+              <td><a class="col-table__link" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">Open G24 PDP →</a></td>
+              <td><a class="col-table__link" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Open 230Ah PDP →</a></td>
+              <td><a class="col-table__link" href="/products/suntneew-12-8v-314ah-lifepo4-rv-battery">Open 314Ah PDP →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      {%- elsif is_jump -%}
+        <table class="col-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>SuntNeew B21AP</th>
+              <th>SuntNeew M7</th>
+              <th>SuntNeew C2</th>
+              <th>SuntNeew A20</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Peak Current</td><td>5,000A Peak</td><td>4,000A Peak</td><td>4,000A Peak</td><td>1,500A Peak</td></tr>
+            <tr><td>Engine Coverage</td><td>9.0L Petrol / 6.0L Diesel</td><td>8.0L Petrol / 5.0L Diesel</td><td>8.0L Petrol / 5.0L Diesel</td><td>6.0L Petrol / 3.0L Diesel</td></tr>
+            <tr><td>Air Compressor</td><td>160 PSI Auto-Stop</td><td>150 PSI Auto-Stop</td><td>150 PSI Digital (22-Cyl)</td><td>None (Glovebox Compact)</td></tr>
+            <tr><td>Key Feature</td><td>20,000mAh + USB-C PD 45W</td><td>0.76 kg · UL94-V0 Shell</td><td>4-in-1 EVA Hard Case</td><td>Crimson Red &amp; Signal Orange</td></tr>
+            <tr><td>Herford Dispatch</td><td>Free EU Parcel · €149.99</td><td>Free EU Parcel · €95.99</td><td>Free EU Parcel · €82.99</td><td>Free EU Parcel · €69.99+</td></tr>
+            <tr><td>Product Page</td>
+              <td><a class="col-table__link" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Open B21AP →</a></td>
+              <td><a class="col-table__link" href="/products/suntneew-m7-4000a-jump-starter-air-compressor">Open M7 →</a></td>
+              <td><a class="col-table__link" href="/products/suntneew-c2-jump-starter-air-compressor">Open C2 →</a></td>
+              <td><a class="col-table__link" href="/products/suntneew-a20-jump-starter-8000mah">Open A20 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      {%- else -%}
+        <table class="col-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>SuntNeew WL5A</th>
+              <th>SuntNeew WL10B</th>
+              <th>SuntNeew VH (HV)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Nominal Capacity</td><td>5.12 kWh (51.2V 100Ah)</td><td>10.24 kWh (51.2V 200Ah)</td><td>10.24 – 15.36 kWh Modular</td></tr>
+            <tr><td>Inverter Comms</td><td>CAN &amp; RS485 BMS Bridge</td><td>CAN &amp; RS485 BMS Bridge</td><td>HV BMS Inverter Bridge</td></tr>
+            <tr><td>Freight Class</td><td>&gt;31.5 kg UN3480 Pallet</td><td>&gt;31.5 kg UN3480 Pallet</td><td>&gt;31.5 kg UN3480 Pallet</td></tr>
+            <tr><td>Inquiry</td>
+              <td><a class="col-table__link" href="/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">Open WL5A &amp; Quote →</a></td>
+              <td><a class="col-table__link" href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">Open WL10B &amp; Quote →</a></td>
+              <td><a class="col-table__link" href="/products/suntneew-vh-high-voltage-home-energy-storage-system">Open VH &amp; Quote →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      {%- endif -%}
+    </div>
+    <p class="col-note">{{ table_note }}</p>
+  </section>
+</main>
+
+{%- if is_jump -%}
+<script>
+  (() => {
+    const btns = [...document.querySelectorAll('[data-jump-type]')];
+    const cards = [...document.querySelectorAll('[data-col-card]')];
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const type = b.dataset.jumpType;
+        btns.forEach((x) => x.classList.toggle('is-active', x === b));
+        cards.forEach((c) => {
+          c.hidden = type !== 'all' && c.dataset.jtype !== type;
+        });
+      });
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Canyon EU Collection",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

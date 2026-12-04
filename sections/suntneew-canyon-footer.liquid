@@ -1,0 +1,90 @@
+{%- liquid
+  assign root_href = routes.root_url
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+-%}
+
+<footer class="cn-footer">
+  <div class="cn-wrap">
+    <div class="cn-footer__news">
+      <div>
+        <span class="cn-footer__news-label">First EU Order</span>
+        <button type="button" class="cn-pill cn-pill--outline-dark" onclick="navigator.clipboard?.writeText('SN5').catch(()=>{});window.SuntNeewToast?.('Code SN5 copied — 5% off EU orders €45+')">Direct Offer · Save 5% (SN5)</button>
+      </div>
+      <div>
+        <span class="cn-footer__news-label">System Sizing</span>
+        <a class="cn-pill cn-pill--outline-dark" href="/pages/power-calculator">Power &amp; Runtime Calculator</a>
+      </div>
+      <div>
+        <span class="cn-footer__news-label">Herford Warehouse Dispatch</span>
+        <div class="cn-social-row">
+          <span class="cn-social-dot">DE</span>
+          <span class="cn-social-dot">CE</span>
+          <span class="cn-social-dot">LFP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cn-footer__cols">
+      <div class="cn-footer__brand">
+        <a href="{{ root_href }}" aria-label="SuntNeew Europe Home">
+          <img src="{{ 'suntneew-logo-ai-dark.png' | asset_url }}" alt="SuntNeew" width="165" height="28" loading="lazy" />
+        </a>
+      </div>
+
+      <div class="cn-footer__col">
+        <h4>Products</h4>
+        <a href="/collections/rv-batteries">12.8V LiFePO4 Batteries</a>
+        <a href="/collections/jump-starters">12V Jump Starters</a>
+        <a href="/collections/home-energy-storage">51.2V Home Storage</a>
+        <a href="/pages/shop">Full Lineup Overview</a>
+      </div>
+
+      <div class="cn-footer__col">
+        <h4>Engineering</h4>
+        <a href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-3d-lab">3D Cell Inspection</a>
+        <a href="/pages/power-calculator">Power Planner</a>
+        <a href="/pages/manuals-certifications">CE / RoHS / UN38.3</a>
+        <a href="/pages/support">Service Center</a>
+      </div>
+
+      <div class="cn-footer__col">
+        <h4>EU Dispatch &amp; Policies</h4>
+        <a href="/pages/shipping-policy">EU Shipping Policy</a>
+        <a href="/pages/return-policy">14-Day Right of Withdrawal</a>
+        <a href="/pages/warranty">Warranty Policy</a>
+        <a href="/pages/terms-conditions">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="cn-footer__col">
+        <h4>Company &amp; Legal</h4>
+        <a href="/pages/impressum">Legal Notice (Impressum)</a>
+        <a href="/pages/privacy-policy">Privacy Policy (GDPR)</a>
+        <a href="/pages/for-business">Business &amp; Wholesale</a>
+        <a href="/pages/contact-us">Contact Us</a>
+      </div>
+
+      <div class="cn-footer__col">
+        <h4>Compliance Desk</h4>
+        <span>Herford Warehouse, DE</span>
+        <span>2 Working Days Handling</span>
+        <span>Free Parcel: DE / AT / NL / BE / FR / IT / ES</span>
+        <a href="mailto:info@suntneew.com">info@suntneew.com</a>
+      </div>
+    </div>
+
+    <div class="cn-footer__bottom">
+      <span>Shanghai Shunxiangze Clean Energy Technology Co., Ltd. · VAT DE466377542 · EU-REP: VAT SPEED SL (Calle Antonio Salvador N99.1, 28026 Madrid, ES)</span>
+      <a class="cn-pill-chip" href="{% if cur_iso == 'de' %}/{% else %}/de{% endif %}">
+        {% if cur_iso == 'de' %}DE | DE · € EUR{% else %}DE | EN · € EUR{% endif %}
+      </a>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Canyon EU Footer",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}
