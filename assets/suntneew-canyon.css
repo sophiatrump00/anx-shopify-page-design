@@ -1433,7 +1433,7 @@ section[id],
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  padding: 8px;
   overflow: hidden;
 }
 .col-card__stage--photo { padding: 0; }
@@ -1445,8 +1445,8 @@ section[id],
   height: 100%;
 }
 .col-card__stage img {
-  max-width: 84%;
-  max-height: 84%;
+  max-width: 96%;
+  max-height: 96%;
   object-fit: contain;
   mix-blend-mode: multiply;
   display: block;
