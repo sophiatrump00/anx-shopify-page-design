@@ -602,18 +602,21 @@ section[id],
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
+  background: #f4f4f4;
+  border-radius: 12px;
+  padding: 10px;
   overflow: hidden;
 }
 .cn-cat-item__media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   transition: transform 0.26s ease;
 }
 .cn-cat-item:hover .cn-cat-item__media img,
 .cn-cat-item:hover .cn-cat-item__svg { transform: scale(1.04); }
-.cn-cat-item__svg { width: 96px; height: 96px; transition: transform 0.26s ease; }
+.cn-cat-item__svg { width: 76px; height: 76px; transition: transform 0.26s ease; }
 .cn-cat-item__title {
   margin: 0;
   font-size: 20px;
