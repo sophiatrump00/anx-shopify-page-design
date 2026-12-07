@@ -69,15 +69,16 @@
         const promoBar = document.querySelector('[data-sn-promo-bar]');
         const dismissed = window.sessionStorage?.getItem('sn_active_promo_dismissed') === '1';
         if (promoBar && !dismissed) {
+          const toggleBtn = promoBar.querySelector('[data-sn-coupon-toggle]');
+          const toggleCode = String(toggleBtn?.dataset.snCouponToggle || '').trim().toUpperCase();
           const a20Code = String(promoBar.dataset.snA20FixedCode || '').trim().toUpperCase();
           const cfgCode = String(promoBar.dataset.snPromoCode || '').trim().toUpperCase();
-          if (a20Code && qty >= 1 && qty < 5) {
+          if (toggleBtn && !toggleBtn.hidden && toggleCode) {
+            promoCode = toggleCode;
+          } else if (a20Code && qty >= 1 && qty < 5) {
             promoCode = a20Code;
-          } else if (qty === 1 && cfgCode) {
-            const toggleBtn = promoBar.querySelector('[data-sn-coupon-toggle]');
-            if (toggleBtn && !toggleBtn.hidden) {
-              promoCode = cfgCode;
-            }
+          } else if (qty === 1 && cfgCode && toggleBtn && !toggleBtn.hidden) {
+            promoCode = cfgCode;
           }
         }
       } catch (_) {}

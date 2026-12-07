@@ -18,18 +18,32 @@
       assign sn_promo_code = 'SN5'
     endif
 
+    assign sn_g31_code = ''
     assign sn_has_single_eligible = false
     assign sn_has_low_a20_pack = false
 
     for item in cart.items
       assign sn_item_price = item.original_price | default: item.price | default: 0
       assign sn_variant_lc = item.variant.title | default: '' | downcase
+      assign sn_vid_str = item.variant_id | append: ''
+      assign sn_is_g31 = false
+      if item.product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+        assign sn_is_g31 = true
+        if sn_vid_str == '52569095799079'
+          assign sn_g31_code = 'G31SAVE119'
+        elsif sn_vid_str == '52569095766311' and sn_g31_code != 'G31SAVE119'
+          assign sn_g31_code = 'G31SAVE49'
+        elsif sn_vid_str == '51847422509351' and item.quantity < 5 and sn_g31_code == ''
+          assign sn_g31_code = 'G31SAVE16'
+        endif
+      endif
+
       assign sn_is_multipack = false
       if sn_variant_lc contains '2 unit' or sn_variant_lc contains '4 unit'
         assign sn_is_multipack = true
       endif
 
-      if item.quantity == 1 and sn_is_multipack == false and sn_item_price >= sn_min_subtotal_cents
+      if sn_is_g31 == false and item.quantity == 1 and sn_is_multipack == false and sn_item_price >= sn_min_subtotal_cents
         assign sn_has_single_eligible = true
       endif
 
@@ -40,7 +54,9 @@
 
     assign sn_cart_orig_total = cart.original_total_price | default: cart.total_price | default: 0
 
-    if sn_has_single_eligible and sn_cart_orig_total >= sn_min_subtotal_cents and sn_promo_code != blank
+    if sn_g31_code != blank
+      assign sn_fallback_code = sn_g31_code
+    elsif sn_has_single_eligible and sn_cart_orig_total >= sn_min_subtotal_cents and sn_promo_code != blank
       assign sn_fallback_code = sn_promo_code
     elsif sn_has_low_a20_pack and sn_now_ts < sn_a20_end_ts
       assign sn_fallback_code = 'A20SAVE5'

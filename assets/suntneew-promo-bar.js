@@ -4,6 +4,13 @@
   const SESSION_KEY = 'sn_active_promo_code';
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
   const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
+  const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
+  const G31_VARIANT_COUPONS = {
+    '51847422509351': { code: 'G31SAVE16', cents: 1600 },
+    '52569095766311': { code: 'G31SAVE49', cents: 4900 },
+    '52569095799079': { code: 'G31SAVE119', cents: 11900 },
+  };
+  const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
 
   let autoSyncInFlight = false;
   let lastAutoSyncSignature = '';
@@ -14,16 +21,33 @@
       Math.max(0, Number(cents) || 0) / 100
     );
 
+  function parseVariantCoupons(raw) {
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
   function getConfiguredPromo(bar) {
     const targetBar = bar || document.querySelector('[data-sn-promo-bar]');
     if (targetBar && targetBar.dataset.snPromoCode) {
+      const a20FixedCode = String(targetBar.dataset.snA20FixedCode || '').trim().toUpperCase();
+      const a20FixedCents = Math.max(0, Number(targetBar.dataset.snA20FixedCents || 0));
+      const fixedCode = String(targetBar.dataset.snFixedCode || a20FixedCode || '').trim().toUpperCase();
+      const fixedCents = Math.max(0, Number(targetBar.dataset.snFixedCents || a20FixedCents || 0));
       return {
         code: String(targetBar.dataset.snPromoCode || 'SN5').trim().toUpperCase(),
         pct: Math.max(0, Number(targetBar.dataset.snPromoPercent || 5)),
         minCents: Math.max(0, Number(targetBar.dataset.snPromoMinCents || 4500)),
         minUsd: Math.max(0, Number(targetBar.dataset.snPromoMinUsd || 45)),
-        a20FixedCode: String(targetBar.dataset.snA20FixedCode || '').trim().toUpperCase(),
-        a20FixedCents: Math.max(0, Number(targetBar.dataset.snA20FixedCents || 0)),
+        a20FixedCode,
+        a20FixedCents,
+        fixedCode,
+        fixedCents,
+        variantCoupons: parseVariantCoupons(targetBar.dataset.snVariantCoupons),
       };
     }
     try {
@@ -38,19 +62,32 @@
           minUsd: Math.round(minCents / 100),
           a20FixedCode: '',
           a20FixedCents: 0,
+          fixedCode: '',
+          fixedCents: 0,
+          variantCoupons: null,
         };
       }
     } catch {
       // Ignore config parse fallback
     }
-    return { code: 'SN5', pct: 5, minCents: 4500, minUsd: 45, a20FixedCode: '', a20FixedCents: 0 };
+    return {
+      code: 'SN5',
+      pct: 5,
+      minCents: 4500,
+      minUsd: 45,
+      a20FixedCode: '',
+      a20FixedCents: 0,
+      fixedCode: '',
+      fixedCents: 0,
+      variantCoupons: null,
+    };
   }
 
   function isConfiguredCode(code) {
     const clean = String(code || '').trim().toUpperCase();
     if (!clean) return false;
     const cfg = getConfiguredPromo();
-    return clean === cfg.code || clean === 'A20SAVE5';
+    return clean === cfg.code || clean === 'A20SAVE5' || G31_CODES.has(clean);
   }
 
   function parseCodeSet(raw) {
@@ -134,8 +171,12 @@
   function setToggleVisual(btn, isApplied) {
     const bar = btn.closest('[data-sn-promo-bar]');
     const cfg = getConfiguredPromo(bar);
-    const isFixedMode = Boolean(cfg.a20FixedCode && cfg.a20FixedCents > 0);
-    const code = String(btn.dataset.snCouponToggle || (isFixedMode ? cfg.a20FixedCode : cfg.code) || '')
+    const variantId = String(document.getElementById('selected-variant')?.value || '');
+    const variantCoupon = cfg.variantCoupons ? cfg.variantCoupons[variantId] || null : null;
+    const fixedCode = String(variantCoupon?.code || cfg.fixedCode || '').trim().toUpperCase();
+    const fixedUnitCents = Math.max(0, Number(variantCoupon?.cents ?? cfg.fixedCents ?? 0));
+    const isFixedMode = Boolean(fixedCode && fixedUnitCents > 0);
+    const code = String(btn.dataset.snCouponToggle || (isFixedMode ? fixedCode : cfg.code) || '')
       .trim()
       .toUpperCase();
 
@@ -149,8 +190,9 @@
     if (tagEl) tagEl.textContent = isApplied ? 'Applied' : 'Coupon';
 
     const priceCents = Number(bar?.dataset.snLastTotalCents || getCurrentVariantPriceCents() || 0);
+    const formQty = Math.max(1, Number(bar?.dataset.snLastFormQty || 1));
     const saveCents = isFixedMode
-      ? cfg.a20FixedCents
+      ? fixedUnitCents * (variantCoupon ? formQty : 1)
       : priceCents > 0
       ? Math.round((priceCents * cfg.pct) / 100)
       : 0;
@@ -159,7 +201,7 @@
     const leadEl = btn.querySelector('[data-sn-coupon-lead]');
     if (leadEl) {
       if (isFixedMode) {
-        const dlr = cfg.a20FixedCents % 100 === 0 ? String(cfg.a20FixedCents / 100) : (cfg.a20FixedCents / 100).toFixed(2);
+        const dlr = saveCents % 100 === 0 ? String(saveCents / 100) : (saveCents / 100).toFixed(2);
         leadEl.textContent = isApplied ? `$${dlr} coupon applied` : `Apply $${dlr} coupon`;
       } else {
         const savePart = saveCents > 0 ? ` (Save ${fmtMoney(saveCents)})` : '';
@@ -267,6 +309,45 @@
       const infoEl = bar.querySelector('[data-sn-promo-info]');
       const activeCents = Number(totalCents || bar.dataset.snLastTotalCents || getCurrentVariantPriceCents() || 0);
       if (activeCents > 0) bar.dataset.snLastTotalCents = String(activeCents);
+      bar.dataset.snLastFormQty = String(isVariantPriced ? 1 : totalUnits);
+
+      if (cfg.variantCoupons) {
+        const variantId = String(meta?.variantId || document.getElementById('selected-variant')?.value || '');
+        const vc = cfg.variantCoupons[variantId] || null;
+        if (isBulk && totalUnits >= 5) {
+          if (toggleBtn) toggleBtn.hidden = true;
+          if (infoEl) {
+            infoEl.hidden = false;
+            infoEl.classList.add('is-volume');
+            const lead =
+              savedCents > 0 && effectiveUnitCents > 0
+                ? `Bulk saves ${fmtMoney(savedCents)} (${fmtMoney(effectiveUnitCents)}/ea)`
+                : 'Volume savings active';
+            renderVolumeInfo(infoEl, {
+              tag: 'Best Price',
+              lead,
+              metaText: 'Beats coupon (auto-applied at checkout)',
+              badgeText: '✓ Active',
+            });
+          }
+          return;
+        }
+        if (vc) {
+          bar.dataset.snFixedCode = vc.code;
+          bar.dataset.snFixedCents = String(vc.cents);
+          if (toggleBtn) {
+            toggleBtn.hidden = false;
+            toggleBtn.dataset.snCouponToggle = vc.code;
+          }
+          if (infoEl) {
+            infoEl.hidden = true;
+            infoEl.classList.remove('is-volume');
+            infoEl.textContent = '';
+          }
+          syncAppliedUI();
+          return;
+        }
+      }
 
       if (cfg.a20FixedCode && cfg.a20FixedCents > 0) {
         if (totalUnits >= 5) {
@@ -399,7 +480,7 @@
   async function togglePromoCoupon(btn) {
     const bar = btn.closest('[data-sn-promo-bar]');
     const cfg = getConfiguredPromo(bar);
-    const code = String(btn.dataset.snCouponToggle || cfg.a20FixedCode || cfg.code || '').trim().toUpperCase();
+    const code = String(btn.dataset.snCouponToggle || cfg.fixedCode || cfg.code || '').trim().toUpperCase();
     if (!code) return;
 
     const currentlyApplied = btn.getAttribute('aria-checked') === 'true';
@@ -429,7 +510,7 @@
   async function applyPromoCode(btn) {
     const bar = btn.closest('[data-sn-promo-bar]');
     const cfg = getConfiguredPromo(bar);
-    const code = String(btn.dataset.snPromoApply || cfg.a20FixedCode || cfg.code || '').trim().toUpperCase();
+    const code = String(btn.dataset.snPromoApply || cfg.fixedCode || cfg.code || '').trim().toUpperCase();
     if (!code) return;
 
     safeSetSession(DISMISSED_KEY, '');
@@ -452,6 +533,8 @@
           bar,
           code === 'A20SAVE5'
             ? 'Code A20SAVE5 applies automatically to A20 1/2/4 Pack orders (5+ bulk discount beats $5).'
+            : G31_CODES.has(code)
+            ? `Code ${code} applies automatically to matching Group 31 packs (5+ bulk discount beats coupon).`
             : `Code ${code} applies to single-unit orders $${cfg.minUsd}+ (larger pack savings auto-apply instead).`
         );
       }
@@ -510,6 +593,20 @@
       if (hasCustomApplicableCode) return;
 
       const items = Array.isArray(cart.items) ? cart.items : [];
+      let g31Code = '';
+      for (const item of items) {
+        if (extractItemHandle(item) !== G31_HANDLE) continue;
+        const vid = String(item?.variant_id || '');
+        if (vid === '52569095799079') {
+          g31Code = 'G31SAVE119';
+          break;
+        }
+        if (vid === '52569095766311' && g31Code !== 'G31SAVE119') {
+          g31Code = 'G31SAVE49';
+        } else if (vid === '51847422509351' && Number(item?.quantity || 0) < 5 && !g31Code) {
+          g31Code = 'G31SAVE16';
+        }
+      }
       const hasLowA20Pack = items.some(
         (item) =>
           extractItemHandle(item) === A20_HANDLE &&
@@ -518,6 +615,7 @@
       );
       const hasSingleEligibleItem = items.some(
         (item) =>
+          extractItemHandle(item) !== G31_HANDLE &&
           Number(item?.quantity || 0) === 1 &&
           !/\b(2|4)\s*units?\b/i.test(String(item?.variant_title || '')) &&
           Number(item?.original_price ?? item?.price ?? 0) >= cfg.minCents
@@ -525,7 +623,9 @@
       const cartTotal = Number(cart.original_total_price ?? cart.total_price ?? 0);
 
       let targetCode = '';
-      if (hasSingleEligibleItem && cartTotal >= cfg.minCents) {
+      if (g31Code) {
+        targetCode = g31Code;
+      } else if (hasSingleEligibleItem && cartTotal >= cfg.minCents) {
         targetCode = cfg.code;
       } else if (hasLowA20Pack) {
         targetCode = 'A20SAVE5';

@@ -10,13 +10,20 @@
   assign min_subtotal_cents = promo_min_usd | times: 100
 
   assign is_a20_handle = false
-  if product != blank and product.handle == 'suntneew-a20-jump-starter-8000mah'
-    assign is_a20_handle = true
+  assign is_g31_handle = false
+  if product != blank
+    if product.handle == 'suntneew-a20-jump-starter-8000mah'
+      assign is_a20_handle = true
+    elsif product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+      assign is_g31_handle = true
+    endif
   endif
 
   assign single_unit_cents = 0
+  assign pdp_variant_id_str = ''
   if product != blank
     assign pdp_variant = product.selected_or_first_available_variant
+    assign pdp_variant_id_str = pdp_variant.id | append: ''
     assign unit_cents = pdp_variant.price | default: product.price | default: 0
     assign single_unit_cents = unit_cents
     if is_a20_handle
@@ -34,9 +41,38 @@
     assign use_a20_fixed = true
   endif
 
-  assign active_pdp_code = promo_code
+  assign fixed_coupon_code = ''
+  assign fixed_coupon_cents = 0
+  assign fixed_coupon_label = ''
   if use_a20_fixed
-    assign active_pdp_code = 'A20SAVE5'
+    assign fixed_coupon_code = 'A20SAVE5'
+    assign fixed_coupon_cents = 500
+    assign fixed_coupon_label = '$5'
+  elsif is_g31_handle
+    case pdp_variant_id_str
+      when '52569095799079'
+        assign fixed_coupon_code = 'G31SAVE119'
+        assign fixed_coupon_cents = 11900
+        assign fixed_coupon_label = '$119'
+      when '52569095766311'
+        assign fixed_coupon_code = 'G31SAVE49'
+        assign fixed_coupon_cents = 4900
+        assign fixed_coupon_label = '$49'
+      else
+        assign fixed_coupon_code = 'G31SAVE16'
+        assign fixed_coupon_cents = 1600
+        assign fixed_coupon_label = '$16'
+    endcase
+  endif
+
+  assign use_fixed_coupon = false
+  if fixed_coupon_code != blank and fixed_coupon_cents > 0
+    assign use_fixed_coupon = true
+  endif
+
+  assign active_pdp_code = promo_code
+  if use_fixed_coupon
+    assign active_pdp_code = fixed_coupon_code
   endif
 
   assign applied_codes_csv = ','
@@ -44,16 +80,20 @@
   assign applied_amount = 0
   assign is_applied = false
   assign is_a20_applied = false
+  assign is_g31_applied = false
 
   for app in cart.discount_applications
     assign app_code_up = app.title | upcase | strip
     assign wrapped_code = ',' | append: app_code_up | append: ','
-    if app_code_up == promo_code or app_code_up == 'A20SAVE5'
+    if app_code_up == promo_code or app_code_up == 'A20SAVE5' or app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
       if app_code_up == active_pdp_code or promo_context == 'cart'
         assign is_applied = true
       endif
       if app_code_up == 'A20SAVE5'
         assign is_a20_applied = true
+      endif
+      if app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
+        assign is_g31_applied = true
       endif
       unless applied_codes_csv contains wrapped_code
         assign applied_codes_csv = applied_codes_csv | append: app_code_up | append: ','
@@ -68,8 +108,8 @@
 {%- if promo_enabled and promo_code != blank and promo_pct > 0 -%}
   {%- if promo_context != 'cart' and product != blank -%}
     {%- liquid
-      if use_a20_fixed
-        assign save_cents = 500
+      if use_fixed_coupon
+        assign save_cents = fixed_coupon_cents
         assign final_cents = unit_cents | minus: save_cents
         if final_cents < 0
           assign final_cents = 0
@@ -100,6 +140,13 @@
         data-sn-a20-fixed-code="A20SAVE5"
         data-sn-a20-fixed-cents="500"
       {% endif %}
+      {% if use_fixed_coupon %}
+        data-sn-fixed-code="{{ fixed_coupon_code | escape }}"
+        data-sn-fixed-cents="{{ fixed_coupon_cents }}"
+      {% endif %}
+      {% if is_g31_handle %}
+        data-sn-variant-coupons='{"51847422509351":{"code":"G31SAVE16","cents":1600},"52569095766311":{"code":"G31SAVE49","cents":4900},"52569095799079":{"code":"G31SAVE119","cents":11900}}'
+      {% endif %}
       data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
     >
       <button
@@ -115,11 +162,11 @@
           <span class="sn-coupon-toggle__top">
             <span class="sn-coupon-toggle__tag" data-sn-coupon-tag>{%- if is_applied -%}Applied{%- else -%}Coupon{%- endif -%}</span>
             <strong class="sn-coupon-toggle__lead" data-sn-coupon-lead>
-              {%- if use_a20_fixed -%}
+              {%- if use_fixed_coupon -%}
                 {%- if is_applied -%}
-                  $5 coupon applied
+                  {{ fixed_coupon_label }} coupon applied
                 {%- else -%}
-                  Apply $5 coupon
+                  Apply {{ fixed_coupon_label }} coupon
                 {%- endif -%}
               {%- else -%}
                 {%- if is_applied -%}
@@ -154,11 +201,32 @@
     {%- liquid
       assign has_single_unit_item = false
       assign has_low_a20_pack = false
+      assign g31_cart_code = ''
+      assign g31_cart_label = ''
+      assign g31_cart_cents = 0
       for item in cart.items
+        assign item_vid_str = item.variant_id | append: ''
+        assign is_g31_item = false
+        if item.product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+          assign is_g31_item = true
+          if item_vid_str == '52569095799079'
+            assign g31_cart_code = 'G31SAVE119'
+            assign g31_cart_label = '$119 OFF'
+            assign g31_cart_cents = 11900
+          elsif item_vid_str == '52569095766311' and g31_cart_code != 'G31SAVE119'
+            assign g31_cart_code = 'G31SAVE49'
+            assign g31_cart_label = '$49 OFF'
+            assign g31_cart_cents = 4900
+          elsif item_vid_str == '51847422509351' and item.quantity < 5 and g31_cart_code == ''
+            assign g31_cart_code = 'G31SAVE16'
+            assign g31_cart_label = '$16 OFF'
+            assign g31_cart_cents = 1600
+          endif
+        endif
         if item.product.handle == 'suntneew-a20-jump-starter-8000mah' and item.original_price < min_subtotal_cents and item.quantity < 5
           assign has_low_a20_pack = true
         endif
-        if item.quantity == 1
+        if is_g31_item == false and item.quantity == 1
           assign has_single_unit_item = true
         endif
       endfor
@@ -183,6 +251,37 @@
           <span class="sn-promo-bar__applied-banner">
             ✓ {{ applied_titles_joined | default: promo_code | escape }} applied (-{{ applied_amount | money }})
           </span>
+        </div>
+        <p class="sn-promo-bar__status" data-sn-promo-status role="status" aria-live="polite" hidden></p>
+      </div>
+    {%- elsif g31_cart_code != blank -%}
+      <div
+        class="sn-promo-bar sn-promo-bar--cart"
+        data-sn-promo-bar
+        data-sn-context="cart"
+        data-sn-promo-group="coupon"
+        data-sn-promo-code="{{ promo_code | escape }}"
+        data-sn-promo-percent="{{ promo_pct }}"
+        data-sn-promo-min-cents="{{ min_subtotal_cents }}"
+        data-sn-promo-min-usd="{{ promo_min_usd }}"
+        data-sn-fixed-code="{{ g31_cart_code | escape }}"
+        data-sn-fixed-cents="{{ g31_cart_cents }}"
+        data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
+      >
+        <div class="sn-promo-bar__chips sn-promo-bar__chips--flush">
+          <button
+            type="button"
+            class="sn-promo-chip{% if is_g31_applied %} is-applied{% endif %}"
+            data-sn-promo-apply="{{ g31_cart_code | escape }}"
+            aria-pressed="{% if is_g31_applied %}true{% else %}false{% endif %}"
+          >
+            <strong class="sn-promo-chip__amount">{{ g31_cart_label }}</strong>
+            <code class="sn-promo-chip__code">{{ g31_cart_code }}</code>
+            <span class="sn-promo-chip__cond">G31 Special</span>
+            <span class="sn-promo-chip__cta" data-sn-promo-cta>
+              {%- if is_g31_applied -%}✓ Applied{%- else -%}Apply{%- endif -%}
+            </span>
+          </button>
         </div>
         <p class="sn-promo-bar__status" data-sn-promo-status role="status" aria-live="polite" hidden></p>
       </div>

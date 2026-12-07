@@ -39,8 +39,8 @@
     C_G31: {
       packPct: { 1: 0, 2: 7.4, 4: 10.1 },
       bulkTiers: [
-        { min: 10, pct: 11 },
-        { min: 5, pct: 10.5 },
+        { min: 10, pct: 18 },
+        { min: 5, pct: 17.5 },
       ],
     },
   };
@@ -462,6 +462,7 @@
         bubbles: true,
         detail: {
           handle: config.handle,
+          variantId: String(sel.variant?.id || ''),
           mode: sel.mode,
           packQty: state.packQty,
           qty: sel.totalUnits,
