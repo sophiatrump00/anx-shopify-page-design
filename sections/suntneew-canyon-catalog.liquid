@@ -1,49 +1,71 @@
 {%- liquid
   assign tractor_loop_url = 'https://cdn.shopify.com/videos/c/vp/52c41337fdc240c5874db5a51d3de180/52c41337fdc240c5874db5a51d3de180.HD-720p-2.1Mbps-103849375.mp4'
   assign tractor_full_url = 'https://cdn.shopify.com/videos/c/vp/cf81d9d6a4944db0aaa15b40e764308d/cf81d9d6a4944db0aaa15b40e764308d.HD-1080p-3.3Mbps-103849376.mp4'
+
+  assign p_230 = all_products['suntneew-12-8v-230ah-lifepo4-rv-battery']
+  assign p_g31 = all_products['suntneew-12-8v-100ah-lifepo4-rv-battery-group-31']
+  assign p_b21 = all_products['suntneew-b21ap-5000a-jump-starter-air-compressor']
+  assign p_a20 = all_products['suntneew-a20-jump-starter-8000mah']
+
+  assign url_230 = p_230.url | default: '/products/suntneew-12-8v-230ah-lifepo4-rv-battery'
+  assign url_g31 = p_g31.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+  assign url_b21 = p_b21.url | default: '/products/suntneew-b21ap-5000a-jump-starter-air-compressor'
+  assign url_a20 = p_a20.url | default: '/products/suntneew-a20-jump-starter-8000mah'
 -%}
 
-<!-- Screen 2: Borderless White 5-Column Category Strip -->
-<section id="categories" class="cn-cat-strip">
-  <a class="cn-cat-item" href="/collections/jump-starters">
-    <div class="cn-cat-item__media">
-      <img src="{{ 'suntneew-eu-cat-jump.webp' | asset_url }}" alt="12V Jump Starters" width="900" height="506" loading="lazy" />
-    </div>
-    <h4 class="cn-cat-item__title">Jump Starters</h4>
-  </a>
+<!-- Screen 2: Canyon-style Bestsellers 4-Column Studio Showcase -->
+<section id="categories" class="cn-bs-sec" aria-labelledby="cn-bs-heading">
+  <div class="cn-bs-head">
+    <h2 id="cn-bs-heading" class="cn-bs-title">Bestsellers</h2>
+    <nav class="cn-bs-nav" aria-label="Browse categories">
+      <a href="/collections/rv-batteries">12.8V LiFePO4</a>
+      <a href="/collections/jump-starters">12V Jump Starters</a>
+      <a href="/collections/home-energy-storage">51.2V Home Storage</a>
+      <a href="/pages/power-calculator" class="cn-bs-nav__guide">Help me decide &rarr;</a>
+    </nav>
+  </div>
 
-  <a class="cn-cat-item" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">
-    <div class="cn-cat-item__media">
-      <img src="{{ 'suntneew-eu-cat-b21ap.webp' | asset_url }}" alt="Inflator Boosters" width="900" height="506" loading="lazy" />
-    </div>
-    <h4 class="cn-cat-item__title">Inflator Boosters</h4>
-  </a>
+  <div class="cn-bs-grid">
+    <article class="cn-bs-card">
+      <a class="cn-bs-card__media" href="{{ url_230 }}">
+        <img src="{{ 'suntneew-eu-plp-rv-230ah.webp' | asset_url }}" alt="SuntNeew 12.8V 230Ah LiFePO4 RV Battery" width="1200" height="900" loading="lazy" />
+      </a>
+      <h3 class="cn-bs-card__title"><a href="{{ url_230 }}">12.8V 230Ah LiFePO4</a></h3>
+      <p class="cn-bs-card__price">{% if p_230 != blank and p_230.price > 0 %}{{ p_230.price | money }}{% else %}€589.99{% endif %}<span class="cn-bs-card__vat">incl. EU VAT</span></p>
+      <p class="cn-bs-card__sub">2,944Wh · 200A / 2,560W JBD BMS · Free Herford DE parcel</p>
+      <a class="cn-bs-card__btn" href="{{ url_230 }}">See more</a>
+    </article>
 
-  <a class="cn-cat-item" href="/collections/rv-batteries">
-    <div class="cn-cat-item__media">
-      <img src="{{ 'suntneew-eu-cat-rv230.webp' | asset_url }}" alt="RV LiFePO4 Batteries" width="900" height="506" loading="lazy" />
-    </div>
-    <h4 class="cn-cat-item__title">RV LiFePO4</h4>
-  </a>
+    <article class="cn-bs-card">
+      <a class="cn-bs-card__media" href="{{ url_g31 }}">
+        <img src="{{ 'suntneew-eu-plp-rv-g31.webp' | asset_url }}" alt="SuntNeew 12.8V 100Ah Group 31 LiFePO4 Battery" width="1200" height="900" loading="lazy" />
+      </a>
+      <h3 class="cn-bs-card__title"><a href="{{ url_g31 }}">12.8V 100Ah Group 31</a></h3>
+      <p class="cn-bs-card__price">{% if p_g31 != blank and p_g31.price > 0 %}{{ p_g31.price | money }}{% else %}€329.99{% endif %}<span class="cn-bs-card__vat">incl. EU VAT</span></p>
+      <p class="cn-bs-card__sub">Certified IP65 · 9.6 kg · Free Herford DE parcel</p>
+      <a class="cn-bs-card__btn" href="{{ url_g31 }}">See more</a>
+    </article>
 
-  <a class="cn-cat-item" href="/collections/home-energy-storage">
-    <div class="cn-cat-item__media">
-      <img src="{{ 'suntneew-eu-cat-home.webp' | asset_url }}" alt="Home Storage Systems" width="900" height="506" loading="lazy" />
-    </div>
-    <h4 class="cn-cat-item__title">Home Storage</h4>
-  </a>
+    <article class="cn-bs-card">
+      <a class="cn-bs-card__media" href="{{ url_b21 }}">
+        <img src="{{ 'suntneew-eu-plp-jump-b21ap.webp' | asset_url }}" alt="SuntNeew B21AP 5,000A Jump Starter &amp; 160 PSI Inflator" width="1200" height="900" loading="lazy" />
+      </a>
+      <h3 class="cn-bs-card__title"><a href="{{ url_b21 }}">B21AP 5,000A + 160 PSI</a></h3>
+      <p class="cn-bs-card__price">{% if p_b21 != blank and p_b21.price > 0 %}{{ p_b21.price | money }}{% else %}€149.99{% endif %}<span class="cn-bs-card__vat">incl. EU VAT</span></p>
+      <p class="cn-bs-card__sub">Heavy diesel + digital inflator · Code SN5 −5%</p>
+      <a class="cn-bs-card__btn" href="{{ url_b21 }}">See more</a>
+    </article>
 
-  <a class="cn-cat-item" href="/pages/power-calculator">
-    <div class="cn-cat-item__media">
-      <svg class="cn-cat-item__svg" viewBox="0 0 96 96" fill="none" stroke="#222222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 32h22c8 0 12 8 18 16s10 16 18 16h2" />
-        <path d="M18 64h22c8 0 12-8 18-16s10-16 18-16h2" />
-        <path d="M71 25l7 7-7 7" />
-        <path d="M71 57l7 7-7 7" />
-      </svg>
-    </div>
-    <h4 class="cn-cat-item__title">Help me decide</h4>
-  </a>
+    <article class="cn-bs-card">
+      <a class="cn-bs-card__media" href="{{ url_a20 }}">
+        <img src="{{ 'suntneew-eu-plp-jump-a20-red.webp' | asset_url }}" alt="SuntNeew A20 Compact 1,500A Jump Starter" width="1200" height="900" loading="lazy" />
+      </a>
+      <h3 class="cn-bs-card__title"><a href="{{ url_a20 }}">A20 Compact Booster</a></h3>
+      <p class="cn-bs-card__price">{% if p_a20 != blank and p_a20.price > 0 %}{{ p_a20.price | money }}{% else %}€69.99{% endif %}<span class="cn-bs-card__vat">incl. EU VAT</span></p>
+      <p class="cn-bs-card__sub">1,500A · Red / Signal Orange · Code SN5 −5%</p>
+      <a class="cn-bs-card__btn" href="{{ url_a20 }}">See more</a>
+    </article>
+  </div>
 </section>
 
 <!-- Screen 3: 2x2 Checkerboard Editorial Bento Grid -->
