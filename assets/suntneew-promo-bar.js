@@ -47,7 +47,10 @@
         a20FixedCents,
         fixedCode,
         fixedCents,
-        variantCoupons: parseVariantCoupons(targetBar.dataset.snVariantCoupons),
+        variantCoupons:
+          targetBar.dataset.snVariantCouponsMode === 'g31'
+            ? G31_VARIANT_COUPONS
+            : parseVariantCoupons(targetBar.dataset.snVariantCoupons),
       };
     }
     try {
