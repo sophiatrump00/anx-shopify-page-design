@@ -46,6 +46,21 @@
         assign fixed_coupon_cents = 1600
         assign fixed_coupon_label = '$16'
     endcase
+  elsif is_a20_handle
+    case pdp_variant_id_str
+      when '52569105170727', '52569105072423', '52569105269031', '52569105367335'
+        assign fixed_coupon_code = 'A20SAVE26'
+        assign fixed_coupon_cents = 2600
+        assign fixed_coupon_label = '$26'
+      when '52569105137959', '52569105039655', '52569105236263', '52569105334567'
+        assign fixed_coupon_code = 'A20SAVE14'
+        assign fixed_coupon_cents = 1400
+        assign fixed_coupon_label = '$14'
+      else
+        assign fixed_coupon_code = 'A20SAVE10'
+        assign fixed_coupon_cents = 1000
+        assign fixed_coupon_label = '$10'
+    endcase
   endif
 
   assign use_fixed_coupon = false
@@ -63,16 +78,20 @@
   assign applied_amount = 0
   assign is_applied = false
   assign is_g31_applied = false
+  assign is_a20_applied = false
 
   for app in cart.discount_applications
     assign app_code_up = app.title | upcase | strip
     assign wrapped_code = ',' | append: app_code_up | append: ','
-    if app_code_up == promo_code or app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
+    if app_code_up == promo_code or app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119' or app_code_up == 'A20SAVE10' or app_code_up == 'A20SAVE14' or app_code_up == 'A20SAVE26'
       if app_code_up == active_pdp_code or promo_context == 'cart'
         assign is_applied = true
       endif
       if app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
         assign is_g31_applied = true
+      endif
+      if app_code_up == 'A20SAVE10' or app_code_up == 'A20SAVE14' or app_code_up == 'A20SAVE26'
+        assign is_a20_applied = true
       endif
       unless applied_codes_csv contains wrapped_code
         assign applied_codes_csv = applied_codes_csv | append: app_code_up | append: ','
@@ -121,6 +140,8 @@
       {% endif %}
       {% if is_g31_handle %}
         data-sn-variant-coupons-mode="g31"
+      {% elsif is_a20_handle %}
+        data-sn-variant-coupons-mode="a20"
       {% endif %}
       data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
     >
@@ -178,9 +199,13 @@
       assign g31_cart_code = ''
       assign g31_cart_label = ''
       assign g31_cart_cents = 0
+      assign a20_cart_code = ''
+      assign a20_cart_label = ''
+      assign a20_cart_cents = 0
       for item in cart.items
         assign item_vid_str = item.variant_id | append: ''
         assign is_g31_item = false
+        assign is_a20_item = false
         if item.product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
           assign is_g31_item = true
           if item_vid_str == '52569095799079'
@@ -196,8 +221,25 @@
             assign g31_cart_label = '$16 OFF'
             assign g31_cart_cents = 1600
           endif
+        elsif item.product.handle == 'suntneew-a20-jump-starter-8000mah'
+          assign is_a20_item = true
+          if item_vid_str == '52569105170727' or item_vid_str == '52569105072423' or item_vid_str == '52569105269031' or item_vid_str == '52569105367335'
+            assign a20_cart_code = 'A20SAVE26'
+            assign a20_cart_label = '$26 OFF'
+            assign a20_cart_cents = 2600
+          elsif item_vid_str == '52569105137959' or item_vid_str == '52569105039655' or item_vid_str == '52569105236263' or item_vid_str == '52569105334567'
+            if a20_cart_code != 'A20SAVE26'
+              assign a20_cart_code = 'A20SAVE14'
+              assign a20_cart_label = '$14 OFF'
+              assign a20_cart_cents = 1400
+            endif
+          elsif item.quantity < 5 and a20_cart_code == ''
+            assign a20_cart_code = 'A20SAVE10'
+            assign a20_cart_label = '$10 OFF'
+            assign a20_cart_cents = 1000
+          endif
         endif
-        if is_g31_item == false and item.quantity == 1
+        if is_g31_item == false and is_a20_item == false and item.quantity == 1
           assign has_single_unit_item = true
         endif
       endfor
@@ -251,6 +293,37 @@
             <span class="sn-promo-chip__cond">G31 Special</span>
             <span class="sn-promo-chip__cta" data-sn-promo-cta>
               {%- if is_g31_applied -%}✓ Applied{%- else -%}Apply{%- endif -%}
+            </span>
+          </button>
+        </div>
+        <p class="sn-promo-bar__status" data-sn-promo-status role="status" aria-live="polite" hidden></p>
+      </div>
+    {%- elsif a20_cart_code != blank -%}
+      <div
+        class="sn-promo-bar sn-promo-bar--cart"
+        data-sn-promo-bar
+        data-sn-context="cart"
+        data-sn-promo-group="coupon"
+        data-sn-promo-code="{{ promo_code | escape }}"
+        data-sn-promo-percent="{{ promo_pct }}"
+        data-sn-promo-min-cents="{{ min_subtotal_cents }}"
+        data-sn-promo-min-usd="{{ promo_min_usd }}"
+        data-sn-fixed-code="{{ a20_cart_code | escape }}"
+        data-sn-fixed-cents="{{ a20_cart_cents }}"
+        data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
+      >
+        <div class="sn-promo-bar__chips sn-promo-bar__chips--flush">
+          <button
+            type="button"
+            class="sn-promo-chip{% if is_a20_applied %} is-applied{% endif %}"
+            data-sn-promo-apply="{{ a20_cart_code | escape }}"
+            aria-pressed="{% if is_a20_applied %}true{% else %}false{% endif %}"
+          >
+            <strong class="sn-promo-chip__amount">{{ a20_cart_label }}</strong>
+            <code class="sn-promo-chip__code">{{ a20_cart_code }}</code>
+            <span class="sn-promo-chip__cond">A20 Special</span>
+            <span class="sn-promo-chip__cta" data-sn-promo-cta>
+              {%- if is_a20_applied -%}✓ Applied{%- else -%}Apply{%- endif -%}
             </span>
           </button>
         </div>

@@ -124,8 +124,9 @@
   assign save_u32 = pr_u32 | minus: fin_u32
   assign fin_oj02 = pr_oj02 | times: keep_mult | divided_by: 100.0 | round
   assign save_oj02 = pr_oj02 | minus: fin_oj02
-  assign fin_a20 = pr_a20 | times: keep_mult | divided_by: 100.0 | round
-  assign save_a20 = pr_a20 | minus: fin_a20
+  assign fin_a20 = pr_a20 | minus: 1000
+  assign save_a20 = 1000
+  assign a20_code = 'A20SAVE10'
   assign fin_u23_2pk_unit = pr_u23 | times: 92 | divided_by: 100.0 | round
   assign fin_230ah_2pk_unit = pr_230ah | times: 92 | divided_by: 100.0 | round
   assign fin_230ah_4pk_unit = pr_230ah | times: 89 | divided_by: 100.0 | round
@@ -161,7 +162,7 @@
         <div class="sn-bf-hero-eyebrow"><span class="sn-bf-dot"></span>SUNTNEEW DIRECT DEALS · FREE US 48-STATE SHIPPING</div>
         <h1>SuntNeew Direct Deals — Save Up to <span class="sn-bf-orange-text">46% + Extra {{ promo_pct }}% OFF ({{ promo_code }})</span></h1>
         <p class="sn-bf-hero__sub">
-          Shop factory-direct RV batteries and 12V jump starters. Take an <strong>extra {{ promo_pct }}% OFF</strong> single-unit orders ${{ promo_min_usd }}+ with code <strong>{{ promo_code }}</strong>, save <strong>$16 OFF</strong> Group 31 100Ah with <code>{{ g31_code }}</code>, or save <strong>up to 25% automatically</strong> on 2/4/5+ packs.
+          Shop factory-direct RV batteries and 12V jump starters. Take an <strong>extra {{ promo_pct }}% OFF</strong> single-unit orders ${{ promo_min_usd }}+ with code <strong>{{ promo_code }}</strong>, save <strong>$10 OFF</strong> A20 (<code>{{ a20_code }}</code>) or <strong>$16 OFF</strong> Group 31 100Ah (<code>{{ g31_code }}</code>), or save <strong>up to 30% automatically</strong> on bulk orders.
         </p>
 
         <div class="sn-bf-hero__ctas">
@@ -178,10 +179,10 @@
         <div class="sn-bf-hero-showcase__grid">
           <a href="{{ url_a20 }}" class="sn-bf-hero-mini-card">
             <div class="sn-bf-hero-mini-card__img">
-              <span class="sn-bf-hero-mini-pill">29% OFF</span>
+              <span class="sn-bf-hero-mini-pill">40% OFF</span>
               <img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="240" height="240" loading="eager">
             </div>
-            <div class="sn-bf-hero-mini-tag">A20: {{ promo_pct }}% OFF ({{ promo_code }})</div>
+            <div class="sn-bf-hero-mini-tag">A20: -$10 OFF ({{ a20_code }})</div>
             <div class="sn-bf-hero-mini-title">A20 8,000mAh Jump Starter</div>
             <div class="sn-bf-hero-mini-price"><strong>{{ fin_a20 | money }}</strong><span>({{ pr_a20 | money }} list)</span><del>{{ cmp_a20 | money }}</del></div>
           </a>
@@ -227,7 +228,7 @@
         <div>
           <span class="sn-bf-section-kicker">FACTORY-DIRECT VALUE</span>
           <h2 class="sn-bf-section-title">Featured Power &amp; Jump Starter Deals</h2>
-          <p class="sn-bf-section-desc">Top RV batteries and winter-ready jump starters with extra {{ promo_pct }}% OFF ({{ promo_code }}) on single units, $16 OFF G31 ({{ g31_code }}), and automatic 8%–25% OFF bulk tiers.</p>
+          <p class="sn-bf-section-desc">Top RV batteries and winter-ready jump starters with extra {{ promo_pct }}% OFF ({{ promo_code }}), $10 OFF A20 ({{ a20_code }}), $16 OFF G31 ({{ g31_code }}), and automatic bulk tiers up to 30% OFF.</p>
         </div>
         <a href="#all-deals" class="sn-bf-btn-secondary">See All 12 Deals →</a>
       </div>
@@ -237,7 +238,7 @@
         <article class="sn-bf-flash-card">
           <div class="sn-bf-flash-card__stage">
             <div class="sn-bf-badge-row">
-              <span class="sn-bf-badge-off">29% OFF</span>
+              <span class="sn-bf-badge-off">40% OFF</span>
               <span class="sn-bf-badge-warm">WINTER BESTSELLER</span>
             </div>
             <a href="{{ url_a20 }}"><img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="320" height="320" loading="lazy"></a>
@@ -254,8 +255,8 @@
               <span class="sn-bf-price-now">{{ pr_a20 | money }}</span>
               <span class="sn-bf-price-compare">{{ cmp_a20 | money }}</span>
             </div>
-            <div class="sn-bf-coupon-callout">
-              <span>Code <code>{{ promo_code }}</code> (-{{ promo_pct }}% · Save {{ save_a20 | money }})</span>
+            <div class="sn-bf-coupon-callout sn-bf-coupon-callout--warm">
+              <span>Code <code>{{ a20_code }}</code> (Save {{ save_a20 | money }} · 2pk $77.98 / 4pk $151.96)</span>
               <strong>Final {{ fin_a20 | money }}</strong>
             </div>
             <div class="sn-bf-card-actions">
@@ -371,7 +372,7 @@
         <div>
           <span class="sn-bf-section-kicker">FULL PRODUCT LINEUP</span>
           <h2 class="sn-bf-section-title">Current Deals by Category</h2>
-          <p class="sn-bf-section-desc">Compare all 12 SuntNeew SKUs, apply {{ promo_code }} ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) or {{ g31_code }} (save {{ save_g31 | money }} on Group 31), or select 2/4 Pack tiers for automatic bulk savings.</p>
+          <p class="sn-bf-section-desc">Compare all 12 SuntNeew SKUs, apply {{ promo_code }} ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+), {{ a20_code }} ($10 OFF A20), or {{ g31_code }} (save {{ save_g31 | money }} on Group 31), or select bulk tiers up to 30% OFF.</p>
         </div>
       </div>
 
@@ -386,7 +387,7 @@
         <!-- 8. A20 -->
         <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
-            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">29% OFF</span></div>
+            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">40% OFF</span></div>
             <a href="{{ url_a20 }}"><img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="320" height="320" loading="lazy"></a>
           </div>
           <div class="sn-bf-deal-card__body">
@@ -401,11 +402,11 @@
             <div class="sn-bf-deal-card__prices">
               <span class="now">{{ fin_a20 | money }}</span>
               <span class="was">{{ cmp_a20 | money }}</span>
-              <span class="gmc-note">List price: {{ pr_a20 | money }} · 2pk 8% / 4pk 11% auto bulk</span>
+              <span class="gmc-note">List price: {{ pr_a20 | money }} · 2pk $77.98 / 4pk $151.96 · 5+ up to 30% OFF</span>
             </div>
-            <div class="sn-bf-code-bar">
-              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_a20 | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
+            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
+              <span>Code <strong>{{ a20_code }}</strong> (-$10) → <strong>{{ fin_a20 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ a20_code }}">Copy {{ a20_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="a20" data-qty="1">Add to Cart</button>
@@ -838,7 +839,7 @@
         <div>
           <span class="sn-bf-section-kicker">INSTANT SAVINGS CENTER</span>
           <h2 class="sn-bf-section-title">Direct Coupon &amp; Bulk Savings Guide</h2>
-          <p class="sn-bf-section-desc">Everything applies seamlessly — use <code>{{ promo_code }}</code> on single units (${{ promo_min_usd }}+), <code>{{ g31_code }}</code> on Group 31, or add 2+ units to trigger automatic bulk tiers.</p>
+          <p class="sn-bf-section-desc">Everything applies seamlessly — use <code>{{ promo_code }}</code> on standard single units (${{ promo_min_usd }}+), <code>{{ a20_code }}</code> on A20, <code>{{ g31_code }}</code> on Group 31, or add 2+ units for bulk tiers.</p>
         </div>
       </div>
 
@@ -847,37 +848,44 @@
           <div class="sn-bf-step-num">1</div>
           <div>
             <h3>Single Units ($45+)</h3>
-            <p>Code <code>{{ promo_code }}</code> takes {{ promo_pct }}% OFF eligible single-unit RV batteries and jump starters (including A20 at {{ fin_a20 | money }}).</p>
+            <p>Code <code>{{ promo_code }}</code> takes {{ promo_pct }}% OFF eligible single-unit RV batteries and jump starters (orders ${{ promo_min_usd }}+).</p>
           </div>
         </div>
         <div class="sn-bf-step-card">
           <div class="sn-bf-step-num">2</div>
           <div>
-            <h3>Group 31 Special ({{ fin_g31 | money }})</h3>
-            <p><code>{{ g31_code }}</code> takes {{ save_g31 | money }} OFF the Group 31 100Ah RV Battery ({{ pr_g31 | money }} → {{ fin_g31 | money }}).</p>
+            <h3>A20 ($39.99) &amp; G31 ($189)</h3>
+            <p><code>{{ a20_code }}</code> takes $10 OFF A20 ({{ pr_a20 | money }} → {{ fin_a20 | money }}); <code>{{ g31_code }}</code> takes {{ save_g31 | money }} OFF G31 ({{ pr_g31 | money }} → {{ fin_g31 | money }}).</p>
           </div>
         </div>
         <div class="sn-bf-step-card">
           <div class="sn-bf-step-num">3</div>
           <div>
             <h3>2+ Packs &amp; 5+ Bulk</h3>
-            <p>Automatic 8% (2pk), 11% (4pk), and up to 25% OFF (5/10/20+ units) apply automatically — no code needed.</p>
+            <p>Automatic bulk savings up to 25% OFF (30% OFF on A20 20+ units) apply automatically — no code needed.</p>
           </div>
         </div>
       </div>
 
       <div class="sn-bf-coupon-tabs" role="tablist">
-        <button type="button" class="sn-bf-coupon-tab is-active" data-sn-bf-ctab="codes" role="tab" aria-selected="true">Active Promo Codes (2)</button>
-        <button type="button" class="sn-bf-coupon-tab" data-sn-bf-ctab="bulk" role="tab" aria-selected="false">Automatic Bulk Tiers (8%–25%)</button>
+        <button type="button" class="sn-bf-coupon-tab is-active" data-sn-bf-ctab="codes" role="tab" aria-selected="true">Active Promo Codes (3)</button>
+        <button type="button" class="sn-bf-coupon-tab" data-sn-bf-ctab="bulk" role="tab" aria-selected="false">Automatic Bulk Tiers (8%–30%)</button>
       </div>
 
       <div class="sn-bf-voucher-grid" data-sn-bf-cgrid="codes">
         <div class="sn-bf-voucher-card">
           <div class="sn-bf-voucher-amount">{{ promo_pct }}% OFF</div>
           <div class="sn-bf-voucher-sub">Orders ${{ promo_min_usd }}+ · Ongoing</div>
-          <div class="sn-bf-voucher-model">All Eligible Single-Unit SKUs</div>
-          <div class="sn-bf-voucher-final">A20 {{ fin_a20 | money }} · 230Ah {{ fin_230ah | money }} · G24 {{ fin_g24 | money }} · A3 {{ fin_a3 | money }}</div>
+          <div class="sn-bf-voucher-model">All Standard Single-Unit SKUs</div>
+          <div class="sn-bf-voucher-final">230Ah {{ fin_230ah | money }} · G24 {{ fin_g24 | money }} · A3 {{ fin_a3 | money }} · M7 {{ fin_m7 | money }}</div>
           <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">{{ promo_code }}</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="{{ promo_code }}">Copy Code</button></div>
+        </div>
+        <div class="sn-bf-voucher-card">
+          <div class="sn-bf-voucher-amount">-$10.00</div>
+          <div class="sn-bf-voucher-sub">A20 1-Pack · Ongoing (2pk -$14 / 4pk -$26)</div>
+          <div class="sn-bf-voucher-model">SuntNeew A20 8,000mAh Jump Starter</div>
+          <div class="sn-bf-voucher-final">List {{ pr_a20 | money }} → Final {{ fin_a20 | money }} (2pk $77.98 / 4pk $151.96)</div>
+          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">{{ a20_code }}</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="{{ a20_code }}">Copy Code</button></div>
         </div>
         <div class="sn-bf-voucher-card">
           <div class="sn-bf-voucher-amount">-{{ save_g31 | money }}</div>
@@ -920,7 +928,7 @@
       </div>
 
       <div class="sn-bf-coupon-rule-note">
-        <strong>Discount Rules:</strong> Code <code>{{ promo_code }}</code> takes {{ promo_pct }}% OFF eligible single-unit orders ${{ promo_min_usd }}+. Group 31 1/2/4-Pack orders automatically apply <code>{{ g31_code }}</code> / <code>G31SAVE49</code> / <code>G31SAVE119</code>. Automatic multi-pack and 5+ bulk discounts take the highest eligible savings automatically and do not double-stack with promo codes.
+        <strong>Discount Rules:</strong> Code <code>{{ promo_code }}</code> takes {{ promo_pct }}% OFF eligible standard single-unit orders ${{ promo_min_usd }}+. A20 1/2/4-Pack orders automatically apply <code>{{ a20_code }}</code> / <code>A20SAVE14</code> / <code>A20SAVE26</code> (and 5+/10+/20+ units get 26%/28%/30% automatic bulk). Group 31 1/2/4-Pack orders automatically apply <code>{{ g31_code }}</code> / <code>G31SAVE49</code> / <code>G31SAVE119</code>. Automatic multi-pack and 5+ bulk discounts take the highest eligible savings automatically and do not double-stack with promo codes.
       </div>
     </div>
   </section>
@@ -969,11 +977,11 @@
       <div class="sn-bf-faq-list">
         <div class="sn-bf-faq-item is-open">
           <button type="button" class="sn-bf-faq-q" data-sn-bf-faq-btn aria-expanded="true">
-            <span>Do I need to manually type {{ promo_code }} or {{ g31_code }} at checkout?</span>
+            <span>Do I need to manually type {{ promo_code }}, {{ a20_code }}, or {{ g31_code }} at checkout?</span>
             <span>+</span>
           </button>
           <div class="sn-bf-faq-a">
-            No. When you add an eligible item to your cart on SuntNeew, <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) or <code>{{ g31_code }}</code> (-{{ save_g31 | money }} on Group 31) is automatically applied in your cart drawer and carried to checkout. You can also copy the code here if you prefer entering it manually.
+            No. When you add an eligible item to your cart on SuntNeew, <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+), <code>{{ a20_code }}</code> (-$10 on A20), or <code>{{ g31_code }}</code> (-{{ save_g31 | money }} on Group 31) is automatically applied in your cart drawer and carried to checkout. You can also copy the code here if you prefer entering it manually.
           </div>
         </div>
         <div class="sn-bf-faq-item">

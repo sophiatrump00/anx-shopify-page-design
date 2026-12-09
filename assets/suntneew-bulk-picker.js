@@ -29,6 +29,14 @@
         { min: 5, pct: 14 },
       ],
     },
+    B_A20: {
+      packPct: { 1: 0, 2: 8, 4: 11 },
+      bulkTiers: [
+        { min: 20, pct: 30 },
+        { min: 10, pct: 28 },
+        { min: 5, pct: 26 },
+      ],
+    },
     C: {
       packPct: { 1: 0, 2: 8, 4: 11 },
       bulkTiers: [

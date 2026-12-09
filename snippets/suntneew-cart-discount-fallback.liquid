@@ -18,6 +18,7 @@
     endif
 
     assign sn_g31_code = ''
+    assign sn_a20_code = ''
     assign sn_has_single_eligible = false
 
     for item in cart.items
@@ -25,6 +26,7 @@
       assign sn_variant_lc = item.variant.title | default: '' | downcase
       assign sn_vid_str = item.variant_id | append: ''
       assign sn_is_g31 = false
+      assign sn_is_a20 = false
       if item.product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
         assign sn_is_g31 = true
         if sn_vid_str == '52569095799079'
@@ -34,6 +36,17 @@
         elsif sn_vid_str == '51847422509351' and item.quantity < 5 and sn_g31_code == ''
           assign sn_g31_code = 'G31SAVE16'
         endif
+      elsif item.product.handle == 'suntneew-a20-jump-starter-8000mah'
+        assign sn_is_a20 = true
+        if sn_vid_str == '52569105170727' or sn_vid_str == '52569105072423' or sn_vid_str == '52569105269031' or sn_vid_str == '52569105367335'
+          assign sn_a20_code = 'A20SAVE26'
+        elsif sn_vid_str == '52569105137959' or sn_vid_str == '52569105039655' or sn_vid_str == '52569105236263' or sn_vid_str == '52569105334567'
+          if sn_a20_code != 'A20SAVE26'
+            assign sn_a20_code = 'A20SAVE14'
+          endif
+        elsif item.quantity < 5 and sn_a20_code == ''
+          assign sn_a20_code = 'A20SAVE10'
+        endif
       endif
 
       assign sn_is_multipack = false
@@ -41,7 +54,7 @@
         assign sn_is_multipack = true
       endif
 
-      if sn_is_g31 == false and item.quantity == 1 and sn_is_multipack == false and sn_item_price >= sn_min_subtotal_cents
+      if sn_is_g31 == false and sn_is_a20 == false and item.quantity == 1 and sn_is_multipack == false and sn_item_price >= sn_min_subtotal_cents
         assign sn_has_single_eligible = true
       endif
     endfor
@@ -50,6 +63,8 @@
 
     if sn_g31_code != blank
       assign sn_fallback_code = sn_g31_code
+    elsif sn_a20_code != blank
+      assign sn_fallback_code = sn_a20_code
     elsif sn_has_single_eligible and sn_cart_orig_total >= sn_min_subtotal_cents and sn_promo_code != blank
       assign sn_fallback_code = sn_promo_code
     endif

@@ -10,6 +10,24 @@
     '52569095799079': { code: 'G31SAVE119', cents: 11900 },
   };
   const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
+  const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
+  const A20_VARIANT_COUPONS = {
+    '51848503001383': { code: 'A20SAVE10', cents: 1000 },
+    '51847425032487': { code: 'A20SAVE10', cents: 1000 },
+    '51864706285863': { code: 'A20SAVE10', cents: 1000 },
+    '51864706318631': { code: 'A20SAVE10', cents: 1000 },
+    '52569105137959': { code: 'A20SAVE14', cents: 1400 },
+    '52569105039655': { code: 'A20SAVE14', cents: 1400 },
+    '52569105236263': { code: 'A20SAVE14', cents: 1400 },
+    '52569105334567': { code: 'A20SAVE14', cents: 1400 },
+    '52569105170727': { code: 'A20SAVE26', cents: 2600 },
+    '52569105072423': { code: 'A20SAVE26', cents: 2600 },
+    '52569105269031': { code: 'A20SAVE26', cents: 2600 },
+    '52569105367335': { code: 'A20SAVE26', cents: 2600 },
+  };
+  const A20_CODES = new Set(['A20SAVE10', 'A20SAVE14', 'A20SAVE26']);
+  const A20_2PK_IDS = new Set(['52569105137959', '52569105039655', '52569105236263', '52569105334567']);
+  const A20_4PK_IDS = new Set(['52569105170727', '52569105072423', '52569105269031', '52569105367335']);
 
   let autoSyncInFlight = false;
   let lastAutoSyncSignature = '';
@@ -45,6 +63,8 @@
         variantCoupons:
           targetBar.dataset.snVariantCouponsMode === 'g31'
             ? G31_VARIANT_COUPONS
+            : targetBar.dataset.snVariantCouponsMode === 'a20'
+            ? A20_VARIANT_COUPONS
             : parseVariantCoupons(targetBar.dataset.snVariantCoupons),
       };
     }
@@ -81,7 +101,7 @@
     const clean = String(code || '').trim().toUpperCase();
     if (!clean) return false;
     const cfg = getConfiguredPromo();
-    return clean === cfg.code || G31_CODES.has(clean);
+    return clean === cfg.code || G31_CODES.has(clean) || A20_CODES.has(clean);
   }
 
   function parseCodeSet(raw) {
@@ -527,6 +547,8 @@
           bar,
           G31_CODES.has(code)
             ? `Code ${code} applies automatically to matching Group 31 packs (5+ bulk discount beats coupon).`
+            : A20_CODES.has(code)
+            ? `Code ${code} applies automatically to matching A20 packs (5+ bulk discount beats coupon).`
             : `Code ${code} applies to single-unit orders $${cfg.minUsd}+ (larger pack savings auto-apply instead).`
         );
       }
@@ -586,22 +608,34 @@
 
       const items = Array.isArray(cart.items) ? cart.items : [];
       let g31Code = '';
+      let a20Code = '';
       for (const item of items) {
-        if (extractItemHandle(item) !== G31_HANDLE) continue;
+        const h = extractItemHandle(item);
         const vid = String(item?.variant_id || '');
-        if (vid === '52569095799079') {
-          g31Code = 'G31SAVE119';
-          break;
-        }
-        if (vid === '52569095766311' && g31Code !== 'G31SAVE119') {
-          g31Code = 'G31SAVE49';
-        } else if (vid === '51847422509351' && Number(item?.quantity || 0) < 5 && !g31Code) {
-          g31Code = 'G31SAVE16';
+        if (h === G31_HANDLE) {
+          if (vid === '52569095799079') {
+            g31Code = 'G31SAVE119';
+            break;
+          }
+          if (vid === '52569095766311' && g31Code !== 'G31SAVE119') {
+            g31Code = 'G31SAVE49';
+          } else if (vid === '51847422509351' && Number(item?.quantity || 0) < 5 && !g31Code) {
+            g31Code = 'G31SAVE16';
+          }
+        } else if (h === A20_HANDLE) {
+          if (A20_4PK_IDS.has(vid)) {
+            a20Code = 'A20SAVE26';
+          } else if (A20_2PK_IDS.has(vid) && a20Code !== 'A20SAVE26') {
+            a20Code = 'A20SAVE14';
+          } else if (!A20_2PK_IDS.has(vid) && !A20_4PK_IDS.has(vid) && Number(item?.quantity || 0) < 5 && !a20Code) {
+            a20Code = 'A20SAVE10';
+          }
         }
       }
       const hasSingleEligibleItem = items.some(
         (item) =>
           extractItemHandle(item) !== G31_HANDLE &&
+          extractItemHandle(item) !== A20_HANDLE &&
           Number(item?.quantity || 0) === 1 &&
           !/\b(2|4)\s*units?\b/i.test(String(item?.variant_title || '')) &&
           Number(item?.original_price ?? item?.price ?? 0) >= cfg.minCents
@@ -611,6 +645,8 @@
       let targetCode = '';
       if (g31Code) {
         targetCode = g31Code;
+      } else if (a20Code) {
+        targetCode = a20Code;
       } else if (hasSingleEligibleItem && cartTotal >= cfg.minCents) {
         targetCode = cfg.code;
       }
@@ -712,6 +748,7 @@
     const totalUnits = Math.max(1, Number(detail.totalUnits ?? detail.qty ?? 1));
     const activeCents = Number(detail.total || detail.unitPrice || getCurrentVariantPriceCents() || 0);
     updatePdpBarDisplay(activeCents, totalUnits, {
+      variantId: String(detail.variantId || ''),
       savedCents: Number(detail.savedCents ?? detail.saved ?? 0),
       effectiveUnitCents: Number(detail.effectiveUnitPrice || 0),
       isBulk: Boolean(detail.isBulk),

@@ -5,6 +5,10 @@
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
   const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
   const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
+  const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
+  const A20_CODES = new Set(['A20SAVE10', 'A20SAVE14', 'A20SAVE26']);
+  const A20_2PK_IDS = new Set(['52569105137959', '52569105039655', '52569105236263', '52569105334567']);
+  const A20_4PK_IDS = new Set(['52569105170727', '52569105072423', '52569105269031', '52569105367335']);
 
   function getRoot() {
     const r = window.Shopify?.routes?.root || '/';
@@ -22,6 +26,7 @@
   function pickOptimalCartCode(cart, promoCode, promoPct, promoMinCents) {
     const items = Array.isArray(cart?.items) ? cart.items : [];
     let g31Code = '';
+    let a20Code = '';
     let hasEligibleSingle = false;
 
     for (const item of items) {
@@ -39,6 +44,14 @@
         } else if (vid === '51847422509351' && q > 0 && q < 5 && !g31Code) {
           g31Code = 'G31SAVE16';
         }
+      } else if (h === A20_HANDLE) {
+        if (A20_4PK_IDS.has(vid)) {
+          a20Code = 'A20SAVE26';
+        } else if (A20_2PK_IDS.has(vid) && a20Code !== 'A20SAVE26') {
+          a20Code = 'A20SAVE14';
+        } else if (!A20_2PK_IDS.has(vid) && !A20_4PK_IDS.has(vid) && q > 0 && q < 5 && !a20Code) {
+          a20Code = 'A20SAVE10';
+        }
       } else if (q === 1 && !/\b(2|4)\s*units?\b/i.test(title) && unitCents >= promoMinCents) {
         hasEligibleSingle = true;
       }
@@ -46,6 +59,9 @@
 
     if (g31Code) {
       return g31Code;
+    }
+    if (a20Code) {
+      return a20Code;
     }
     if (hasEligibleSingle && promoCode && promoPct > 0) {
       return promoCode;
@@ -80,7 +96,7 @@
     const promoCode = String(config.promoCode || 'SN5').trim().toUpperCase();
     const promoPct = Math.max(0, Number(config.promoPercent ?? 5));
     const promoMinCents = Math.max(0, Number(config.promoMinCents ?? 4500));
-    const ALLOWED_CODES = new Set([promoCode, ...G31_CODES]);
+    const ALLOWED_CODES = new Set([promoCode, ...G31_CODES, ...A20_CODES]);
     const variants = config.variants || {};
     const prices = config.prices || {};
     let isEnded = false;
