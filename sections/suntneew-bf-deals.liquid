@@ -2,8 +2,8 @@
 <script src="{{ 'suntneew-bf-deals.js' | asset_url }}" defer></script>
 
 {%- liquid
-  assign promo_code = settings.sn_promo_code | default: 'CW7' | strip | upcase
-  assign promo_pct = settings.sn_promo_percent | default: 7 | plus: 0
+  assign promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign promo_pct = settings.sn_promo_percent | default: 5 | plus: 0
   assign promo_min_usd = settings.sn_promo_min_subtotal | default: 45 | plus: 0
   assign promo_min_cents = promo_min_usd | times: 100
   assign keep_mult = 100 | minus: promo_pct
@@ -50,7 +50,7 @@
   assign cmp_230ah = p_230ah.compare_at_price | default: 84999
   assign pr_g24 = p_g24.price | default: 24999
   assign cmp_g24 = p_g24.compare_at_price | default: 37999
-  assign pr_g31 = p_g31.price | default: 18900
+  assign pr_g31 = p_g31.price | default: 20500
   assign cmp_g31 = p_g31.compare_at_price | default: 32999
   assign pr_314ah = p_314ah.price | default: 56999
   assign cmp_314ah = p_314ah.compare_at_price | default: 68999
@@ -60,7 +60,7 @@
   assign cmp_m7 = p_m7.compare_at_price | default: 14999
   assign pr_b21ap = p_b21ap.price | default: 10999
   assign cmp_b21ap = p_b21ap.compare_at_price | default: 16999
-  assign pr_a20 = p_a20.price | default: 3999
+  assign pr_a20 = p_a20.price | default: 4999
   assign cmp_a20 = p_a20.compare_at_price | default: 6699
   assign pr_kp700 = p_kp700.price | default: 7999
   assign cmp_kp700 = p_kp700.compare_at_price | default: 12499
@@ -101,8 +101,15 @@
   assign save_230ah = pr_230ah | minus: fin_230ah
   assign fin_g24 = pr_g24 | times: keep_mult | divided_by: 100.0 | round
   assign save_g24 = pr_g24 | minus: fin_g24
-  assign fin_g31 = pr_g31 | times: keep_mult | divided_by: 100.0 | round
-  assign save_g31 = pr_g31 | minus: fin_g31
+  if pr_g31 >= 20000
+    assign g31_code = 'G31SAVE16'
+    assign save_g31 = 1600
+    assign fin_g31 = pr_g31 | minus: 1600
+  else
+    assign g31_code = promo_code
+    assign fin_g31 = pr_g31 | times: keep_mult | divided_by: 100.0 | round
+    assign save_g31 = pr_g31 | minus: fin_g31
+  endif
   assign fin_314ah = pr_314ah | times: keep_mult | divided_by: 100.0 | round
   assign save_314ah = pr_314ah | minus: fin_314ah
   assign fin_a3 = pr_a3 | times: keep_mult | divided_by: 100.0 | round
@@ -117,7 +124,8 @@
   assign save_u32 = pr_u32 | minus: fin_u32
   assign fin_oj02 = pr_oj02 | times: keep_mult | divided_by: 100.0 | round
   assign save_oj02 = pr_oj02 | minus: fin_oj02
-  assign fin_a20 = pr_a20 | minus: 500
+  assign fin_a20 = pr_a20 | times: keep_mult | divided_by: 100.0 | round
+  assign save_a20 = pr_a20 | minus: fin_a20
   assign fin_u23_2pk_unit = pr_u23 | times: 92 | divided_by: 100.0 | round
   assign fin_230ah_2pk_unit = pr_230ah | times: 92 | divided_by: 100.0 | round
   assign fin_230ah_4pk_unit = pr_230ah | times: 89 | divided_by: 100.0 | round
@@ -134,51 +142,27 @@
   style="--sn-bf-hero-bg: url('{{ 'sn-cw-hero-bg-2026.webp' | asset_url }}'); --sn-bf-vip-bg: url('{{ 'sn-cw-bulk-bg-2026.webp' | asset_url }}');"
 >
   <!-- Sticky Light Anchor Nav -->
-  <nav class="sn-bf-anchor-bar" aria-label="Cyber Week Extended Sections">
+  <nav class="sn-bf-anchor-bar" aria-label="Direct Deals Sections">
     <div class="sn-bf-anchor-bar__inner">
       <div class="sn-bf-anchor-links">
         <a href="#featured-deals" class="sn-bf-anchor-link is-active" data-sn-bf-anchor="featured-deals">Featured Deals</a>
-        <a href="#cyber-week-deals" class="sn-bf-anchor-link" data-sn-bf-anchor="cyber-week-deals">All Cyber Week Deals</a>
+        <a href="#all-deals" class="sn-bf-anchor-link" data-sn-bf-anchor="all-deals">All Deals</a>
         <a href="#bulk-savings" class="sn-bf-anchor-link" data-sn-bf-anchor="bulk-savings">Multi-Pack &amp; Bulk Savings</a>
         <a href="#coupon-guide" class="sn-bf-anchor-link" data-sn-bf-anchor="coupon-guide">Coupon Guide</a>
       </div>
-      <a href="#cyber-week-deals" class="sn-bf-btn-primary">Shop Now</a>
+      <a href="#all-deals" class="sn-bf-btn-primary">Shop Now</a>
     </div>
   </nav>
-
-  <!-- Ended State Banner (auto-revealed after 2026-12-07T15:00:00+08:00) -->
-  <section class="sn-bf-ended-banner" data-sn-bf-ended-banner hidden aria-live="polite">
-    <div class="sn-bf-ended-banner__card">
-      <span class="sn-bf-ended-banner__badge">EVENT CLOSED · DEC 7, 2026</span>
-      <h2>Cyber Week Extended Has Ended</h2>
-      <p>Our Cyber Week Extended {{ promo_code }} promotion ended on Dec 7, 2026 (2:00 AM EST / Dec 6, 11:00 PM PST). Shop our full RV Battery and Jump Starter collections with ongoing 5% OFF (<code>SN5</code>) and automatic multi-pack bulk savings up to 25% OFF.</p>
-      <div class="sn-bf-ended-banner__actions">
-        <a href="{{ routes.collections_url }}/rv-batteries" class="sn-bf-btn-primary">Shop RV Batteries</a>
-        <a href="{{ routes.collections_url }}/jump-starters" class="sn-bf-btn-secondary">Shop Jump Starters</a>
-      </div>
-    </div>
-  </section>
 
   <!-- Hero Section -->
   <section class="sn-bf-hero" id="top">
     <div class="sn-bf-container sn-bf-hero__grid">
       <div>
-        <div class="sn-bf-hero-eyebrow"><span class="sn-bf-dot"></span>CYBER WEEK EXTENDED · ENDS DEC 7</div>
-        <h1>Cyber Week Extended — Save Up to <span class="sn-bf-orange-text">46% + Extra {{ promo_pct }}% OFF ({{ promo_code }})</span></h1>
+        <div class="sn-bf-hero-eyebrow"><span class="sn-bf-dot"></span>SUNTNEEW DIRECT DEALS · FREE US 48-STATE SHIPPING</div>
+        <h1>SuntNeew Direct Deals — Save Up to <span class="sn-bf-orange-text">46% + Extra {{ promo_pct }}% OFF ({{ promo_code }})</span></h1>
         <p class="sn-bf-hero__sub">
-          Missed the rush? Cyber Week savings continue through Dec 7. Take an <strong>extra {{ promo_pct }}% OFF</strong> single-unit orders ${{ promo_min_usd }}+ with code <strong>{{ promo_code }}</strong>, grab the A20 Jump Starter for <strong>$34.99</strong> (<code>A20SAVE5</code>), or save <strong>up to 25% automatically</strong> on 2/4/5+ packs.
+          Shop factory-direct RV batteries and 12V jump starters. Take an <strong>extra {{ promo_pct }}% OFF</strong> single-unit orders ${{ promo_min_usd }}+ with code <strong>{{ promo_code }}</strong>, save <strong>$16 OFF</strong> Group 31 100Ah with <code>{{ g31_code }}</code>, or save <strong>up to 25% automatically</strong> on 2/4/5+ packs.
         </p>
-
-        <div class="sn-bf-countdown-wrap">
-          <div class="sn-bf-countdown-label" data-cd-label>Cyber Week Ends In</div>
-          <div class="sn-bf-countdown-boxes" role="timer" aria-live="polite">
-            <div class="sn-bf-cd-box"><span class="sn-bf-cd-val" data-cd="days">00</span><span class="sn-bf-cd-unit">DAYS</span></div>
-            <div class="sn-bf-cd-box"><span class="sn-bf-cd-val" data-cd="hours">00</span><span class="sn-bf-cd-unit">HRS</span></div>
-            <div class="sn-bf-cd-box"><span class="sn-bf-cd-val" data-cd="mins">00</span><span class="sn-bf-cd-unit">MIN</span></div>
-            <div class="sn-bf-cd-box"><span class="sn-bf-cd-val" data-cd="secs">00</span><span class="sn-bf-cd-unit">SEC</span></div>
-          </div>
-          <div class="sn-bf-countdown-tz">Ends Dec 7, 2:00 AM EST · Dec 6, 11:00 PM PST</div>
-        </div>
 
         <div class="sn-bf-hero__ctas">
           <a href="#featured-deals" class="sn-bf-btn-primary">Shop Featured Deals</a>
@@ -188,16 +172,16 @@
 
       <div class="sn-bf-hero-showcase">
         <div class="sn-bf-hero-showcase__head">
-          <span>CYBER WEEK HIGHLIGHTS</span>
+          <span>DIRECT DEAL HIGHLIGHTS</span>
           <span>Auto-Applied in Cart</span>
         </div>
         <div class="sn-bf-hero-showcase__grid">
           <a href="{{ url_a20 }}" class="sn-bf-hero-mini-card">
             <div class="sn-bf-hero-mini-card__img">
-              <span class="sn-bf-hero-mini-pill">40% OFF</span>
+              <span class="sn-bf-hero-mini-pill">29% OFF</span>
               <img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="240" height="240" loading="eager">
             </div>
-            <div class="sn-bf-hero-mini-tag">A20: -$5 OFF (A20SAVE5)</div>
+            <div class="sn-bf-hero-mini-tag">A20: {{ promo_pct }}% OFF ({{ promo_code }})</div>
             <div class="sn-bf-hero-mini-title">A20 8,000mAh Jump Starter</div>
             <div class="sn-bf-hero-mini-price"><strong>{{ fin_a20 | money }}</strong><span>({{ pr_a20 | money }} list)</span><del>{{ cmp_a20 | money }}</del></div>
           </a>
@@ -207,7 +191,7 @@
               <span class="sn-bf-hero-mini-pill">43% OFF</span>
               <img src="{{ img_g31 }}" alt="{{ p_g31.title | escape }}" width="240" height="180" loading="eager">
             </div>
-            <div class="sn-bf-hero-mini-tag">G31: {{ promo_pct }}% OFF ({{ promo_code }})</div>
+            <div class="sn-bf-hero-mini-tag">G31: {{ save_g31 | money }} OFF ({{ g31_code }})</div>
             <div class="sn-bf-hero-mini-title">Group 31 100Ah Battery</div>
             <div class="sn-bf-hero-mini-price"><strong>{{ fin_g31 | money }}</strong><span>({{ pr_g31 | money }} list)</span><del>{{ cmp_g31 | money }}</del></div>
           </a>
@@ -241,11 +225,11 @@
     <div class="sn-bf-container">
       <div class="sn-bf-section-head">
         <div>
-          <span class="sn-bf-section-kicker">EXTENDED THROUGH DEC 7</span>
-          <h2 class="sn-bf-section-title">Cyber Week Featured Deals</h2>
-          <p class="sn-bf-section-desc">Top RV batteries and winter-ready jump starters with extra {{ promo_pct }}% OFF ({{ promo_code }}) on single units and automatic 8%–25% OFF bulk tiers.</p>
+          <span class="sn-bf-section-kicker">FACTORY-DIRECT VALUE</span>
+          <h2 class="sn-bf-section-title">Featured Power &amp; Jump Starter Deals</h2>
+          <p class="sn-bf-section-desc">Top RV batteries and winter-ready jump starters with extra {{ promo_pct }}% OFF ({{ promo_code }}) on single units, $16 OFF G31 ({{ g31_code }}), and automatic 8%–25% OFF bulk tiers.</p>
         </div>
-        <a href="#cyber-week-deals" class="sn-bf-btn-secondary">See All 12 Deals →</a>
+        <a href="#all-deals" class="sn-bf-btn-secondary">See All 12 Deals →</a>
       </div>
 
       <div class="sn-bf-flash-grid">
@@ -253,7 +237,7 @@
         <article class="sn-bf-flash-card">
           <div class="sn-bf-flash-card__stage">
             <div class="sn-bf-badge-row">
-              <span class="sn-bf-badge-off">40% OFF</span>
+              <span class="sn-bf-badge-off">29% OFF</span>
               <span class="sn-bf-badge-warm">WINTER BESTSELLER</span>
             </div>
             <a href="{{ url_a20 }}"><img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="320" height="320" loading="lazy"></a>
@@ -270,8 +254,8 @@
               <span class="sn-bf-price-now">{{ pr_a20 | money }}</span>
               <span class="sn-bf-price-compare">{{ cmp_a20 | money }}</span>
             </div>
-            <div class="sn-bf-coupon-callout sn-bf-coupon-callout--warm">
-              <span>Code <code>A20SAVE5</code> (-$5.00 through Dec 11)</span>
+            <div class="sn-bf-coupon-callout">
+              <span>Code <code>{{ promo_code }}</code> (-{{ promo_pct }}% · Save {{ save_a20 | money }})</span>
               <strong>Final {{ fin_a20 | money }}</strong>
             </div>
             <div class="sn-bf-card-actions">
@@ -302,8 +286,8 @@
               <span class="sn-bf-price-now">{{ pr_g31 | money }}</span>
               <span class="sn-bf-price-compare">{{ cmp_g31 | money }}</span>
             </div>
-            <div class="sn-bf-coupon-callout">
-              <span>Code <code>{{ promo_code }}</code> (-{{ promo_pct }}% · Save {{ save_g31 | money }})</span>
+            <div class="sn-bf-coupon-callout sn-bf-coupon-callout--warm">
+              <span>Code <code>{{ g31_code }}</code> (Save {{ save_g31 | money }})</span>
               <strong>Final {{ fin_g31 | money }}</strong>
             </div>
             <div class="sn-bf-card-actions">
@@ -380,14 +364,14 @@
     </div>
   </section>
 
-  <!-- Section: Cyber Week Extended Deals by Category (All 12 Active SKUs) -->
-  <section class="sn-bf-section sn-bf-section--white" id="cyber-week-deals">
+  <!-- Section: All Direct Deals by Category (All 12 Active SKUs) -->
+  <section class="sn-bf-section sn-bf-section--white" id="all-deals">
     <div class="sn-bf-container">
       <div class="sn-bf-section-head">
         <div>
-          <span class="sn-bf-section-kicker">FULL CYBER WEEK LINEUP</span>
-          <h2 class="sn-bf-section-title">Cyber Week Deals by Category</h2>
-          <p class="sn-bf-section-desc">Compare all 12 SuntNeew SKUs, apply {{ promo_code }} ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) or A20SAVE5 (-$5 on A20), or select 2/4 Pack tiers for automatic bulk savings.</p>
+          <span class="sn-bf-section-kicker">FULL PRODUCT LINEUP</span>
+          <h2 class="sn-bf-section-title">Current Deals by Category</h2>
+          <p class="sn-bf-section-desc">Compare all 12 SuntNeew SKUs, apply {{ promo_code }} ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) or {{ g31_code }} (save {{ save_g31 | money }} on Group 31), or select 2/4 Pack tiers for automatic bulk savings.</p>
         </div>
       </div>
 
@@ -402,7 +386,7 @@
         <!-- 8. A20 -->
         <article class="sn-bf-deal-card" data-sn-bf-card data-cat="jump-starters" data-has-bulk="true">
           <div class="sn-bf-deal-card__media">
-            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">40% OFF</span></div>
+            <div class="sn-bf-badge-row"><span class="sn-bf-badge-off">29% OFF</span></div>
             <a href="{{ url_a20 }}"><img src="{{ img_a20 }}" alt="{{ p_a20.title | escape }}" width="320" height="320" loading="lazy"></a>
           </div>
           <div class="sn-bf-deal-card__body">
@@ -417,11 +401,11 @@
             <div class="sn-bf-deal-card__prices">
               <span class="now">{{ fin_a20 | money }}</span>
               <span class="was">{{ cmp_a20 | money }}</span>
-              <span class="gmc-note">List price: {{ pr_a20 | money }} · Extended through Dec 11</span>
+              <span class="gmc-note">List price: {{ pr_a20 | money }} · 2pk 8% / 4pk 11% auto bulk</span>
             </div>
-            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
-              <span>Code <strong>A20SAVE5</strong> (-$5) → <strong>{{ fin_a20 | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="A20SAVE5">Copy Code</button>
+            <div class="sn-bf-code-bar">
+              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_a20 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="a20" data-qty="1">Add to Cart</button>
@@ -450,9 +434,9 @@
               <span class="was">{{ cmp_g31 | money }}</span>
               <span class="gmc-note">List price: {{ pr_g31 | money }} · 2-Pack $349.99 / 4-Pack $679.99</span>
             </div>
-            <div class="sn-bf-code-bar">
-              <span>Code <strong>{{ promo_code }}</strong> ({{ promo_pct }}% OFF) → <strong>{{ fin_g31 | money }}</strong></span>
-              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
+            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
+              <span>Code <strong>{{ g31_code }}</strong> (-{{ save_g31 | money }}) → <strong>{{ fin_g31 | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ g31_code }}">Copy {{ g31_code }}</button>
             </div>
             <div class="sn-bf-deal-card__footer">
               <button type="button" class="sn-bf-btn-atc" data-sn-bf-atc="g31" data-qty="1">Add to Cart</button>
@@ -853,8 +837,8 @@
       <div class="sn-bf-section-head">
         <div>
           <span class="sn-bf-section-kicker">INSTANT SAVINGS CENTER</span>
-          <h2 class="sn-bf-section-title">Cyber Week Coupon &amp; Bulk Savings Guide</h2>
-          <p class="sn-bf-section-desc">Everything applies seamlessly — use <code>{{ promo_code }}</code> on single units, <code>A20SAVE5</code> on A20, or add 2+ units to trigger automatic bulk tiers.</p>
+          <h2 class="sn-bf-section-title">Direct Coupon &amp; Bulk Savings Guide</h2>
+          <p class="sn-bf-section-desc">Everything applies seamlessly — use <code>{{ promo_code }}</code> on single units (${{ promo_min_usd }}+), <code>{{ g31_code }}</code> on Group 31, or add 2+ units to trigger automatic bulk tiers.</p>
         </div>
       </div>
 
@@ -863,14 +847,14 @@
           <div class="sn-bf-step-num">1</div>
           <div>
             <h3>Single Units ($45+)</h3>
-            <p>Code <code>{{ promo_code }}</code> takes {{ promo_pct }}% OFF single-unit RV batteries and jump starters through Dec 7.</p>
+            <p>Code <code>{{ promo_code }}</code> takes {{ promo_pct }}% OFF eligible single-unit RV batteries and jump starters (including A20 at {{ fin_a20 | money }}).</p>
           </div>
         </div>
         <div class="sn-bf-step-card">
           <div class="sn-bf-step-num">2</div>
           <div>
-            <h3>A20 Special ($34.99)</h3>
-            <p><code>A20SAVE5</code> takes $5.00 OFF the A20 Jump Starter ($39.99 → $34.99) through Dec 11.</p>
+            <h3>Group 31 Special ({{ fin_g31 | money }})</h3>
+            <p><code>{{ g31_code }}</code> takes {{ save_g31 | money }} OFF the Group 31 100Ah RV Battery ({{ pr_g31 | money }} → {{ fin_g31 | money }}).</p>
           </div>
         </div>
         <div class="sn-bf-step-card">
@@ -890,17 +874,17 @@
       <div class="sn-bf-voucher-grid" data-sn-bf-cgrid="codes">
         <div class="sn-bf-voucher-card">
           <div class="sn-bf-voucher-amount">{{ promo_pct }}% OFF</div>
-          <div class="sn-bf-voucher-sub">Orders ${{ promo_min_usd }}+ · Ends Dec 7</div>
+          <div class="sn-bf-voucher-sub">Orders ${{ promo_min_usd }}+ · Ongoing</div>
           <div class="sn-bf-voucher-model">All Eligible Single-Unit SKUs</div>
-          <div class="sn-bf-voucher-final">230Ah {{ fin_230ah | money }} · G24 {{ fin_g24 | money }} · G31 {{ fin_g31 | money }} · A3 {{ fin_a3 | money }}</div>
+          <div class="sn-bf-voucher-final">A20 {{ fin_a20 | money }} · 230Ah {{ fin_230ah | money }} · G24 {{ fin_g24 | money }} · A3 {{ fin_a3 | money }}</div>
           <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">{{ promo_code }}</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="{{ promo_code }}">Copy Code</button></div>
         </div>
         <div class="sn-bf-voucher-card">
-          <div class="sn-bf-voucher-amount">-$5.00</div>
-          <div class="sn-bf-voucher-sub">Per Order · Ends Dec 11</div>
-          <div class="sn-bf-voucher-model">A20 8,000mAh Jump Starter</div>
-          <div class="sn-bf-voucher-final">List {{ pr_a20 | money }} → Final {{ fin_a20 | money }}</div>
-          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">A20SAVE5</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="A20SAVE5">Copy Code</button></div>
+          <div class="sn-bf-voucher-amount">-{{ save_g31 | money }}</div>
+          <div class="sn-bf-voucher-sub">Group 31 100Ah 1-Pack · Ongoing</div>
+          <div class="sn-bf-voucher-model">SuntNeew 12.8V 100Ah Group 31</div>
+          <div class="sn-bf-voucher-final">List {{ pr_g31 | money }} → Final {{ fin_g31 | money }} (2pk $349.99 / 4pk $679.99)</div>
+          <div class="sn-bf-voucher-foot"><span class="sn-bf-voucher-code">{{ g31_code }}</span><button type="button" class="sn-bf-voucher-copy" data-sn-bf-copy="{{ g31_code }}">Copy Code</button></div>
         </div>
       </div>
 
@@ -936,18 +920,18 @@
       </div>
 
       <div class="sn-bf-coupon-rule-note">
-        <strong>Discount Rules:</strong> Code <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) ends <strong>Dec 7, 2026 (2:00 AM EST / Dec 6, 11:00 PM PST)</strong>. <code>A20SAVE5</code> (-$5 on A20) runs through Dec 11. Automatic multi-pack and 5+ bulk discounts take the highest eligible savings automatically and do not double-stack with <code>{{ promo_code }}</code> or <code>A20SAVE5</code>.
+        <strong>Discount Rules:</strong> Code <code>{{ promo_code }}</code> takes {{ promo_pct }}% OFF eligible single-unit orders ${{ promo_min_usd }}+. Group 31 1/2/4-Pack orders automatically apply <code>{{ g31_code }}</code> / <code>G31SAVE49</code> / <code>G31SAVE119</code>. Automatic multi-pack and 5+ bulk discounts take the highest eligible savings automatically and do not double-stack with promo codes.
       </div>
     </div>
   </section>
 
-  <!-- Section: Trust Strip & Cyber Week FAQ -->
+  <!-- Section: Trust Strip & Direct Deals FAQ -->
   <section class="sn-bf-section sn-bf-section--canvas" id="trust-faq">
     <div class="sn-bf-container">
       <div class="sn-bf-section-head">
         <div>
           <span class="sn-bf-section-kicker">BUY WITH CONFIDENCE</span>
-          <h2 class="sn-bf-section-title">Delivery, Warranty &amp; Cyber Week FAQ</h2>
+          <h2 class="sn-bf-section-title">Delivery, Warranty &amp; Savings FAQ</h2>
         </div>
       </div>
 
@@ -985,11 +969,11 @@
       <div class="sn-bf-faq-list">
         <div class="sn-bf-faq-item is-open">
           <button type="button" class="sn-bf-faq-q" data-sn-bf-faq-btn aria-expanded="true">
-            <span>Do I need to manually type {{ promo_code }} or A20SAVE5 at checkout?</span>
+            <span>Do I need to manually type {{ promo_code }} or {{ g31_code }} at checkout?</span>
             <span>+</span>
           </button>
           <div class="sn-bf-faq-a">
-            No. When you add an eligible single-unit item to your cart on SuntNeew, <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) or <code>A20SAVE5</code> (-$5 on A20) is automatically applied in your cart drawer and carried to checkout. You can also copy the code here if you prefer entering it manually.
+            No. When you add an eligible item to your cart on SuntNeew, <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF orders ${{ promo_min_usd }}+) or <code>{{ g31_code }}</code> (-{{ save_g31 | money }} on Group 31) is automatically applied in your cart drawer and carried to checkout. You can also copy the code here if you prefer entering it manually.
           </div>
         </div>
         <div class="sn-bf-faq-item">
@@ -1012,11 +996,11 @@
         </div>
         <div class="sn-bf-faq-item">
           <button type="button" class="sn-bf-faq-q" data-sn-bf-faq-btn aria-expanded="false">
-            <span>When does Cyber Week Extended end?</span>
+            <span>Do promo codes work on 2-Pack, 4-Pack, or bulk orders?</span>
             <span>+</span>
           </button>
           <div class="sn-bf-faq-a">
-            Cyber Week Extended and code <code>{{ promo_code }}</code> ({{ promo_pct }}% OFF) end on <strong>December 7, 2026 at 2:00 AM EST</strong> (December 6, 11:00 PM PST). Code <code>A20SAVE5</code> runs through December 11, 2026 at 2:00 AM EST.
+            Group 31 2-Pack ($349.99 net) and 4-Pack ($679.99 net) use dedicated pack coupons (<code>G31SAVE49</code> / <code>G31SAVE119</code>), while all other multi-packs and 5+ unit bulk orders receive automatic 8%–25% OFF directly in your cart.
           </div>
         </div>
       </div>
@@ -1027,10 +1011,12 @@
 
   <script type="application/json" data-sn-bf-config>
   {
-    "endsAt": {{ section.settings.ends_at | default: '2026-12-07T15:00:00+08:00' | json }},
+    "evergreen": true,
     "promoCode": {{ promo_code | json }},
     "promoPercent": {{ promo_pct | json }},
     "promoMinCents": {{ promo_min_cents | json }},
+    "g31Code": {{ g31_code | json }},
+    "g31VariantId": {{ v_g31 | json }},
     "variants": {
       "230ah": {{ v_230ah | json }},
       "g24": {{ v_g24 | json }},
@@ -1055,18 +1041,11 @@
 
 {% schema %}
 {
-  "name": "Cyber Week Extended Deals",
-  "settings": [
-    {
-      "type": "text",
-      "id": "ends_at",
-      "label": "Event end time (ISO-8601 with timezone)",
-      "default": "2026-12-07T15:00:00+08:00"
-    }
-  ],
+  "name": "SuntNeew Direct Deals",
+  "settings": [],
   "presets": [
     {
-      "name": "Cyber Week Extended Deals"
+      "name": "SuntNeew Direct Deals"
     }
   ]
 }

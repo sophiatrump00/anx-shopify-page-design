@@ -26,29 +26,12 @@
     assign pdp_variant_id_str = pdp_variant.id | append: ''
     assign unit_cents = pdp_variant.price | default: product.price | default: 0
     assign single_unit_cents = unit_cents
-    if is_a20_handle
-      for v in product.variants
-        if v.title contains '1 unit' and v.available
-          assign single_unit_cents = v.price
-          break
-        endif
-      endfor
-    endif
-  endif
-
-  assign use_a20_fixed = false
-  if is_a20_handle and single_unit_cents > 0 and single_unit_cents < min_subtotal_cents
-    assign use_a20_fixed = true
   endif
 
   assign fixed_coupon_code = ''
   assign fixed_coupon_cents = 0
   assign fixed_coupon_label = ''
-  if use_a20_fixed
-    assign fixed_coupon_code = 'A20SAVE5'
-    assign fixed_coupon_cents = 500
-    assign fixed_coupon_label = '$5'
-  elsif is_g31_handle
+  if is_g31_handle
     case pdp_variant_id_str
       when '52569095799079'
         assign fixed_coupon_code = 'G31SAVE119'
@@ -79,18 +62,14 @@
   assign applied_titles_joined = ''
   assign applied_amount = 0
   assign is_applied = false
-  assign is_a20_applied = false
   assign is_g31_applied = false
 
   for app in cart.discount_applications
     assign app_code_up = app.title | upcase | strip
     assign wrapped_code = ',' | append: app_code_up | append: ','
-    if app_code_up == promo_code or app_code_up == 'A20SAVE5' or app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
+    if app_code_up == promo_code or app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
       if app_code_up == active_pdp_code or promo_context == 'cart'
         assign is_applied = true
-      endif
-      if app_code_up == 'A20SAVE5'
-        assign is_a20_applied = true
       endif
       if app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
         assign is_g31_applied = true
@@ -136,10 +115,6 @@
       data-sn-promo-percent="{{ promo_pct }}"
       data-sn-promo-min-cents="{{ min_subtotal_cents }}"
       data-sn-promo-min-usd="{{ promo_min_usd }}"
-      {% if use_a20_fixed %}
-        data-sn-a20-fixed-code="A20SAVE5"
-        data-sn-a20-fixed-cents="500"
-      {% endif %}
       {% if use_fixed_coupon %}
         data-sn-fixed-code="{{ fixed_coupon_code | escape }}"
         data-sn-fixed-cents="{{ fixed_coupon_cents }}"
@@ -200,7 +175,6 @@
   {%- elsif promo_context == 'cart' -%}
     {%- liquid
       assign has_single_unit_item = false
-      assign has_low_a20_pack = false
       assign g31_cart_code = ''
       assign g31_cart_label = ''
       assign g31_cart_cents = 0
@@ -222,9 +196,6 @@
             assign g31_cart_label = '$16 OFF'
             assign g31_cart_cents = 1600
           endif
-        endif
-        if item.product.handle == 'suntneew-a20-jump-starter-8000mah' and item.original_price < min_subtotal_cents and item.quantity < 5
-          assign has_low_a20_pack = true
         endif
         if is_g31_item == false and item.quantity == 1
           assign has_single_unit_item = true
@@ -280,37 +251,6 @@
             <span class="sn-promo-chip__cond">G31 Special</span>
             <span class="sn-promo-chip__cta" data-sn-promo-cta>
               {%- if is_g31_applied -%}✓ Applied{%- else -%}Apply{%- endif -%}
-            </span>
-          </button>
-        </div>
-        <p class="sn-promo-bar__status" data-sn-promo-status role="status" aria-live="polite" hidden></p>
-      </div>
-    {%- elsif has_low_a20_pack -%}
-      <div
-        class="sn-promo-bar sn-promo-bar--cart"
-        data-sn-promo-bar
-        data-sn-context="cart"
-        data-sn-promo-group="coupon"
-        data-sn-promo-code="{{ promo_code | escape }}"
-        data-sn-promo-percent="{{ promo_pct }}"
-        data-sn-promo-min-cents="{{ min_subtotal_cents }}"
-        data-sn-promo-min-usd="{{ promo_min_usd }}"
-        data-sn-a20-fixed-code="A20SAVE5"
-        data-sn-a20-fixed-cents="500"
-        data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
-      >
-        <div class="sn-promo-bar__chips sn-promo-bar__chips--flush">
-          <button
-            type="button"
-            class="sn-promo-chip{% if is_a20_applied %} is-applied{% endif %}"
-            data-sn-promo-apply="A20SAVE5"
-            aria-pressed="{% if is_a20_applied %}true{% else %}false{% endif %}"
-          >
-            <strong class="sn-promo-chip__amount">$5 OFF</strong>
-            <code class="sn-promo-chip__code">A20SAVE5</code>
-            <span class="sn-promo-chip__cond">A20 Special</span>
-            <span class="sn-promo-chip__cta" data-sn-promo-cta>
-              {%- if is_a20_applied -%}✓ Applied{%- else -%}Apply{%- endif -%}
             </span>
           </button>
         </div>

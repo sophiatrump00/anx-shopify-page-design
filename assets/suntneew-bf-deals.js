@@ -3,7 +3,8 @@
 
   const SESSION_KEY = 'sn_active_promo_code';
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
-  const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
+  const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
+  const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
 
   function getRoot() {
     const r = window.Shopify?.routes?.root || '/';
@@ -20,25 +21,34 @@
 
   function pickOptimalCartCode(cart, promoCode, promoPct, promoMinCents) {
     const items = Array.isArray(cart?.items) ? cart.items : [];
+    let g31Code = '';
     let hasEligibleSingle = false;
-    let hasLowA20Pack = false;
 
     for (const item of items) {
       const h = extractItemHandle(item);
       const q = Math.max(0, Number(item?.quantity || 0));
+      const vid = String(item?.variant_id || '');
+      const title = String(item?.variant_title || '');
       const unitCents = Number(item?.original_price ?? item?.price ?? 0);
-      if (h === A20_HANDLE && unitCents > 0 && unitCents < promoMinCents && q > 0 && q < 5) {
-        hasLowA20Pack = true;
-      } else if (q === 1 && unitCents >= promoMinCents) {
+
+      if (h === G31_HANDLE) {
+        if (vid === '52569095799079') {
+          g31Code = 'G31SAVE119';
+        } else if (vid === '52569095766311' && g31Code !== 'G31SAVE119') {
+          g31Code = 'G31SAVE49';
+        } else if (vid === '51847422509351' && q > 0 && q < 5 && !g31Code) {
+          g31Code = 'G31SAVE16';
+        }
+      } else if (q === 1 && !/\b(2|4)\s*units?\b/i.test(title) && unitCents >= promoMinCents) {
         hasEligibleSingle = true;
       }
     }
 
+    if (g31Code) {
+      return g31Code;
+    }
     if (hasEligibleSingle && promoCode && promoPct > 0) {
       return promoCode;
-    }
-    if (hasLowA20Pack) {
-      return 'A20SAVE5';
     }
     return '';
   }
@@ -65,11 +75,12 @@
       config = {};
     }
 
-    const endMs = Date.parse(config.endsAt || '2026-12-07T15:00:00+08:00');
-    const promoCode = String(config.promoCode || 'CW7').trim().toUpperCase();
-    const promoPct = Math.max(0, Number(config.promoPercent ?? 7));
+    const isEvergreen = config.evergreen !== false;
+    const endMs = config.endsAt ? Date.parse(config.endsAt) : NaN;
+    const promoCode = String(config.promoCode || 'SN5').trim().toUpperCase();
+    const promoPct = Math.max(0, Number(config.promoPercent ?? 5));
     const promoMinCents = Math.max(0, Number(config.promoMinCents ?? 4500));
-    const ALLOWED_CODES = new Set([promoCode, 'A20SAVE5']);
+    const ALLOWED_CODES = new Set([promoCode, ...G31_CODES]);
     const variants = config.variants || {};
     const prices = config.prices || {};
     let isEnded = false;
@@ -86,45 +97,43 @@
     }
 
     function applyEndedState(ended) {
+      if (isEvergreen) {
+        isEnded = false;
+        return;
+      }
       isEnded = ended;
       const endedBanner = rootEl.querySelector('[data-sn-bf-ended-banner]');
       if (endedBanner) endedBanner.hidden = !ended;
       rootEl.querySelectorAll('[data-sn-bf-atc], [data-sn-bf-bundle]').forEach((btn) => {
         btn.disabled = ended;
-        if (ended && btn.hasAttribute('data-sn-bf-atc')) {
-          btn.textContent = 'Event Ended';
-        }
       });
     }
 
-    function updateCountdown() {
-      const nowMs = Date.now();
-      const diff = nowMs >= endMs ? 0 : endMs - nowMs;
-      const ended = diff === 0;
-      if (ended !== isEnded) {
-        applyEndedState(ended);
-      }
+    if (!isEvergreen && Number.isFinite(endMs)) {
+      const updateCountdown = () => {
+        const nowMs = Date.now();
+        const diff = nowMs >= endMs ? 0 : endMs - nowMs;
+        const ended = diff === 0;
+        if (ended !== isEnded) {
+          applyEndedState(ended);
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
 
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-
-      const dEl = rootEl.querySelector('[data-cd="days"]');
-      const hEl = rootEl.querySelector('[data-cd="hours"]');
-      const mEl = rootEl.querySelector('[data-cd="mins"]');
-      const sEl = rootEl.querySelector('[data-cd="secs"]');
-      const lblEl = rootEl.querySelector('[data-cd-label]');
-
-      if (dEl) dEl.textContent = String(d).padStart(2, '0');
-      if (hEl) hEl.textContent = String(h).padStart(2, '0');
-      if (mEl) mEl.textContent = String(m).padStart(2, '0');
-      if (sEl) sEl.textContent = String(s).padStart(2, '0');
-      if (lblEl) lblEl.textContent = ended ? 'Event Ended (Dec 7, 2026)' : 'Cyber Week Ends In';
+        const dEl = rootEl.querySelector('[data-cd="days"]');
+        const hEl = rootEl.querySelector('[data-cd="hours"]');
+        const mEl = rootEl.querySelector('[data-cd="mins"]');
+        const sEl = rootEl.querySelector('[data-cd="secs"]');
+        if (dEl) dEl.textContent = String(d).padStart(2, '0');
+        if (hEl) hEl.textContent = String(h).padStart(2, '0');
+        if (mEl) mEl.textContent = String(m).padStart(2, '0');
+        if (sEl) sEl.textContent = String(s).padStart(2, '0');
+      };
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
     }
-
-    updateCountdown();
-    window.setInterval(updateCountdown, 1000);
 
     // Category filter tabs
     function selectCategory(cat) {
@@ -231,10 +240,6 @@
     rootEl.querySelectorAll('[data-sn-bf-copy]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const code = btn.dataset.snBfCopy;
-        if (isEnded && code === promoCode) {
-          showToast(`${promoCode} expired on Dec 7 — try SN5 (5% OFF)`);
-          return;
-        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).catch(() => {});
         }
@@ -255,10 +260,6 @@
 
     // Real Shopify Cart Add + Optimal Auto-Applied Coupon + Open Drawer
     async function addItemsAndOpenCart(items, btn) {
-      if (isEnded) {
-        showToast('Cyber Week Extended has ended.');
-        return;
-      }
       if (!items.length || btn.disabled) return;
 
       const prevText = btn.textContent;
@@ -330,11 +331,11 @@
 
         btn.textContent = '✓ Added';
         window.setTimeout(() => {
-          btn.disabled = isEnded;
-          btn.textContent = isEnded ? 'Event Ended' : prevText;
+          btn.disabled = false;
+          btn.textContent = prevText;
         }, 1200);
       } catch {
-        btn.disabled = isEnded;
+        btn.disabled = false;
         btn.textContent = prevText;
         showToast('Could not add item to cart. Please try again.');
       }
@@ -370,7 +371,7 @@
     });
 
     // Scroll spy for sticky anchor nav
-    const anchorIds = ['featured-deals', 'cyber-week-deals', 'bulk-savings', 'coupon-guide'];
+    const anchorIds = ['featured-deals', 'all-deals', 'bulk-savings', 'coupon-guide'];
     window.addEventListener(
       'scroll',
       () => {

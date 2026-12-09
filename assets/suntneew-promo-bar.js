@@ -3,7 +3,6 @@
 
   const SESSION_KEY = 'sn_active_promo_code';
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
-  const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
   const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
   const G31_VARIANT_COUPONS = {
     '51847422509351': { code: 'G31SAVE16', cents: 1600 },
@@ -34,17 +33,13 @@
   function getConfiguredPromo(bar) {
     const targetBar = bar || document.querySelector('[data-sn-promo-bar]');
     if (targetBar && targetBar.dataset.snPromoCode) {
-      const a20FixedCode = String(targetBar.dataset.snA20FixedCode || '').trim().toUpperCase();
-      const a20FixedCents = Math.max(0, Number(targetBar.dataset.snA20FixedCents || 0));
-      const fixedCode = String(targetBar.dataset.snFixedCode || a20FixedCode || '').trim().toUpperCase();
-      const fixedCents = Math.max(0, Number(targetBar.dataset.snFixedCents || a20FixedCents || 0));
+      const fixedCode = String(targetBar.dataset.snFixedCode || '').trim().toUpperCase();
+      const fixedCents = Math.max(0, Number(targetBar.dataset.snFixedCents || 0));
       return {
         code: String(targetBar.dataset.snPromoCode || 'SN5').trim().toUpperCase(),
         pct: Math.max(0, Number(targetBar.dataset.snPromoPercent || 5)),
         minCents: Math.max(0, Number(targetBar.dataset.snPromoMinCents || 4500)),
         minUsd: Math.max(0, Number(targetBar.dataset.snPromoMinUsd || 45)),
-        a20FixedCode,
-        a20FixedCents,
         fixedCode,
         fixedCents,
         variantCoupons:
@@ -63,8 +58,6 @@
           pct: Math.max(0, Number(cfg.promoPercent ?? 5)),
           minCents,
           minUsd: Math.round(minCents / 100),
-          a20FixedCode: '',
-          a20FixedCents: 0,
           fixedCode: '',
           fixedCents: 0,
           variantCoupons: null,
@@ -78,8 +71,6 @@
       pct: 5,
       minCents: 4500,
       minUsd: 45,
-      a20FixedCode: '',
-      a20FixedCents: 0,
       fixedCode: '',
       fixedCents: 0,
       variantCoupons: null,
@@ -90,7 +81,7 @@
     const clean = String(code || '').trim().toUpperCase();
     if (!clean) return false;
     const cfg = getConfiguredPromo();
-    return clean === cfg.code || clean === 'A20SAVE5' || G31_CODES.has(clean);
+    return clean === cfg.code || G31_CODES.has(clean);
   }
 
   function parseCodeSet(raw) {
@@ -534,9 +525,7 @@
       if (hasInapplicable) {
         setStatus(
           bar,
-          code === 'A20SAVE5'
-            ? 'Code A20SAVE5 applies automatically to A20 1/2/4 Pack orders (5+ bulk discount beats $5).'
-            : G31_CODES.has(code)
+          G31_CODES.has(code)
             ? `Code ${code} applies automatically to matching Group 31 packs (5+ bulk discount beats coupon).`
             : `Code ${code} applies to single-unit orders $${cfg.minUsd}+ (larger pack savings auto-apply instead).`
         );
@@ -610,12 +599,6 @@
           g31Code = 'G31SAVE16';
         }
       }
-      const hasLowA20Pack = items.some(
-        (item) =>
-          extractItemHandle(item) === A20_HANDLE &&
-          Number(item?.original_price ?? item?.price ?? 0) < cfg.minCents &&
-          Number(item?.quantity || 0) < 5
-      );
       const hasSingleEligibleItem = items.some(
         (item) =>
           extractItemHandle(item) !== G31_HANDLE &&
@@ -630,8 +613,6 @@
         targetCode = g31Code;
       } else if (hasSingleEligibleItem && cartTotal >= cfg.minCents) {
         targetCode = cfg.code;
-      } else if (hasLowA20Pack) {
-        targetCode = 'A20SAVE5';
       }
       if (!targetCode) return;
 
