@@ -1,0 +1,394 @@
+{%- liquid
+  assign m_code = section.settings.model_code | default: 'c2' | downcase
+  assign cur_var = product.selected_or_first_available_variant
+  assign cur_iso = request.locale.iso_code | default: 'de' | downcase
+  assign is_de = false
+  if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
+    assign is_de = true
+  endif
+  assign live_price = cur_var.price | money
+  assign upper_code = m_code | upcase
+-%}
+
+{{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-b21ap-eu.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-jump-eu.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="sn-a20-pdp sn-b21ap-eu-pdp sn-jump-eu-pdp"
+  id="top"
+  data-sn-jump-eu-pdp
+  data-model="{{ m_code }}"
+  data-lang="{% if is_de %}de{% else %}en{% endif %}"
+  data-variant-id="{{ cur_var.id }}"
+  data-available="{{ cur_var.available | json }}"
+>
+  <script type="application/json" data-sn-jump-config>
+    {
+      "modelCode": {{ m_code | json }},
+      "lang": "{% if is_de %}de{% else %}en{% endif %}",
+      "cartAddUrl": {{ routes.cart_add_url | json }},
+      "selectedVariantId": {{ cur_var.id | json }},
+      "glbUrl": {{ section.settings.glb_url | json }},
+      "variants": [
+        {%- for v in product.variants -%}
+          {
+            "id": {{ v.id | json }},
+            "title": {{ v.title | json }},
+            "options": {{ v.options | json }},
+            "price": {{ v.price | json }},
+            "priceFormatted": {{ v.price | money | json }},
+            "compareAtPriceFormatted": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}""{% endif %},
+            "available": {{ v.available | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "assets": {
+        {%- case m_code -%}
+          {%- when 'a3' -%}
+            "sn-jump-a3-exterior.glb": {{ 'sn-jump-a3.glb' | asset_url | json }},
+            "sn-jump-a3-3d-poster.webp": {{ 'sn-jump-a3-3d-poster.webp' | asset_url | json }},
+            "sn-jump-a3-gallery-01-main.webp": {{ 'sn-jump-a3-gallery-01-main.webp' | asset_url | json }},
+            "sn-jump-a3-gallery-02-power-engine.webp": {{ 'sn-jump-a3-gallery-02-power-engine.webp' | asset_url | json }},
+            "sn-jump-a3-gallery-03-clamps-safety.webp": {{ 'sn-jump-a3-gallery-03-clamps-safety.webp' | asset_url | json }},
+            "sn-jump-a3-gallery-04-pd60w-charging.webp": {{ 'sn-jump-a3-gallery-04-pd60w-charging.webp' | asset_url | json }},
+            "sn-jump-a3-gallery-05-led-night.webp": {{ 'sn-jump-a3-gallery-05-led-night.webp' | asset_url | json }},
+            "sn-jump-a3-gallery-06-ports-dimensions.webp": {{ 'sn-jump-a3-gallery-06-ports-dimensions.webp' | asset_url | json }},
+            "sn-jump-a3-gallery-07-inbox-flatlay.webp": {{ 'sn-jump-a3-gallery-07-inbox-flatlay.webp' | asset_url | json }},
+            "sn-jump-a3-editorial-hero-16x9.webp": {{ 'sn-jump-a3-editorial-hero-16x9.webp' | asset_url | json }},
+            "sn-jump-a3-bento-01-temp-allseason.webp": {{ 'sn-jump-a3-bento-01-temp-allseason.webp' | asset_url | json }},
+            "sn-jump-a3-bento-02-pd60w-devices.webp": {{ 'sn-jump-a3-bento-02-pd60w-devices.webp' | asset_url | json }},
+            "sn-jump-a3-bento-03-capacity-cells.webp": {{ 'sn-jump-a3-bento-03-capacity-cells.webp' | asset_url | json }}
+          {%- when 'a20' -%}
+            "sn-jump-a20-exterior.glb": {{ 'sn-jump-a20.glb' | asset_url | json }},
+            "sn-jump-a20-3d-poster.webp": {{ 'sn-jump-a20-3d-poster.webp' | asset_url | json }},
+            "sn-jump-a20-3d-poster-red.webp": {{ 'sn-jump-a20-3d-poster-red.webp' | asset_url | json }},
+            "sn-jump-a20-gallery-01-orange.webp": {{ 'sn-jump-a20-gallery-01-orange.webp' | asset_url | json }},
+            "sn-jump-a20-gallery-01-red.webp": {{ 'sn-jump-a20-gallery-01-red.webp' | asset_url | json }},
+            "sn-jump-a20-gallery-02-jumpstart.webp": {{ 'sn-jump-a20-gallery-02-jumpstart.webp' | asset_url | json }},
+            "sn-jump-a20-gallery-03-charging.webp": {{ 'sn-jump-a20-gallery-03-charging.webp' | asset_url | json }},
+            "sn-jump-a20-gallery-04-led-night.webp": {{ 'sn-jump-a20-gallery-04-led-night.webp' | asset_url | json }},
+            "sn-jump-a20-gallery-05-clamps-safety.webp": {{ 'sn-jump-a20-gallery-05-clamps-safety.webp' | asset_url | json }},
+            "sn-jump-a20-gallery-06-ports-dimensions.webp": {{ 'sn-jump-a20-gallery-06-ports-dimensions.webp' | asset_url | json }},
+            "sn-jump-a20-gallery-07-inbox-flatlay.webp": {{ 'sn-jump-a20-gallery-07-inbox-flatlay.webp' | asset_url | json }},
+            "sn-jump-a20-editorial-hero-16x9.webp": {{ 'sn-jump-a20-editorial-hero-16x9.webp' | asset_url | json }},
+            "sn-jump-a20-bento-01-temp-allseason.webp": {{ 'sn-jump-a20-bento-01-temp-allseason.webp' | asset_url | json }},
+            "sn-jump-a20-bento-02-scenarios.webp": {{ 'sn-jump-a20-bento-02-scenarios.webp' | asset_url | json }},
+            "sn-jump-a20-bento-03-clamps-outdoor.webp": {{ 'sn-jump-a20-bento-03-clamps-outdoor.webp' | asset_url | json }}
+          {%- when 'u23' -%}
+            "sn-jump-u23-exterior.glb": {{ 'sn-jump-u23.glb' | asset_url | json }},
+            "sn-jump-u23-3d-poster.webp": {{ 'sn-jump-u23-3d-poster.webp' | asset_url | json }},
+            "sn-jump-u23-gallery-01-main.webp": {{ 'sn-jump-u23-gallery-01-main.webp' | asset_url | json }},
+            "sn-jump-u23-gallery-02-jumpstart.webp": {{ 'sn-jump-u23-gallery-02-jumpstart.webp' | asset_url | json }},
+            "sn-jump-u23-gallery-03-clamps-safety.webp": {{ 'sn-jump-u23-gallery-03-clamps-safety.webp' | asset_url | json }},
+            "sn-jump-u23-gallery-04-camping-usb.webp": {{ 'sn-jump-u23-gallery-04-camping-usb.webp' | asset_url | json }},
+            "sn-jump-u23-gallery-05-led-night.webp": {{ 'sn-jump-u23-gallery-05-led-night.webp' | asset_url | json }},
+            "sn-jump-u23-gallery-06-ports-dimensions.webp": {{ 'sn-jump-u23-gallery-06-ports-dimensions.webp' | asset_url | json }},
+            "sn-jump-u23-gallery-07-inbox-flatlay.webp": {{ 'sn-jump-u23-gallery-07-inbox-flatlay.webp' | asset_url | json }},
+            "sn-jump-u23-editorial-hero-16x9.webp": {{ 'sn-jump-u23-editorial-hero-16x9.webp' | asset_url | json }},
+            "sn-jump-u23-bento-01-temp-allseason.webp": {{ 'sn-jump-u23-bento-01-temp-allseason.webp' | asset_url | json }},
+            "sn-jump-u23-bento-02-outdoor-charging.webp": {{ 'sn-jump-u23-bento-02-outdoor-charging.webp' | asset_url | json }},
+            "sn-jump-u23-bento-03-clamps-shield.webp": {{ 'sn-jump-u23-bento-03-clamps-shield.webp' | asset_url | json }}
+          {%- else -%}
+            "sn-jump-c2-exterior.glb": {{ 'sn-jump-c2.glb' | asset_url | json }},
+            "sn-jump-c2-3d-poster.webp": {{ 'sn-jump-c2-3d-poster.webp' | asset_url | json }},
+            "sn-jump-c2-gallery-01-main.webp": {{ 'sn-jump-c2-gallery-01-main.webp' | asset_url | json }},
+            "sn-jump-c2-gallery-02-eu-2in1.webp": {{ 'sn-jump-c2-gallery-02-eu-2in1.webp' | asset_url | json }},
+            "sn-jump-c2-gallery-03-eu-jumpstart.webp": {{ 'sn-jump-c2-gallery-03-eu-jumpstart.webp' | asset_url | json }},
+            "sn-jump-c2-gallery-04-eu-compressor.webp": {{ 'sn-jump-c2-gallery-04-eu-compressor.webp' | asset_url | json }},
+            "sn-jump-c2-gallery-05-eu-4scenes.webp": {{ 'sn-jump-c2-gallery-05-eu-4scenes.webp' | asset_url | json }},
+            "sn-jump-c2-gallery-06-ports-dimensions.webp": {{ 'sn-jump-c2-gallery-06-ports-dimensions.webp' | asset_url | json }},
+            "sn-jump-c2-gallery-07-inbox-flatlay.webp": {{ 'sn-jump-c2-gallery-07-inbox-flatlay.webp' | asset_url | json }},
+            "sn-jump-c2-editorial-hero-16x9.webp": {{ 'sn-jump-c2-editorial-hero-16x9.webp' | asset_url | json }},
+            "sn-jump-c2-bento-01-display-handle.webp": {{ 'sn-jump-c2-bento-01-display-handle.webp' | asset_url | json }},
+            "sn-jump-c2-bento-02-led-usb.webp": {{ 'sn-jump-c2-bento-02-led-usb.webp' | asset_url | json }},
+            "sn-jump-c2-bento-03-clamps-nozzles.webp": {{ 'sn-jump-c2-bento-03-clamps-nozzles.webp' | asset_url | json }}
+        {%- endcase -%}
+      }
+    }
+  </script>
+
+  <div class="preview-frame" id="preview-frame">
+    <div class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">{% if is_de %}Startseite{% else %}Home{% endif %}</a>
+        <span aria-hidden="true"> / </span>
+        <a href="{{ routes.collections_url }}/jump-starters">{% if is_de %}12V Starthilfe &amp; Kompressoren{% else %}12V Jump Starters &amp; Inflators{% endif %}</a>
+        <span aria-hidden="true"> / </span>
+        <span class="sn-breadcrumb-current">{{ product.title | default: upper_code }}</span>
+      </nav>
+
+      <section class="product-hero" id="gallery">
+        <div class="product-gallery">
+          <div class="eu-gallery-mode-bar" role="tablist" aria-label="{% if is_de %}Produktansicht wählen{% else %}Select view{% endif %}">
+            <button type="button" class="eu-gmode-btn active" role="tab" aria-selected="true" data-gallery-mode="photos">{% if is_de %}Fotos (7){% else %}Photos (7){% endif %}</button>
+            <button type="button" class="eu-gmode-btn" role="tab" aria-selected="false" data-gallery-mode="3d">{% if is_de %}3D Ansicht{% else %}3D View{% endif %}</button>
+          </div>
+
+          <div class="feature-pair gallery-pair" data-carousel="gallery">
+            <div class="pair-track" id="pair-gallery" tabindex="0" role="region" aria-label="{{ product.title }}"></div>
+            <button type="button" class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="{% if is_de %}Vorheriges Bild{% else %}Previous image{% endif %}">‹</button>
+            <button type="button" class="gallery-arrow gallery-next" id="gallery-next" aria-label="{% if is_de %}Nächstes Bild{% else %}Next image{% endif %}">›</button>
+            <div class="pair-tabs gallery-thumbnails" aria-label="{% if is_de %}Miniaturen{% else %}Thumbnails{% endif %}"></div>
+            <div class="eu-gallery-dots" id="gallery-dots" aria-hidden="true"></div>
+          </div>
+
+          <div class="eu-hero-3d-panel" id="eu-hero-3d-panel" hidden>
+            <div id="eu-hero-360-host"></div>
+          </div>
+          <p class="gallery-help" id="gallery-help-caption">{% if is_de %}Wischen zum Entdecken · Tippen zum Vergrößern.{% else %}Swipe to explore · Tap to zoom.{% endif %}</p>
+
+          <div class="gallery-assurances-slot" id="gallery-assurances-slot">
+            <div class="assurances" id="purchase-assurances" role="group" aria-label="{% if is_de %}Versand &amp; EU-Support{% else %}Shipping &amp; EU Support{% endif %}">
+              <details>
+                <summary>{% if is_de %}2 Jahre EU-Garantie{% else %}2-Year EU Warranty{% endif %}</summary>
+                <div class="faq-answer"><p>{% if is_de %}Direkter EU-Support mit 24 Monaten Herstellergarantie.{% else %}Direct EU support with 24-month warranty.{% endif %}</p></div>
+              </details>
+              <details>
+                <summary>{% if is_de %}14 Tage Widerrufsrecht{% else %}14-Day EU Return{% endif %}</summary>
+                <div class="faq-answer"><p>{% if is_de %}Unkomplizierte Rückgabe innerhalb von 14 Tagen ab Erhalt.{% else %}Statutory 14-day EU withdrawal right from delivery.{% endif %}</p></div>
+              </details>
+              <details>
+                <summary>{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · 0 Customs{% endif %}</summary>
+                <div class="faq-answer"><p>{% if is_de %}2 Werktage Bearbeitung + 2–5 Werktage Versand direkt aus Deutschland.{% else %}2 business days handling + 2–5 business days transit from Germany.{% endif %}</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-summary" id="sales-summary">
+          <p class="eyebrow">SUNTNEEW EU / {{ upper_code }}</p>
+          <h1>{{ product.title }}</h1>
+          <p class="product-spec-line"></p>
+
+          <div class="eu-price-block">
+            <div class="eu-price-row">
+              <strong class="eu-price-main" id="eu-price-display">{{ live_price }}</strong>
+              <s class="eu-compare-price" id="eu-compare-display"{% unless cur_var.compare_at_price > cur_var.price %} hidden{% endunless %}>{{ cur_var.compare_at_price | money }}</s>
+              <span class="eu-price-meta">{% if is_de %}inkl. 19 % MwSt. · Kostenloser Versand ab Lager Herford (DE){% else %}incl. VAT · Free Shipping from Herford, Germany{% endif %}</span>
+            </div>
+            <div class="eu-stock-line">
+              <span class="eu-stock-dot" aria-hidden="true"></span>
+              <span>{% if is_de %}Auf Lager in Deutschland — Versand in 2 Werktagen (+ 2–5 Werktage Laufzeit){% else %}In Stock in Germany — Ships in 2 Business Days (+ 2–5 Days Transit){% endif %}</span>
+            </div>
+          </div>
+
+          <div class="eu-spec-strip" role="list" aria-label="Kernwerte"></div>
+          <ul class="product-highlights" id="product-highlights"></ul>
+
+          <div class="eu-fit-check" id="eu-fit-check">
+            <div class="eu-fit-check__head">
+              <span class="eu-fit-check__title">{% if is_de %}Passt der {{ upper_code }} zu meinem Fahrzeug?{% else %}Does {{ upper_code }} fit my vehicle?{% endif %}</span>
+              <span class="eu-fit-check__sub">{% if is_de %}12V-Kompatibilität prüfen{% else %}12V compatibility check{% endif %}</span>
+            </div>
+            <div class="eu-fit-pills" role="group" aria-label="{% if is_de %}Fahrzeugtyp wählen{% else %}Select vehicle type{% endif %}">
+              <button type="button" data-fit="pkw" aria-pressed="true">{% if is_de %}PKW Benzin{% else %}Petrol Car{% endif %}</button>
+              <button type="button" data-fit="suv" aria-pressed="false">SUV Diesel</button>
+              <button type="button" data-fit="van" aria-pressed="false">{% if is_de %}Transporter / Camper{% else %}Van / Camper{% endif %}</button>
+              <button type="button" data-fit="moto" aria-pressed="false">{% if is_de %}Motorrad{% else %}Motorcycle{% endif %}</button>
+              <button type="button" data-fit="lkw" aria-pressed="false">{% if is_de %}LKW 24V{% else %}24V Truck{% endif %}</button>
+            </div>
+            <div class="eu-fit-result is-ok" id="eu-fit-result" aria-live="polite"></div>
+          </div>
+
+          <div id="eu-dynamic-variant-slot"></div>
+
+          <form id="buy-form" action="{{ routes.cart_add_url }}" method="post">
+            <input type="hidden" id="sn-jump-variant-id" name="id" value="{{ cur_var.id }}">
+            <div class="eu-purchase-row">
+              <div class="quantity-control" aria-label="{% if is_de %}Stückzahl wählen{% else %}Select quantity{% endif %}">
+                <button type="button" id="qty-minus" aria-label="−">−</button>
+                <input type="text" id="qty-input" name="quantity" value="1" readonly aria-label="Menge">
+                <button type="button" id="qty-plus" aria-label="+">+</button>
+              </div>
+              <button id="purchase-button" class="purchase-button" type="submit"{% unless cur_var.available %} disabled{% endunless %}>
+                <span id="purchase-label">{% if cur_var.available %}{% if is_de %}In den Warenkorb{% else %}Add to Bag{% endif %}{% else %}{% if is_de %}Ausverkauft{% else %}Out of Stock{% endif %}{% endif %}</span>
+              </button>
+            </div>
+            <button id="buy-now-button" type="button" class="buy-now" data-jump-tab="specs">{% if is_de %}Technische Daten &amp; Maße prüfen ↓{% else %}Inspect Specs &amp; Dimensions ↓{% endif %}</button>
+          </form>
+
+          <div class="cart-feedback-eu" id="cart-feedback" role="status" aria-live="polite" hidden>
+            <span id="cart-feedback-text"></span>
+            <button type="button" id="cart-feedback-close" aria-label="×" style="border:0;background:none;font-size:16px;cursor:pointer;color:#181818">×</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="product-nav content" role="tablist" aria-label="{% if is_de %}Produktbereiche{% else %}Product sections{% endif %}">
+        <a class="active" href="#features" role="tab" aria-selected="true" data-pdp-tab="features">{% if is_de %}Funktionen{% else %}Features{% endif %}</a>
+        <a href="#specs" role="tab" aria-selected="false" data-pdp-tab="specs">{% if is_de %}Technische Daten{% else %}Specifications{% endif %}</a>
+        <a href="#box" role="tab" aria-selected="false" data-pdp-tab="box">{% if is_de %}Lieferumfang{% else %}In the Box{% endif %}</a>
+        <a href="#manuals" role="tab" aria-selected="false" data-pdp-tab="manuals">{% if is_de %}Handbuch{% else %}Manual{% endif %} <span class="nav-badge">PDF</span></a>
+        <a href="#faq" role="tab" aria-selected="false" data-pdp-tab="faq">FAQ</a>
+      </nav>
+
+      <div class="pdp-tab-panels">
+        <div class="pdp-tab-panel" data-tab-panel="features">
+          <section class="eu-bento-showcase" id="showcase-bento" aria-label="Highlights"></section>
+          <section class="pdp-section preparation" id="before-use">
+            <p class="eyebrow">{% if is_de %}VOR DER ERSTEN FAHRT{% else %}BEFORE YOUR DRIVE{% endif %}</p>
+            <h2>{% if is_de %}Bereit, bevor Sie es brauchen.{% else %}Ready before you need it.{% endif %}</h2>
+            <p class="section-intro"></p>
+            <div class="preparation-grid"></div>
+          </section>
+          <section class="eu-compare-section" id="compare">
+            <div class="eu-compare-head">
+              <p class="eyebrow">{% if is_de %}MODELLVERGLEICH{% else %}LINEUP COMPARISON{% endif %}</p>
+              <h2>{% if is_de %}Alle 6 SuntNeew 12V-Modelle im EU-Vergleich{% else %}All 6 SuntNeew 12V Models Side by Side{% endif %}</h2>
+            </div>
+            <div class="eu-compare-scroll">
+              <table class="eu-compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{% if is_de %}Kriterium{% else %}Specification{% endif %}</th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">C2</span></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">B21AP</span></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">M7</span></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">A3</span></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">A20</span></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">U23</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">{% if is_de %}Spitzenstrom{% else %}Peak Current{% endif %}</th><td>4.000 A</td><td>5.000 A</td><td>4.000 A</td><td>4.000 A</td><td>1.500 A</td><td>1.500 A</td></tr>
+                  <tr><th scope="row">{% if is_de %}Max. Hubraum{% else %}Engine Limit{% endif %}</th><td>8,0 L B / 5,0 L D</td><td>9,0 L B / 6,0 L D</td><td>8,0 L B / 5,0 L D</td><td>8,0 L B / 5,5 L D</td><td>6,0 L B / 3,0 L D</td><td>6,0 L B / 3,0 L D</td></tr>
+                  <tr><th scope="row">{% if is_de %}Kompressor{% else %}Compressor{% endif %}</th><td>10,3 BAR</td><td>11,0 BAR</td><td>10,3 BAR</td><td>—</td><td>—</td><td>—</td></tr>
+                  <tr><th scope="row">{% if is_de %}Akku &amp; USB{% else %}Battery &amp; USB{% endif %}</th><td>12.000 mAh</td><td>20.000 mAh · PD 45W</td><td>12.000 mAh</td><td>16.000 mAh · PD 60W</td><td>8.000 mAh · Dual USB-A</td><td>8.000 mAh · 5V/2,4A</td></tr>
+                  <tr><th scope="row">{% if is_de %}Gewicht{% else %}Weight{% endif %}</th><td>0,84 kg</td><td>1,20 kg</td><td>0,76 kg</td><td>0,77 kg</td><td>0,42 kg</td><td>0,35 kg</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="specs" hidden>
+          <section class="pdp-section detail-grid" id="specs">
+            <div class="detail-head">
+              <p class="eyebrow">{% if is_de %}TECHNISCHE DATEN{% else %}TECHNICAL SPECIFICATIONS{% endif %}</p>
+              <h2>{% if is_de %}Klare Werte nach EU-Standard.{% else %}Verified EU Metric Specifications.{% endif %}</h2>
+            </div>
+            <div class="detail-body"><dl class="spec-table"></dl></div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="box" hidden>
+          <section class="pdp-section detail-grid" id="box">
+            <div class="detail-head">
+              <p class="eyebrow">{% if is_de %}LIEFERUMFANG{% else %}IN THE BOX{% endif %}</p>
+              <h2>{% if is_de %}Komplettes Set ab Lager Herford.{% else %}Everything Included.{% endif %}</h2>
+            </div>
+            <div class="detail-body">
+              <ol class="package-list"></ol>
+              <div class="sn-box-diagram-wrap" style="margin-top:24px;">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="" data-zoom-title="SuntNeew {{ upper_code }}">
+                    <img src="{{ 'sn-jump-c2-gallery-07-inbox-flatlay.webp' | asset_url }}" width="1200" height="1200" loading="lazy" alt="SuntNeew {{ upper_code }}">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="manuals" hidden>
+          <section class="pdp-section detail-grid manuals-section" id="manuals">
+            <div class="detail-head">
+              <p class="eyebrow">{% if is_de %}HANDBÜCHER &amp; COMPLIANCE{% else %}MANUALS &amp; COMPLIANCE{% endif %}</p>
+              <h2>SuntNeew {{ upper_code }} — PDF</h2>
+            </div>
+            <div class="detail-body">
+              <div class="sn-manual-cards">
+                <article class="sn-manual-card">
+                  <div class="sn-manual-card__doc" aria-hidden="true"><span>PDF · DE/EN/FR</span></div>
+                  <div class="sn-manual-card__body">
+                    <span class="sn-manual-card__tag">EU-CDN</span>
+                    <h3 class="sn-manual-card__title">SuntNeew {{ upper_code }} — {% if is_de %}Bedienungsanleitung{% else %}User Manual{% endif %} (DE / EN / FR)</h3>
+                    <div class="sn-manual-card__actions">
+                      <a class="sn-btn sn-btn--primary" href="#manuals" target="_blank" rel="noopener" data-sn-manual-link>{% if is_de %}PDF öffnen / laden ↗{% else %}Open / Download PDF ↗{% endif %}</a>
+                    </div>
+                  </div>
+                </article>
+                <article class="sn-manual-card">
+                  <div class="sn-manual-card__doc" aria-hidden="true"><span>CE · RoHS</span></div>
+                  <div class="sn-manual-card__body">
+                    <span class="sn-manual-card__tag">EU-REP</span>
+                    <h3 class="sn-manual-card__title">VAT SPEED SL (Madrid, ES)</h3>
+                    <p class="sn-manual-card__desc">{% if is_de %}CE-EMC, RoHS &amp; UL 2743 konform · Versand ab Lager Herford (DE).{% else %}CE-EMC, RoHS &amp; UL 2743 compliant · Dispatched from Herford, Germany.{% endif %}</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="faq" hidden>
+          <section class="pdp-section sn-faq-section" id="faq">
+            <div class="sn-faq-head">
+              <p class="eyebrow">FAQ</p>
+              <h2>{% if is_de %}Häufige Fragen vor dem Kauf.{% else %}Frequently Asked Questions.{% endif %}</h2>
+            </div>
+            <div class="sn-faq-list faq-group"></div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="sticky-buy" id="sticky-buy" aria-label="{% if is_de %}Schnellkauf{% else %}Quick Buy{% endif %}" hidden>
+        <div class="sticky-buy__inner">
+          <div>
+            <strong>SuntNeew {{ upper_code }}</strong>
+            <strong id="sticky-price-display" style="margin-left:10px">{{ live_price }}</strong>
+          </div>
+          <button id="sticky-purchase-button" class="purchase-button sticky-atc-button" type="button"{% unless cur_var.available %} disabled{% endunless %}>
+            <span id="sticky-purchase-label">{% if is_de %}In den Warenkorb{% else %}Add to Bag{% endif %}</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="sn-jump-image-dialog" aria-labelledby="sn-jump-dialog-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e2e8f0">
+      <h2 id="sn-jump-dialog-title" style="margin:0;font-size:15px">SuntNeew {{ upper_code }}</h2>
+      <button type="button" id="sn-jump-dialog-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:6px 14px;font-weight:600;cursor:pointer">✕</button>
+    </div>
+    <div style="padding:16px;text-align:center">
+      <img id="sn-jump-dialog-img" src="{{ 'sn-jump-c2-gallery-01-main.webp' | asset_url }}" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;">
+    </div>
+  </dialog>
+</div>
+
+<script type="module" src="{{ 'suntneew-jump-3d-orbit.js' | asset_url }}"></script>
+<script defer src="{{ 'suntneew-jump-eu-data.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "SuntNeew Jump EU PDP",
+  "tag": "section",
+  "class": "section-jump-eu-pdp",
+  "settings": [
+    {
+      "type": "select",
+      "id": "model_code",
+      "label": "Jump Starter Model",
+      "default": "c2",
+      "options": [
+        { "value": "c2", "label": "C2 (4.000A + 10,3 BAR)" },
+        { "value": "a3", "label": "A3 (4.000A + PD 60W)" },
+        { "value": "a20", "label": "A20 (1.500A Compact)" },
+        { "value": "u23", "label": "U23 (1.500A Ultralight)" }
+      ]
+    },
+    {
+      "type": "url",
+      "id": "glb_url",
+      "label": "Optional 3D GLB CDN Override"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SuntNeew Jump EU PDP"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,443 @@
+/* Anti-Theft 360° Cycles Studio (Streamlined Apple/Canyon Turntable) */
+.js-360-wrap {
+  background: #ffffff;
+  border: 1px solid var(--cn-line, #e6e6e6);
+  border-radius: 14px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.js-360-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f3f4f6;
+  border-radius: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.js-360-webgl {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.js-360-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  -webkit-user-drag: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.js-360-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.js-360-top-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.js-360-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #181818;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.js-360-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #e65100;
+  flex-shrink: 0;
+}
+
+.js-360-hud-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.js-360-auto-btn {
+  pointer-events: auto;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  color: #181818;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.js-360-auto-btn[aria-pressed="true"] {
+  background: #181818;
+  color: #ffffff;
+  border-color: #181818;
+}
+
+.js-360-hint {
+  position: absolute;
+  left: auto;
+  right: 12px;
+  bottom: 14px;
+  transform: none;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+  font-size: 11px;
+  font-weight: 600;
+  color: #3f3f46;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 240ms ease;
+}
+
+.js-3d-dim-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.js-3d-dim-layer[hidden] {
+  display: none;
+}
+
+.js-3d-dim-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #181818;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.js-3d-dim-summary {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #181818;
+  white-space: nowrap;
+}
+
+.js-360-hint.is-hidden {
+  opacity: 0;
+}
+
+.js-360-progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 8px;
+  height: 2px;
+  background: rgba(15, 23, 42, 0.10);
+  border-radius: 99px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.js-360-progress__bar {
+  height: 100%;
+  width: 4%;
+  background: #181818;
+  border-radius: 99px;
+  transition: width 60ms linear;
+}
+
+.js-360-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #f3f4f6;
+  color: #333333;
+  font-size: 12.5px;
+  font-weight: 600;
+  z-index: 6;
+}
+
+.js-360-poster-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.72;
+  filter: blur(2px);
+}
+
+.js-360-loader__pill {
+  position: relative;
+  z-index: 2;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10);
+  color: #181818;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.js-360-loader[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .js-360-top-hud {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+  .js-360-pill-badge {
+    font-size: 9.5px;
+    padding: 4px 8px;
+    gap: 5px;
+  }
+  .js-360-hud-right {
+    gap: 4px;
+  }
+  .js-360-auto-btn {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .js-360-hint {
+    left: 50%;
+    right: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+    font-size: 9.5px;
+    padding: 4px 9px;
+  }
+  .js-3d-dim-tag {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+  .js-3d-dim-summary {
+    display: none;
+  }
+}
+/* 4-Model EU Hub Switcher & Variant Swatches */
+.eu-hub-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  flex-wrap: wrap;
+}
+.eu-hub-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #f1f5f9;
+  font: 600 12px/1.2 inherit;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+.eu-hub-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.eu-hub-btn[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+.eu-hub-btn__price {
+  font-weight: 500;
+  opacity: 0.78;
+}
+.eu-ov-bl {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(15, 23, 42, 0.80);
+  color: #ffffff;
+  padding: 9px 13px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  text-align: left;
+  pointer-events: none;
+}
+.eu-ov-bl strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.eu-ov-bl small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.88;
+  margin-top: 2px;
+}
+@media (max-width: 720px) {
+  .eu-ov-bl {
+    padding: 7px 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .eu-ov-bl small {
+    font-size: 10px;
+  }
+}
+.eu-variant-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.eu-swatch-btn {
+  appearance: none;
+  border: 1.5px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font: 600 13px/1.2 inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.eu-swatch-btn[aria-pressed="true"] {
+  border-color: #111827;
+  box-shadow: 0 0 0 1px #111827;
+}
+.eu-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .eu-hub-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .eu-hub-btn {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+}
+
+/* Swiss Overlay Badges & CAD Pins for SuntNeew EU Jump Starter Series */
+.sn-jump-eu-pdp .eu-media-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  font: 700 11px/1.2 inherit;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  pointer-events: none;
+  z-index: 3;
+}
+.sn-jump-eu-pdp .eu-cad-label,
+.sn-jump-eu-pdp .eu-cad-dim {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 700 11px/1.2 inherit;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  z-index: 3;
+}
+@media (max-width: 720px) {
+  .sn-jump-eu-pdp .eu-media-badge {
+    top: 10px;
+    left: 10px;
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+  .sn-jump-eu-pdp .eu-cad-label,
+  .sn-jump-eu-pdp .eu-cad-dim {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+}

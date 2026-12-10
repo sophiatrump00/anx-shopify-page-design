@@ -1,0 +1,1340 @@
+/**
+ * SuntNeew EU Jump Starter Series — Config-Driven PDP Schema (C2 | A3 | A20 | U23)
+ * Strict European compliance (Metric BAR/mm/kg/°C, verified EU datasheets & manuals).
+ */
+window.SN_EU_MODELS = {
+  c2: {
+    modelCode: 'C2',
+    sku: 'SN-EU-JS-C2',
+    handle: 'suntneew-c2-jump-starter-with-air-compressor-12000mah',
+    modelTag: 'C2',
+    eyebrow: 'SUNTNEEW EU / C2',
+    titleDe: 'C2 4.000A 12V-Starthilfe & 10,3 BAR Kompressor',
+    titleEn: 'C2 4,000A 12V Jump Starter & 10.3 BAR Air Compressor',
+    specLineDe: 'Geprüft für −10 °C bis +50 °C · 22-mm-Zylinder · EVA-Koffer (0,84 kg)',
+    specLineEn: 'Rated −10 °C to +50 °C · 22 mm cylinder · EVA hard case (0.84 kg)',
+    kpis: [
+      { val: '4.000 A', de: '12V Spitzenstrom', en: '12V Peak Current' },
+      { valDe: '8,0L / 5,0L', valEn: '8.0L / 5.0L', de: 'Benzin / Diesel', en: 'Petrol / Diesel' },
+      { val: '10,3 BAR', de: '150 PSI Auto-Stopp', en: '150 PSI Auto-Stop' },
+      { val: '44,4 Wh', de: '12.000 mAh · 0,84 kg', en: '12,000 mAh · 0.84 kg' },
+    ],
+    subtitleDe: '4.000 A Spitzenstrom für Motoren bis 8,0 L Benzin & 5,0 L Diesel · Integrierter 10,3 BAR Auto-Stopp-Kompressor (22-mm-Zylinder, ca. 5 Min. 195/65R15) · 12.000 mAh / 44,4 Wh · Dual-Farbdisplay · nur 0,84 kg im EVA-Koffer.',
+    subtitleEn: '4,000 A peak current for engines up to 8.0L petrol & 5.0L diesel · Built-in 10.3 BAR auto-stop compressor (22 mm cylinder, approx. 5 min 195/65R15) · 12,000 mAh / 44.4 Wh · Dual color display · only 0.84 kg in EVA hard case.',
+    priceEur: 82.99,
+    compareAtEur: 99.99,
+    variantLabelDe: 'EU-Edition · 12.000 mAh (Schwarz/Silber + EVA)',
+    variantLabelEn: 'EU Edition · 12,000 mAh (Black/Silver + EVA)',
+    variants: null,
+    ratingText: '5,0 / 5 (EU)',
+    ctaDe: 'In den Warenkorb',
+    ctaEn: 'Add to cart',
+    limits: { gasL: 8.0, dieselL: 5.0 },
+    hasCompressor: true,
+    manualUrl: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-c2-user-manual-en-fr-de.pdf?v=1796095977',
+    extraDocs: [],
+    studio3d: {
+      glbUrl: 'assets/3d/c2-exterior.glb',
+      posterUrl: 'assets/3d/c2-3d-poster.webp',
+      dracoPath: 'assets/3d/vendor/draco/',
+      dims: { h: '205 mm', w: '120 mm', d: '53 mm', weightDe: '0,84 kg', weightEn: '0.84 kg' },
+    },
+    chipsDe: ['4.000 A Starthilfe', '10,3 BAR Kompressor', '8,0 L Benzin · 5,0 L Diesel', '12.000 mAh · 44,4 Wh', '300 lm LED (3 Modi)', 'EVA-Hartschalenkoffer'],
+    chipsEn: ['4,000 A Jump Start', '10.3 BAR Compressor', '8.0L Petrol · 5.0L Diesel', '12,000 mAh · 44.4 Wh', '300 lm LED (3 Modes)', 'EVA Hard Case Included'],
+    gallery: [
+      {
+        src: 'assets/c2-gallery-01-main.webp',
+        thumb: 'assets/c2-gallery-01-main.webp',
+        badgeDe: 'C2 · 4.000 A + 10,3 BAR',
+        badgeEn: 'C2 · 4,000 A + 10.3 BAR',
+        altDe: 'SuntNeew C2 4.000A Starthilfe mit 10,3 BAR Kompressor und 10AWG Smart-Klemmen',
+        altEn: 'SuntNeew C2 4,000A Jump Starter with 10.3 BAR Compressor and 10AWG Smart Clamps',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '4.000 A · 8,0 L BENZIN / 5,0 L DIESEL', en: '4,000 A · 8.0L PETROL / 5.0L DIESEL' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: '2-IN-1 KOMBI · NUR 0,84 KG', titleEn: '2-IN-1 COMBO · ONLY 0.84 KG', subDe: '12V-Starthilfe + 10,3 BAR Auto-Stopp · inkl. EVA-Koffer', subEn: '12V Jump Start + 10.3 BAR Auto-Stop · EVA Hard Case' },
+        ],
+      },
+      {
+        src: 'assets/c2-gallery-02-eu-2in1.webp',
+        thumb: 'assets/c2-gallery-02-eu-2in1.webp',
+        badgeDe: '22-MM ZYLINDER · 5 MODI',
+        badgeEn: '22 MM CYLINDER · 5 MODES',
+        altDe: 'C2 Farbdisplay mit BAR/PSI/KPA Anzeige',
+        altEn: 'C2 dual color display showing BAR/PSI/KPA readout',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'DUAL-FARBDISPLAY · ECHTZEIT-DRUCK', en: 'DUAL COLOR DISPLAY · REALTIME BAR' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'SOLL- & IST-DRUCK IN BAR', titleEn: 'TARGET & LIVE PRESSURE IN BAR', subDe: 'Auto · Motorrad · Fahrrad · Ball · Frei-Modus (0,2–10,3 BAR)', subEn: 'Car · Motorcycle · Bike · Ball · Custom Mode (0.2–10.3 BAR)' },
+        ],
+      },
+      {
+        src: 'assets/c2-gallery-03-eu-jumpstart.webp',
+        thumb: 'assets/c2-gallery-03-eu-jumpstart.webp',
+        badgeDe: '12V-STARTHILFE · −10~+50 °C',
+        badgeEn: '12V JUMP START · −10~+50 °C',
+        altDe: 'SuntNeew C2 Starthilfe im Motorraum',
+        altEn: 'SuntNeew C2 connected to 12V car battery',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'BIS 8,0 L BENZIN · BIS 5,0 L DIESEL', en: 'UP TO 8.0L PETROL · 5.0L DIESEL' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: '4.000 A SPITZENSTROM (2.000 A START)', titleEn: '4,000 A PEAK (2,000 A CRANKING)', subDe: '10AWG EC5 Smart-Klemmen · 90 °C Abschaltung & Verpolungsschutz', subEn: '10AWG EC5 Smart Clamps · 90 °C Cutoff & Reverse Polarity Guard' },
+        ],
+      },
+      {
+        src: 'assets/c2-gallery-04-eu-compressor.webp',
+        thumb: 'assets/c2-gallery-04-eu-compressor.webp',
+        badgeDe: '10,3 BAR (150 PSI) KOMPRESSOR',
+        badgeEn: '10.3 BAR (150 PSI) COMPRESSOR',
+        altDe: 'SuntNeew C2 befüllt PKW-Reifen mit 22-mm-Zylinder',
+        altEn: 'SuntNeew C2 inflating car tire on asphalt',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '96 W MOTOR · 22-MM-ZYLINDER', en: '96 W MOTOR · 22 MM CYLINDER' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'AUTO-STOPP BEI ZIELDRUCK', titleEn: 'AUTO-STOP AT TARGET PRESSURE', subDe: '195/65R15 (0→2,5 BAR) in ca. 5 Min. · < 80 dB (1 m)', subEn: '195/65R15 (0→2.5 BAR) in approx. 5 min · < 80 dB (1 m)' },
+        ],
+      },
+      {
+        src: 'assets/c2-gallery-05-eu-4scenes.webp',
+        thumb: 'assets/c2-gallery-05-eu-4scenes.webp',
+        badgeDe: '4 ANWENDUNGSSZENARIEN',
+        badgeEn: '4 EU SCENARIOS',
+        altDe: 'PKW, Motorrad, E-Bike und Sportbälle auf einen Blick',
+        altEn: 'Car, motorcycle, bicycle and sports ball inflation',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '4 VENTILADAPTER INKLUSIVE', en: '4 NOZZLE ADAPTERS INCLUDED' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'PKW · MOTORRAD · FAHRRAD · BALL', titleEn: 'CAR · MOTO · BIKE · SPORTS BALL', subDe: 'Präzise Voreinstellung per Tastendruck · BAR / PSI / KPA / kg/cm²', subEn: 'One-tap preset modes · BAR / PSI / KPA / kg/cm²' },
+        ],
+      },
+      {
+        src: 'assets/c2-gallery-06-ports-dimensions.webp',
+        thumb: 'assets/c2-gallery-06-ports-dimensions.webp',
+        badgeDe: 'CAD-ANSICHT & MASSE',
+        badgeEn: 'CAD DIMENSIONS & PORTS',
+        altDe: 'Maßzeichnung SuntNeew C2',
+        altEn: 'SuntNeew C2 orthographic dimensions',
+        isCad: true,
+        cadPins: [
+          { style: 'left:15.5%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);', cls: 'eu-cad-dim', de: '205 mm', en: '205 mm' },
+          { style: 'left:33.5%;top:84%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '120 mm', en: '120 mm' },
+          { style: 'left:76.5%;top:51.5%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '53 mm', en: '53 mm' },
+          { style: 'left:57%;top:44.5%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'Dual-Farbdisplay · 5 Modi', en: 'Dual Color Display · 5 Modes' },
+          { style: 'left:6%;top:21.5%;', cls: 'eu-cad-label', de: 'Seiten-Tragegriff', en: 'Integrated Carry Handle' },
+          { style: 'left:76.5%;top:18%;transform:translate(-50%,-100%);', cls: 'eu-cad-label', de: '300 lm LED · EC5 · USB-C/A', en: '300 lm LED · EC5 · USB-C/A' },
+        ],
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '205 × 120 × 53 MM · 0,84 KG', en: '205 × 120 × 53 MM · 0.84 KG' }],
+      },
+      {
+        src: 'assets/c2-gallery-07-inbox-flatlay.webp',
+        thumb: 'assets/c2-gallery-07-inbox-flatlay.webp',
+        badgeDe: 'LIEFERUMFANG · EVA-KOFFER',
+        badgeEn: 'IN THE BOX · EVA CASE',
+        altDe: 'SuntNeew C2 Lieferumfang im EVA-Koffer',
+        altEn: 'SuntNeew C2 EVA case flatlay',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'KOMPLETTSET AB LAGER HERFORD (DE)', en: 'COMPLETE KIT · HERFORD WAREHOUSE' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'SOFORT STARTKLAR GELIEFERT', titleEn: 'EVERYTHING IN ONE HARD CASE', subDe: 'C2 Gerät · 10AWG EC5-Klemmen · Geflechtschlauch · 4 Adapter · USB-C · EVA · Handbuch', subEn: 'C2 Unit · 10AWG EC5 Clamps · Hose · 4 Nozzles · USB-C · EVA Case · Manual' },
+        ],
+      },
+    ],
+    bento: {
+      introEyebrowDe: 'C2 / 4-IN-1 PANNENHILFE', introEyebrowEn: 'C2 / 4-IN-1 ROADSIDE KIT',
+      introTitleDe: 'Funktionen im Überblick', introTitleEn: 'Core Capabilities',
+      introLeadDe: '4.000 A 12V-Starthilfe und digitaler 10,3 BAR Auto-Stopp-Kompressor mit Dual-Farbdisplay — nur 0,84 kg im EVA-Koffer.',
+      introLeadEn: '4,000 A 12V jump starter and 10.3 BAR auto-stop air compressor with dual color display — only 0.84 kg in an EVA case.',
+      heroImg: 'assets/c2-editorial-hero-16x9.webp',
+      heroPillDe: '4.000 A STARTHILFE & 10,3 BAR AUTO-STOPP', heroPillEn: '4,000 A JUMP START & 10.3 BAR AUTO-STOP',
+      heroEyebrowDe: '01 / PRÄZISION IN BAR STATT RATEN', heroEyebrowEn: '01 / PRECISION IN BAR, NOT GUESSWORK',
+      heroTitleDe: '2,5 BAR auf dem Farbdisplay einstellen — Auto-Stopp erledigt den Rest.', heroTitleEn: 'Dial in 2.5 BAR on the color display — auto-stop finishes cleanly.',
+      heroBodyDe: 'Der 22-mm-Zylinder (96 W) füllt einen 195/65R15-PKW-Reifen (0→2,5 BAR) in ca. 5 Minuten (< 80 dB) und bietet 5 Modi inkl. Frei-Modus sowie 4 Einheiten.',
+      heroBodyEn: 'Its 22 mm cylinder (96 W) inflates a 195/65R15 tire (0→2.5 BAR) in approx. 5 minutes (< 80 dB) across 5 preset modes and 4 measurement units.',
+      heroStats: [
+        { val: '10,3 BAR', de: '22-mm · 96 W', en: '22 mm · 96 W' },
+        { val: 'ca. 5 Min.', de: '195/65R15 Auto-Stopp', en: '195/65R15 Auto-Stop' },
+        { val: '5 Modi', de: 'inkl. Frei-Modus', en: 'incl. Custom Mode' },
+      ],
+      cards: [
+        { kickDe: '300 LM LED · 3 MODI', kickEn: '300 LM LED · 3 MODES', titleDe: '300 lm Notlicht für Lager & Panne', titleEn: '300 lm LED emergency worklight', bodyDe: 'Frontales 300-lm-Arbeitslicht (Dauerlicht, Blinken, SOS) mit über 5 Std. Laufzeit.', bodyEn: 'Front 300 lm LED light (Steady, Flash, SOS) for 5+ hours of runtime.', img: 'assets/c2-bento-01-display-handle.webp', pillDe: '300 LM LED · > 5 STD.', pillEn: '300 LM LED · 5+ HRS' },
+        { kickDe: '44,4 WH · USB-C / USB-A', kickEn: '44.4 WH · USB-C / USB-A', titleDe: 'USB-C Laden & USB-A 5V/2A Ausgang', titleEn: 'USB-C charging & USB-A 5V/2A out', bodyDe: '44,4 Wh (12.000 mAh, 4S1P): lädt per USB-C (5V/3A max., < 3,5 h) und speist Geräte über USB-A (5V/2A).', bodyEn: '44.4 Wh (12,000 mAh, 4S1P): recharges via USB-C (< 3.5 h) and powers devices via USB-A (5V/2A).', img: 'assets/c2-bento-02-led-usb.webp', pillDe: 'USB-C < 3,5 H · USB-A 5V/2A', pillEn: 'USB-C < 3.5 H · USB-A 5V/2A' },
+        { kickDe: '10AWG EC5 · MEHRFACHSCHUTZ', kickEn: '10AWG EC5 · MULTI-GUARD', titleDe: '10AWG Smart-Klemmen mit Schutzlogik', titleEn: '10AWG EC5 smart safety clamps', bodyDe: 'Verpolungs-, Kurzschluss-, Rücklade- (≤ 4 s) & 90 °C Temperaturschutz direkt im EC5-Stecker.', bodyEn: 'Reverse polarity, short-circuit, back-charge (≤ 4 s) & 90 °C cutoff protection built in.', img: 'assets/c2-bento-03-clamps-nozzles.webp', pillDe: '10AWG EC5 · 90 °C CUTOFF', pillEn: '10AWG EC5 · 90 °C CUTOFF' },
+      ],
+      darkTitleDe: 'Geprüfte Schutzschwellen statt Marketing-Mythen.', darkTitleEn: 'Verified Protection Thresholds.',
+      darkBodyDe: 'Hardware-Schutz der 10AWG EC5-Klemmen: Verpolung ab ≤ 0,8 V, Rückladeschutz ≤ 4 s, Überspannung 18,0 ± 0,5 V, Unterspannung 14,0 ± 0,5 V, 90 °C Cutoff & 5-Start-Intervallschutz.',
+      darkBodyEn: 'Verified 10AWG clamp safeguards: ≤ 0.8 V polarity lock, ≤ 4 s anti-backcharge, 18.0 ± 0.5 V / 14.0 ± 0.5 V voltage guard, 90 °C cutoff, and 5-start thermal interval.',
+      darkSpecs: [
+        { val: '−10 °C ~ +50 °C', de: 'Betrieb · 90 °C Cutoff', en: 'Operating · 90 °C Cutoff' },
+        { val: 'VAT SPEED SL', de: 'EU-REP · Madrid, ES', en: 'EU-REP · Madrid, ES' },
+        { val: '0,84 kg', de: '205 × 120 × 53 mm · EVA', en: '205 × 120 × 53 mm · EVA' },
+        { val: 'Herford (DE)', de: '2 + 2–5 Werktage · 0 € Zoll', en: '2 + 2–5 Bus. Days · 0 Customs' },
+      ],
+      boxTitleDe: 'Alles geordnet im EVA-Koffer', boxTitleEn: 'Organized in the EVA Hard Case',
+      boxBodyDe: 'C2-Gerät, 10AWG EC5-Klemmen, Luftschlauch, 4 Adapter, USB-C Kabel & DE/EN/FR Handbuch.',
+      boxBodyEn: 'C2 unit, 10AWG EC5 clamps, braided hose, 4 nozzles, USB-C cable & DE/EN/FR manual.',
+      boxImg: 'assets/c2-gallery-07-inbox-flatlay.webp',
+    },
+    prep: {
+      introDe: 'Laden Sie den C2 per USB-C einmal vollständig auf und prüfen Sie Adapter und Smart-Klemmen in Ruhe zu Hause.',
+      introEn: 'Charge C2 fully via USB-C once at home and keep valves and clamps ready in the trunk.',
+      steps: [
+        { tDe: 'Per USB-C vollladen', tEn: 'Charge via USB-C', dDe: 'In unter 3,5 Std. (5V/3A max.) aufladen und alle 3 Monate nachladen.', dEn: 'Recharge in under 3.5 h (5V/3A max) and top up every 3 months.' },
+        { tDe: '12V-System prüfen', tEn: 'Verify 12V battery', dDe: 'Bis 8,0 L Benzin & 5,0 L Diesel (12 V); niemals an 24V anschließen.', dEn: 'Up to 8.0L petrol & 5.0L diesel (12V only; never 24V).' },
+        { tDe: 'EC5 sicher anklemmen', tEn: 'Connect EC5 clamps', dDe: 'Stecker fest einstecken, Rot an (+), Schwarz an (−) anlegen.', dEn: 'Seat EC5 plug firmly; attach red to (+) and black to (−).' },
+        { tDe: 'Sollwert in BAR wählen', tEn: 'Set target in BAR', dDe: '5 Modi (3–150 PSI / 10,3 BAR) — Auto-Stopp bei Zieldruck.', dEn: '5 modes (0.2–10.3 BAR) — stops automatically at target pressure.' },
+      ],
+    },
+    specs: [
+      { kDe: 'Modell / SKU', kEn: 'Model / SKU', vDe: 'SuntNeew C2 (WK-C2 / SN-EU-JS-C2)', vEn: 'SuntNeew C2 (WK-C2 / SN-EU-JS-C2)' },
+      { kDe: 'Spitzenstrom / Startstrom', kEn: 'Peak / Starting Current', vDe: '4.000 A / 2.000 A (12 V) · 400 A Dauerstrom ≥ 1 s', vEn: '4,000 A / 2,000 A (12V) · 400 A sustained ≥ 1 s' },
+      { kDe: 'Freigegebene 12V-Motoren', kEn: 'Engine Limits (12V)', vDe: 'Bis 8,0 L Benzin · bis 5,0 L Diesel (nicht für 24V)', vEn: 'Up to 8.0L petrol · up to 5.0L diesel (12V only)' },
+      { kDe: 'Kompressor & Leistung', kEn: 'Compressor Output', vDe: '0,2–10,3 BAR (3–150 PSI) · 22-mm-Zylinder (96 W) · < 80 dB', vEn: '0.2–10.3 BAR (3–150 PSI) · 22 mm cylinder (96 W) · < 80 dB' },
+      { kDe: 'Akku & USB-Ports', kEn: 'Battery & USB', vDe: '12.000 mAh (44,4 Wh, 4S1P) · USB-C In (5V/3A max, < 3,5 h) · USB-A Out 5V/2A', vEn: '12,000 mAh (44.4 Wh, 4S1P) · USB-C In (< 3.5 h) · USB-A Out 5V/2A' },
+      { kDe: 'Smart-Klemmen (EC5)', kEn: 'Smart Clamps (EC5)', vDe: '10AWG EC5 · Verpolung ≤ 0,8 V · Rückladung ≤ 4 s · 90 °C Cutoff', vEn: '10AWG EC5 · ≤ 0.8 V polarity · ≤ 4 s anti-backcharge · 90 °C cutoff' },
+      { kDe: 'LED-Notbeleuchtung', kEn: 'LED Emergency Light', vDe: '300 lm · Dauerlicht / Blinken / SOS (> 5 Std.)', vEn: '300 lm · Steady / Flash / SOS (5+ hrs)' },
+      { kDe: 'Temperaturbereich', kEn: 'Operating Temp', vDe: 'Betrieb −10 °C ~ +50 °C · Lagerung −30 °C ~ +70 °C', vEn: 'Operating −10 °C to +50 °C · Storage −30 °C to +70 °C' },
+      { kDe: 'Gewicht & Maße', kEn: 'Weight & Dimensions', vDe: '0,84 kg · 205 × 120 × 53 mm · EVA-Koffer inklusive', vEn: '0.84 kg · 205 × 120 × 53 mm · EVA hard case included' },
+      { kDe: 'EU-Bevollmächtigter', kEn: 'EU Compliance', vDe: 'VAT SPEED SL (Madrid, ES) · CE-EMC, RoHS, UL 2743, FCC', vEn: 'VAT SPEED SL (Madrid, ES) · CE-EMC, RoHS, UL 2743, FCC' },
+    ],
+    boxItemsDe: [
+      'SuntNeew C2 12V Starthilfe & 10,3 BAR Kompressor (0,84 kg)',
+      '10AWG EC5 Smart-Starthilfeklemmen mit Schutzschaltung',
+      'Hitzebeständiger Geflecht-Luftschlauch mit Schnellspann-Kopf',
+      '4 Ventiladapter (Presta/Fahrrad, Ballnadel, 2× Freizeit-Düsen)',
+      'USB-C Ladekabel (USB-A auf USB-C)',
+      'Robuster EVA-Hartschalenkoffer',
+      'Mehrsprachige Bedienungsanleitung (DE / EN / FR)',
+    ],
+    boxItemsEn: [
+      'SuntNeew C2 12V Jump Starter & 10.3 BAR Compressor (0.84 kg)',
+      '10AWG EC5 Intelligent Jumper Clamps',
+      'Braided high-pressure air hose with quick-lock chuck',
+      '4 Nozzle Adapters (Presta, ball needle, 2× inflatables)',
+      'USB-A to USB-C Charging Cable',
+      'EVA Hard Carry Case',
+      'Multilingual User Manual (DE / EN / FR)',
+    ],
+    faqs: [
+      { qDe: 'Welche Fahrzeuge kann der C2 starten?', qEn: 'Which engines can the C2 jump-start?', aDe: 'Der C2 liefert 4.000 A Spitzenstrom (2.000 A Startstrom) für 12V-Fahrzeuge bis 8,0 L Benzin oder 5,0 L Diesel. Nicht für 24V geeignet.', aEn: 'C2 delivers 4,000 A peak (2,000 A starting) current for 12V engines up to 8.0L petrol or 5.0L diesel. Never connect to 24V vehicles.' },
+      { qDe: 'Wie lange dauert das Aufpumpen eines Autoreifens?', qEn: 'How fast does the air compressor inflate a tire?', aDe: 'Mit 22-mm-Zylinder (96 W, max. 10,3 BAR / 150 PSI) benötigt ein 195/65R15-PKW-Reifen (0→2,5 BAR) ca. 5 Minuten bei Auto-Stopp.', aEn: 'With a 22 mm cylinder (96 W, up to 10.3 BAR / 150 PSI), inflating a 195/65R15 tire from 0 to 2.5 BAR takes approx. 5 minutes with auto-stop.' },
+      { qDe: 'Woher wird der C2 nach Deutschland/EU versendet?', qEn: 'Where do EU orders ship from?', aDe: 'Versand direkt ab unserem Lager Herford (DE): 2 Werktage Bearbeitung + 2–5 Werktage Lieferzeit ohne Zollgebühren.', aEn: 'All EU orders ship directly from our Herford, Germany warehouse (2 business days handling + 2–5 business days transit, zero customs).' },
+    ],
+  },
+
+  a3: {
+    modelCode: 'A3',
+    sku: 'SN-EU-JS-A3',
+    handle: 'suntneew-a3-jump-starter-16000mah',
+    modelTag: 'A3',
+    eyebrow: 'SUNTNEEW EU / A3',
+    titleDe: 'A3 4.000A 12V-Starthilfe · 16.000 mAh & PD 60W',
+    titleEn: 'A3 4,000A 12V Jump Starter · 16,000 mAh & PD 60W',
+    specLineDe: 'Entladung −20 °C bis +60 °C · USB-C PD 60 W · 8AWG EC5 · EVA-Koffer (0,77 kg)',
+    specLineEn: 'Discharge −20 °C to +60 °C · USB-C PD 60W · 8AWG EC5 · EVA case (0.77 kg)',
+    kpis: [
+      { val: '4.000 A', de: '2.000 A Startstrom', en: '2,000 A Cranking' },
+      { valDe: '8,0L / 5,5L', valEn: '8.0L / 5.5L', de: 'Benzin / Diesel', en: 'Petrol / Diesel' },
+      { val: 'PD 60 W', de: 'USB-C Ein/Ausgang', en: 'USB-C In/Out' },
+      { val: '59,2 Wh', de: '16.000 mAh · 0,77 kg', en: '16,000 mAh · 0.77 kg' },
+    ],
+    subtitleDe: '4.000 A Spitzenstrom (2.000 A Startstrom) für große 12V-Motoren bis 8,0 L Benzin & 5,5 L Diesel · 16.000 mAh / 59,2 Wh · USB-C PD 60 W Bidirektional · 8AWG Smart-Klemmen & EVA-Koffer.',
+    subtitleEn: '4,000 A peak current (2,000 A starting) for heavy 12V engines up to 8.0L petrol & 5.5L diesel · 16,000 mAh / 59.2 Wh · USB-C PD 60W two-way fast charge · 8AWG Smart Clamps & EVA case.',
+    priceEur: 109.99,
+    compareAtEur: 129.99,
+    variantLabelDe: 'EU-Edition · 16.000 mAh (Alu-Optik Gunmetal + EVA)',
+    variantLabelEn: 'EU Edition · 16,000 mAh (Gunmetal Finish + EVA)',
+    variants: null,
+    ratingText: '5,0 / 5 (EU)',
+    ctaDe: 'In den Warenkorb',
+    ctaEn: 'Add to cart',
+    limits: { gasL: 8.0, dieselL: 5.5 },
+    hasCompressor: false,
+    manualUrl: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a3-user-manual-en-fr-de.pdf?v=1796095945',
+    extraDocs: [
+      { labelDe: 'CE-EMC Konformitätsnachweis (PDF) ↗', labelEn: 'CE-EMC Certificate (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a3-ce-emc-v20.pdf?v=1796095850' },
+    ],
+    studio3d: {
+      glbUrl: 'assets/3d/a3-exterior.glb',
+      posterUrl: 'assets/3d/a3-3d-poster.webp',
+      dracoPath: 'assets/3d/vendor/draco/',
+      dims: { h: '210 mm', w: '90 mm', d: '35 mm', weightDe: '0,77 kg', weightEn: '0.77 kg' },
+    },
+    chipsDe: ['4.000 A · 8,0L B / 5,5L D', 'PD 60 W USB-C Ein/Ausgang', '16.000 mAh · 59,2 Wh', '8AWG EC5 Smart-Klemmen', 'Entladung −20 °C ~ +60 °C', 'Inkl. EVA-Koffer'],
+    chipsEn: ['4,000 A · 8.0L P / 5.5L D', 'PD 60W USB-C In/Out', '16,000 mAh · 59.2 Wh', '8AWG EC5 Smart Clamps', 'Discharge −20 °C ~ +60 °C', 'EVA Case Included'],
+    gallery: [
+      {
+        src: 'assets/a3-gallery-01-main.webp',
+        thumb: 'assets/a3-gallery-01-main.webp',
+        badgeDe: 'A3 · 4.000 A BOOSTER',
+        badgeEn: 'A3 · 4,000 A BOOSTER',
+        altDe: 'SuntNeew A3 4.000A Starthilfe in Alu-Optik mit 8AWG Smart-Klemmen',
+        altEn: 'SuntNeew A3 4,000A Jump Starter with 8AWG Smart Clamps',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '4.000 A · 8,0 L BENZIN / 5,5 L DIESEL', en: '4,000 A · 8.0L PETROL / 5.5L DIESEL' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'PD 60 W · 16.000 MAH / 59,2 WH', titleEn: 'PD 60W · 16,000 MAH / 59.2 WH', subDe: '8AWG Klemmen (8 Schutzfunktionen) · nur 0,77 kg im EVA-Koffer', subEn: '8AWG Clamps (8 Safeguards) · 0.77 kg in EVA Hard Case' },
+        ],
+      },
+      {
+        src: 'assets/a3-gallery-02-power-engine.webp',
+        thumb: 'assets/a3-gallery-02-power-engine.webp',
+        badgeDe: '8,0 L BENZIN · 5,5 L DIESEL',
+        badgeEn: '8.0L PETROL · 5.5L DIESEL',
+        altDe: 'SuntNeew A3 im Motorraum angeschlossen',
+        altEn: 'SuntNeew A3 connected to a 12V engine bay battery',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'BIS 8,0 L BENZIN · BIS 5,5 L DIESEL', en: 'UP TO 8.0L PETROL · 5.5L DIESEL' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'HOCHSTROM-BOOSTER (OHNE KOMPRESSOR)', titleEn: 'PURE HIGH-CURRENT BOOSTER', subDe: '4.000 A Spitzenstrom / 2.000 A Startstrom für SUVs, Vans & Winterstarts', subEn: '4,000 A peak / 2,000 A cranking for large SUVs, vans & winter starts' },
+        ],
+      },
+      {
+        src: 'assets/a3-gallery-03-clamps-safety.webp',
+        thumb: 'assets/a3-gallery-03-clamps-safety.webp',
+        badgeDe: '8AWG · 8 SCHUTZFUNKTIONEN',
+        badgeEn: '8AWG · 8 SAFEGUARDS',
+        altDe: 'A3 mit roten und schwarzen 8AWG Smart-Klemmen',
+        altEn: 'A3 with heavy-duty 8AWG EC5 smart clamps',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '8AWG HOCHLEISTUNGSKLEMMEN', en: '8AWG HEAVY-DUTY CLAMPS' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: '8-FACHE SCHUTZSCHALTUNG', titleEn: '8-POINT SAFETY ARCHITECTURE', subDe: '90 °C Temperaturabschaltung · Funken-, Verpolungs- & Kurzschlussschutz', subEn: '90 °C cutoff · Spark-proof, reverse polarity & short-circuit protection' },
+        ],
+      },
+      {
+        src: 'assets/a3-gallery-04-pd60w-charging.webp',
+        thumb: 'assets/a3-gallery-04-pd60w-charging.webp',
+        badgeDe: 'PD 60 W EINGANG & AUSGANG',
+        badgeEn: 'PD 60W IN & OUT',
+        altDe: 'A3 PD 60W USB-C Schnellladen und USB-A Ports',
+        altEn: 'A3 USB-C PD 60W bidirectional charging',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'USB-C PD 60 W + USB-A 18 W + 5V/2,4A', en: 'USB-C PD 60W + USB-A 18W + 5V/2.4A' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: '59,2 WH ENERGIE FÜR LAPTOP & SMARTPHONE', titleEn: '59.2 WH POWER FOR LAPTOPS & PHONES', subDe: 'Schnelle Wiederaufladung per USB-C PD 60 W + zwei USB-A Ausgänge', subEn: 'Fast PD 60W USB-C recharge + dual USB-A device outputs' },
+        ],
+      },
+      {
+        src: 'assets/a3-gallery-05-led-night.webp',
+        thumb: 'assets/a3-gallery-05-led-night.webp',
+        badgeDe: '150 LM LED · 3 MODI',
+        badgeEn: '150 LM LED · 3 MODES',
+        altDe: 'A3 150 lm Notlicht im dunklen Motorraum',
+        altEn: 'A3 150 lm emergency LED illuminating engine bay',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '150 LM LED · DAUERLICHT / BLINKEN / SOS', en: '150 LM LED · STEADY / FLASH / SOS' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'KLARE SICHT BEI NACHTPANNEN', titleEn: 'CLEAR VISIBILITY IN DARK BREAKDOWNS', subDe: 'Stabiles Dauerlicht am Motorraum plus Blink- & SOS-Signal', subEn: 'Focused work beam plus warning strobe & SOS emergency signal' },
+        ],
+      },
+      {
+        src: 'assets/a3-gallery-06-ports-dimensions.webp',
+        thumb: 'assets/a3-gallery-06-ports-dimensions.webp',
+        badgeDe: 'CAD-ANSICHT & MASSE',
+        badgeEn: 'CAD DIMENSIONS & PORTS',
+        altDe: 'Maßzeichnung SuntNeew A3 (210 × 90 × 35 mm)',
+        altEn: 'SuntNeew A3 orthographic CAD dimensions (210 × 90 × 35 mm)',
+        isCad: true,
+        cadPins: [
+          { style: 'left:19%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);', cls: 'eu-cad-dim', de: '210 mm', en: '210 mm' },
+          { style: 'left:34.5%;top:83%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '90 mm', en: '90 mm' },
+          { style: 'left:76.5%;top:49%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '35 mm', en: '35 mm' },
+          { style: 'left:57%;top:44.5%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'Digital-Display (PD 60 W)', en: 'LED Status Display (PD 60W)' },
+          { style: 'left:6%;top:21.5%;', cls: 'eu-cad-label', de: 'PD 60 W + 18 W + 5V/2,4A', en: 'PD 60W + 18W + 5V/2.4A' },
+          { style: 'left:76.5%;top:18%;transform:translate(-50%,-100%);', cls: 'eu-cad-label', de: '150 lm LED · EC5 8AWG', en: '150 lm LED · EC5 8AWG' },
+        ],
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '210 × 90 × 35 MM · 0,77 KG', en: '210 × 90 × 35 MM · 0.77 KG' }],
+      },
+      {
+        src: 'assets/a3-gallery-07-inbox-flatlay.webp',
+        thumb: 'assets/a3-gallery-07-inbox-flatlay.webp',
+        badgeDe: 'LIEFERUMFANG · EVA-KOFFER',
+        badgeEn: 'IN THE BOX · EVA CASE',
+        altDe: 'SuntNeew A3 Komplettset mit EVA-Hartschalenkoffer',
+        altEn: 'SuntNeew A3 kit with EVA hard case',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'INKL. EVA-HARTSCHALENKOFFER', en: 'INCLUDES EVA HARD CARRY CASE' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'SCHLANK VERSTAUBAR BEI 35 MM HÖHE', titleEn: 'SLIM 35 MM PROFILE IN EVA CASE', subDe: 'A3 Gerät · 8AWG Smart-Klemmen · USB-C Kabel · EVA-Koffer · DE/EN/FR Handbuch', subEn: 'A3 Unit · 8AWG Clamps · USB-C Cable · EVA Case · DE/EN/FR Manual' },
+        ],
+      },
+    ],
+    bento: {
+      introEyebrowDe: 'A3 / HOCHSTROM & PD 60W', introEyebrowEn: 'A3 / HIGH CURRENT & PD 60W',
+      introTitleDe: 'Funktionen im Überblick', introTitleEn: 'Core Capabilities',
+      introLeadDe: '4.000 A Spitzenstrom für 8,0 L Benzin & 5,5 L Diesel, bidirektionaler USB-C PD 60 W Anschluss und 8AWG Klemmen — schlanke 35 mm Bauhöhe im EVA-Koffer.',
+      introLeadEn: '4,000 A peak output for 8.0L petrol & 5.5L diesel engines, two-way USB-C PD 60W charging and 8AWG clamps — slim 35 mm housing in an EVA case.',
+      heroImg: 'assets/a3-editorial-hero-16x9.webp',
+      heroPillDe: '4.000 A · 16.000 MAH · PD 60 W USB-C', heroPillEn: '4,000 A · 16,000 MAH · PD 60W USB-C',
+      heroEyebrowDe: '01 / STARKE LEISTUNG OHNE BALLAST', heroEyebrowEn: '01 / PURE HIGH-DISCHARGE POWER',
+      heroTitleDe: 'Gebaut für große 12V-Motoren bis 8,0 L Benzin und 5,5 L Diesel.', heroTitleEn: 'Built for demanding 12V engines up to 8.0L petrol and 5.5L diesel.',
+      heroBodyDe: 'Mit 16.000 mAh (59,2 Wh) Hochstrom-Zellen und schweren 8AWG EC5-Klemmen liefert der A3 verlässliche Reserven auch bei frostigen Temperaturen bis −20 °C.',
+      heroBodyEn: 'Powered by 16,000 mAh (59.2 Wh) high-rate cells and 8AWG EC5 clamps, the A3 delivers confident winter starts down to −20 °C.',
+      heroStats: [
+        { val: '4.000 A', de: '2.000 A Startstrom', en: '2,000 A Cranking' },
+        { val: 'PD 60 W', de: 'USB-C Ein- & Ausgang', en: 'USB-C Two-Way' },
+        { val: '59,2 Wh', de: '8AWG EC5 · 0,77 kg', en: '8AWG EC5 · 0.77 kg' },
+      ],
+      cards: [
+        { kickDe: '−20 °C ~ +60 °C ENTLADUNG', kickEn: '−20 °C ~ +60 °C DISCHARGE', titleDe: 'Zuverlässig bei Frost und Sommerhitze', titleEn: 'Reliable from Alpine frost to summer heat', bodyDe: 'Zugelassene Entladung von −20 °C bis +60 °C (Ladung 0 °C bis +45 °C) für europäische Winter.', bodyEn: 'Rated for −20 °C to +60 °C discharge (0 °C to +45 °C charging) across European seasons.', img: 'assets/a3-bento-01-temp-allseason.webp', pillDe: '−20 °C BIS +60 °C', pillEn: '−20 °C TO +60 °C' },
+        { kickDe: 'USB-C PD 60 W + 2× USB-A', kickEn: 'USB-C PD 60W + 2× USB-A', titleDe: 'Laptops & Mobilgeräte unterwegs speisen', titleEn: 'Power laptops & phones on the road', bodyDe: 'USB-C PD 60 W Ein-/Ausgang plus USB-A 18 W und 5V/2,4A Ausgang für Navigation, Kamera oder Notebook.', bodyEn: 'USB-C PD 60W in/out alongside USB-A 18W and 5V/2.4A ports for laptops, tablets and phones.', img: 'assets/a3-bento-02-pd60w-devices.webp', pillDe: 'PD 60 W · 18 W · 5V/2,4A', pillEn: 'PD 60W · 18W · 5V/2.4A' },
+        { kickDe: '16.000 MAH / 59,2 WH', kickEn: '16,000 MAH / 59.2 WH', titleDe: 'Hohe Energiedichte im flachen 35-mm-Body', titleEn: 'High capacity inside a slim 35 mm chassis', bodyDe: '59,2 Wh Reserve für wiederholte 12V-Startvorgänge bei nur 764 g (0,77 kg) Eigengewicht.', bodyEn: '59.2 Wh reserve power inside a slim 210 × 90 × 35 mm body weighing only 0.77 kg.', img: 'assets/a3-bento-03-capacity-cells.webp', pillDe: '59,2 WH · NUR 35 MM FLACH', pillEn: '59.2 WH · SLIM 35 MM' },
+      ],
+      darkTitleDe: '8-fache Hardware-Sicherheit für 8AWG Klemmen.', darkTitleEn: '8-Point Hardware Protection.',
+      darkBodyDe: 'Starke 8AWG Silikonleitungen minimieren den Spannungsabfall am Starter. Integrierter Übertemperatur-Cutoff bei 90 °C, Verpolungs-, Kurzschluss-, Überstrom-, Rücklade- und Funkenschutz.',
+      darkBodyEn: 'Thick 8AWG leads keep voltage drop low under heavy cranking loads while 90 °C thermal cutoff, spark-proof, reverse-polarity and short-circuit protection keep operation safe.',
+      darkSpecs: [
+        { val: '8AWG EC5', de: '90 °C Cutoff · 8 Schutzkreise', en: '90 °C Cutoff · 8 Safeguards' },
+        { val: 'VAT SPEED SL', de: 'EU-REP · CE-EMC zertifiziert', en: 'EU-REP · CE-EMC Certified' },
+        { val: '0,77 kg', de: '210 × 90 × 35 mm · EVA', en: '210 × 90 × 35 mm · EVA' },
+        { val: 'Herford (DE)', de: '2 + 2–5 Werktage · 0 € Zoll', en: '2 + 2–5 Bus. Days · 0 Customs' },
+      ],
+      boxTitleDe: 'Mit 8AWG Klemmen im EVA-Hartschalenkoffer', boxTitleEn: '8AWG Clamps & EVA Case Included',
+      boxBodyDe: 'A3 Gerät, 8AWG Smart-Klemmen, USB-C Ladekabel, EVA-Hartschalenkoffer & DE/EN/FR Handbuch.',
+      boxBodyEn: 'A3 Unit, 8AWG smart clamps, USB-C cable, EVA hard carry case & DE/EN/FR user manual.',
+      boxImg: 'assets/a3-gallery-07-inbox-flatlay.webp',
+    },
+    prep: {
+      introDe: 'Laden Sie den A3 über PD 60 W oder 5V USB-C einmal vollständig auf und verstauen Sie ihn im kompakten EVA-Koffer.',
+      introEn: 'Charge A3 via USB-C PD 60W at home and store it cleanly inside its EVA case.',
+      steps: [
+        { tDe: 'Per USB-C PD 60 W laden', tEn: 'Recharge via PD 60W', dDe: 'Ladung ausschließlich bei 0 °C bis +45 °C Umgebungstemperatur durchführen.', dEn: 'Charge at 0 °C to +45 °C ambient; top up every 3 months in storage.' },
+        { tDe: '12V-Fahrzeug prüfen', tEn: 'Confirm 12V vehicle', dDe: 'Für 12V-Systeme bis 8,0 L Benzin & 5,5 L Diesel (nicht für 24V).', dEn: 'For 12V vehicles up to 8.0L petrol & 5.5L diesel (never 24V).' },
+        { tDe: '8AWG EC5 fest verbinden', tEn: 'Seat 8AWG EC5 plug', dDe: 'Klemmenstecker vollständig bis zum Anschlag einstecken; Rot (+), Schwarz (−).', dEn: 'Seat EC5 plug all the way in; red clamp on (+), black on (−).' },
+        { tDe: 'Motor starten & abklemmen', tEn: 'Start & disconnect', dDe: 'Nach erfolgreichem Motorstart Klemmen innerhalb von 30 Sekunden entfernen.', dEn: 'Once engine starts, remove clamps promptly within 30 seconds.' },
+      ],
+    },
+    specs: [
+      { kDe: 'Modell / SKU', kEn: 'Model / SKU', vDe: 'SuntNeew A3 (CY-A3 / SN-EU-JS-A3)', vEn: 'SuntNeew A3 (CY-A3 / SN-EU-JS-A3)' },
+      { kDe: 'Spitzenstrom / Startstrom', kEn: 'Peak / Cranking Current', vDe: '4.000 A / 2.000 A (12 V)', vEn: '4,000 A / 2,000 A (12V)' },
+      { kDe: 'Freigegebene 12V-Motoren', kEn: 'Engine Limits (12V)', vDe: 'Bis 8,0 L Benzin · bis 5,5 L Diesel (nicht für 24V)', vEn: 'Up to 8.0L petrol · up to 5.5L diesel (12V only)' },
+      { kDe: 'Kompressor', kEn: 'Air Compressor', vDe: '— (Reines Hochstrom-Starthilfegerät ohne Kompressor)', vEn: '— (Dedicated jump starter without compressor)' },
+      { kDe: 'Akku-Kapazität & Energie', kEn: 'Battery Capacity', vDe: '16.000 mAh · 59,2 Wh', vEn: '16,000 mAh · 59.2 Wh' },
+      { kDe: 'USB-Anschlüsse', kEn: 'USB Charging Ports', vDe: 'USB-C PD 60 W Ein-/Ausgang · USB-A 18 W · USB-A 5V/2,4A', vEn: 'USB-C PD 60W In/Out · USB-A 18W · USB-A 5V/2.4A' },
+      { kDe: 'Smart-Klemmen (EC5)', kEn: 'Smart Clamps (EC5)', vDe: '8AWG Silikonkabel · 8 Schutzfunktionen · 90 °C Cutoff', vEn: '8AWG silicone cable · 8 safeguards · 90 °C cutoff' },
+      { kDe: 'LED-Notbeleuchtung', kEn: 'LED Flashlight', vDe: '150 lm · Dauerlicht / Blinken / SOS', vEn: '150 lm · Steady / Flash / SOS' },
+      { kDe: 'Temperaturbereich', kEn: 'Temperature Range', vDe: 'Entladung −20 °C ~ +60 °C · Ladung 0 °C ~ +45 °C', vEn: 'Discharge −20 °C to +60 °C · Charge 0 °C to +45 °C' },
+      { kDe: 'Gewicht & Maße', kEn: 'Weight & Dimensions', vDe: '0,77 kg (764 g) · 210 × 90 × 35 mm · EVA-Koffer', vEn: '0.77 kg (764 g) · 210 × 90 × 35 mm · EVA Hard Case' },
+    ],
+    boxItemsDe: [
+      'SuntNeew A3 4.000A Starthilfegerät (0,77 kg)',
+      '8AWG EC5 Smart-Starthilfeklemmen (8 Schutzfunktionen)',
+      'USB-C Ladekabel (für PD 60 W & Standard-Lader)',
+      'Robuster EVA-Hartschalenkoffer',
+      'Bedienungsanleitung (DE / EN / FR)',
+    ],
+    boxItemsEn: [
+      'SuntNeew A3 4,000A Jump Starter (0.77 kg)',
+      '8AWG EC5 Intelligent Jumper Clamps (8-point guard)',
+      'USB-C Charging Cable',
+      'EVA Hard Carry Case',
+      'User Manual (DE / EN / FR)',
+    ],
+    faqs: [
+      { qDe: 'Worin liegt der Unterschied zwischen A3 und C2?', qEn: 'How does the A3 differ from the C2?', aDe: 'Der A3 verzichtet bewusst auf den Luftkompressor zugunsten einer schlanken 35-mm-Bauform, höherer Kapazität (16.000 mAh / 59,2 Wh), 8AWG Klemmen (bis 5,5 L Diesel) und USB-C PD 60 W.', aEn: 'A3 omits the compressor to achieve a slim 35 mm profile, higher 16,000 mAh (59.2 Wh) capacity, heavier 8AWG clamps (up to 5.5L diesel), and bidirectional USB-C PD 60W.' },
+      { qDe: 'Kann ich ein Notebook über USB-C laden?', qEn: 'Can I power a laptop via USB-C?', aDe: 'Ja, der bidirektionale USB-C-Anschluss unterstützt Power Delivery bis 60 W zum Laden von Notebooks, Tablets und zum zügigen Nachladen des A3 selbst.', aEn: 'Yes, the bidirectional USB-C port supports up to PD 60W output for laptops/tablets and fast self-recharging.' },
+      { qDe: 'Gibt es für den A3 einen offiziellen CE-Nachweis?', qEn: 'Is official EU CE compliance documentation available?', aDe: 'Ja, sowohl die mehrsprachige Anleitung (DE/EN/FR) als auch der CE-EMC Nachweis sind im Tab „Handbuch“ direkt verlinkt.', aEn: 'Yes — both the DE/EN/FR user manual and CE-EMC certificate are linked directly under the Manual tab.' },
+    ],
+  },
+
+  a20: {
+    modelCode: 'A20',
+    sku: 'SN-EU-JS-A20',
+    handle: 'suntneew-a20-jump-starter-8000mah',
+    modelTag: 'A20',
+    eyebrow: 'SUNTNEEW EU / A20',
+    titleDe: 'A20 1.500A Kompakte 12V-Starthilfe · 8.000 mAh',
+    titleEn: 'A20 1,500A Compact 12V Jump Starter · 8,000 mAh',
+    specLineDe: 'Kompaktes ABS+PC+TPU-Gehäuse · 18W USB-C (1,5–3 Std.) · Rot / Orange (0,42 kg)',
+    specLineEn: 'Compact ABS+PC+TPU grip · 18W Type-C (1.5–3 h) · Red / Orange (0.42 kg)',
+    kpis: [
+      { val: '1.500 A', de: '750 A Startstrom', en: '750 A Cranking' },
+      { valDe: '6,0L / 3,0L', valEn: '6.0L / 3.0L', de: 'Benzin / Diesel', en: 'Petrol / Diesel' },
+      { val: '18 W In', de: '2× USB-A (max. 3A)', en: '2× USB-A (3A max)' },
+      { val: '29,6 Wh', de: '8.000 mAh · 0,42 kg', en: '8,000 mAh · 0.42 kg' },
+    ],
+    subtitleDe: 'Handliche 12V-Starthilfe mit 1.500 A Spitzenstrom (750 A Startstrom) für Benzin bis 6,0 L & Diesel bis 3,0 L · 8.000 mAh / 29,6 Wh · USB-C 18 W Eingang (1,5–3 Std.) · nur 0,42 kg in Signalorange oder Karmesinrot.',
+    subtitleEn: 'Pocket-sized 12V jump starter delivering 1,500 A peak (750 A cranking) current for petrol up to 6.0L & diesel up to 3.0L · 8,000 mAh / 29.6 Wh · Type-C 18W input (1.5–3 h) · 0.42 kg in Signal Orange or Crimson Red.',
+    priceEur: 69.99,
+    compareAtEur: 84.99,
+    variantLabelDe: '8.000 mAh EU-Farbvariante',
+    variantLabelEn: '8,000 mAh EU Color Variant',
+    variants: [
+      { id: 'orange', labelDe: '8000mAh Signalorange', labelEn: '8000mAh Signal Orange', swatch: '#ea580c', accentHex: '#ea580c', gallery01: 'assets/a20-gallery-01-orange.webp', poster3d: 'assets/3d/a20-3d-poster.webp' },
+      { id: 'red', labelDe: '8000mAh Karmesinrot', labelEn: '8000mAh Crimson Red', swatch: '#c81e1e', accentHex: '#c81e1e', gallery01: 'assets/a20-gallery-01-red.webp', poster3d: 'assets/3d/a20-3d-poster-red.webp' },
+    ],
+    ratingText: '5,0 / 5 (EU)',
+    ctaDe: 'In den Warenkorb',
+    ctaEn: 'Add to cart',
+    limits: { gasL: 6.0, dieselL: 3.0 },
+    hasCompressor: false,
+    manualUrl: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a20-user-manual-en-fr-de.pdf?v=1796095833',
+    extraDocs: [],
+    studio3d: {
+      glbUrl: 'assets/3d/a20-exterior.glb',
+      posterUrl: 'assets/3d/a20-3d-poster.webp',
+      dracoPath: 'assets/3d/vendor/draco/',
+      dims: { h: '180 mm', w: '90 mm', d: '48 mm', weightDe: '0,42 kg', weightEn: '0.42 kg' },
+    },
+    chipsDe: ['1.500 A · 6,0L B / 3,0L D', '8.000 mAh · 29,6 Wh', 'USB-C 18W (1,5–3 Std.)', '2× USB-A (5V/2A, max. 3A)', '10AWG EC5 · 90 °C Cutoff', 'Nur 0,42 kg · Rot / Orange'],
+    chipsEn: ['1,500 A · 6.0L P / 3.0L D', '8,000 mAh · 29.6 Wh', 'Type-C 18W (1.5–3 h)', '2× USB-A (5V/2A, 3A max)', '10AWG EC5 · 90 °C Cutoff', '0.42 kg · Red / Orange'],
+    gallery: [
+      {
+        src: 'assets/a20-gallery-01-orange.webp',
+        thumb: 'assets/a20-gallery-01-orange.webp',
+        badgeDe: 'A20 · 8.000 MAH',
+        badgeEn: 'A20 · 8,000 MAH',
+        altDe: 'SuntNeew A20 1.500A Starthilfe mit 10AWG Smart-Klemmen und USB-Kabel',
+        altEn: 'SuntNeew A20 1,500A Jump Starter with 10AWG clamps and cable',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '1.500 A · 6,0 L BENZIN / 3,0 L DIESEL', en: '1,500 A · 6.0L PETROL / 3.0L DIESEL' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'LEICHTE 0,42 KG · SIGNALORANGE / ROT', titleEn: 'COMPACT 0.42 KG · ORANGE / RED', subDe: 'Griffiges ABS+PC+TPU-Gehäuse mit 10AWG EC5 Smart-Klemmen', subEn: 'Textured ABS+PC+TPU grip chassis with 10AWG EC5 smart clamps' },
+        ],
+      },
+      {
+        src: 'assets/a20-gallery-02-jumpstart.webp',
+        thumb: 'assets/a20-gallery-02-jumpstart.webp',
+        badgeDe: '12V-STARTHILFE BIS 6,0 L',
+        badgeEn: '12V START UP TO 6.0L',
+        altDe: 'SuntNeew A20 im Motorraum an 12V Autobatterie',
+        altEn: 'SuntNeew A20 jump-starting 12V car battery',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '6,0 L BENZIN · 3,0 L DIESEL (12 V)', en: '6.0L PETROL · 3.0L DIESEL (12V)' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: '1.500 A SPITZENSTROM · 750 A START', titleEn: '1,500 A PEAK · 750 A CRANKING', subDe: 'Sicherheits-Timer (30s / 5s) & automatischer Kurzschlussschutz', subEn: '30s / 5s protection timeout with active short-circuit cutoff' },
+        ],
+      },
+      {
+        src: 'assets/a20-gallery-03-charging.webp',
+        thumb: 'assets/a20-gallery-03-charging.webp',
+        badgeDe: 'USB-C 18 W · DUAL USB-A',
+        badgeEn: 'USB-C 18W · DUAL USB-A',
+        altDe: 'A20 Dual USB-A Ausgang und 18W USB-C Schnellladung',
+        altEn: 'A20 Dual USB-A outputs and 18W Type-C charging',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'TYPE-C IN (5V/2A · 9V/2A) · 2× USB-A', en: 'TYPE-C IN (5V/2A · 9V/2A) · 2× USB-A' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'IN 1,5–3 STD. VOLLGELADEN', titleEn: 'RECHARGES IN 1.5–3 HOURS', subDe: 'Zwei USB-A Ausgänge (5V/2A, max. 3A gesamt) für Smartphones & Navi', subEn: 'Dual USB-A 5V/2A (3A max combined) for phones, GPS & cameras' },
+        ],
+      },
+      {
+        src: 'assets/a20-gallery-04-led-night.webp',
+        thumb: 'assets/a20-gallery-04-led-night.webp',
+        badgeDe: '20 LM LED · 3 MODI',
+        badgeEn: '20 LM LED · 3 MODES',
+        altDe: 'A20 mit integrierter 20 lm LED-Orientierungsleuchte beim Camping',
+        altEn: 'A20 compact LED light at night campsite',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '20 LM (9000K) · DAUERLICHT / BLINKEN / SOS', en: '20 LM (9000K) · STEADY / STROBE / SOS' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: '3 BELEUCHTUNGSMODI FÜR NOTFÄLLE', titleEn: '3 LIGHTING MODES AT HAND', subDe: 'Klares 9000K Orientierungslicht am Sicherungskasten, Zelt oder Kofferraum', subEn: '9000K utility LED for fuses, trunk cargo or emergency signaling' },
+        ],
+      },
+      {
+        src: 'assets/a20-gallery-05-clamps-safety.webp',
+        thumb: 'assets/a20-gallery-05-clamps-safety.webp',
+        badgeDe: '10AWG EC5 · SCHUTZSYSTEM',
+        badgeEn: '10AWG EC5 · MULTI-GUARD',
+        altDe: 'SuntNeew A20 mit 10AWG Smart-Klemmen bei Nässe und Kälte',
+        altEn: 'SuntNeew A20 with 10AWG EC5 smart safety clamps',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '10AWG EC5 · 90 °C ABSCHALTUNG', en: '10AWG EC5 · 90 °C CUTOFF' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'KEIN ERZWUNGENER KURZSCHLUSS-MODUS', titleEn: 'NO FORCED SHORT-CIRCUIT OVERRIDE', subDe: 'Verpolungs-, Funken- & Übertemperaturschutz schützen Fahrzeug-Elektronik', subEn: 'Reverse polarity, spark-proof & 90 °C cutoff guard vehicle electronics' },
+        ],
+      },
+      {
+        src: 'assets/a20-gallery-06-ports-dimensions.webp',
+        thumb: 'assets/a20-gallery-06-ports-dimensions.webp',
+        badgeDe: 'CAD-ANSICHT & MASSE',
+        badgeEn: 'CAD DIMENSIONS & PORTS',
+        altDe: 'Maßzeichnung SuntNeew A20 (180 × 90 × 48 mm)',
+        altEn: 'SuntNeew A20 CAD dimensions (180 × 90 × 48 mm)',
+        isCad: true,
+        cadPins: [
+          { style: 'left:15.5%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);', cls: 'eu-cad-dim', de: '180 mm', en: '180 mm' },
+          { style: 'left:34.5%;top:85.5%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '90 mm', en: '90 mm' },
+          { style: 'left:76.5%;top:45%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '48 mm', en: '48 mm' },
+          { style: 'left:57%;top:44.5%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'Grüne LCD-Statusanzeige (%)', en: 'Green LCD Status Readout (%)' },
+          { style: 'left:57%;top:58%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'Rutschfester Seiten-Grip', en: 'Ribbed Textured Side Grip' },
+          { style: 'left:76.5%;top:18%;transform:translate(-50%,-100%);', cls: 'eu-cad-label', de: '2× USB-A · LED · Type-C · EC5', en: '2× USB-A · LED · Type-C · EC5' },
+        ],
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '180 × 90 × 48 MM · 0,42 KG', en: '180 × 90 × 48 MM · 0.42 KG' }],
+      },
+      {
+        src: 'assets/a20-gallery-07-inbox-flatlay.webp',
+        thumb: 'assets/a20-gallery-07-inbox-flatlay.webp',
+        badgeDe: 'LIEFERUMFANG · FARBKARTON',
+        badgeEn: 'IN THE BOX · COLOR BOX',
+        altDe: 'SuntNeew A20 Lieferumfang mit Farbkarton, Smart-Klemmen, USB-C Kabel und Handbuch',
+        altEn: 'SuntNeew A20 color box flatlay contents',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'KOMPLETTSET IM FARBKARTON', en: 'COMPLETE KIT IN COLOR BOX' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'PASST IN JEDES HANDSCHUHFACH', titleEn: 'GLOVEBOX-READY KIT (0,42 KG)', subDe: 'A20 Gerät · 10AWG EC5-Klemmen · USB-C Kabel · DE/EN/FR Handbuch', subEn: 'A20 Unit · 10AWG EC5 Clamps · USB-C Cable · DE/EN/FR Manual' },
+        ],
+      },
+    ],
+    bento: {
+      introEyebrowDe: 'A20 / KOMPAKT & GRIFFIG', introEyebrowEn: 'A20 / COMPACT GRIP DESIGN',
+      introTitleDe: 'Funktionen im Überblick', introTitleEn: 'Core Capabilities',
+      introLeadDe: 'Nur 0,42 kg leicht in Signalorange oder Karmesinrot — mit 1.500 A Spitzenstrom (6,0 L Benzin / 3,0 L Diesel) und schneller 18W USB-C Aufladung.',
+      introLeadEn: 'Just 0.42 kg in Signal Orange or Crimson Red — 1,500 A peak starting power (6.0L petrol / 3.0L diesel) and rapid 18W USB-C recharging.',
+      heroImg: 'assets/a20-editorial-hero-16x9.webp',
+      heroPillDe: '1.500 A · 8.000 MAH · 0,42 KG', heroPillEn: '1,500 A · 8,000 MAH · 0.42 KG',
+      heroEyebrowDe: '01 / KOMPAKTES NOTFALL-BOOSTER-FORMAT', heroEyebrowEn: '01 / POCKET-SIZED ROADSIDE CONFIDENCE',
+      heroTitleDe: 'Passt ins Handschuhfach, startet sicher bis 6,0 L Benzin.', heroTitleEn: 'Fits your glovebox, starts engines up to 6.0L petrol cleanly.',
+      heroBodyDe: 'Die robuste ABS+PC+TPU-Hülle liegt auch mit nassen Händen rutschsicher in der Hand — mit 10AWG EC5 Smart-Klemmen und Dual-USB-A Ausgängen.',
+      heroBodyEn: 'Its ABS+PC+TPU grip housing stays secure in all weather, paired with 10AWG EC5 smart safety clamps and dual USB-A device outputs.',
+      heroStats: [
+        { val: '1.500 A', de: '750 A Startstrom', en: '750 A Cranking' },
+        { val: '1,5–3 h', de: '18W USB-C Ladung', en: '18W Type-C In' },
+        { val: '0,42 kg', de: 'Orange & Rot', en: 'Orange & Red' },
+      ],
+      cards: [
+        { kickDe: 'GANZJAHRES-EINSATZ', kickEn: 'ALL-SEASON RATED', titleDe: 'Verlässlicher Zellschutz im Winter & Sommer', titleEn: 'Built for European winter & summer roads', bodyDe: 'Robuste ABS+PC+TPU-Konstruktion mit integrierter 90 °C Temperaturabschaltung.', bodyEn: 'Durable ABS+PC+TPU housing paired with 90 °C thermal safety monitoring.', img: 'assets/a20-bento-01-temp-allseason.webp', pillDe: 'ABS+PC+TPU · 90 °C CUTOFF', pillEn: 'ABS+PC+TPU · 90 °C CUTOFF' },
+        { kickDe: 'PKW · KOMBI · ALLTAG', kickEn: 'CARS · WAGONS · DAILY COMMUTE', titleDe: 'Ideal für Stadtverkehr & Urlaubsreisen', titleEn: 'Ready for daily commutes & holiday drives', bodyDe: 'Deckt gängige 12V-Kompaktwagen, Kombis und Transporter bis 6,0 L Benzin / 3,0 L Diesel ab.', bodyEn: 'Covers everyday 12V hatchbacks, wagons and vans up to 6.0L petrol / 3.0L diesel.', img: 'assets/a20-bento-02-scenarios.webp', pillDe: 'BIS 6,0 L BENZIN · 3,0 L DIESEL', pillEn: 'UP TO 6.0L P · 3.0L D' },
+        { kickDe: '10AWG EC5 SICHERHEIT', kickEn: '10AWG EC5 SAFEGUARDS', titleDe: 'Intelligente Klemmen mit 30s/5s Timeout', titleEn: 'Smart clamps with 30s/5s protection logic', bodyDe: 'Schützt vor Verpolung, Funkenbildung und Überhitzung — ohne riskante Zwangsüberbrückung.', bodyEn: 'Guards against reverse polarity, sparks and overheating — zero risky forced-short override.', img: 'assets/a20-bento-03-clamps-outdoor.webp', pillDe: 'VERPOLUNGS- & FUNKENSCHUTZ', pillEn: 'SPARK & POLARITY GUARD' },
+      ],
+      darkTitleDe: 'Kompakte Sicherheit ohne riskante BOOST-Kurzschluss-Taste.', darkTitleEn: 'Safe Protection Without Forced-Short Risk.',
+      darkBodyDe: 'Die A20 Smart-Klemmen überwachen Polarität, Spannung, Kurzschluss und 90 °C Temperatur vollautomatisch (30s/5s Schutztimeout). Zwei USB-A Buchsen (5V/2A, max. 3A gesamt) laden Mobilgeräte unterwegs.',
+      darkBodyEn: 'A20 smart clamps monitor polarity, voltage, short circuits and 90 °C thermal cutoff automatically with 30s/5s timeouts. Dual USB-A 5V/2A outputs keep essentials powered.',
+      darkSpecs: [
+        { val: '2× USB-A', de: '5V/2A (max. 3A ges.)', en: '5V/2A (3A max)' },
+        { val: 'VAT SPEED SL', de: 'EU-REP · CE & RoHS', en: 'EU-REP · CE & RoHS' },
+        { val: '0,42 kg', de: '180 × 90 × 48 mm', en: '180 × 90 × 48 mm' },
+        { val: 'Herford (DE)', de: '2 + 2–5 Werktage · 0 € Zoll', en: '2 + 2–5 Bus. Days · 0 Customs' },
+      ],
+      boxTitleDe: 'Geliefert im stabilen Farbkarton', boxTitleEn: 'Shipped in Retail Color Box',
+      boxBodyDe: 'A20 Gerät (Signalorange oder Karmesinrot), 10AWG EC5 Smart-Klemmen, USB-C Ladekabel & Handbuch.',
+      boxBodyEn: 'A20 unit (Signal Orange or Crimson Red), 10AWG EC5 smart clamps, USB-C cable & manual.',
+      boxImg: 'assets/a20-gallery-07-inbox-flatlay.webp',
+    },
+    prep: {
+      introDe: 'Wählen Sie Signalorange oder Karmesinrot, laden Sie den A20 einmal über USB-C (5V/2A oder 9V/2A) voll und legen Sie ihn ins Handschuhfach.',
+      introEn: 'Choose Signal Orange or Crimson Red, top up via 5V/2A or 9V/2A USB-C, and stow cleanly in your glovebox.',
+      steps: [
+        { tDe: 'In 1,5–3 Std. vollladen', tEn: 'Recharge in 1.5–3 hours', dDe: 'Per USB-C (5V/2A oder 9V/2A) laden und alle 3 Monate kontrollieren.', dEn: 'Charge via USB-C (5V/2A or 9V/2A) and check state of charge every 3 months.' },
+        { tDe: '12V-Motor prüfen', tEn: 'Verify 12V engine', dDe: 'Für 12V-Fahrzeuge bis 6,0 L Benzin & 3,0 L Diesel (nicht für 24V).', dEn: 'Rated for 12V petrol up to 6.0L & diesel up to 3.0L (never 24V).' },
+        { tDe: 'Smart-Klemmen ansetzen', tEn: 'Connect smart clamps', dDe: 'EC5-Stecker fest einführen, Rot auf (+) und Schwarz auf (−) klemmen.', dEn: 'Insert EC5 plug firmly; attach red to (+) and black to (−).' },
+        { tDe: 'Starten & abnehmen', tEn: 'Start & disconnect', dDe: 'Bei grünem Indikator starten und Klemmen binnen 30 Sek. lösen.', dEn: 'Crank when indicator confirms ready and remove clamps within 30s.' },
+      ],
+    },
+    specs: [
+      { kDe: 'Modell / SKU', kEn: 'Model / SKU', vDe: 'SuntNeew A20 (CY-A20 / SN-EU-JS-A20)', vEn: 'SuntNeew A20 (CY-A20 / SN-EU-JS-A20)' },
+      { kDe: 'EU-Farbvarianten', kEn: 'EU Color Variants', vDe: '8.000 mAh Signalorange & Karmesinrot', vEn: '8,000 mAh Signal Orange & Crimson Red' },
+      { kDe: 'Spitzenstrom / Startstrom', kEn: 'Peak / Cranking Current', vDe: '1.500 A / 750 A (12 V)', vEn: '1,500 A / 750 A (12V)' },
+      { kDe: 'Freigegebene 12V-Motoren', kEn: 'Engine Limits (12V)', vDe: 'Bis 6,0 L Benzin · bis 3,0 L Diesel (nicht für 24V)', vEn: 'Up to 6.0L petrol · up to 3.0L diesel (12V only)' },
+      { kDe: 'Akku-Kapazität & Energie', kEn: 'Battery Capacity', vDe: '8.000 mAh · 29,6 Wh', vEn: '8,000 mAh · 29.6 Wh' },
+      { kDe: 'USB-Anschlüsse & Ladezeit', kEn: 'USB Ports & Recharge', vDe: 'USB-C Eingang 5V/2A · 9V/2A (1,5–3 Std.) · 2× USB-A Ausgang 5V/2A (max. 3A ges.)', vEn: 'USB-C Input 5V/2A · 9V/2A (1.5–3 h) · 2× USB-A Out 5V/2A (3A max combined)' },
+      { kDe: 'Smart-Klemmen (EC5)', kEn: 'Smart Clamps (EC5)', vDe: '10AWG EC5 · 90 °C Cutoff · 30s/5s Timeout (kein erzwungener BOOST-Kurzschluss)', vEn: '10AWG EC5 · 90 °C cutoff · 30s/5s timeout (no forced-short override)' },
+      { kDe: 'LED-Notbeleuchtung', kEn: 'LED Light', vDe: '20 lm (9000K) · Dauerlicht / Blinken / SOS', vEn: '20 lm (9000K) · Steady / Strobe / SOS' },
+      { kDe: 'Gewicht & Maße', kEn: 'Weight & Dimensions', vDe: '0,42 kg · 180 × 90 × 48 mm · ABS+PC+TPU · Farbkarton', vEn: '0.42 kg · 180 × 90 × 48 mm · ABS+PC+TPU · Color Box' },
+      { kDe: 'EU-Bevollmächtigter', kEn: 'EU Compliance', vDe: 'VAT SPEED SL (Madrid, ES) · CE-EMC, RoHS, UL 2743, FCC', vEn: 'VAT SPEED SL (Madrid, ES) · CE-EMC, RoHS, UL 2743, FCC' },
+    ],
+    boxItemsDe: [
+      'SuntNeew A20 1.500A Starthilfe (0,42 kg, Signalorange oder Karmesinrot)',
+      '10AWG EC5 Smart-Starthilfeklemmen',
+      'USB-C Ladekabel',
+      'Bedienungsanleitung (DE / EN / FR)',
+      'Stabiler Farbkarton (Color Box)',
+    ],
+    boxItemsEn: [
+      'SuntNeew A20 1,500A Jump Starter (0.42 kg, Signal Orange or Crimson Red)',
+      '10AWG EC5 Smart Jumper Clamps',
+      'USB-C Charging Cable',
+      'User Manual (DE / EN / FR)',
+      'Retail Color Box Packaging',
+    ],
+    faqs: [
+      { qDe: 'Welche Varianten gibt es vom A20 im EU-Shop?', qEn: 'Which A20 variants are available on the EU store?', aDe: 'Im EU-Shop ist der A20 ausschließlich in der geprüften 8.000-mAh-Ausführung in den zwei Farben Signalorange und Karmesinrot erhältlich.', aEn: 'On the EU store, A20 is offered exclusively in 8,000 mAh across two finishes: Signal Orange and Crimson Red.' },
+      { qDe: 'Wie unterscheidet sich der A20 vom kleineren U23?', qEn: 'How does A20 compare to the U23?', aDe: 'Beide liefern 1.500 A Spitzenstrom (6,0 L B / 3,0 L D). Der A20 bietet zwei USB-A Ausgänge, schnellere 18W USB-C Aufladung (1,5–3 Std.) und eine griffige Gummi-Schutzhülle; der U23 ist mit 0,35 kg noch kompakter und bietet 150 lm LED.', aEn: 'Both peak at 1,500 A (6.0L petrol / 3.0L diesel). A20 adds dual USB-A outputs, 18W faster recharging (1.5–3 h) and side grip panels; U23 is ultra-light at 0.35 kg with a 150 lm flashlight.' },
+      { qDe: 'Wird der A20 im EVA-Koffer oder Farbkarton geliefert?', qEn: 'Does A20 ship in an EVA case or color box?', aDe: 'Der A20 wird komplett mit Smart-Klemmen, USB-C Kabel und DE/EN/FR Anleitung im kompakten Farbkarton geliefert.', aEn: 'A20 ships with smart clamps, USB-C cable and manual inside a compact retail color box.' },
+    ],
+  },
+
+  u23: {
+    modelCode: 'U23',
+    sku: 'SN-EU-JS-U23',
+    handle: 'suntneew-u23-portable-car-jump-starter-8-000mah',
+    modelTag: 'U23',
+    eyebrow: 'SUNTNEEW EU / U23',
+    titleDe: 'U23 1.500A Ultraleichte 12V-Starthilfe · 0,35 kg',
+    titleEn: 'U23 1,500A Ultralight 12V Jump Starter · 0.35 kg',
+    specLineDe: 'Ultraleicht (155 × 55 × 55 mm) · 150 lm (5W) LED · Textil-Beutel (0,35 kg)',
+    specLineEn: 'Ultralight (155 × 55 × 55 mm) · 150 lm (5W) LED · Soft Pouch (0.35 kg)',
+    kpis: [
+      { val: '1.500 A', de: '700 A Startstrom', en: '700 A Cranking' },
+      { valDe: '6,0L / 3,0L', valEn: '6.0L / 3.0L', de: 'Benzin / Diesel', en: 'Petrol / Diesel' },
+      { val: '150 lm', de: '5W LED · 3 Modi', en: '5W LED · 3 Modes' },
+      { val: '0,35 kg', de: '8.000 mAh · 29,6 Wh', en: '8,000 mAh · 29.6 Wh' },
+    ],
+    subtitleDe: 'Unser leichtestes 12V-Modell mit nur 0,35 kg (155 × 55 × 55 mm) · 1.500 A Spitzenstrom (700 A Start) bis 6,0 L Benzin & 3,0 L Diesel · 8.000 mAh / 29,6 Wh · 150 lm LED · Soft-Beutel + Farbkarton.',
+    subtitleEn: 'Our lightest 12V starter at just 0.35 kg (155 × 55 × 55 mm) · 1,500 A peak (700 A cranking) up to 6.0L petrol & 3.0L diesel · 8,000 mAh / 29.6 Wh · 150 lm LED · soft pouch + color box.',
+    priceEur: 62.99,
+    compareAtEur: 74.99,
+    variantLabelDe: 'EU-Edition · 8.000 mAh (Mattschwarz + Textil-Beutel)',
+    variantLabelEn: 'EU Edition · 8,000 mAh (Matte Black + Soft Pouch)',
+    variants: null,
+    ratingText: '5,0 / 5 (EU)',
+    ctaDe: 'In den Warenkorb',
+    ctaEn: 'Add to cart',
+    limits: { gasL: 6.0, dieselL: 3.0 },
+    hasCompressor: false,
+    manualUrl: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u23-user-manual-en-fr-de.pdf?v=1796096287',
+    extraDocs: [],
+    studio3d: {
+      glbUrl: 'assets/3d/u23-exterior.glb',
+      posterUrl: 'assets/3d/u23-3d-poster.webp',
+      dracoPath: 'assets/3d/vendor/draco/',
+      dims: { h: '155 mm', w: '55 mm', d: '55 mm', weightDe: '0,35 kg', weightEn: '0.35 kg' },
+    },
+    chipsDe: ['Nur 0,35 kg · 155 × 55 mm', '1.500 A · 6,0L B / 3,0L D', '150 lm (5W) LED · 3 Modi', 'USB-C 5V/2A · 3–4 Std.', 'USB-A 5V/2,4A Ausgang', 'Textil-Beutel & Farbkarton'],
+    chipsEn: ['Only 0.35 kg · 155 × 55 mm', '1,500 A · 6.0L P / 3.0L D', '150 lm (5W) LED · 3 Modes', 'USB-C 5V/2A · 3–4 h', 'USB-A 5V/2.4A Output', 'Soft Pouch & Color Box'],
+    gallery: [
+      {
+        src: 'assets/u23-gallery-01-main.webp',
+        thumb: 'assets/u23-gallery-01-main.webp',
+        badgeDe: 'U23 · ULTRALEICHT 0,35 KG',
+        badgeEn: 'U23 · ULTRALIGHT 0.35 KG',
+        altDe: 'SuntNeew U23 1.500A Ultraleicht-Starthilfe mit Smart-Klemmen und USB-C Kabel',
+        altEn: 'SuntNeew U23 1,500A Ultralight Jump Starter kit',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '1.500 A · NUR 0,35 KG (155 × 55 × 55 MM)', en: '1,500 A · ONLY 0.35 KG (155 × 55 × 55 MM)' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'SO HANDLICH WIE EINE TASCHENLAMPE', titleEn: 'FLASHLIGHT-SIZED 12V STARTER', subDe: '6,0 L Benzin · 3,0 L Diesel · inkl. 10AWG EC5-Klemmen & Textil-Beutel', subEn: '6.0L Petrol · 3.0L Diesel · 10AWG EC5 clamps & soft drawstring pouch' },
+        ],
+      },
+      {
+        src: 'assets/u23-gallery-02-jumpstart.webp',
+        thumb: 'assets/u23-gallery-02-jumpstart.webp',
+        badgeDe: '6,0 L BENZIN · 3,0 L DIESEL',
+        badgeEn: '6.0L PETROL · 3.0L DIESEL',
+        altDe: 'SuntNeew U23 im Motorraum angeschlossen',
+        altEn: 'SuntNeew U23 connected to car battery',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '1.500 A SPITZEN- / 700 A STARTSTROM', en: '1,500 A PEAK / 700 A CRANKING' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'KLARER LED-STATUS IM MOTORRAUM', titleEn: 'CLEAR LED STATUS READOUT', subDe: 'Für alltägliche 12V-PKW bis 6,0 L Benzin & 3,0 L Diesel (ohne Kompressor)', subEn: 'For everyday 12V cars up to 6.0L petrol & 3.0L diesel (starter only)' },
+        ],
+      },
+      {
+        src: 'assets/u23-gallery-03-clamps-safety.webp',
+        thumb: 'assets/u23-gallery-03-clamps-safety.webp',
+        badgeDe: '10AWG EC5 · 85 °C CUTOFF',
+        badgeEn: '10AWG EC5 · 85 °C CUTOFF',
+        altDe: 'U23 Smart-Klemmen mit Summer-Alarm und 85 °C Temperaturschutz',
+        altEn: 'U23 10AWG EC5 intelligent safety clamps',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '10AWG SMART-KLEMMEN · UL 2743', en: '10AWG SMART CLAMPS · UL 2743' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'AKUSTISCHER SUMMER & 85 °C SCHUTZ', titleEn: 'BUZZER ALARM & 85 °C CUTOFF', subDe: 'Abschaltung bei 85 °C (Freigabe bei 75 °C) plus Verpolungs- & Funkenschutz', subEn: 'Thermal cutoff at 85 °C (recovery 75 °C) plus spark & polarity guard' },
+        ],
+      },
+      {
+        src: 'assets/u23-gallery-04-camping-usb.webp',
+        thumb: 'assets/u23-gallery-04-camping-usb.webp',
+        badgeDe: 'USB-A 5V/2,4A · USB-C 5V/2A',
+        badgeEn: 'USB-A 5V/2.4A · USB-C 5V/2A',
+        altDe: 'U23 versorgt Smartphone unterwegs über USB-A 5V/2,4A',
+        altEn: 'U23 charging smartphone at campsite via USB-A 5V/2.4A',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '29,6 WH · USB-A 5V/2,4A AUSGANG', en: '29.6 WH · USB-A 5V/2.4A OUTPUT' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'ZUVERLÄSSIGES LADEN IN 3–4 STD.', titleEn: 'RECHARGES IN 3–4 HOURS (5V/2A)', subDe: 'USB-C Eingang (5V/2A) & USB-A Ausgang (5V/2,4A) für Smartphones & Navi', subEn: 'Type-C 5V/2A input & USB-A 5V/2.4A output for mobile devices' },
+        ],
+      },
+      {
+        src: 'assets/u23-gallery-05-led-night.webp',
+        thumb: 'assets/u23-gallery-05-led-night.webp',
+        badgeDe: '150 LM (5W) LED · 3 MODI',
+        badgeEn: '150 LM (5W) LED · 3 MODES',
+        altDe: 'U23 leuchtet nächtlichen Motorraum mit 150 lm LED aus',
+        altEn: 'U23 150 lm LED illuminating night roadside engine bay',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: '150 LM · 5 W STIRN-TASCHENLAMPE', en: '150 LM · 5W HEAD TORCH' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'DAUERLICHT · BLINKEN · SOS-SIGNAL', titleEn: 'STEADY · STROBE · SOS MODES', subDe: 'Kraftvolles 150-lm-Lichtkegel direkt an der Stirnseite des kompakten Stabs', subEn: 'Focused 150 lm beam mounted directly at the top head of the slim unit' },
+        ],
+      },
+      {
+        src: 'assets/u23-gallery-06-ports-dimensions.webp',
+        thumb: 'assets/u23-gallery-06-ports-dimensions.webp',
+        badgeDe: 'CAD-ANSICHT & MASSE',
+        badgeEn: 'CAD DIMENSIONS & PORTS',
+        altDe: 'Maßzeichnung SuntNeew U23 (155 × 55 × 55 mm)',
+        altEn: 'SuntNeew U23 CAD dimensions (155 × 55 × 55 mm)',
+        isCad: true,
+        cadPins: [
+          { style: 'left:18.5%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);', cls: 'eu-cad-dim', de: '155 mm', en: '155 mm' },
+          { style: 'left:34.5%;top:85.5%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '55 mm', en: '55 mm' },
+          { style: 'left:75%;top:49%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '55 mm', en: '55 mm' },
+          { style: 'left:56.5%;top:44.5%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'IN/OUT · 100 % LED-Anzeige', en: 'IN/OUT · 100% LED Display' },
+          { style: 'left:56.5%;top:58%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'EC5 · USB-A (5V/2,4A) · USB-C', en: 'EC5 · USB-A (5V/2.4A) · USB-C' },
+          { style: 'left:75%;top:18%;transform:translate(-50%,-100%);', cls: 'eu-cad-label', de: '150 lm (5 W) LED-Stirnlinse', en: '150 lm (5W) LED Lens' },
+        ],
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '155 × 55 × 55 MM · 0,35 KG', en: '155 × 55 × 55 MM · 0.35 KG' }],
+      },
+      {
+        src: 'assets/u23-gallery-07-inbox-flatlay.webp',
+        thumb: 'assets/u23-gallery-07-inbox-flatlay.webp',
+        badgeDe: 'LIEFERUMFANG · TEXTIL-BEUTEL',
+        badgeEn: 'IN THE BOX · SOFT POUCH',
+        altDe: 'SuntNeew U23 Komplettset mit Textil-Beutel, Smart-Klemmen, Kabel und Farbkarton',
+        altEn: 'SuntNeew U23 flatlay with soft pouch and color box',
+        overlays: [
+          { type: 'badge', cls: 'eu-ov-tl', de: 'INKL. TEXTIL-BEUTEL & FARBKARTON', en: 'SOFT POUCH & COLOR BOX INCLUDED' },
+          { type: 'card', cls: 'eu-ov-bl', titleDe: 'MINIMALISTISCHES REISE-SET (0,35 KG)', titleEn: 'MINIMALIST GLOVEBOX KIT (0.35 KG)', subDe: 'U23 Gerät · 10AWG EC5-Klemmen · USB-C Kabel · Textil-Beutel · Handbuch', subEn: 'U23 Unit · 10AWG EC5 Clamps · USB-C Cable · Soft Pouch · Manual' },
+        ],
+      },
+    ],
+    bento: {
+      introEyebrowDe: 'U23 / ULTRALEICHT 0,35 KG', introEyebrowEn: 'U23 / ULTRALIGHT 0.35 KG',
+      introTitleDe: 'Funktionen im Überblick', introTitleEn: 'Core Capabilities',
+      introLeadDe: 'Quadratischer Taschenformat-Zylinder (155 × 55 × 55 mm, 0,35 kg) mit 1.500 A Spitzenstrom, 150 lm Stirn-LED und Textil-Beutel.',
+      introLeadEn: 'Pocket pillar form factor (155 × 55 × 55 mm, 0.35 kg) packing 1,500 A peak starting power, 150 lm head torch and soft carrying pouch.',
+      heroImg: 'assets/u23-editorial-hero-16x9.webp',
+      heroPillDe: '1.500 A · 8.000 MAH · NUR 0,35 KG', heroPillEn: '1,500 A · 8,000 MAH · ONLY 0.35 KG',
+      heroEyebrowDe: '01 / TASCHENLAMPE TRIFFT STARTHILFE', heroEyebrowEn: '01 / POCKET PILLAR ARCHITECTURE',
+      heroTitleDe: 'So klein wie eine Trinkflasche — startet 6,0 L Benzin & 3,0 L Diesel.', heroTitleEn: 'As compact as a pocket torch — cranks 6.0L petrol & 3.0L diesel.',
+      heroBodyDe: '8.000 mAh (29,6 Wh) Hochstrom-Zellen im kompakten 55-mm-Querschnitt mit präziser 100%-Anzeige und 150 lm Stirnlinse.',
+      heroBodyEn: '8,000 mAh (29.6 Wh) high-discharge cells packed into a 55 × 55 mm square profile with a 100% digital status display and 150 lm top LED.',
+      heroStats: [
+        { val: '0,35 kg', de: '155 × 55 × 55 mm', en: '155 × 55 × 55 mm' },
+        { val: '1.500 A', de: '700 A Startstrom', en: '700 A Cranking' },
+        { val: '150 lm', de: '5W LED · 3 Modi', en: '5W LED · 3 Modes' },
+      ],
+      cards: [
+        { kickDe: '−20 °C ~ +60 °C BETRIEB', kickEn: '−20 °C ~ +60 °C RATED', titleDe: 'Einsatzbereit im Winter wie Sommer', titleEn: 'Tested across cold & warm climates', bodyDe: 'Zuverlässiger Start bei Kälte und Sommerhitze für PKW, Motorrad und Campingfahrzeug.', bodyEn: 'Consistent starting performance from frosty mornings to hot summer parking.', img: 'assets/u23-bento-01-temp-allseason.webp', pillDe: '−20 °C BIS +60 °C', pillEn: '−20 °C TO +60 °C' },
+        { kickDe: 'USB-C 5V/2A & USB-A 5V/2,4A', kickEn: 'USB-C 5V/2A & USB-A 5V/2.4A', titleDe: 'Handy & Camping-Ausrüstung laden', titleEn: 'Power mobile gear at camp', bodyDe: 'Lädt über USB-C (5V/2A) in 3–4 Std. und versorgt Smartphones über USB-A (5V/2,4A).', bodyEn: 'Recharges via 5V/2A USB-C in 3–4 h and delivers 5V/2.4A USB-A power.', img: 'assets/u23-bento-02-outdoor-charging.webp', pillDe: '3–4 STD. · USB-A 5V/2,4A', pillEn: '3–4 H · USB-A 5V/2.4A' },
+        { kickDe: '10AWG EC5 · UL 2743 GEPRÜFT', kickEn: '10AWG EC5 · UL 2743 LISTED', titleDe: '85 °C Cutoff & Verpolungsschutz', titleEn: '85 °C thermal cutoff & spark guard', bodyDe: 'Intelligente Klemmen mit Summer-Alarm schalten bei 85 °C ab (75 °C Freigabe) und schützen vor Kurzschluss.', bodyEn: 'Smart clamps cut off at 85 °C (75 °C recovery) and prevent sparks or reverse polarity.', img: 'assets/u23-bento-03-clamps-shield.webp', pillDe: 'UL 2743 · 85 °C CUTOFF', pillEn: 'UL 2743 · 85 °C CUTOFF' },
+      ],
+      darkTitleDe: 'UL 2743 & CE-EMC geprüft für maximale Alltagssicherheit.', darkTitleEn: 'UL 2743 & CE-EMC Certified Safeguards.',
+      darkBodyDe: 'Trotz minimaler 0,35 kg Eigengewicht integriert der U23 vollwertigen 10AWG EC5 Verpolungs-, Kurzschluss-, Überlast- und 85 °C Temperaturschutz mit akustischem Summer.',
+      darkBodyEn: 'Despite weighing only 0.35 kg, U23 includes 10AWG EC5 smart clamps with buzzer alert, reverse polarity, short-circuit and 85 °C thermal cutoff protection.',
+      darkSpecs: [
+        { val: '85 °C / 75 °C', de: 'Cutoff & Freigabe', en: 'Cutoff & Recovery' },
+        { val: 'VAT SPEED SL', de: 'EU-REP · UL 2743 · CE', en: 'EU-REP · UL 2743 · CE' },
+        { val: '0,35 kg', de: '155 × 55 × 55 mm · Beutel', en: '155 × 55 × 55 mm · Pouch' },
+        { val: 'Herford (DE)', de: '2 + 2–5 Werktage · 0 € Zoll', en: '2 + 2–5 Bus. Days · 0 Customs' },
+      ],
+      boxTitleDe: 'Mit praktischem Textil-Beutel im Farbkarton', boxTitleEn: 'Includes Soft Carry Pouch & Color Box',
+      boxBodyDe: 'U23 Gerät, 10AWG EC5 Smart-Klemmen, USB-C Ladekabel, Textil-Beutel (Soft Pouch), Handbuch & Farbkarton.',
+      boxBodyEn: 'U23 Unit, 10AWG EC5 Smart Clamps, USB-C cable, soft drawstring pouch, manual & color box.',
+      boxImg: 'assets/u23-gallery-07-inbox-flatlay.webp',
+    },
+    prep: {
+      introDe: 'Laden Sie den U23 per USB-C (5V/2A) vollständig auf und stecken Sie ihn samt Klemmen in den weichen Textil-Beutel.',
+      introEn: 'Charge U23 via 5V/2A USB-C once and store unit and clamps together inside the soft drawstring pouch.',
+      steps: [
+        { tDe: 'In 3–4 Std. per USB-C laden', tEn: 'Charge via USB-C (3–4 h)', dDe: 'Mit 5V/2A Netzteil vollständig aufladen und vierteljährlich prüfen.', dEn: 'Recharge with a 5V/2A adapter and check every 3 months in storage.' },
+        { tDe: '12V-Batterie prüfen', tEn: 'Check 12V battery', dDe: 'Geeignet für 12V-Fahrzeuge bis 6,0 L Benzin & 3,0 L Diesel (nicht 24V).', dEn: 'Suitable for 12V petrol up to 6.0L & diesel up to 3.0L (never 24V).' },
+        { tDe: 'EC5 fest einstecken', tEn: 'Connect EC5 & clamps', dDe: 'Schutzkappe öffnen, EC5 einstecken, Rot (+) und Schwarz (−) anklemmen.', dEn: 'Open side flap, insert EC5 plug firmly, attach red (+) and black (−).' },
+        { tDe: 'Starten oder beleuchten', tEn: 'Start or light the way', dDe: 'Bei grüner LED starten; 150 lm Stirn-LED per Tastendruck zuschalten.', dEn: 'Crank on solid green indicator; hold button to activate 150 lm LED.' },
+      ],
+    },
+    specs: [
+      { kDe: 'Modell / SKU', kEn: 'Model / SKU', vDe: 'SuntNeew U23 (PLS-U23 / SN-EU-JS-U23)', vEn: 'SuntNeew U23 (PLS-U23 / SN-EU-JS-U23)' },
+      { kDe: 'Spitzenstrom / Startstrom', kEn: 'Peak / Cranking Current', vDe: '1.500 A / 700 A (12 V)', vEn: '1,500 A / 700 A (12V)' },
+      { kDe: 'Freigegebene 12V-Motoren', kEn: 'Engine Limits (12V)', vDe: 'Bis 6,0 L Benzin · bis 3,0 L Diesel (nicht für 24V)', vEn: 'Up to 6.0L petrol · up to 3.0L diesel (12V only)' },
+      { kDe: 'Kompressor', kEn: 'Air Compressor', vDe: '— (Ultraleichte Starthilfe ohne Kompressor)', vEn: '— (Ultralight jump starter without compressor)' },
+      { kDe: 'Akku-Kapazität & Energie', kEn: 'Battery Capacity', vDe: '8.000 mAh · 29,6 Wh', vEn: '8,000 mAh · 29.6 Wh' },
+      { kDe: 'USB-Anschlüsse & Ladezeit', kEn: 'USB Ports & Recharge', vDe: 'USB-C Eingang 5V/2A (3–4 Std. Ladezeit) · USB-A Ausgang 5V/2,4A', vEn: 'USB-C Input 5V/2A (3–4 h charge) · USB-A Output 5V/2.4A' },
+      { kDe: 'Smart-Klemmen (EC5)', kEn: 'Smart Clamps (EC5)', vDe: '10AWG EC5 · Summer-Alarm · 85 °C Cutoff (75 °C Freigabe)', vEn: '10AWG EC5 · Buzzer alarm · 85 °C cutoff (75 °C recovery)' },
+      { kDe: 'LED-Notbeleuchtung', kEn: 'LED Light', vDe: '150 lm (5 W) · Dauerlicht / Blinken / SOS', vEn: '150 lm (5W) · Steady / Strobe / SOS' },
+      { kDe: 'Gewicht & Maße', kEn: 'Weight & Dimensions', vDe: '0,35 kg · 155 × 55 × 55 mm · Textil-Beutel + Farbkarton', vEn: '0.35 kg · 155 × 55 × 55 mm · Soft Pouch + Color Box' },
+      { kDe: 'Zertifizierungen & EU-REP', kEn: 'Certifications & EU-REP', vDe: 'UL 2743, CE-EMC, RoHS, FCC · VAT SPEED SL (Madrid, ES)', vEn: 'UL 2743, CE-EMC, RoHS, FCC · VAT SPEED SL (Madrid, ES)' },
+    ],
+    boxItemsDe: [
+      'SuntNeew U23 Ultraleichte 12V-Starthilfe (0,35 kg)',
+      '10AWG EC5 Smart-Starthilfeklemmen (85 °C Schutz)',
+      'USB-C Ladekabel (USB-A auf USB-C)',
+      'Weicher Textil-Aufbewahrungsbeutel (Soft Pouch)',
+      'Mehrsprachige Bedienungsanleitung (DE / EN / FR)',
+      'Stabiler Farbkarton (Color Box)',
+    ],
+    boxItemsEn: [
+      'SuntNeew U23 Ultralight 12V Jump Starter (0.35 kg)',
+      '10AWG EC5 Smart Jumper Clamps (85 °C Thermal Cutoff)',
+      'USB-A to USB-C Charging Cable',
+      'Soft Drawstring Carrying Pouch',
+      'Multilingual User Manual (DE / EN / FR)',
+      'Retail Color Box Packaging',
+    ],
+    faqs: [
+      { qDe: 'Passt der U23 wirklich in den Getränkehalter oder das Seitenfach?', qEn: 'Does the U23 fit in a cup holder or door pocket?', aDe: 'Ja! Mit nur 155 × 55 × 55 mm und 0,35 kg hat der U23 das Format einer kompakten Taschenlampe und passt problemlos ins Türfach, Handschuhfach oder den Rucksack.', aEn: 'Yes — at just 155 × 55 × 55 mm and 0.35 kg, U23 packs the footprint of a compact flashlight and slides right into a door pocket or glovebox.' },
+      { qDe: 'Wird beim U23 ein Hartschalenkoffer mitgeliefert?', qEn: 'Does U23 include a hard EVA case?', aDe: 'Nein, passend zum ultraleichten Konzept wird der U23 mit einem weichen Textil-Beutel (Soft Pouch) im kompakten Farbkarton geliefert.', aEn: 'No — matching its ultralight 0.35 kg footprint, U23 includes a soft drawstring carrying pouch inside a retail color box (no bulky hard case).' },
+      { qDe: 'Wie lange dauert das Aufladen des U23?', qEn: 'How long does the U23 take to recharge?', aDe: 'Über den USB-C Eingang (5V/2A) beträgt die volle Ladezeit ca. 3–4 Stunden.', aEn: 'Via its 5V/2A USB-C input, a full recharge takes approximately 3–4 hours.' },
+    ],
+  },
+};
+
+/**
+ * Shopify Live EU Jump Starter Runtime Controller (C2 | A3 | A20 | U23)
+ */
+(function () {
+  function bootJumpPdp(root) {
+    if (!root || root.dataset.snBooted) return;
+    root.dataset.snBooted = '1';
+
+    const cfgEl = root.querySelector('script[data-sn-jump-config]');
+    if (!cfgEl) return;
+    let cfg = {};
+    try {
+      cfg = JSON.parse(cfgEl.textContent || '{}');
+    } catch (_) {
+      return;
+    }
+
+    const MODELS = window.SN_EU_MODELS || {};
+    const key = MODELS[cfg.modelCode] ? cfg.modelCode : 'c2';
+    const model = MODELS[key];
+    const lang = cfg.lang === 'en' ? 'en' : 'de';
+    const isEn = lang === 'en';
+    const assets = cfg.assets || {};
+
+    function resolveAsset(relPath) {
+      if (!relPath) return '';
+      if (/^https?:\/\//.test(relPath)) return relPath;
+      const base = relPath.split('/').pop();
+      return assets[`sn-jump-${base}`] || assets[base] || relPath;
+    }
+
+    // Resolve A20 EU 8000mAh Orange / Red variants cleanly from live Shopify variants
+    const rawVariants = Array.isArray(cfg.variants) ? cfg.variants : [];
+    let filteredVariants = rawVariants;
+    if (key === 'a20' && rawVariants.length) {
+      const eu8000 = rawVariants.filter((v) => {
+        const t = `${v.title || ''} ${(v.options || []).join(' ')}`.toLowerCase();
+        const is8k = !t.includes('12000') && !t.includes('16000');
+        const hasColor = t.includes('orange') || t.includes('rot') || t.includes('red');
+        return is8k && hasColor;
+      });
+      if (eu8000.length) filteredVariants = eu8000;
+    }
+
+    let currentVariant =
+      filteredVariants.find((v) => v.id === cfg.selectedVariantId) ||
+      filteredVariants.find((v) => v.available) ||
+      filteredVariants[0] ||
+      null;
+
+    function activeA20Meta() {
+      if (!Array.isArray(model.variants) || !model.variants.length) return null;
+      const t = `${currentVariant?.title || ''} ${(currentVariant?.options || []).join(' ')}`.toLowerCase();
+      if (t.includes('red') || t.includes('rot') || t.includes('karmesin')) {
+        return model.variants.find((x) => x.id === 'red') || model.variants[1];
+      }
+      return model.variants.find((x) => x.id === 'orange') || model.variants[0];
+    }
+
+    function formatMoney(cents, formatted) {
+      if (formatted) return formatted;
+      if (typeof cents === 'number' && !Number.isNaN(cents)) {
+        const str = (cents / 100).toFixed(2);
+        return isEn ? `€${str}` : `€${str.replace('.', ',')}`;
+      }
+      return isEn ? `€${Number(model.priceEur).toFixed(2)}` : `€${Number(model.priceEur).toFixed(2).replace('.', ',')}`;
+    }
+
+    // 1. Hydrate Price, Swatches, KPIs & Highlights
+    const priceEl = root.querySelector('#eu-price-display');
+    const compareEl = root.querySelector('#eu-compare-display');
+    const stickyPriceEl = root.querySelector('#sticky-price-display');
+    const variantInput = root.querySelector('#sn-jump-variant-id');
+    const atcBtn = root.querySelector('#purchase-button');
+    const atcLbl = root.querySelector('#purchase-label');
+    const stickyAtcBtn = root.querySelector('#sticky-purchase-button');
+    const stickyAtcLbl = root.querySelector('#sticky-purchase-label');
+    const variantSlot = root.querySelector('#eu-dynamic-variant-slot');
+
+    function syncBuyState() {
+      const avail = currentVariant ? Boolean(currentVariant.available) : true;
+      const priceStr = formatMoney(currentVariant?.price, currentVariant?.priceFormatted);
+      const cmpStr = currentVariant?.compareAtPriceFormatted || '';
+      if (priceEl) priceEl.textContent = priceStr;
+      if (stickyPriceEl) stickyPriceEl.textContent = priceStr;
+      if (compareEl) {
+        compareEl.textContent = cmpStr;
+        compareEl.hidden = !cmpStr;
+      }
+      if (variantInput && currentVariant?.id) variantInput.value = String(currentVariant.id);
+      if (atcBtn) atcBtn.disabled = !avail;
+      if (stickyAtcBtn) stickyAtcBtn.disabled = !avail;
+      const lblTxt = avail ? (isEn ? 'Add to Bag' : 'In den Warenkorb') : (isEn ? 'Out of Stock' : 'Ausverkauft');
+      if (atcLbl) atcLbl.textContent = lblTxt;
+      if (stickyAtcLbl) stickyAtcLbl.textContent = lblTxt;
+    }
+
+    // 2. Render Swatches (A20 8000mAh Orange / Red) or Single Edition Label
+    let studio3d = null;
+    function renderVariants() {
+      if (!variantSlot) return;
+      if (key === 'a20' && Array.isArray(model.variants)) {
+        const meta = activeA20Meta();
+        variantSlot.innerHTML = `
+          <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#475569;margin-bottom:4px;">
+            ${isEn ? model.variantLabelEn : model.variantLabelDe}: <strong style="color:#0f172a;">${isEn ? meta.labelEn : meta.labelDe}</strong>
+          </div>
+          <div class="eu-variant-swatches" role="group" aria-label="Farbvariante">
+            ${model.variants.map((v) => `
+              <button type="button" class="eu-swatch-btn" data-sn-a20-swatch="${v.id}" aria-pressed="${v.id === meta.id ? 'true' : 'false'}">
+                <span class="eu-swatch-dot" style="background:${v.swatch};"></span>
+                <span>${isEn ? v.labelEn : v.labelDe}</span>
+              </button>
+            `).join('')}
+          </div>`;
+        variantSlot.querySelectorAll('[data-sn-a20-swatch]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const vid = btn.getAttribute('data-sn-a20-swatch');
+            const matchedVar = filteredVariants.find((fv) => {
+              const t = `${fv.title || ''} ${(fv.options || []).join(' ')}`.toLowerCase();
+              return vid === 'red' ? (t.includes('red') || t.includes('rot') || t.includes('karmesin')) : t.includes('orange');
+            });
+            if (matchedVar) currentVariant = matchedVar;
+            const pickedMeta = model.variants.find((x) => x.id === vid) || model.variants[0];
+            syncBuyState();
+            renderVariants();
+            // Swap Slide 01 & Thumb 01 + 3D Accent Color
+            const g1Url = resolveAsset(pickedMeta.gallery01);
+            const s1 = root.querySelector('#feature-gallery-01 img');
+            if (s1 && g1Url) s1.src = g1Url;
+            const s1Btn = root.querySelector('#feature-gallery-01 [data-zoom-src]');
+            if (s1Btn && g1Url) s1Btn.setAttribute('data-zoom-src', g1Url);
+            const th1 = root.querySelector('.gallery-thumbnails button img');
+            if (th1 && g1Url) th1.src = g1Url;
+            const p3d = root.querySelector('#eu-hero-360-host .js-360-poster-preview');
+            if (p3d && pickedMeta.poster3d) p3d.src = resolveAsset(pickedMeta.poster3d);
+            if (studio3d?.setAccentColor && pickedMeta.accentHex) studio3d.setAccentColor(pickedMeta.accentHex);
+          });
+        });
+      } else {
+        variantSlot.innerHTML = `<div style="font-size:12px;color:#475569;margin:8px 0 4px;"><strong style="color:#0f172a;">${isEn ? 'Variant:' : 'Ausführung:'}</strong> ${isEn ? model.variantLabelEn : model.variantLabelDe}</div>`;
+      }
+    }
+
+    // 3. Populate Hero Meta, KPIs, Gallery, Bento, Prep, Comparison, Specs, Box, Manuals, FAQ
+    const meta = activeA20Meta();
+    const specLine = root.querySelector('.product-spec-line');
+    if (specLine && model.specLineDe) specLine.textContent = isEn ? model.specLineEn : model.specLineDe;
+
+    const kpiStrip = root.querySelector('.eu-spec-strip');
+    if (kpiStrip && Array.isArray(model.kpis)) {
+      kpiStrip.innerHTML = model.kpis.map((item) => `
+        <div class="eu-spec-cell" role="listitem">
+          <span class="eu-spec-cell__val">${item.val || (isEn ? item.valEn : item.valDe)}</span>
+          <span class="eu-spec-cell__lbl">${isEn ? item.en : item.de}</span>
+        </div>`).join('');
+    }
+
+    const hlList = root.querySelector('#product-highlights');
+    if (hlList) {
+      const chips = isEn ? model.chipsEn : model.chipsDe;
+      hlList.innerHTML = chips.map((c) => `<li>${c}</li>`).join('');
+    }
+
+    // Gallery Slides + Thumbs + Dots
+    const track = root.querySelector('#pair-gallery');
+    const thumbBar = root.querySelector('.gallery-thumbnails');
+    const dotsBar = root.querySelector('#gallery-dots');
+    if (track) {
+      track.innerHTML = model.gallery.map((g, idx) => {
+        const src = resolveAsset(idx === 0 && meta?.gallery01 ? meta.gallery01 : g.src);
+        const badges = (g.overlays || []).filter((o) => o.type === 'badge').map((o) =>
+          `<span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? o.en : o.de}</span></span>`
+        ).join('');
+        const cards = idx > 0 ? (g.overlays || []).filter((o) => o.type !== 'badge').map((o) =>
+          `<span class="eu-ov-bl"><strong>${isEn ? o.titleEn : o.titleDe}</strong><small>${isEn ? o.subEn : o.subDe}</small></span>`
+        ).join('') : '';
+        const pins = (g.cadPins || []).map((p) =>
+          `<span class="${p.cls}" style="${p.style}">${isEn ? p.en : p.de}</span>`
+        ).join('');
+        return `
+          <article class="feature-card" id="feature-gallery-0${idx + 1}">
+            <div class="image-module">
+              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="${src}" data-zoom-title="${model.modelCode} — ${isEn ? g.badgeEn : g.badgeDe}">
+                <img src="${src}" width="1200" height="1200" alt="${isEn ? g.altEn : g.altDe}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
+                ${badges}${cards}${pins}
+                <span class="zoom-label" aria-hidden="true">${isEn ? 'Zoom +' : 'Zoom +'}</span>
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+    if (thumbBar) {
+      thumbBar.innerHTML = model.gallery.map((g, idx) => {
+        const src = resolveAsset(idx === 0 && meta?.gallery01 ? meta.gallery01 : g.thumb);
+        return `<button type="button" data-carousel-tab="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}" aria-label="${isEn ? g.badgeEn : g.badgeDe}"><img src="${src}" alt="" width="88" height="88" loading="lazy"></button>`;
+      }).join('');
+    }
+    if (dotsBar) {
+      dotsBar.innerHTML = model.gallery.map((_, idx) => `<button type="button" class="dot${idx === 0 ? ' active' : ''}" data-dot="${idx}" aria-label="Slide ${idx + 1}"></button>`).join('');
+    }
+
+    // Bento + Prep + Specs + Box + Manuals + FAQ
+    const b = model.bento;
+    const bentoWrap = root.querySelector('#showcase-bento');
+    if (bentoWrap && b) {
+      const heroImgUrl = resolveAsset(b.heroImg);
+      const boxImgUrl = resolveAsset(b.boxImg);
+      bentoWrap.innerHTML = `
+        <article class="eu-bento-hero">
+          <div class="eu-bento-hero__media">
+            <button type="button" data-zoom-trigger data-zoom-src="${heroImgUrl}" data-zoom-title="${model.modelCode}">
+              <img src="${heroImgUrl}" width="1600" height="900" alt="SuntNeew ${model.modelCode}" loading="lazy" draggable="false">
+              <span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? b.heroPillEn : b.heroPillDe}</span></span>
+              <span class="eu-showcase-zoom-hint">Zoom +</span>
+            </button>
+          </div>
+          <div class="eu-bento-hero__foot">
+            <div class="eu-bento-hero__copy">
+              <p class="eyebrow">${isEn ? b.heroEyebrowEn : b.heroEyebrowDe}</p>
+              <h3>${isEn ? b.heroTitleEn : b.heroTitleDe}</h3>
+              <p>${isEn ? b.heroBodyEn : b.heroBodyDe}</p>
+            </div>
+            <div class="eu-bento-stats">
+              ${b.heroStats.map((s) => `<div class="eu-bento-stat-pill"><strong>${s.val}</strong><small>${isEn ? s.en : s.de}</small></div>`).join('')}
+            </div>
+          </div>
+        </article>
+        <div class="eu-bento-grid-3">
+          ${b.cards.map((c) => {
+            const cUrl = resolveAsset(c.img);
+            return `
+              <article class="eu-bento-card">
+                <div class="eu-bento-card__top">
+                  <span class="eu-bento-card__kicker">${isEn ? c.kickEn : c.kickDe}</span>
+                  <h3>${isEn ? c.titleEn : c.titleDe}</h3>
+                  <p>${isEn ? c.bodyEn : c.bodyDe}</p>
+                </div>
+                <div class="eu-bento-card__media eu-bento-card__media--scene">
+                  <button type="button" data-zoom-trigger data-zoom-src="${cUrl}" data-zoom-title="${model.modelCode} — ${isEn ? c.titleEn : c.titleDe}">
+                    <img src="${cUrl}" width="1200" height="800" alt="${isEn ? c.titleEn : c.titleDe}" loading="lazy" draggable="false">
+                    <span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? c.pillEn : c.pillDe}</span></span>
+                  </button>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+        <div class="eu-bento-grid-2">
+          <article class="eu-bento-dark">
+            <div>
+              <span class="eu-bento-card__kicker">${isEn ? 'SAFETY & EU COMPLIANCE' : 'SICHERHEIT & EU-KONFORMITÄT'}</span>
+              <h3>${isEn ? b.darkTitleEn : b.darkTitleDe}</h3>
+              <p>${isEn ? b.darkBodyEn : b.darkBodyDe}</p>
+            </div>
+            <div class="eu-bento-dark-specs">
+              ${b.darkSpecs.map((d) => `<div class="eu-bento-dark-cell"><strong>${d.val}</strong><span>${isEn ? d.en : d.de}</span></div>`).join('')}
+            </div>
+          </article>
+          <article class="eu-bento-card">
+            <div class="eu-bento-card__top">
+              <span class="eu-bento-card__kicker">${isEn ? 'IN THE BOX' : 'IM LIEFERUMFANG'}</span>
+              <h3>${isEn ? b.boxTitleEn : b.boxTitleDe}</h3>
+              <p>${isEn ? b.boxBodyEn : b.boxBodyDe}</p>
+            </div>
+            <div class="eu-bento-card__media">
+              <button type="button" data-zoom-trigger data-zoom-src="${boxImgUrl}" data-zoom-title="${model.modelCode} — ${isEn ? 'In the Box' : 'Lieferumfang'}">
+                <img src="${boxImgUrl}" width="1200" height="1200" alt="SuntNeew ${model.modelCode}" loading="lazy" draggable="false">
+              </button>
+            </div>
+          </article>
+        </div>`;
+    }
+
+    const prepIntro = root.querySelector('#before-use .section-intro');
+    if (prepIntro) prepIntro.textContent = isEn ? model.prep.introEn : model.prep.introDe;
+    const prepGrid = root.querySelector('#before-use .preparation-grid');
+    if (prepGrid) {
+      prepGrid.innerHTML = model.prep.steps.map((st, idx) =>
+        `<article><span class="step-number">0${idx + 1}</span><h3>${isEn ? st.tEn : st.tDe}</h3><p>${isEn ? st.dEn : st.dDe}</p></article>`
+      ).join('');
+    }
+
+    const specTable = root.querySelector('#specs .spec-table');
+    if (specTable) specTable.innerHTML = model.specs.map((s) => `<div><dt>${isEn ? s.kEn : s.kDe}</dt><dd>${isEn ? s.vEn : s.vDe}</dd></div>`).join('');
+
+    const pkgList = root.querySelector('#box .package-list');
+    if (pkgList) {
+      pkgList.innerHTML = (isEn ? model.boxItemsEn : model.boxItemsDe).map((it, i) => `<li><span class="item-number">0${i + 1}</span><span>${it}</span></li>`).join('');
+    }
+    const boxBtn = root.querySelector('#box [data-zoom-trigger]');
+    const boxImg = root.querySelector('#box img');
+    const resolvedBoxImg = resolveAsset(model.bento.boxImg);
+    if (boxBtn) boxBtn.setAttribute('data-zoom-src', resolvedBoxImg);
+    if (boxImg) boxImg.src = resolvedBoxImg;
+
+    const manPdf = root.querySelector('#manuals a[data-sn-manual-link]');
+    if (manPdf) manPdf.href = model.manualUrl;
+    const manActions = root.querySelector('#manuals .sn-manual-card__actions');
+    if (manActions && Array.isArray(model.extraDocs)) {
+      model.extraDocs.forEach((doc) => {
+        const a = document.createElement('a');
+        a.className = 'sn-btn sn-btn--secondary';
+        a.href = doc.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = isEn ? doc.labelEn : doc.labelDe;
+        manActions.appendChild(a);
+      });
+    }
+
+    const faqList = root.querySelector('#faq .sn-faq-list');
+    if (faqList) {
+      faqList.innerHTML = model.faqs.map((f, i) => `
+        <details${i === 0 ? ' open' : ''}>
+          <summary>${isEn ? f.qEn : f.qDe}</summary>
+          <div class="faq-answer"><p>${isEn ? f.aEn : f.aDe}</p></div>
+        </details>`).join('');
+    }
+
+    // Highlight active comparison column
+    const cmpOrder = ['c2', 'b21ap', 'm7', 'a3', 'a20', 'u23'];
+    const targetCol = cmpOrder.indexOf(key) + 1;
+    const cmpTable = root.querySelector('#compare .eu-compare-table');
+    if (cmpTable && targetCol > 0) {
+      cmpTable.querySelectorAll('tr').forEach((tr) => {
+        Array.from(tr.children).forEach((cell, cIdx) => {
+          cell.classList.toggle('is-current-col', cIdx === targetCol);
+          const badge = cell.querySelector('.eu-compare-badge');
+          if (badge) badge.hidden = cIdx !== targetCol;
+        });
+      });
+    }
+
+    // Fit check
+    const fitRes = root.querySelector('#eu-fit-result');
+    function evalFit(vType) {
+      root.querySelectorAll('#eu-fit-check [data-fit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.fit === vType ? 'true' : 'false'));
+      if (!fitRes) return;
+      const gas = String(model.limits.gasL).replace('.', ',');
+      const diesel = String(model.limits.dieselL).replace('.', ',');
+      const ok = vType !== 'lkw' && (vType !== 'van' || model.limits.dieselL >= 5.0);
+      fitRes.className = 'eu-fit-result ' + (vType === 'lkw' ? 'is-warn' : 'is-ok');
+      if (vType === 'lkw') {
+        fitRes.textContent = isEn ? `✕ Not for 24V — ${model.modelCode} supports 12V vehicles only.` : `✕ Nicht für 24V — ${model.modelCode} ist ausschließlich für 12V ausgelegt.`;
+      } else if (vType === 'suv') {
+        fitRes.textContent = isEn ? `✓ Fits — supports 12V diesel engines up to ${model.limits.dieselL}L.` : `✓ Passend — 12V-Diesel bis ${diesel} L Hubraum direkt unterstützt.`;
+      } else if (vType === 'van' && !ok) {
+        fitRes.textContent = isEn ? `ⓘ Note — covers compact vans up to ${model.limits.dieselL}L diesel (C2/A3 for 5.0L+).` : `ⓘ Hinweis — für kompakte 12V-Vans bis ${diesel} L Diesel (ab 5,0 L Diesel: C2 oder A3).`;
+      } else {
+        fitRes.textContent = isEn ? `✓ Fits — ${model.modelCode} supports 12V petrol up to ${model.limits.gasL}L & diesel up to ${model.limits.dieselL}L.` : `✓ Passend — ${model.modelCode} unterstützt 12V Benzin bis ${gas} L & Diesel bis ${diesel} L.`;
+      }
+    }
+    root.querySelectorAll('#eu-fit-check [data-fit]').forEach((b) => b.addEventListener('click', () => evalFit(b.dataset.fit)));
+    evalFit('pkw');
+
+    // Carousel navigation + lightbox + tabs + sticky bar + 3D toggle
+    let curSlide = 0;
+    const totalSlides = model.gallery.length;
+    function goSlide(n) {
+      curSlide = ((n % totalSlides) + totalSlides) % totalSlides;
+      if (track) track.style.transform = `translateX(-${curSlide * 100}%)`;
+      root.querySelectorAll('.gallery-thumbnails button').forEach((b, i) => b.setAttribute('aria-pressed', i === curSlide ? 'true' : 'false'));
+      root.querySelectorAll('#gallery-dots .dot').forEach((d, i) => d.classList.toggle('active', i === curSlide));
+    }
+    root.querySelector('#gallery-prev')?.addEventListener('click', () => goSlide(curSlide - 1));
+    root.querySelector('#gallery-next')?.addEventListener('click', () => goSlide(curSlide + 1));
+    root.querySelectorAll('.gallery-thumbnails button').forEach((b, i) => b.addEventListener('click', () => goSlide(i)));
+    root.querySelectorAll('#gallery-dots .dot').forEach((d, i) => d.addEventListener('click', () => goSlide(i)));
+
+    // 3D Mode Toggle
+    const gPair = root.querySelector('.gallery-pair');
+    const panel3d = root.querySelector('#eu-hero-3d-panel');
+    const host3d = root.querySelector('#eu-hero-360-host');
+    const gHelp = root.querySelector('#gallery-help-caption');
+    const modeBtns = root.querySelectorAll('[data-gallery-mode]');
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const is3d = btn.dataset.galleryMode === '3d';
+        modeBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (gPair) gPair.hidden = is3d;
+        if (gHelp) gHelp.hidden = is3d;
+        if (panel3d) panel3d.hidden = !is3d;
+        if (is3d && !studio3d && host3d && typeof window.initJumpStarter3DViewer === 'function') {
+          const glbUrl = cfg.glbUrl || resolveAsset(model.studio3d.glbUrl);
+          const posterUrl = resolveAsset(meta?.poster3d || model.studio3d.posterUrl);
+          studio3d = window.initJumpStarter3DViewer({
+            mount: host3d,
+            glbUrl,
+            posterUrl,
+            dracoPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/',
+            lang,
+            accentColor: meta?.accentHex || null,
+            dims: model.studio3d.dims,
+          });
+        }
+      });
+    });
+
+    // Lightbox dialog
+    const dlg = document.getElementById('sn-jump-image-dialog');
+    const dlgImg = document.getElementById('sn-jump-dialog-img');
+    const dlgTitle = document.getElementById('sn-jump-dialog-title');
+    root.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-zoom-trigger]');
+      if (!trigger || !dlg || !dlgImg) return;
+      dlgImg.src = trigger.getAttribute('data-zoom-src') || '';
+      if (dlgTitle) dlgTitle.textContent = trigger.getAttribute('data-zoom-title') || `SuntNeew ${model.modelCode}`;
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+    });
+    document.getElementById('sn-jump-dialog-close')?.addEventListener('click', () => dlg?.close());
+
+    // 6-Tab switching
+    const tabLinks = root.querySelectorAll('[data-pdp-tab]');
+    const tabPanels = root.querySelectorAll('[data-tab-panel]');
+    function switchTab(id) {
+      tabLinks.forEach((a) => {
+        const on = a.dataset.pdpTab === id;
+        a.classList.toggle('active', on);
+        a.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      tabPanels.forEach((p) => { p.hidden = p.dataset.tabPanel !== id; });
+    }
+    tabLinks.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); switchTab(a.dataset.pdpTab); }));
+    root.querySelectorAll('[data-jump-tab]').forEach((el) => el.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab(el.dataset.jumpTab);
+      root.querySelector('.product-nav')?.scrollIntoView({ behavior: 'smooth' });
+    }));
+
+    // Quantity & Live Shopify Ajax Cart
+    let qty = 1;
+    let adding = false;
+    const qtyInput = root.querySelector('#qty-input');
+    const feedback = root.querySelector('#cart-feedback');
+    const feedbackTxt = root.querySelector('#cart-feedback-text');
+    root.querySelector('#qty-minus')?.addEventListener('click', () => { qty = Math.max(1, qty - 1); if (qtyInput) qtyInput.value = String(qty); });
+    root.querySelector('#qty-plus')?.addEventListener('click', () => { qty = Math.min(10, qty + 1); if (qtyInput) qtyInput.value = String(qty); });
+    root.querySelector('#cart-feedback-close')?.addEventListener('click', () => { if (feedback) feedback.hidden = true; });
+
+    async function handleAdd() {
+      const vid = currentVariant?.id;
+      if (!vid || (currentVariant && !currentVariant.available) || adding) return;
+      adding = true;
+      if (atcBtn) atcBtn.disabled = true;
+      if (stickyAtcBtn) stickyAtcBtn.disabled = true;
+      let ok = false;
+      try {
+        if (window.SuntNeewCart && typeof window.SuntNeewCart.add === 'function') {
+          ok = await window.SuntNeewCart.add(vid, qty);
+        } else {
+          const r = await fetch(cfg.cartAddUrl || '/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: [{ id: vid, quantity: qty }] }),
+          });
+          ok = r.ok;
+          if (ok) document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
+        }
+      } catch (_) { ok = false; }
+      if (feedback && feedbackTxt) {
+        feedbackTxt.textContent = ok
+          ? (isEn ? `Added ${qty}× SuntNeew ${model.modelCode} to EU bag.` : `${qty}× SuntNeew ${model.modelCode} zum EU-Warenkorb hinzugefügt.`)
+          : (isEn ? 'Could not add to bag. Please retry.' : 'Konnte nicht hinzugefügt werden. Bitte erneut versuchen.');
+        feedback.hidden = false;
+      }
+      adding = false;
+      syncBuyState();
+    }
+
+    root.querySelector('#buy-form')?.addEventListener('submit', (e) => { e.preventDefault(); handleAdd(); });
+    stickyAtcBtn?.addEventListener('click', handleAdd);
+
+    // Sticky bar observer
+    const stickyBar = root.querySelector('#sticky-buy');
+    const buyForm = root.querySelector('#buy-form');
+    if (stickyBar && buyForm) {
+      const onScroll = () => { stickyBar.hidden = buyForm.getBoundingClientRect().bottom >= 64; };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    renderVariants();
+    syncBuyState();
+  }
+
+  document.querySelectorAll('[data-sn-jump-eu-pdp]').forEach(bootJumpPdp);
+})();
