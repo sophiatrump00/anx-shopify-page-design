@@ -87,6 +87,10 @@
 </script>
 
 {%- if request.page_type == 'index' -%}
+  {%- assign site_url = shop.url -%}
+  {%- assign org_id = site_url | append: '/#organization' -%}
+  {%- assign website_id = site_url | append: '/#website' -%}
+  {%- assign contact_url = site_url | append: '/pages/contact-us' -%}
   {%- assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' -%}
   {%- assign theme_logo_url = 'suntneew-logo-ai-dark.png' | asset_url -%}
   {%- assign theme_logo_prefix = theme_logo_url | slice: 0, 2 -%}
@@ -96,14 +100,27 @@
   {%- elsif theme_logo_first_character == '/' -%}
     {%- assign theme_logo_url = theme_logo_url | prepend: request.origin -%}
   {%- endif -%}
+  {%- assign default_org_description = 'SuntNeew designs 12V LiFePO4 RV batteries (Group 24, Group 31, 230Ah, 314Ah) and portable 12V car jump starters with air compressors for US drivers and campers.' -%}
+  {%- if request.locale.iso_code == 'en' or request.locale.iso_code == blank -%}
+    {%- assign org_description = default_org_description -%}
+  {%- elsif shop.brand.short_description != blank -%}
+    {%- assign org_description = shop.brand.short_description -%}
+  {%- else -%}
+    {%- assign org_description = default_org_description -%}
+  {%- endif -%}
 
   <script type="application/ld+json">
     [
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": {{ website_id | json }},
         "name": {{ 'SuntNeew' | json }},
-        "url": {{ shop.url | append: page.url | json }},
+        "url": {{ site_url | json }},
+        "inLanguage": {{ request.locale.iso_code | default: 'en' | json }},
+        "publisher": {
+          "@id": {{ org_id | json }}
+        },
         "potentialAction": {
           "@type": "SearchAction",
           "target": {{ potential_action_target | json }},
@@ -113,18 +130,38 @@
       {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": {{ org_id | json }},
         "name": {{ 'SuntNeew' | json }},
         "logo": {{ theme_logo_url | json }},
-        {%- if shop.brand.short_description -%}
-          "description": {{ shop.brand.short_description | json }},
-        {%- endif -%}
+        "description": {{ org_description | json }},
         {%- if shop.brand.slogan -%}
           "slogan": {{ shop.brand.slogan | json }},
         {%- endif -%}
+        "email": "info@suntneew.com",
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "info@suntneew.com",
+            "url": {{ contact_url | json }},
+            "areaServed": "US",
+            "availableLanguage": ["en"]
+          }
+        ],
+        "knowsAbout": [
+          "12V LiFePO4 RV Batteries",
+          "Portable Car Jump Starters",
+          "Jump Starters with Air Compressor",
+          "Off-Grid RV Power Systems"
+        ],
         {%- capture same_as_json -%}
           {%- assign same_as_seen = '|||' -%}
           {%- assign same_as_first = true -%}
-          {%- assign theme_social_keys = 'social_facebook,social_twitter,social_instagram,social_threads,social_pinterest,social_youtube,social_vimeo,social_tiktok,social_linkedin,social_snapchat,social_whatsapp,social_tumblr,social_fancy,social_wechat,social_reddit,social_line,social_spotify,social_21buttons' | split: ',' -%}
+          {%- assign theme_social_keys = 'social_facebook,social_twitter,social_instagram,social_threads,social_pinterest,social_youtube,social_vimeo,social_tiktok,social_linkedin,social_snapchat,social_whatsapp,social_tumblr,social_fancy,social_wechat,social_reddit,social_line,social_spotify,social_21buttons,social_trustpilot' | split: ',' -%}
           {%- for social_key in theme_social_keys -%}
             {%- assign social_url = settings[social_key] | strip -%}
             {%- if social_url != blank -%}
@@ -150,10 +187,11 @@
             {%- endif -%}
           {%- endfor -%}
         {%- endcapture -%}
+        {%- assign same_as_json = same_as_json | strip -%}
         {%- if same_as_json != blank -%}
           "sameAs": [{{ same_as_json }}],
         {%- endif -%}
-        "url": {{ shop.url | append: page.url | json }}
+        "url": {{ site_url | json }}
       }
     ]
   </script>

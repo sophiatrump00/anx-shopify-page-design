@@ -16,6 +16,7 @@ const descriptions = Object.fromEntries(locales.map(locale => {
   return [locale, JSON.parse(raw).suntneew_seo];
 }));
 engine.registerFilter('t', function (key) {
+  if (key === 'general.home') return 'Home';
   const locale = this.context.get(['test_locale']) || 'en.default';
   const value = descriptions[locale]?.[key.replace('suntneew_seo.', '')];
   assert.ok(value, `Missing translation ${locale}: ${key}`);
@@ -150,4 +151,68 @@ test('US homepage and power-calculator render upgraded SEO title and meta descri
   });
   assert.ok(preEscapedHtml.includes(`<title>${calcCustomTitle}</title>`));
   assert.ok(!preEscapedHtml.includes('&amp;amp;'));
+});
+
+test('US homepage microdata renders valid WebSite and Organization JSON-LD with Trustpilot sameAs support', async () => {
+  const extractJsonLd = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1]));
+
+  const htmlWithSocials = await engine.renderFile('microdata-schema', {
+    request: { page_type: 'index', origin: 'https://www.suntneew.com', locale: { iso_code: 'en' } },
+    routes: { search_url: '/search' },
+    shop: {
+      url: 'https://www.suntneew.com',
+      brand: {
+        short_description: 'Old generic desc',
+        slogan: 'Power for Life on the Road and Beyond',
+        metafields: {
+          social_links: {
+            youtube: { value: 'https://www.youtube.com/@SuntNeew' },
+          },
+        },
+      },
+    },
+    settings: {
+      social_youtube: 'https://www.youtube.com/@SuntNeew',
+      social_trustpilot: 'https://www.trustpilot.com/review/www.suntneew.com',
+    },
+  });
+
+  const blocks = extractJsonLd(htmlWithSocials);
+  assert.equal(blocks.length, 2);
+  const [website, org] = blocks[1];
+  assert.equal(website['@type'], 'WebSite');
+  assert.equal(website['@id'], 'https://www.suntneew.com/#website');
+  assert.equal(website.publisher['@id'], 'https://www.suntneew.com/#organization');
+
+  assert.equal(org['@type'], 'Organization');
+  assert.equal(org['@id'], 'https://www.suntneew.com/#organization');
+  assert.match(org.description, /12V LiFePO4 RV batteries/);
+  assert.match(org.description, /portable 12V car jump starters/);
+  assert.equal(org.email, 'info@suntneew.com');
+  assert.equal(org.areaServed.name, 'United States');
+  assert.equal(org.contactPoint[0].url, 'https://www.suntneew.com/pages/contact-us');
+  assert.equal(org.knowsAbout.length, 4);
+  assert.deepEqual(org.sameAs, [
+    'https://www.youtube.com/@SuntNeew',
+    'https://www.trustpilot.com/review/www.suntneew.com',
+  ]);
+
+  const htmlEmptySocials = await engine.renderFile('microdata-schema', {
+    request: { page_type: 'index', origin: 'https://www.suntneew.com', locale: { iso_code: 'en' } },
+    routes: { search_url: '/search' },
+    shop: {
+      url: 'https://www.suntneew.com',
+      brand: {
+        short_description: 'Old generic desc',
+        slogan: 'Power for Life on the Road and Beyond',
+        metafields: { social_links: {} },
+      },
+    },
+    settings: {},
+  });
+
+  const emptyBlocks = extractJsonLd(htmlEmptySocials);
+  assert.equal(emptyBlocks.length, 2);
+  assert.equal(emptyBlocks[1][1].sameAs, undefined);
 });
