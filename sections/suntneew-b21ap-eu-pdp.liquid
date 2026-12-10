@@ -1,0 +1,1438 @@
+{%- liquid
+  assign cur_var = product.selected_or_first_available_variant
+  assign cur_iso = request.locale.iso_code | default: 'de' | downcase
+  assign is_de = false
+  if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
+    assign is_de = true
+  endif
+  assign live_price = cur_var.price | money
+  assign glb_url = section.settings.glb_url | default: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-architecture.glb?v=1796865577'
+  assign m7_prod = all_products['suntneew-m7-4000a-jump-starter-air-compressor']
+  assign a20_prod = all_products['suntneew-a20-jump-starter-8000mah']
+  assign m7_url = m7_prod.url | default: '/products/suntneew-m7-4000a-jump-starter-air-compressor'
+  assign a20_url = a20_prod.url | default: '/products/suntneew-a20-jump-starter-8000mah'
+  assign m7_img_url = 'suntneew-eu-plp-jump-m7.webp' | asset_url
+  assign a20_img_url = 'suntneew-eu-plp-jump-a20-orange.webp' | asset_url
+  assign m7_price_str = ''
+  if m7_prod != blank and m7_prod.price > 0
+    assign m7_price_str = m7_prod.price | money
+  endif
+  assign a20_price_str = ''
+  if a20_prod != blank and a20_prod.price > 0
+    assign a20_price_str = a20_prod.price | money
+  endif
+-%}
+
+{{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-b21ap-eu.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="sn-a20-pdp sn-b21ap-eu-pdp"
+  id="top"
+  data-b21ap-eu-pdp
+  data-lang="{% if is_de %}de{% else %}en{% endif %}"
+  data-variant-id="{{ cur_var.id }}"
+  data-available="{{ cur_var.available | json }}"
+>
+  <div class="preview-frame" id="preview-frame">
+    <div class="page">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}" data-i18n="bcHome">{% if is_de %}Startseite{% else %}Home{% endif %}</a>
+        <span aria-hidden="true"> / </span>
+        <a href="{{ routes.collections_url }}/jump-starters" data-i18n="bcCat">{% if is_de %}12V Starthilfe &amp; Kompressoren{% else %}12V Jump Starters &amp; Inflators{% endif %}</a>
+        <span aria-hidden="true"> / </span>
+        <span class="sn-breadcrumb-current">SuntNeew B21AP</span>
+      </nav>
+
+      <!-- TWO-COLUMN HERO -->
+      <section class="product-hero" id="gallery">
+        <!-- LEFT: 7-Photo 1:1 Gallery + 360° Hero 3D Studio + 5 Expandable EU Assurances -->
+        <div class="product-gallery">
+          <div class="eu-gallery-mode-bar" role="tablist" aria-label="Produktansicht wählen">
+            <button type="button" class="eu-gmode-btn active" role="tab" aria-selected="true" data-gallery-mode="photos" data-i18n="gModePhotos">{% if is_de %}Fotos (7){% else %}Photos (7){% endif %}</button>
+            <button type="button" class="eu-gmode-btn" role="tab" aria-selected="false" data-gallery-mode="3d">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3.5 7.25v9.5L12 21.5l8.5-4.75v-9.5L12 2.5Z"/><path d="M12 21.5V12"/><path d="M20.5 7.25 12 12 3.5 7.25"/></svg>
+              <span data-i18n="gMode3d">{% if is_de %}3D Ansicht{% else %}3D View{% endif %}</span>
+            </button>
+          </div>
+
+          <div class="feature-pair gallery-pair" data-carousel="gallery">
+            <div class="pair-track" id="pair-gallery" tabindex="0" role="region" aria-label="B21AP Produktbilder">
+              <article class="feature-card" id="feature-gallery-01">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-01-main.webp' | asset_url }}" data-zoom-title="SuntNeew B21AP Komplettset">
+                    <img src="{{ 'suntneew-b21ap-gallery-01-main.webp' | asset_url }}" width="1200" height="1200" alt="SuntNeew B21AP 12V Starthilfe mit Starthilfekabel, Luftschlauch und 4 Adaptern" fetchpriority="high" decoding="async" draggable="false">
+                    <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="feature-card" id="feature-gallery-02">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-02-eu-2in1.webp' | asset_url }}" data-zoom-title="2-in-1 System — 11,0 BAR Kompressor &amp; 5.000 A Starthilfe">
+                    <img src="{{ 'suntneew-b21ap-gallery-02-eu-2in1.webp' | asset_url }}" width="1200" height="1200" alt="SuntNeew B21AP 2-in-1: 11,0 BAR Reifenkompressor und 5.000 A 12V-Starthilfe im parallelen Einsatz" loading="lazy" decoding="async" draggable="false">
+                    <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="feature-card" id="feature-gallery-03">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-03-eu-jumpstart.webp' | asset_url }}" data-zoom-title="5.000 A Spitze / 2.500 A Start — bis 9,0 L Benzin &amp; 6,0 L Diesel">
+                    <img src="{{ 'suntneew-b21ap-gallery-03-eu-jumpstart.webp' | asset_url }}" width="1200" height="1200" alt="SuntNeew B21AP mit Smart-Klemmen an 12V-Batterie von −10 °C bis +45 °C" loading="lazy" decoding="async" draggable="false">
+                    <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="feature-card" id="feature-gallery-04">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-04-eu-compressor.webp' | asset_url }}" data-zoom-title="25-mm-Metallzylinder — 11,0 BAR (±1 PSI) mit 4 Adaptern">
+                    <img src="{{ 'suntneew-b21ap-gallery-04-eu-compressor.webp' | asset_url }}" width="1200" height="1200" alt="SuntNeew B21AP 25-mm-Kompressor mit 11,0 BAR, 5 Modi und 4 Ventiladaptern" loading="lazy" decoding="async" draggable="false">
+                    <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="feature-card" id="feature-gallery-05">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-05-eu-4scenes.webp' | asset_url }}" data-zoom-title="4 Einsatzszenarien — 5.000 A · 3-Modi LED · 11,0 BAR · PD 45 W">
+                    <img src="{{ 'suntneew-b21ap-gallery-05-eu-4scenes.webp' | asset_url }}" width="1200" height="1200" alt="4 Einsatzszenarien: Winterstart 5.000 A, LED-Arbeitslicht, Reifen 11,0 BAR und PD 45 W" loading="lazy" decoding="async" draggable="false">
+                    <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="feature-card" id="feature-gallery-06">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-06-ports-dimensions.webp' | asset_url }}" data-zoom-title="CAD-Maße (220×143×55,5 mm) &amp; Anschlüsse (PD 45 W · USB-A 18 W · EC5)">
+                    <img src="{{ 'suntneew-b21ap-gallery-06-ports-dimensions.webp' | asset_url }}" width="1200" height="1200" alt="CAD-exakte Maße 220 × 143 × 55,5 mm, 1,2 kg und alle Anschlüsse" loading="lazy" decoding="async" draggable="false">
+                    <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="feature-card" id="feature-gallery-07">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" data-zoom-title="Lieferumfang — Komplettset im Überblick">
+                    <img src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" width="1200" height="1200" alt="Kompletter Lieferumfang des SuntNeew B21AP im EVA-Koffer" loading="lazy" decoding="async" draggable="false">
+                    <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <div class="pair-controls">
+              <p class="pair-hint" aria-hidden="true"><span class="pair-hint-desktop">Maus über Bild bewegen oder Punkte wählen</span></p>
+              <span class="pair-counter" aria-live="polite">1 / 7</span>
+              <div class="pair-arrows">
+                <button type="button" data-carousel-prev aria-label="Vorheriges Bild" disabled>←</button>
+                <button type="button" data-carousel-next aria-label="Nächstes Bild">→</button>
+              </div>
+            </div>
+
+            <div class="pair-tabs gallery-thumbnails" aria-label="Produktbild-Miniaturen">
+              <button type="button" data-carousel-tab="0" aria-pressed="true" aria-label="Bild 1: Komplettset">
+                <img src="{{ 'suntneew-b21ap-gallery-01-main.webp' | asset_url }}" alt="" width="88" height="88">
+              </button>
+              <button type="button" data-carousel-tab="1" aria-pressed="false" aria-label="Bild 2: 2-in-1 11 BAR &amp; 5.000 A">
+                <img src="{{ 'suntneew-b21ap-gallery-02-eu-2in1.webp' | asset_url }}" alt="" width="88" height="88">
+              </button>
+              <button type="button" data-carousel-tab="2" aria-pressed="false" aria-label="Bild 3: 5.000 A Starthilfe">
+                <img src="{{ 'suntneew-b21ap-gallery-03-eu-jumpstart.webp' | asset_url }}" alt="" width="88" height="88">
+              </button>
+              <button type="button" data-carousel-tab="3" aria-pressed="false" aria-label="Bild 4: 11,0 BAR Kompressor">
+                <img src="{{ 'suntneew-b21ap-gallery-04-eu-compressor.webp' | asset_url }}" alt="" width="88" height="88">
+              </button>
+              <button type="button" data-carousel-tab="4" aria-pressed="false" aria-label="Bild 5: 4 Einsatzszenarien">
+                <img src="{{ 'suntneew-b21ap-gallery-05-eu-4scenes.webp' | asset_url }}" alt="" width="88" height="88">
+              </button>
+              <button type="button" data-carousel-tab="5" aria-pressed="false" aria-label="Bild 6: CAD-Maße &amp; Anschlüsse">
+                <img src="{{ 'suntneew-b21ap-gallery-06-ports-dimensions.webp' | asset_url }}" alt="" width="88" height="88">
+              </button>
+              <button type="button" data-carousel-tab="6" aria-pressed="false" aria-label="Bild 7: Lieferumfang Draufsicht">
+                <img src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" alt="" width="88" height="88">
+              </button>
+            </div>
+          </div>
+
+          <div class="eu-hero-3d-panel" id="eu-hero-3d-panel" hidden>
+            <div class="eu-hero-3d-stage" id="eu-hero-3d-host">
+              <div class="eu-hero-3d-loader">
+                <img src="{{ 'suntneew-b21ap-gallery-06-ports-dimensions.webp' | asset_url }}" alt="SuntNeew B21AP 3D" width="1200" height="1200" loading="lazy">
+                <div class="eu-hero-3d-loader__pill">
+                  <span class="b3d-rv-spin" aria-hidden="true"></span>
+                  <span data-i18n="hero3dLoading">{% if is_de %}3D Studio wird geladen…{% else %}Loading 3D studio…{% endif %}</span>
+                </div>
+              </div>
+              <span class="eu-hero-3d-badge" data-i18n="hero3dBadge">360° STUDIO · 220 × 143 × 55,5 MM</span>
+              <div class="eu-hero-3d-bottom">
+                <span class="eu-hero-3d-hint" data-i18n="hero3dHint">{% if is_de %}Ziehen für 360°{% else %}Drag for 360°{% endif %}</span>
+                <button type="button" class="eu-hero-3d-jump" data-jump-3d="overview">
+                  <span data-i18n="hero3dJump">{% if is_de %}Innenaufbau in 3D (5 Ebenen) ↓{% else %}5-Layer 3D Teardown ↓{% endif %}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="gallery-help" id="gallery-help-caption">
+            <span class="gallery-help-desktop" data-i18n="galleryHelp">{% if is_de %}Über das Bild fahren zum Durchblättern · Klicken zum Vergrößern.{% else %}Move over the image to browse photos. Click to enlarge.{% endif %}</span>
+            <span class="gallery-help-mobile" data-i18n="galleryHelpMob">{% if is_de %}Wischen zum Entdecken · Tippen zum Vergrößern.{% else %}Swipe to explore · Tap an image to enlarge.{% endif %}</span>
+          </p>
+
+          <!-- 5 Expandable Assurance Details -->
+          <div class="gallery-assurances-slot" id="gallery-assurances-slot">
+            <div class="assurances" id="purchase-assurances" role="group" aria-label="Versand, Garantie und EU-Support">
+              <details name="b21ap-assurance" data-assurance-key="0">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+                  <span><strong data-i18n="ass0Title">{% if is_de %}2 Jahre EU-Garantie{% else %}2-Year EU Warranty{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong data-i18n="ass0Title">{% if is_de %}2 Jahre EU-Garantie{% else %}2-Year EU Warranty{% endif %}</strong><button type="button" class="assurance-close" aria-label="Schließen">×</button></div>
+                  <p data-i18n="ass0Body">{% if is_de %}Zwei Jahre Herstellergarantie ab Zustellung bei Material- und Verarbeitungsfehlern im normalen Gebrauch. Gesetzliche Gewährleistungsrechte bleiben unberührt.{% else %}Two-year manufacturer warranty from delivery covering defects under normal use. Statutory EU consumer rights remain unaffected.{% endif %}</p>
+                  <a href="#faq" data-jump-tab="faq" data-i18n="ass0Link">{% if is_de %}Garantie &amp; Support ansehen ↗{% else %}Warranty &amp; support details ↗{% endif %}</a>
+                </div>
+              </details>
+
+              <details name="b21ap-assurance" data-assurance-key="1">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M4 7h16v12H4z"></path><path d="m4 10 8 4 8-4M8 5h8"></path></svg>
+                  <span><strong data-i18n="ass1Title">{% if is_de %}14 Tage Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong data-i18n="ass1Title">{% if is_de %}14 Tage Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</strong><button type="button" class="assurance-close" aria-label="Schließen">×</button></div>
+                  <p data-i18n="ass1Body">{% if is_de %}Innerhalb von 14 Tagen nach Erhalt der Ware können EU-Kunden ohne Angabe von Gründen vom Kauf zurücktreten.{% else %}EU customers may withdraw from purchase within 14 days of delivery under EU distance-selling law.{% endif %}</p>
+                  <a href="#faq" data-jump-tab="faq" data-i18n="ass1Link">{% if is_de %}Widerruf &amp; Rückgabe ↗{% else %}Withdrawal &amp; returns ↗{% endif %}</a>
+                </div>
+              </details>
+
+              <details name="b21ap-assurance" data-assurance-key="2">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+                  <span><strong data-i18n="ass2Title">{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · €0 Duty{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong data-i18n="ass2Title">{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · €0 Duty{% endif %}</strong><button type="button" class="assurance-close" aria-label="Schließen">×</button></div>
+                  <p data-i18n="ass2Body">{% if is_de %}Direktversand ab Herford (DE): 2 Werktage Bearbeitung + 2–5 Werktage Paketlaufzeit (Mo–Fr) nach DE, AT, NL, BE, FR, IT und ES — ohne Zollgebühren.{% else %}Ships from Herford, Germany: 2 business days handling + 2–5 business days transit (Mon–Fri) to DE, AT, NL, BE, FR, IT, and ES with €0 customs duty.{% endif %}</p>
+                  <a href="#specs" data-jump-tab="specs" data-i18n="ass2Link">{% if is_de %}Versanddetails prüfen ↗{% else %}Check shipping specs ↗{% endif %}</a>
+                </div>
+              </details>
+
+              <details name="b21ap-assurance" data-assurance-key="3">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 20v-7m0 0-4-4m4 4 4-4M4 17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"></path></svg>
+                  <span><strong data-i18n="ass3Title">{% if is_de %}Handbuch EN/FR/DE (PDF){% else %}Manual EN/FR/DE (PDF){% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong data-i18n="ass3Title">{% if is_de %}Handbuch EN/FR/DE (PDF){% else %}Manual EN/FR/DE (PDF){% endif %}</strong><button type="button" class="assurance-close" aria-label="Schließen">×</button></div>
+                  <p data-i18n="ass3Body">{% if is_de %}Offizielle Bedienungsanleitung inkl. Sicherheitshinweisen auf Deutsch, Englisch und Französisch.{% else %}Official B21AP user manual with safety instructions in English, French, and German.{% endif %}</p>
+                  <a href="#manuals" data-jump-tab="manuals" data-i18n="ass3Link">{% if is_de %}Zu den PDF-Handbüchern ↗{% else %}Open PDF manuals ↗{% endif %}</a>
+                </div>
+              </details>
+
+              <details name="b21ap-assurance" data-assurance-key="4">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"></path><rect x="3" y="13" width="4" height="6" rx="1"></rect><rect x="17" y="13" width="4" height="6" rx="1"></rect></svg>
+                  <span><strong data-i18n="ass4Title">CE · RoHS · EU-REP Madrid</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong data-i18n="ass4Title">CE · RoHS · EU-REP Madrid</strong><button type="button" class="assurance-close" aria-label="Schließen">×</button></div>
+                  <p data-i18n="ass4Body">{% if is_de %}EU-Bevollmächtigter: VAT SPEED SL, Calle Antonio Salvador 99, 28026 Madrid (Spanien). Vollständige BattG- &amp; ElektroG-Konformität.{% else %}Authorized EU Representative: VAT SPEED SL, Calle Antonio Salvador 99, 28026 Madrid, Spain. Full BattG &amp; ElektroG compliance.{% endif %}</p>
+                  <a href="#manuals" data-jump-tab="manuals" data-i18n="ass4Link">{% if is_de %}Konformität &amp; Dokumente ↗{% else %}Compliance &amp; docs ↗{% endif %}</a>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: EU Buy Box -->
+        <div class="product-summary" id="sales-summary">
+          <p class="eyebrow" data-i18n="heroEyebrow">B21AP · 12V STARTHILFE &amp; KOMPRESSOR</p>
+          <h1 data-i18n="heroTitle">{% if is_de %}SuntNeew B21AP 12V Starthilfegerät 5.000 A mit 11 BAR Kompressor{% else %}SuntNeew B21AP 12V 5,000A Jump Starter with 11 BAR Air Compressor{% endif %}</h1>
+          <p class="product-spec-line" data-i18n="heroSpecLine">{% if is_de %}Geprüft für −10 °C bis +45 °C · EVA-Hartschalenkoffer (1,2 kg Gerät / 1,95 kg Set){% else %}Rated −10 °C to +45 °C · EVA Hard Case (1.2 kg unit / 1.95 kg kit){% endif %}</p>
+
+          <!-- Live Shopify EUR Price Block -->
+          <div class="eu-price-block">
+            <div class="eu-price-row">
+              <strong class="eu-price-main" id="eu-price-display">{{ live_price }}</strong>
+              <span class="eu-price-meta" data-i18n="priceMeta">{% if is_de %}inkl. MwSt. · Kostenloser Versand ab Lager Herford (DE){% else %}incl. VAT · Free shipping from Herford (DE){% endif %}</span>
+            </div>
+            <div class="eu-stock-line">
+              <span class="eu-stock-dot" aria-hidden="true"></span>
+              <span data-i18n="stockLine">{% if cur_var.available %}{% if is_de %}Auf Lager in Deutschland — Versand in 2 Werktagen (+ 2–5 Werktage Laufzeit){% else %}In stock in Germany — dispatches in 2 business days (+ 2–5 days transit){% endif %}{% else %}{% if is_de %}Aktuell ausverkauft — Nachschub in Arbeit{% else %}Currently out of stock{% endif %}{% endif %}</span>
+            </div>
+          </div>
+
+          <!-- 4-Cell Spec Strip -->
+          <div class="eu-spec-strip" role="list" aria-label="Kernwerte">
+            <div class="eu-spec-cell" role="listitem">
+              <span class="eu-spec-cell__val">5.000 A</span>
+              <span class="eu-spec-cell__lbl" data-i18n="ssLbl1">{% if is_de %}12V Spitzenstrom{% else %}12V Peak Current{% endif %}</span>
+            </div>
+            <div class="eu-spec-cell" role="listitem">
+              <span class="eu-spec-cell__val" data-i18n="ssVal2">{% if is_de %}9,0L / 6,0L{% else %}9.0L / 6.0L{% endif %}</span>
+              <span class="eu-spec-cell__lbl" data-i18n="ssLbl2">{% if is_de %}Benzin / Diesel{% else %}Petrol / Diesel{% endif %}</span>
+            </div>
+            <div class="eu-spec-cell" role="listitem">
+              <span class="eu-spec-cell__val">11,0 BAR</span>
+              <span class="eu-spec-cell__lbl" data-i18n="ssLbl3">160 PSI Auto-Stopp</span>
+            </div>
+            <div class="eu-spec-cell" role="listitem">
+              <span class="eu-spec-cell__val">74 Wh</span>
+              <span class="eu-spec-cell__lbl" data-i18n="ssLbl4">20.000 mAh · PD 45W</span>
+            </div>
+          </div>
+
+          <!-- Technical Highlights -->
+          <ul class="product-highlights" id="product-highlights" data-collapsed="true">
+            <li><strong data-i18n="hl1Strong">12V Motoren bis 9,0 L Benzin / 6,0 L Diesel</strong> <span data-i18n="hl1Text">— 2.500 A Startstrom, sicher von −10 °C bis +45 °C.</span></li>
+            <li><strong data-i18n="hl2Strong">25-mm-Metallkompressor (11,0 BAR / ±1 PSI)</strong> <span data-i18n="hl2Text">— PKW-Reifen in ca. 4–6 Min. mit Auto-Stopp &amp; Lüfter.</span></li>
+            <li><strong data-i18n="hl3Strong">2-Wege USB-C PD 45 W (≤ 2 Std. voll) &amp; Smart-Klemmen</strong> <span data-i18n="hl3Text">— lädt Mobilgeräte &amp; schützt 10-fach (ab 1,0 V Verpolung).</span></li>
+            <li class="sn-highlight-extra"><strong data-i18n="hl4Strong">5 Modi (4 Presets + Freedom-Speicher) &amp; 4 Einheiten</strong> <span data-i18n="hl4Text">— BAR, PSI, KPA, kg/cm² in 0,05-BAR-Schritten (&lt; 80 dB).</span></li>
+            <li class="sn-highlight-extra"><strong data-i18n="hl5Strong">1,2 kg Gerät im EVA-Koffer (220 × 143 × 55,5 mm)</strong> <span data-i18n="hl5Text">— inkl. Geflecht-Schlauch, 4 Düsen &amp; unabhängigem 3-Modi-LED.</span></li>
+          </ul>
+
+          <button type="button" class="sn-highlights-toggle" id="highlights-toggle" aria-controls="product-highlights" aria-expanded="false">+ 2 weitere Highlights ▾</button>
+
+          <!-- 12V Vehicle Compatibility Checker -->
+          <div class="eu-fit-check" id="eu-fit-check">
+            <div class="eu-fit-check__head">
+              <span class="eu-fit-check__title" data-i18n="fitTitle">{% if is_de %}Passt der B21AP zu meinem Fahrzeug?{% else %}Does B21AP fit my vehicle?{% endif %}</span>
+              <span class="eu-fit-check__sub" data-i18n="fitSub">{% if is_de %}12V-Kompatibilität prüfen{% else %}12V compatibility check{% endif %}</span>
+            </div>
+            <div class="eu-fit-pills" role="group" aria-label="Fahrzeugtyp wählen">
+              <button type="button" data-fit="pkw" aria-pressed="true" data-i18n="fitPkw">{% if is_de %}PKW Benzin{% else %}Petrol Car{% endif %}</button>
+              <button type="button" data-fit="suv" aria-pressed="false" data-i18n="fitSuv">SUV Diesel</button>
+              <button type="button" data-fit="van" aria-pressed="false" data-i18n="fitVan">{% if is_de %}Transporter / Camper{% else %}Van / Camper{% endif %}</button>
+              <button type="button" data-fit="moto" aria-pressed="false" data-i18n="fitMoto">{% if is_de %}Motorrad{% else %}Motorcycle{% endif %}</button>
+              <button type="button" data-fit="lkw" aria-pressed="false" data-i18n="fitLkw">{% if is_de %}LKW 24V{% else %}24V Truck{% endif %}</button>
+            </div>
+            <div class="eu-fit-result is-ok" id="eu-fit-result" aria-live="polite"></div>
+          </div>
+
+          <!-- Purchase Controls (Live Shopify Ajax Cart) -->
+          <form id="buy-form" action="{{ routes.cart_add_url }}" method="post">
+            <input type="hidden" name="id" value="{{ cur_var.id }}">
+            <div class="eu-purchase-row">
+              <div class="quantity-control" aria-label="Stückzahl wählen">
+                <button type="button" id="qty-minus" aria-label="Weniger">−</button>
+                <input type="text" id="qty-input" name="quantity" value="1" readonly aria-label="Menge">
+                <button type="button" id="qty-plus" aria-label="Mehr">+</button>
+              </div>
+              <button id="purchase-button" class="purchase-button" type="submit"{% unless cur_var.available %} disabled{% endunless %}>
+                <span id="purchase-label" data-i18n="{% if cur_var.available %}btnAtc{% else %}btnSoldOut{% endif %}">{% if cur_var.available %}{% if is_de %}In den Warenkorb{% else %}Add to EU Bag{% endif %}{% else %}{% if is_de %}Ausverkauft{% else %}Out of Stock{% endif %}{% endif %}</span>
+              </button>
+            </div>
+            <button id="buy-now-button" type="button" class="buy-now" data-i18n="btnSpecJump">{% if is_de %}Technische Daten &amp; Maße prüfen ↓{% else %}Inspect Specs &amp; Dimensions ↓{% endif %}</button>
+          </form>
+
+          <div class="cart-feedback-eu" id="cart-feedback" role="status" aria-live="polite" hidden>
+            <span id="cart-feedback-text"></span>
+            <button type="button" id="cart-feedback-close" style="border:0;background:none;font-size:16px;cursor:pointer;color:#181818">×</button>
+          </div>
+
+          <!-- Payment Trust Strip -->
+          <div class="eu-pay-strip" aria-label="Verfügbare Zahlarten">
+            <span class="eu-pay-strip__label" data-i18n="payLabel">{% if is_de %}Zahlung:{% else %}Payment:{% endif %}</span>
+            <span class="eu-pay-badge">PayPal</span>
+            <span class="eu-pay-badge">Klarna.</span>
+            <span class="eu-pay-badge">Apple Pay</span>
+            <span class="eu-pay-badge">SEPA</span>
+            <span class="eu-pay-badge">VISA</span>
+            <span class="eu-pay-badge">Mastercard</span>
+          </div>
+
+          <!-- Verified EU Compliance Docs Strip -->
+          <div class="sn-compliance-strip">
+            <span class="sn-compliance-strip__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+              <span data-i18n="docStripTitle">{% if is_de %}EU-Dokumente:{% else %}EU Docs:{% endif %}</span>
+            </span>
+            <a class="sn-doc-pill" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955" target="_blank" rel="noopener">PDF EN / FR / DE ↗</a>
+            <a class="sn-doc-pill" href="#manuals" data-jump-tab="manuals">CE · RoHS · UN38.3</a>
+            <a class="sn-doc-pill sn-doc-pill--all" href="#manuals" data-jump-tab="manuals" data-i18n="docStripAll">{% if is_de %}Alle Downloads →{% else %}All downloads →{% endif %}</a>
+          </div>
+
+          <div class="mobile-assurances-slot" id="mobile-assurances-slot"></div>
+        </div>
+      </section>
+
+      <!-- STICKY 7-TAB NAVIGATION -->
+      <nav class="product-nav content" role="tablist" aria-label="Produktbereiche">
+        <a id="b21ap-tab-features" class="active" href="#features" role="tab" aria-selected="true" aria-controls="b21ap-panel-features" data-pdp-tab="features" data-i18n="tabFeatures">{% if is_de %}Funktionen{% else %}Features{% endif %}</a>
+        <a id="b21ap-tab-3d" href="#inside-3d" role="tab" aria-selected="false" aria-controls="b21ap-panel-3d" tabindex="-1" data-pdp-tab="3d"><span data-i18n="tab3d">{% if is_de %}3D Innenansicht{% else %}3D Inside{% endif %}</span> <span class="nav-badge">CAD</span></a>
+        <a id="b21ap-tab-specs" href="#specs" role="tab" aria-selected="false" aria-controls="b21ap-panel-specs" tabindex="-1" data-pdp-tab="specs" data-i18n="tabSpecs">{% if is_de %}Technische Daten{% else %}Technical Specs{% endif %}</a>
+        <a id="b21ap-tab-box" href="#box" role="tab" aria-selected="false" aria-controls="b21ap-panel-box" tabindex="-1" data-pdp-tab="box" data-i18n="tabBox">{% if is_de %}Lieferumfang{% else %}In the Box{% endif %}</a>
+        <a id="b21ap-tab-manuals" href="#manuals" role="tab" aria-selected="false" aria-controls="b21ap-panel-manuals" tabindex="-1" data-pdp-tab="manuals"><span data-i18n="tabManual">{% if is_de %}Handbuch{% else %}Manual{% endif %}</span> <span class="nav-badge">PDF</span></a>
+        <a id="b21ap-tab-reviews" href="#reviews" role="tab" aria-selected="false" aria-controls="b21ap-panel-reviews" tabindex="-1" data-pdp-tab="reviews"><span class="nav-star" aria-hidden="true">★</span> <span data-i18n="tabReviews">{% if is_de %}Bewertungen{% else %}Reviews{% endif %}</span> <span class="nav-count">(EU)</span></a>
+        <a id="b21ap-tab-faq" href="#faq" role="tab" aria-selected="false" aria-controls="b21ap-panel-faq" tabindex="-1" data-pdp-tab="faq">FAQ</a>
+      </nav>
+
+      <!-- TAB PANELS -->
+      <div class="pdp-tab-panels" id="pdp-tab-panels">
+        <!-- TAB 1: FEATURES -->
+        <div class="pdp-tab-panel" id="b21ap-panel-features" role="tabpanel" aria-labelledby="b21ap-tab-features" data-tab-panel="features">
+          <div class="intro content" id="features">
+            <p class="eyebrow" data-i18n="featIntroEyebrow">B21AP / MOBILER PANNENSCHUTZ</p>
+            <h2 class="features-title" data-i18n="featIntroTitle">Funktionen im Überblick</h2>
+            <p class="lead" data-i18n="featIntroLead">5.000 A 12V-Starthilfe und ein digitaler 11,0 BAR (160 PSI) Auto-Stopp-Kompressor in einem robusten Kofferset.</p>
+          </div>
+
+          <!-- BENTO MODULAR GRID -->
+          <section class="eu-bento-showcase" id="showcase-bento" aria-label="Bento Modular Layout">
+            <article class="eu-bento-hero">
+              <div class="eu-bento-hero__media">
+                <button type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-canyon-hero-b21ap-master.jpg' | asset_url }}" data-zoom-title="B21AP Einsatzszene — 2,5 BAR Auto-Stopp">
+                  <img src="{{ 'suntneew-canyon-hero-b21ap-master.jpg' | asset_url }}" width="1920" height="1072" alt="SuntNeew B21AP im Einsatz am PKW-Reifen auf europäischer Gebirgsstraße" loading="lazy" draggable="false">
+                  <span class="eu-showcase-zoom-hint" data-i18n="zoomBtn">Zoom +</span>
+                </button>
+              </div>
+              <div class="eu-bento-hero__foot">
+                <div class="eu-bento-hero__copy">
+                  <p class="eyebrow" data-i18n="bHeroEyebrow">01 / PRÄZISION IN BAR STATT RATEN</p>
+                  <h3 data-i18n="bHeroTitle">Exakt 2,5 BAR einstellen — und automatisch abschalten lassen.</h3>
+                  <p data-i18n="bHeroBody">Der 25-mm-Metallzylinder mit eigenem Lüfterrad misst in ±1 PSI / 0,05-BAR-Schritten und füllt einen 195/60R15-PKW-Reifen in ca. 4–6 Min. (&lt; 80 dB) — mit 5 Modi inkl. Freedom-Speicher.</p>
+                </div>
+                <div class="eu-bento-stats">
+                  <div class="eu-bento-stat-pill"><strong>11,0 BAR</strong><small data-i18n="bSt1">25 mm · ±1 PSI</small></div>
+                  <div class="eu-bento-stat-pill"><strong>4–6 Min.</strong><small data-i18n="bSt2">195/60R15 Auto-Stopp</small></div>
+                  <div class="eu-bento-stat-pill"><strong>5 Modi</strong><small data-i18n="bSt3">+ Freedom-Speicher</small></div>
+                </div>
+              </div>
+            </article>
+
+            <div class="eu-mobile-swipe-hint" aria-hidden="true">
+              <span data-i18n="bentoSwipe">← Wischen: 3 Einsatz-Highlights →</span>
+            </div>
+            <div class="eu-bento-grid-3">
+              <article class="eu-bento-card">
+                <div class="eu-bento-card__top">
+                  <span class="eu-bento-card__kicker" data-i18n="bC1Kick">KALTSTART &amp; RESERVE</span>
+                  <h3 data-i18n="bC1Title">5.000 A Spitze für 12V-Motoren</h3>
+                  <p data-i18n="bC1Body">Startet bis 9,0 L Benzin und 6,0 L Diesel. Konservativ freigegeben für −10 °C bis +45 °C.</p>
+                </div>
+                <div class="eu-bento-card__media eu-bento-card__media--scene">
+                  <button type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-bento-01-coldstart.webp' | asset_url }}" data-zoom-title="5.000 A Kaltstart im Winter — 12V-Motorraum">
+                    <img src="{{ 'suntneew-b21ap-bento-01-coldstart.webp' | asset_url }}" width="1200" height="1200" alt="SuntNeew B21AP beim 12V-Winter-Kaltstart im Motorraum" loading="lazy" draggable="false">
+                  </button>
+                </div>
+              </article>
+
+              <article class="eu-bento-card">
+                <div class="eu-bento-card__top">
+                  <span class="eu-bento-card__kicker" data-i18n="bC2Kick">74 WH &amp; PD 45 W</span>
+                  <h3 data-i18n="bC2Title">2-Wege-Laden in ≤ 2 Stunden voll</h3>
+                  <p data-i18n="bC2Body">4× 5.000 mAh / 74 Wh (unter 100 Wh), USB-C PD 45 W Ein-/Ausgang plus USB-A 18 W (Dual 5V/4,6A) &amp; 30-Sek.-Auto-Standby.</p>
+                </div>
+                <div class="eu-bento-card__media eu-bento-card__media--scene">
+                  <button type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-bento-02-pd45w.webp' | asset_url }}" data-zoom-title="74 Wh (20.000 mAh) · USB-C PD 45 W Schnellladung für Laptop und Smartphone">
+                    <img src="{{ 'suntneew-b21ap-bento-02-pd45w.webp' | asset_url }}" width="1200" height="1200" alt="SuntNeew B21AP auf Eichenholztisch lädt Laptop und Smartphone per USB-C PD 45 W" loading="lazy" draggable="false">
+                  </button>
+                </div>
+              </article>
+
+              <article class="eu-bento-card">
+                <div class="eu-bento-card__top">
+                  <span class="eu-bento-card__kicker" data-i18n="bC3Kick">KOMPLETTES ZUBEHÖR</span>
+                  <h3 data-i18n="bC3Title">Smart-Klemmen &amp; 4 Adapter</h3>
+                  <p data-i18n="bC3Body">Funkenfreie Klemmen, Geflecht-Luftschlauch und 4 Ventildüsen für Auto, Bike &amp; Freizeit.</p>
+                </div>
+                <div class="eu-bento-card__media eu-bento-card__media--scene">
+                  <button type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-bento-03-accessories.webp' | asset_url }}" data-zoom-title="8AWG Smart-Klemmen, Geflecht-Schlauch und 4 Ventildüsen">
+                    <img src="{{ 'suntneew-b21ap-bento-03-accessories.webp' | asset_url }}" width="1200" height="1200" alt="Makroaufnahme der 8AWG Smart-Klemmen, des Geflecht-Luftschlauchs und der 4 Düsen" loading="lazy" draggable="false">
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <div class="eu-bento-grid-2">
+              <article class="eu-bento-dark">
+                <div>
+                  <span class="eu-bento-card__kicker" data-i18n="bDarkKick">SICHERHEIT &amp; EU-KONFORMITÄT</span>
+                  <h3 data-i18n="bDarkTitle">10-fach Schutzschaltung ohne Ratespiel.</h3>
+                  <p data-i18n="bDarkBody">Harte Schwellenwerte: Sperrt ab Verpolung &gt; 1,0 V, Klemmen-Übertemp. ≥ 80 °C, Entlade-Schutz 75 °C, &lt; 7,0 V oder nach 40 ± 5 s Timeout — inkl. Relais-Test, 2,5-s-Reset &amp; USB-unabhängigem 3-Modi-LED (Weiß / 200 ms Rot / SOS 3-3-3).</p>
+                </div>
+                <div class="eu-bento-dark-specs">
+                  <div class="eu-bento-dark-cell"><strong>−10 °C ~ +45 °C</strong><span data-i18n="bDs1">75 °C Schutz · DE-Freigabe</span></div>
+                  <div class="eu-bento-dark-cell"><strong>VAT SPEED SL</strong><span data-i18n="bDs2">EU-REP · Madrid, ES</span></div>
+                  <div class="eu-bento-dark-cell"><strong>1,2 kg / 1,95 kg</strong><span data-i18n="bDs3">Gerät / EVA-Kofferset</span></div>
+                  <div class="eu-bento-dark-cell"><strong>Herford (DE)</strong><span data-i18n="bDs4">2 + 2–5 Werktage · 0&nbsp;€&nbsp;Zoll</span></div>
+                </div>
+              </article>
+
+              <article class="eu-bento-card">
+                <div class="eu-bento-card__top">
+                  <span class="eu-bento-card__kicker" data-i18n="bBoxKick">IM LIEFERUMFANG</span>
+                  <h3 data-i18n="bBoxTitle">Alles geordnet im EVA-Koffer</h3>
+                  <p data-i18n="bBoxBody">B21AP, Smart-Klemmen, Luftschlauch, 4 Düsen, USB-C Kabel &amp; DE/EN/FR Handbuch.</p>
+                </div>
+                <div class="eu-bento-card__media">
+                  <button type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" data-zoom-title="B21AP Komplettset im EVA-Koffer">
+                    <img src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" width="1200" height="1200" alt="SuntNeew B21AP Komplettset im EVA-Koffer" loading="lazy" draggable="false">
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Preparation Grid -->
+          <section class="pdp-section preparation" id="before-use">
+            <p class="eyebrow" data-i18n="prepEyebrow">VOR DER ERSTEN FAHRT</p>
+            <h2 data-i18n="prepTitle">Bereit, bevor Sie es brauchen.</h2>
+            <p class="section-intro" data-i18n="prepIntro">Laden Sie den B21AP einmal vollständig auf und prüfen Sie Adapter und Klemmen in Ruhe zu Hause.</p>
+            <div class="preparation-grid">
+              <article><span class="step-number">01</span><h3 data-i18n="p1T">Mit PD 45W vollladen</h3><p data-i18n="p1D">Vor langen Fahrten voll laden (≤ 2 Std. mit PD 45 W) und bei längerer Lagerung alle 3 Monate nachladen.</p></article>
+              <article><span class="step-number">02</span><h3 data-i18n="p2T">12V-System prüfen</h3><p data-i18n="p2D">Für 12V-Fahrzeuge bis 9,0 L Benzin und 6,0 L Diesel; niemals an 24V-Systeme anschließen.</p></article>
+              <article><span class="step-number">03</span><h3 data-i18n="p3T">Anzeige beobachten</h3><p data-i18n="p3D">Klemmen fest anlegen und das grüne Dauerlicht abwarten, bevor die Zündung betätigt wird.</p></article>
+              <article><span class="step-number">04</span><h3 data-i18n="p4T">Sollwert in BAR wählen</h3><p data-i18n="p4D">Auto-, Motorrad-, Fahrrad-, Ball- oder Freedom-Modus (mit Zielspeicher) wählen — der Kompressor stoppt bei ±1 PSI automatisch.</p></article>
+            </div>
+            <a class="text-link" href="#manuals" data-jump-tab="manuals" data-i18n="prepLink">Zum B21AP Handbuch →</a>
+          </section>
+
+          <!-- Quiet 3-Model Family Comparison Table -->
+          <section class="eu-compare-section" id="compare">
+            <div class="eu-compare-head">
+              <p class="eyebrow" data-i18n="cmpEyebrow">MODELLVERGLEICH</p>
+              <h2 data-i18n="cmpTitle">Welches 12V-Starthilfegerät passt zu Ihrem Einsatz?</h2>
+              <p data-i18n="cmpIntro">Stiller Vergleich der drei EU-Hauptmodelle — ohne Ablenkung im oberen Kaufbereich.</p>
+            </div>
+
+            <!-- Mobile-only Apple-style 2-Column Switchable Compare -->
+            <div class="eu-compare-mobile" id="eu-compare-mobile">
+              <div class="eu-cmp-m-switch" role="tablist" aria-label="Vergleichsmodell wählen">
+                <button type="button" data-cmp-model="m7" aria-pressed="true" data-i18n="cmpBtnM7">B21AP vs. M7</button>
+                <button type="button" data-cmp-model="a20" aria-pressed="false" data-i18n="cmpBtnA20">B21AP vs. A20</button>
+              </div>
+
+              <div class="eu-cmp-m-cards">
+                <div class="eu-cmp-m-card is-current">
+                  <div class="eu-cmp-m-thumb">
+                    <img src="{{ 'suntneew-eu-plp-jump-b21ap.webp' | asset_url }}" alt="SuntNeew B21AP" width="72" height="72" decoding="async">
+                  </div>
+                  <span class="eu-compare-badge" data-i18n="cmpBadgeShort">Aktuell</span>
+                  <strong class="eu-cmp-m-name">SuntNeew B21AP</strong>
+                  <span class="eu-cmp-m-role" data-i18n="cmpRoleB21ap">Flaggschiff · 2-in-1 + PD 45W</span>
+                </div>
+                <a class="eu-cmp-m-card" id="cmp-m-alt-link" href="{{ m7_url }}" style="text-decoration:none;color:inherit;">
+                  <div class="eu-cmp-m-thumb">
+                    <img id="cmp-m-alt-img" src="{{ m7_img_url }}" alt="SuntNeew M7" width="72" height="72" decoding="async">
+                  </div>
+                  <span class="eu-cmp-m-alt-badge" data-i18n="cmpBadgeAlt">Alternative</span>
+                  <strong class="eu-cmp-m-name" id="cmp-m-alt-name">SuntNeew M7</strong>
+                  <span class="eu-cmp-m-role" id="cmp-m-alt-role" data-i18n="cmpRoleM7">Leichtes 0,76 kg Kombi-Gerät</span>
+                </a>
+              </div>
+
+              <div class="eu-cmp-m-specs">
+                <div class="eu-cmp-m-row">
+                  <div class="eu-cmp-m-label" data-i18n="cmpRowPeak">Spitzenstrom (12V)</div>
+                  <div class="eu-cmp-m-vals">
+                    <div class="eu-cmp-m-val is-current">5.000 A</div>
+                    <div class="eu-cmp-m-val" id="cmp-m-val-peak">4.000 A</div>
+                  </div>
+                </div>
+                <div class="eu-cmp-m-row">
+                  <div class="eu-cmp-m-label" data-i18n="cmpRowPump">Integrierter Kompressor</div>
+                  <div class="eu-cmp-m-vals">
+                    <div class="eu-cmp-m-val is-current">11,0 BAR (160 PSI) Auto-Stopp</div>
+                    <div class="eu-cmp-m-val" id="cmp-m-val-pump">10,3 BAR (150 PSI) Auto-Stopp</div>
+                  </div>
+                </div>
+                <div class="eu-cmp-m-row">
+                  <div class="eu-cmp-m-label" data-i18n="cmpRowBatt">Akku &amp; USB-C</div>
+                  <div class="eu-cmp-m-vals">
+                    <div class="eu-cmp-m-val is-current">20.000 mAh (74 Wh) · PD 45 W</div>
+                    <div class="eu-cmp-m-val" id="cmp-m-val-batt">12.000 mAh (44,4 Wh) · USB-C In</div>
+                  </div>
+                </div>
+                <div class="eu-cmp-m-row">
+                  <div class="eu-cmp-m-label" data-i18n="cmpRowWeight">Gerätegewicht</div>
+                  <div class="eu-cmp-m-vals">
+                    <div class="eu-cmp-m-val is-current">1,2 kg (1,95 kg Set)</div>
+                    <div class="eu-cmp-m-val" id="cmp-m-val-weight">0,76 kg</div>
+                  </div>
+                </div>
+                <div class="eu-cmp-m-row">
+                  <div class="eu-cmp-m-label" data-i18n="cmpRowPrice">EU-Preis / Status</div>
+                  <div class="eu-cmp-m-vals">
+                    <div class="eu-cmp-m-val is-current">{{ live_price }} <span data-i18n="cmpInclVat">(inkl. MwSt.)</span></div>
+                    <div class="eu-cmp-m-val"><a id="cmp-m-val-price" href="{{ m7_url }}" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">{% if m7_price_str != blank %}{{ m7_price_str }} →{% else %}Im EU-Shop →{% endif %}</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="eu-compare-scroll">
+              <table class="eu-compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="cmpColSpec">Kriterium</th>
+                    <th scope="col" class="is-current-col">
+                      <div class="eu-compare-product">
+                        <img class="eu-compare-thumb" src="{{ 'suntneew-eu-plp-jump-b21ap.webp' | asset_url }}" alt="SuntNeew B21AP" width="72" height="72" loading="lazy">
+                        <span class="eu-compare-badge" data-i18n="cmpBadgeNow">Aktuelle Auswahl</span>
+                        <span class="eu-compare-name">SuntNeew B21AP</span>
+                        <span class="eu-compare-role" data-i18n="cmpRoleB21ap">Flaggschiff · 2-in-1 + PD 45W</span>
+                      </div>
+                    </th>
+                    <th scope="col">
+                      <a href="{{ m7_url }}" class="eu-compare-product" style="text-decoration:none;color:inherit;">
+                        <img class="eu-compare-thumb" src="{{ m7_img_url }}" alt="SuntNeew M7" width="72" height="72" loading="lazy">
+                        <span class="eu-compare-name">SuntNeew M7</span>
+                        <span class="eu-compare-role" data-i18n="cmpRoleM7">Leichtes 0,76 kg Kombi-Gerät</span>
+                      </a>
+                    </th>
+                    <th scope="col">
+                      <a href="{{ a20_url }}" class="eu-compare-product" style="text-decoration:none;color:inherit;">
+                        <img class="eu-compare-thumb" src="{{ a20_img_url }}" alt="SuntNeew A20" width="72" height="72" loading="lazy">
+                        <span class="eu-compare-name">SuntNeew A20</span>
+                        <span class="eu-compare-role" data-i18n="cmpRoleA20">Kompakt fürs Handschuhfach</span>
+                      </a>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" data-i18n="cmpRowPeak">Spitzenstrom (12V)</th>
+                    <td class="is-current-col">5.000 A</td>
+                    <td data-i18n="cmpM7Peak">4.000 A</td>
+                    <td data-i18n="cmpA20Peak">1.500 A</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="cmpRowPump">Integrierter Kompressor</th>
+                    <td class="is-current-col">11,0 BAR (160 PSI) Auto-Stopp</td>
+                    <td data-i18n="cmpM7Pump">10,3 BAR (150 PSI) Auto-Stopp</td>
+                    <td data-i18n="cmpNoPump">— (Nur Starthilfe)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="cmpRowBatt">Akku &amp; USB-C</th>
+                    <td class="is-current-col">20.000 mAh (74 Wh) · PD 45 W</td>
+                    <td data-i18n="cmpM7Batt">12.000 mAh (44,4 Wh) · USB-C In</td>
+                    <td data-i18n="cmpA20Batt">8.000 mAh (29,6 Wh) · Dual USB-A</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="cmpRowWeight">Gerätegewicht</th>
+                    <td class="is-current-col">1,2 kg (1,95 kg Set)</td>
+                    <td data-i18n="cmpM7Weight">0,76 kg</td>
+                    <td data-i18n="cmpCompact">0,42 kg</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="cmpRowPrice">EU-Preis / Status</th>
+                    <td class="is-current-col">{{ live_price }} <span data-i18n="cmpInclVat">(inkl. MwSt.)</span></td>
+                    <td><a href="{{ m7_url }}" style="color:#181818;font-weight:600;text-decoration:underline;text-underline-offset:3px;">{% if m7_price_str != blank %}{{ m7_price_str }} · {% endif %}<span data-i18n="cmpShopLink">Zum Modell →</span></a></td>
+                    <td><a href="{{ a20_url }}" style="color:#181818;font-weight:600;text-decoration:underline;text-underline-offset:3px;">{% if a20_price_str != blank %}{{ a20_price_str }} · {% endif %}<span data-i18n="cmpShopLink">Zum Modell →</span></a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Monochrome Closing Banner -->
+          <section class="closing-banner">
+            <div>
+              <p class="eyebrow">SUNTNEEW / B21AP</p>
+              <h2 data-i18n="closeTitle">Sicher ausgestattet für jede Fahrt in Europa.</h2>
+            </div>
+            <a class="orange-link" href="#gallery" data-i18n="closeBtn">Jetzt B21AP wählen ↑</a>
+          </section>
+        </div>
+
+        <!-- TAB 1B: INTERACTIVE 3D CUTAWAY (Real CAD 5-Layer Explorer) -->
+        <div class="pdp-tab-panel" id="b21ap-panel-3d" role="tabpanel" aria-labelledby="b21ap-tab-3d" data-tab-panel="3d" hidden>
+          <section class="b3d-section" id="inside-3d">
+            <div id="b21ap-3d-mount"></div>
+          </section>
+        </div>
+
+        <!-- TAB 2: SPECS -->
+        <div class="pdp-tab-panel" id="b21ap-panel-specs" role="tabpanel" aria-labelledby="b21ap-tab-specs" data-tab-panel="specs" hidden>
+          <section class="pdp-section detail-grid" id="specs">
+            <div class="detail-head">
+              <p class="eyebrow" data-i18n="specEyebrow">TECHNISCHE DATEN</p>
+              <h2 data-i18n="specTitle">Klare Werte nach EU-Standard.</h2>
+              <p class="section-intro" data-i18n="specIntro">Metrische Einheiten (BAR, kg, mm, °C) mit konservativ geprüften Werkswerten.</p>
+            </div>
+
+            <div class="detail-body">
+              <dl class="spec-table">
+                <div><dt data-i18n="spModel">Modell</dt><dd>SuntNeew B21AP</dd></div>
+                <div><dt data-i18n="spPeak">Spitzenstrom / Startstrom</dt><dd>5.000 A / 2.500 A (12 V)</dd></div>
+                <div><dt data-i18n="spEngine">Freigegebene 12V-Motoren</dt><dd data-i18n="spEngineV">Bis 9,0 L Benzin · bis 6,0 L Diesel (nicht für 24V)</dd></div>
+                <div><dt data-i18n="spPressure">Max. Kompressordruck</dt><dd data-i18n="spPressureV">11,0 BAR (160 PSI) · 25-mm-Zylinder + Lüfter · ±1 PSI · 0,05 BAR · &lt; 80 dB (1 m) · 10 Min. Zyklus</dd></div>
+                <div><dt data-i18n="spCapacity">Akku-Kapazität &amp; Energie</dt><dd data-i18n="spCapacityV">4× 5.000 mAh / 3,7 V · 20.000 mAh · 74 Wh (unter 100 Wh)</dd></div>
+                <div><dt data-i18n="spTemp">Betriebstemperatur (DE-Freigabe)</dt><dd data-i18n="spTempV">Entladen −10 °C bis +45 °C · Laden 0 °C bis +45 °C · Übertemp-Schutz 75 °C</dd></div>
+                <div><dt data-i18n="spUsb">USB-C &amp; USB-A Anschlüsse</dt><dd data-i18n="spUsbV">USB-C PD 45 W (2-Wege, ≤ 2 Std. voll) · USB-A 18 W (Dual 5V/4,6A) · 30 s Auto-Off</dd></div>
+                <div><dt data-i18n="spSafety">10-fach Schutzschaltung (EC5)</dt><dd data-i18n="spSafetyV">Verpolung &gt; 1,0 V · Klemmen ≥ 80 °C · &lt; 7,0 V Cutoff · 40 ± 5 s Timeout · Relais-Test · 2,5 s Reset</dd></div>
+                <div><dt data-i18n="spLed">LED-Notbeleuchtung</dt><dd data-i18n="spLedV">Arbeitslicht Weiß · Warnblinken Rot (200 ms) · SOS (3-3-3) · USB-unabhängig</dd></div>
+                <div><dt data-i18n="spWeight">Gewicht (Gerät / Komplettset)</dt><dd>1,2 kg (Gerät) · ca. 1,95 kg inkl. EVA-Koffer &amp; Zubehör</dd></div>
+                <div><dt data-i18n="spDim">Abmessungen</dt><dd>220 × 143 × 55,5 mm</dd></div>
+                <div><dt data-i18n="spWh">EU-Versand &amp; Erfüllung</dt><dd>Lager Herford (DE) · 2 Werktage Bearbeitung + 2–5 Werktage</dd></div>
+                <div><dt data-i18n="spRep">EU-Bevollmächtigter &amp; Normen</dt><dd>VAT SPEED SL (Madrid, ES) · CE, RoHS, UN38.3, BattG, ElektroG</dd></div>
+              </dl>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: IN THE BOX -->
+        <div class="pdp-tab-panel" id="b21ap-panel-box" role="tabpanel" aria-labelledby="b21ap-tab-box" data-tab-panel="box" hidden>
+          <section class="pdp-section detail-grid" id="box">
+            <div class="detail-head">
+              <p class="eyebrow" data-i18n="boxEyebrow">LIEFERUMFANG</p>
+              <h2 data-i18n="boxTitle">Alles griffbereit im EVA-Koffer.</h2>
+              <p class="section-intro" data-i18n="boxIntro">Jeder B21AP wird komplett mit Smart-Klemmen, Geflecht-Luftschlauch und 4 Ventiladaptern geliefert.</p>
+            </div>
+            <div class="detail-body">
+              <ol class="package-list">
+                <li><span class="item-number">01</span><span data-i18n="bItem1">SuntNeew B21AP 12V Starthilfe &amp; 11 BAR Kompressor (1,2 kg)</span></li>
+                <li><span class="item-number">02</span><span data-i18n="bItem2">Schwere Smart-Starthilfeklemmen mit 10-fach-Schutzschaltung</span></li>
+                <li><span class="item-number">03</span><span data-i18n="bItem3">Hitzebeständiger Geflecht-Luftschlauch</span></li>
+                <li><span class="item-number">04</span><span data-i18n="bItem4">4 Ventiladapter (Presta/Fahrrad, Ballnadel, 2× Freizeit-Düsen)</span></li>
+                <li><span class="item-number">05</span><span data-i18n="bItem5">USB-C Ladekabel</span></li>
+                <li><span class="item-number">06</span><span data-i18n="bItem6">Robuster EVA-Hartschalenkoffer (Gesamtgewicht ca. 1,95 kg)</span></li>
+                <li><span class="item-number">07</span><span data-i18n="bItem7">Mehrsprachige Bedienungsanleitung (DE / EN / FR)</span></li>
+              </ol>
+              <div class="sn-box-diagram-wrap" style="margin-top:24px;">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" data-zoom-title="B21AP Lieferumfang im Detail">
+                    <img src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" width="1200" height="1200" loading="lazy" alt="B21AP Lieferumfang" draggable="false">
+                    <span class="zoom-label" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 4: MANUALS PDF -->
+        <div class="pdp-tab-panel" id="b21ap-panel-manuals" role="tabpanel" aria-labelledby="b21ap-tab-manuals" data-tab-panel="manuals" hidden>
+          <section class="pdp-section detail-grid manuals-section" id="manuals">
+            <div class="detail-head">
+              <p class="eyebrow" data-i18n="manEyebrow">HANDBÜCHER &amp; COMPLIANCE</p>
+              <h2 data-i18n="manTitle">B21AP Handbuch als PDF laden.</h2>
+              <p class="section-intro" data-i18n="manIntro">Direkte Downloads der offiziellen EU-Anleitungen vom SuntNeew EU-CDN.</p>
+            </div>
+
+            <div class="detail-body">
+              <div class="sn-manual-cards">
+                <article class="sn-manual-card">
+                  <div class="sn-manual-card__doc" aria-hidden="true"><span>PDF · EN/FR/DE</span></div>
+                  <div class="sn-manual-card__body">
+                    <span class="sn-manual-card__tag" data-i18n="manTag1">Empfohlen für EU</span>
+                    <h3 class="sn-manual-card__title">SuntNeew B21AP — Handbuch (DE / EN / FR)</h3>
+                    <p class="sn-manual-card__desc" data-i18n="manDesc1">Vollständige mehrsprachige Bedienungsanleitung inkl. Fehlertabelle, Sicherungshinweisen und EU-Konformitätserklärung.</p>
+                    <div class="sn-manual-card__actions">
+                      <a class="sn-btn sn-btn--primary" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955" target="_blank" rel="noopener" data-i18n="manOpen">PDF öffnen / laden ↗</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="sn-manual-card">
+                  <div class="sn-manual-card__doc" aria-hidden="true"><span>PDF · EN</span></div>
+                  <div class="sn-manual-card__body">
+                    <span class="sn-manual-card__tag">English Edition</span>
+                    <h3 class="sn-manual-card__title">SuntNeew B21AP — English User Manual</h3>
+                    <p class="sn-manual-card__desc" data-i18n="manDesc2">Englischsprachiges Handbuch als kompakte Referenz für unterwegs.</p>
+                    <div class="sn-manual-card__actions">
+                      <a class="sn-btn sn-btn--secondary" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en.pdf?v=1796095965" target="_blank" rel="noopener" data-i18n="manOpen">PDF öffnen / laden ↗</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 5: REVIEWS -->
+        <div class="pdp-tab-panel" id="b21ap-panel-reviews" role="tabpanel" aria-labelledby="b21ap-tab-reviews" data-tab-panel="reviews" hidden>
+          <section class="pdp-section" id="reviews">
+            <div class="eu-reviews-empty">
+              <span class="eu-reviews-empty__badge" data-i18n="revBadge">Judge.me EU · Marktstart Europa</span>
+              <h3 data-i18n="revTitle">Verifizierte EU-Kundenbewertungen</h3>
+              <p data-i18n="revBody">Für den europäischen Shop werden ausschließlich verifizierte EU-Käuferbewertungen angezeigt (US-Bewertungen werden bewusst nicht importiert). Nach Eingang der ersten DE/EU-Bestellungen erscheinen hier verifizierte Rezensionen.</p>
+              <a class="sn-btn sn-btn--secondary" href="/pages/support" data-i18n="revBtn">Fragen oder Support-Anfrage senden →</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 6: FAQ -->
+        <div class="pdp-tab-panel" id="b21ap-panel-faq" role="tabpanel" aria-labelledby="b21ap-tab-faq" data-tab-panel="faq" hidden>
+          <section class="pdp-section sn-faq-section" id="faq">
+            <div class="sn-faq-head">
+              <p class="eyebrow">FAQ</p>
+              <h2 data-i18n="faqTitle">Häufige Fragen vor dem Kauf.</h2>
+            </div>
+            <div class="sn-faq-list faq-group">
+              <details open>
+                <summary data-i18n="q1">Welche Fahrzeuge kann der B21AP starten?</summary>
+                <div class="faq-answer"><p data-i18n="a1">Der B21AP liefert 5.000 A Spitzenstrom (2.500 A Startstrom) für 12V-Fahrzeuge bis 9,0 L Benzin oder 6,0 L Diesel. Nicht für 24V-LKW geeignet.</p></div>
+              </details>
+              <details>
+                <summary data-i18n="q2">Bei welchen Temperaturen funktioniert das Gerät sicher?</summary>
+                <div class="faq-answer"><p data-i18n="a2">Für Europa ist der konservative Betriebsbereich −10 °C bis +45 °C freigegeben. Bei Dauerlagerung im Fahrzeug empfehlen wir alle 3 Monate eine Kontrollladung. Mit 74 Wh liegt der Akku unter dem gängigen 100-Wh-Fluglimit (Airline vorab prüfen).</p></div>
+              </details>
+              <details>
+                <summary data-i18n="q3">Wie schnell pumpt der Kompressor auf BAR mit Auto-Stopp?</summary>
+                <div class="faq-answer"><p data-i18n="a3">Der 25-mm-Metallzylinder (±1 PSI Genauigkeit, &lt; 80 dB in 1 m Abstand) füllt einen 195/60R15-PKW-Reifen in ca. 4–6 Minuten auf Sollwert (bis 11,0 BAR / 160 PSI) und stoppt automatisch. Neben 4 Presets merkt sich der Freedom-Modus Ihren Wunschdruck. Empfehlung: Nach 10 Minuten Dauerbetrieb 10 Minuten abkühlen lassen.</p></div>
+              </details>
+              <details>
+                <summary data-i18n="q4">Woher wird versendet und fallen Zollgebühren an?</summary>
+                <div class="faq-answer"><p data-i18n="a4">Der Versand erfolgt direkt ab unserem deutschen Lager in Herford innerhalb von 2 Werktagen Bearbeitung zzgl. 2–5 Werktagen Laufzeit nach DE, AT, NL, BE, FR, IT und ES — mit 0 € Zoll.</p></div>
+              </details>
+              <details>
+                <summary data-i18n="q5">Wie hoch sind Garantie, Widerruf und EU-Konformität?</summary>
+                <div class="faq-answer"><p data-i18n="a5">2 Jahre Herstellergarantie, 14 Tage gesetzliches EU-Widerrufsrecht und vollständige CE-, RoHS-, UN38.3-, BattG- sowie ElektroG-Konformität über unseren EU-Bevollmächtigten VAT SPEED SL (Madrid).</p></div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <aside class="sticky-buy" id="sticky-buy" aria-label="Schnellkauf" hidden>
+    <div class="sticky-buy-inner">
+      <div class="sticky-meta">
+        <span class="sticky-product">
+          <strong>SuntNeew B21AP</strong>
+          <small id="sticky-options" data-i18n="stickySpec">5.000 A · 11 BAR · inkl. MwSt. · Lager DE</small>
+        </span>
+        <div class="sticky-pricing">
+          <strong class="sticky-price" id="sticky-price-display">{{ live_price }}</strong>
+          <a class="sticky-change-link" href="#gallery" data-i18n="stickyTop">Nach oben ↑</a>
+        </div>
+      </div>
+      <div class="sticky-actions">
+        <button id="sticky-purchase-button" class="purchase-button sticky-atc-button" type="button"{% unless cur_var.available %} disabled{% endunless %}>
+          <span id="sticky-purchase-label" data-i18n="{% if cur_var.available %}btnAtc{% else %}btnSoldOut{% endif %}">{% if cur_var.available %}{% if is_de %}In den Warenkorb{% else %}Add to EU Bag{% endif %}{% else %}{% if is_de %}Ausverkauft{% else %}Out of Stock{% endif %}{% endif %}</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Image Zoom Lightbox Dialog -->
+  <dialog id="image-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar">
+      <h2 id="dialog-title">SuntNeew B21AP</h2>
+      <button type="button" id="dialog-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:6px 14px;font-weight:600;cursor:pointer">✕</button>
+    </div>
+    <div class="zoom-scroll" style="padding:16px;text-align:center;">
+      <img id="dialog-img" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;">
+    </div>
+  </dialog>
+</div>
+
+<script>
+  window.__B21AP_3D_CONFIG = {
+    modelUrl: {{ glb_url | json }},
+    localesUrl: {{ 'suntneew-b21ap-3d-locales.json' | asset_url | json }},
+    posterUrl: {{ 'suntneew-b21ap-3d-poster-xray.webp' | asset_url | json }},
+    dracoDecoderPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'
+  };
+
+  (function () {
+    const root = document.querySelector('[data-b21ap-eu-pdp]');
+    if (!root) return;
+
+    let currentLang = root.dataset.lang === 'en' ? 'en' : 'de';
+    const variantId = Number(root.dataset.variantId || {{ cur_var.id | json }});
+    const isAvailable = root.dataset.available === 'true';
+
+    const M7_URL = {{ m7_url | json }};
+    const A20_URL = {{ a20_url | json }};
+    const M7_IMG = {{ m7_img_url | json }};
+    const A20_IMG = {{ a20_img_url | json }};
+    const M7_PRICE = {{ m7_price_str | json }};
+    const A20_PRICE = {{ a20_price_str | json }};
+
+    // 0. Sync --cn-header-h dynamically with live Shopify Canyon header
+    function syncHeaderHeight() {
+      const liveHeader = document.querySelector('.cn-header');
+      if (liveHeader && liveHeader.offsetHeight > 0) {
+        root.style.setProperty('--cn-header-h', liveHeader.offsetHeight + 'px');
+      }
+    }
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+
+    // 1. Carousel engine
+    function initCarousel(cRoot) {
+      const track = cRoot.querySelector('.pair-track');
+      if (!track) return;
+      const slides = Array.from(track.querySelectorAll('.feature-card'));
+      const tabs = Array.from(cRoot.querySelectorAll('[data-carousel-tab]'));
+      const prevBtn = cRoot.querySelector('[data-carousel-prev]');
+      const nextBtn = cRoot.querySelector('[data-carousel-next]');
+      const counter = cRoot.querySelector('.pair-counter');
+      let activeIdx = 0;
+
+      function goTo(index, smooth = true) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        activeIdx = clamped;
+        const targetLeft = slides[clamped] ? slides[clamped].offsetLeft : clamped * track.clientWidth;
+        track.scrollTo({ left: targetLeft, behavior: smooth ? 'smooth' : 'auto' });
+        tabs.forEach((btn, i) => btn.setAttribute('aria-pressed', i === clamped ? 'true' : 'false'));
+        if (counter) counter.textContent = (clamped + 1) + ' / ' + slides.length;
+        if (prevBtn) prevBtn.disabled = clamped === 0;
+        if (nextBtn) nextBtn.disabled = clamped === slides.length - 1;
+      }
+
+      tabs.forEach((btn, i) => btn.addEventListener('click', () => goTo(i, true)));
+      if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIdx - 1, true));
+      if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIdx + 1, true));
+
+      if (cRoot.dataset.carousel === 'gallery') {
+        track.addEventListener('mousemove', (e) => {
+          if (window.matchMedia('(hover: none)').matches) return;
+          const rect = track.getBoundingClientRect();
+          const relX = Math.max(0, Math.min(rect.width - 1, e.clientX - rect.left));
+          const zone = Math.min(slides.length - 1, Math.floor((relX / rect.width) * slides.length));
+          if (zone !== activeIdx) goTo(zone, false);
+        });
+      }
+      cRoot.goToSlide = goTo;
+    }
+
+    root.querySelectorAll('[data-carousel]').forEach(initCarousel);
+
+    // 2. Highlights toggle
+    const hlBtn = document.getElementById('highlights-toggle');
+    const hlList = document.getElementById('product-highlights');
+    function updateHighlightLabel(expanded) {
+      if (!hlBtn) return;
+      hlBtn.textContent = currentLang === 'de'
+        ? (expanded ? '− Weniger anzeigen ▴' : '+ 2 weitere Highlights ▾')
+        : (expanded ? '− Show fewer highlights ▴' : '+ 2 more highlights ▾');
+    }
+    if (hlBtn && hlList) {
+      hlBtn.addEventListener('click', () => {
+        const nextCollapsed = !(hlList.getAttribute('data-collapsed') !== 'false');
+        hlList.setAttribute('data-collapsed', nextCollapsed ? 'true' : 'false');
+        hlBtn.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+        updateHighlightLabel(!nextCollapsed);
+      });
+    }
+
+    // 3. 12V Vehicle Compatibility Checker
+    const FIT_DATA = {
+      de: {
+        pkw: { ok: true, msg: '✓ Passend — 5.000 A (12V) startet PKW-Benziner bis 9,0 L Hubraum problemlos + 2,5 BAR Auto-Stopp.' },
+        suv: { ok: true, msg: '✓ Passend — ideal für große 12V-Diesel-SUVs bis 6,0 L auch im Winter (−10 °C bis +45 °C).' },
+        van: { ok: true, msg: '✓ Passend — für 12V-Transporter & Reisemobile (bis 6,0 L Diesel) inkl. Reifen bis 11,0 BAR.' },
+        moto: { ok: true, msg: '✓ Passend — mit Motorrad-Voreinstellung für präzises Befüllen und 12V-Batterien.' },
+        lkw: { ok: false, msg: '✗ Nicht geeignet — der B21AP ist ausschließlich für 12V-Bordnetze ausgelegt, niemals an 24V anschließen.' }
+      },
+      en: {
+        pkw: { ok: true, msg: '✓ Compatible — 5,000A (12V) cranks petrol cars up to 9.0L easily plus 2.5 BAR auto-stop inflation.' },
+        suv: { ok: true, msg: '✓ Compatible — handles heavy 12V diesel SUVs up to 6.0L safely (−10 °C to +45 °C).' },
+        van: { ok: true, msg: '✓ Compatible — supports 12V vans & motorhomes (up to 6.0L diesel) with up to 11.0 BAR tires.' },
+        moto: { ok: true, msg: '✓ Compatible — includes dedicated Motorcycle PSI/BAR preset and 12V jump starting.' },
+        lkw: { ok: false, msg: '✗ Not compatible — B21AP is built for 12V systems only; never connect to 24V commercial trucks.' }
+      }
+    };
+
+    let currentFitKey = 'pkw';
+    const fitButtons = Array.from(root.querySelectorAll('[data-fit]'));
+    const fitResult = document.getElementById('eu-fit-result');
+    function renderFit(key) {
+      currentFitKey = key;
+      fitButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.fit === key ? 'true' : 'false'));
+      const item = FIT_DATA[currentLang]?.[key];
+      if (!fitResult || !item) return;
+      fitResult.textContent = item.msg;
+      fitResult.className = 'eu-fit-result ' + (item.ok ? 'is-ok' : 'is-warn');
+    }
+    fitButtons.forEach((b) => b.addEventListener('click', () => renderFit(b.dataset.fit)));
+    renderFit('pkw');
+
+    // 4. 7-Tab switching
+    const tabButtons = Array.from(root.querySelectorAll('[data-pdp-tab]'));
+    const tabPanels = Array.from(root.querySelectorAll('[data-tab-panel]'));
+    function switchTab(tabName, scrollIntoView = false) {
+      tabButtons.forEach((a) => {
+        const match = a.dataset.pdpTab === tabName;
+        a.classList.toggle('active', match);
+        a.setAttribute('aria-selected', match ? 'true' : 'false');
+        a.tabIndex = match ? 0 : -1;
+      });
+      tabPanels.forEach((p) => {
+        p.hidden = p.dataset.tabPanel !== tabName;
+      });
+      document.dispatchEvent(new CustomEvent('b21ap:tab', { detail: { tab: tabName } }));
+      if (scrollIntoView) {
+        const panelsWrap = document.getElementById('pdp-tab-panels');
+        const nav = root.querySelector('.product-nav');
+        const hdr = document.querySelector('.cn-header');
+        const stickyOffset = (hdr ? hdr.offsetHeight : 62) + (nav ? nav.offsetHeight : 54);
+        if (panelsWrap) {
+          const targetTop = Math.max(0, panelsWrap.getBoundingClientRect().top + window.scrollY - stickyOffset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+      }
+    }
+    window.b21apSwitchTab = switchTab;
+    tabButtons.forEach((btn) => btn.addEventListener('click', (e) => { e.preventDefault(); switchTab(btn.dataset.pdpTab, true); }));
+    root.querySelectorAll('[data-jump-tab]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        const target = el.dataset.jumpTab;
+        if (!target) return;
+        e.preventDefault();
+        switchTab(target, true);
+      });
+    });
+    document.getElementById('buy-now-button')?.addEventListener('click', () => switchTab('specs', true));
+
+    // 5. Assurance close & Lightbox
+    root.querySelectorAll('#purchase-assurances .assurance-close').forEach((btn) => {
+      btn.addEventListener('click', (e) => { e.preventDefault(); const d = btn.closest('details'); if (d) d.open = false; });
+    });
+    const dialog = document.getElementById('image-dialog');
+    const dialogImg = document.getElementById('dialog-img');
+    const dialogTitle = document.getElementById('dialog-title');
+    root.querySelectorAll('[data-zoom-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!dialog || !dialogImg) return;
+        dialogImg.src = btn.dataset.zoomSrc || btn.querySelector('img')?.src || '';
+        dialogTitle.textContent = btn.dataset.zoomTitle || 'SuntNeew B21AP';
+        dialog.showModal();
+      });
+    });
+    document.getElementById('dialog-close')?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    // 6. Qty & Real Shopify Ajax Cart
+    let qty = 1;
+    let addingToCart = false;
+    const qtyInput = document.getElementById('qty-input');
+    const feedback = document.getElementById('cart-feedback');
+    const feedbackText = document.getElementById('cart-feedback-text');
+    const mainAtcBtn = document.getElementById('purchase-button');
+    const stickyAtcBtn = document.getElementById('sticky-purchase-button');
+    function setQty(next) { qty = Math.max(1, Math.min(10, next)); if (qtyInput) qtyInput.value = String(qty); }
+    document.getElementById('qty-minus')?.addEventListener('click', () => setQty(qty - 1));
+    document.getElementById('qty-plus')?.addEventListener('click', () => setQty(qty + 1));
+
+    async function handleAddToBag() {
+      if (!isAvailable || !variantId || addingToCart) return;
+      addingToCart = true;
+      if (mainAtcBtn) mainAtcBtn.disabled = true;
+      if (stickyAtcBtn) stickyAtcBtn.disabled = true;
+
+      let ok = false;
+      try {
+        if (window.SuntNeewCart && typeof window.SuntNeewCart.add === 'function') {
+          ok = await window.SuntNeewCart.add(variantId, qty);
+        } else {
+          const r = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: [{ id: variantId, quantity: qty }] })
+          });
+          ok = r.ok;
+        }
+      } catch (_) {
+        ok = false;
+      }
+
+      if (feedback && feedbackText) {
+        if (ok) {
+          feedbackText.textContent = currentLang === 'de'
+            ? qty + '× SuntNeew B21AP zum EU-Warenkorb hinzugefügt.'
+            : 'Added ' + qty + '× SuntNeew B21AP to EU bag.';
+        } else {
+          feedbackText.textContent = currentLang === 'de'
+            ? 'Konnte nicht zum Warenkorb hinzugefügt werden. Bitte erneut versuchen.'
+            : 'Could not add to EU bag. Please try again.';
+        }
+        feedback.hidden = false;
+      }
+
+      addingToCart = false;
+      if (mainAtcBtn) mainAtcBtn.disabled = !isAvailable;
+      if (stickyAtcBtn) stickyAtcBtn.disabled = !isAvailable;
+    }
+
+    document.getElementById('buy-form')?.addEventListener('submit', (e) => { e.preventDefault(); handleAddToBag(); });
+    document.getElementById('sticky-purchase-button')?.addEventListener('click', handleAddToBag);
+    document.getElementById('cart-feedback-close')?.addEventListener('click', () => { if (feedback) feedback.hidden = true; });
+
+    // 7. Mobile Assurances Slot + Scroll-Aware Sticky Buy Bar
+    const assurancesEl = document.getElementById('purchase-assurances');
+    const desktopSlot = document.getElementById('gallery-assurances-slot');
+    const mobileSlot = document.getElementById('mobile-assurances-slot');
+    const mobileMq = window.matchMedia('(max-width: 999px)');
+    function syncAssuranceSlot() {
+      if (!assurancesEl || !desktopSlot || !mobileSlot) return;
+      const target = mobileMq.matches ? mobileSlot : desktopSlot;
+      if (assurancesEl.parentElement !== target) target.appendChild(assurancesEl);
+    }
+    mobileMq.addEventListener('change', syncAssuranceSlot);
+    syncAssuranceSlot();
+
+    const stickyBar = document.getElementById('sticky-buy');
+    const buyForm = document.getElementById('buy-form');
+    function updateStickyBar() {
+      if (!stickyBar || !buyForm) return;
+      const rect = buyForm.getBoundingClientRect();
+      stickyBar.hidden = rect.bottom >= 64;
+    }
+    window.addEventListener('scroll', updateStickyBar, { passive: true });
+    window.addEventListener('resize', updateStickyBar);
+    updateStickyBar();
+
+    // 8. Bilingual DE / EN Dictionary
+    const I18N = {
+      de: {
+        bentoSwipe: '← Wischen: 3 Einsatz-Highlights →',
+        bcHome: 'Startseite', bcCat: '12V Starthilfe & Kompressoren', zoomBtn: 'Zoom +',
+        galleryHelp: 'Über das Bild fahren zum Durchblättern · Klicken zum Vergrößern.',
+        galleryHelpMob: 'Wischen zum Entdecken · Tippen zum Vergrößern.',
+        gModePhotos: 'Fotos (7)', gMode3d: '3D Ansicht',
+        hero3dBadge: '360° STUDIO · 220 × 143 × 55,5 MM',
+        hero3dHint: 'Ziehen für 360°',
+        hero3dJump: 'Innenaufbau in 3D (5 Ebenen) ↓',
+        hero3dLoading: '3D Studio wird geladen…',
+        ass0Title: '2 Jahre EU-Garantie', ass0Body: 'Zwei Jahre Herstellergarantie ab Zustellung bei Material- und Verarbeitungsfehlern im normalen Gebrauch. Gesetzliche Gewährleistungsrechte bleiben unberührt.', ass0Link: 'Garantie & Support ansehen ↗',
+        ass1Title: '14 Tage Widerrufsrecht', ass1Body: 'Innerhalb von 14 Tagen nach Erhalt der Ware können EU-Kunden ohne Angabe von Gründen vom Kauf zurücktreten.', ass1Link: 'Widerruf & Rückgabe ↗',
+        ass2Title: 'Lager Herford (DE) · 0 € Zoll', ass2Body: 'Direktversand ab Herford (DE): 2 Werktage Bearbeitung + 2–5 Werktage Paketlaufzeit (Mo–Fr) nach DE, AT, NL, BE, FR, IT und ES — ohne Zollgebühren.', ass2Link: 'Versanddetails prüfen ↗',
+        ass3Title: 'Handbuch EN/FR/DE (PDF)', ass3Body: 'Offizielle Bedienungsanleitung inkl. Sicherheitshinweisen auf Deutsch, Englisch und Französisch.', ass3Link: 'Zu den PDF-Handbüchern ↗',
+        ass4Title: 'CE · RoHS · EU-REP Madrid', ass4Body: 'EU-Bevollmächtigter: VAT SPEED SL, Calle Antonio Salvador 99, 28026 Madrid (Spanien). Vollständige BattG- & ElektroG-Konformität.', ass4Link: 'Konformität & Dokumente ↗',
+        heroEyebrow: 'B21AP · 12V STARTHILFE & KOMPRESSOR',
+        heroTitle: 'SuntNeew B21AP 12V Starthilfegerät 5.000 A mit 11 BAR Kompressor',
+        heroSpecLine: 'Geprüft für −10 °C bis +45 °C · EVA-Hartschalenkoffer (1,2 kg Gerät / 1,95 kg Set)',
+        priceMeta: 'inkl. MwSt. · Kostenloser Versand ab Lager Herford (DE)',
+        stockLine: isAvailable ? 'Auf Lager in Deutschland — Versand in 2 Werktagen (+ 2–5 Werktage Laufzeit)' : 'Aktuell ausverkauft — Nachschub in Arbeit',
+        ssLbl1: '12V Spitzenstrom', ssVal2: '9,0L / 6,0L', ssLbl2: 'Benzin / Diesel', ssLbl3: '160 PSI Auto-Stopp', ssLbl4: '20.000 mAh · PD 45W',
+        hl1Strong: '12V Motoren bis 9,0 L Benzin / 6,0 L Diesel', hl1Text: '— 2.500 A Startstrom, sicher von −10 °C bis +45 °C.',
+        hl2Strong: '25-mm-Metallkompressor (11,0 BAR / ±1 PSI)', hl2Text: '— PKW-Reifen in ca. 4–6 Min. mit Auto-Stopp & Lüfter.',
+        hl3Strong: '2-Wege USB-C PD 45 W (≤ 2 Std. voll) & Smart-Klemmen', hl3Text: '— lädt Mobilgeräte & schützt 10-fach (ab 1,0 V Verpolung).',
+        hl4Strong: '5 Modi (4 Presets + Freedom-Speicher) & 4 Einheiten', hl4Text: '— BAR, PSI, KPA, kg/cm² in 0,05-BAR-Schritten (< 80 dB).',
+        hl5Strong: '1,2 kg Gerät im EVA-Koffer (220 × 143 × 55,5 mm)', hl5Text: '— inkl. Geflecht-Schlauch, 4 Düsen & unabhängigem 3-Modi-LED.',
+        fitTitle: 'Passt der B21AP zu meinem Fahrzeug?', fitSub: '12V-Kompatibilität prüfen',
+        fitPkw: 'PKW Benzin', fitSuv: 'SUV Diesel', fitVan: 'Transporter / Camper', fitMoto: 'Motorrad', fitLkw: 'LKW 24V',
+        btnAtc: 'In den Warenkorb', btnSoldOut: 'Ausverkauft', btnSpecJump: 'Technische Daten & Maße prüfen ↓',
+        payLabel: 'Zahlung:', docStripTitle: 'EU-Dokumente:', docStripAll: 'Alle Downloads →',
+        tabFeatures: 'Funktionen', tab3d: '3D Innenansicht', tabSpecs: 'Technische Daten', tabBox: 'Lieferumfang', tabManual: 'Handbuch', tabReviews: 'Bewertungen',
+        featIntroEyebrow: 'B21AP / MOBILER PANNENSCHUTZ', featIntroTitle: 'Funktionen im Überblick',
+        featIntroLead: '5.000 A 12V-Starthilfe und ein digitaler 11,0 BAR (160 PSI) Auto-Stopp-Kompressor in einem robusten Kofferset.',
+        bHeroEyebrow: '01 / PRÄZISION IN BAR STATT RATEN',
+        bHeroTitle: 'Exakt 2,5 BAR einstellen — und automatisch abschalten lassen.',
+        bHeroBody: 'Der 25-mm-Metallzylinder mit eigenem Lüfterrad misst in ±1 PSI / 0,05-BAR-Schritten und füllt einen 195/60R15-PKW-Reifen in ca. 4–6 Min. (< 80 dB) — mit 5 Modi inkl. Freedom-Speicher.',
+        bSt1: '25 mm · ±1 PSI', bSt2: '195/60R15 Auto-Stopp', bSt3: '+ Freedom-Speicher',
+        bC1Kick: 'KALTSTART & RESERVE', bC1Title: '5.000 A Spitze für 12V-Motoren', bC1Body: 'Startet bis 9,0 L Benzin und 6,0 L Diesel. Konservativ freigegeben für −10 °C bis +45 °C.',
+        bC2Kick: '74 WH & PD 45 W', bC2Title: '2-Wege-Laden in ≤ 2 Stunden voll', bC2Body: '4× 5.000 mAh / 74 Wh (unter 100 Wh), USB-C PD 45 W Ein-/Ausgang plus USB-A 18 W (Dual 5V/4,6A) & 30-Sek.-Auto-Standby.',
+        bC3Kick: 'KOMPLETTES ZUBEHÖR', bC3Title: 'Smart-Klemmen & 4 Adapter', bC3Body: 'Funkenfreie Klemmen, Geflecht-Luftschlauch und 4 Ventildüsen für Auto, Bike & Freizeit.',
+        bDarkKick: 'SICHERHEIT & EU-KONFORMITÄT', bDarkTitle: '10-fach Schutzschaltung ohne Ratespiel.', bDarkBody: 'Harte Schwellenwerte: Sperrt ab Verpolung > 1,0 V, Klemmen-Übertemp. ≥ 80 °C, Entlade-Schutz 75 °C, < 7,0 V oder nach 40 ± 5 s Timeout — inkl. Relais-Test, 2,5-s-Reset & USB-unabhängigem 3-Modi-LED (Weiß / 200 ms Rot / SOS 3-3-3).',
+        bDs1: '75 °C Schutz · DE-Freigabe', bDs2: 'EU-REP · Madrid, ES', bDs3: 'Gerät / EVA-Kofferset', bDs4: '2 + 2–5 Werktage · 0\u00A0€\u00A0Zoll',
+        bBoxKick: 'IM LIEFERUMFANG', bBoxTitle: 'Alles geordnet im EVA-Koffer', bBoxBody: 'B21AP, Smart-Klemmen, Luftschlauch, 4 Düsen, USB-C Kabel & DE/EN/FR Handbuch.',
+        prepEyebrow: 'VOR DER ERSTEN FAHRT', prepTitle: 'Bereit, bevor Sie es brauchen.', prepIntro: 'Laden Sie den B21AP einmal vollständig auf und prüfen Sie Adapter und Klemmen in Ruhe zu Hause.',
+        p1T: 'Mit PD 45W vollladen', p1D: 'Vor langen Fahrten voll laden (≤ 2 Std. mit PD 45 W) und bei längerer Lagerung alle 3 Monate nachladen.',
+        p2T: '12V-System prüfen', p2D: 'Für 12V-Fahrzeuge bis 9,0 L Benzin und 6,0 L Diesel; niemals an 24V-Systeme anschließen.',
+        p3T: 'Anzeige beobachten', p3D: 'Klemmen fest anlegen und das grüne Dauerlicht abwarten, bevor die Zündung betätigt wird.',
+        p4T: 'Sollwert in BAR wählen', p4D: 'Auto-, Motorrad-, Fahrrad-, Ball- oder Freedom-Modus (mit Zielspeicher) wählen — der Kompressor stoppt bei ±1 PSI automatisch.',
+        prepLink: 'Zum B21AP Handbuch →',
+        cmpEyebrow: 'MODELLVERGLEICH', cmpTitle: 'Welches 12V-Starthilfegerät passt zu Ihrem Einsatz?', cmpIntro: 'Stiller Vergleich der drei EU-Hauptmodelle — ohne Ablenkung im oberen Kaufbereich.',
+        cmpBtnM7: 'B21AP vs. M7', cmpBtnA20: 'B21AP vs. A20',
+        cmpColSpec: 'Kriterium', cmpBadgeNow: 'Aktuelle Auswahl', cmpBadgeShort: 'Aktuell', cmpBadgeAlt: 'Alternative', cmpInclVat: '(inkl. MwSt.)',
+        cmpRoleB21ap: 'Flaggschiff · 2-in-1 + PD 45W', cmpRoleM7: 'Leichtes 0,76 kg Kombi-Gerät', cmpRoleA20: 'Kompakt fürs Handschuhfach',
+        cmpRowPeak: 'Spitzenstrom (12V)', cmpM7Peak: '4.000 A', cmpA20Peak: '1.500 A', cmpRowPump: 'Integrierter Kompressor', cmpM7Pump: '10,3 BAR (150 PSI) Auto-Stopp', cmpNoPump: '— (Nur Starthilfe)',
+        cmpRowBatt: 'Akku & USB-C', cmpM7Batt: '12.000 mAh (44,4 Wh) · USB-C In', cmpA20Batt: '8.000 mAh (29,6 Wh) · Dual USB-A', cmpRowWeight: 'Gerätegewicht', cmpM7Weight: '0,76 kg', cmpCompact: '0,42 kg', cmpRowPrice: 'EU-Preis / Status', cmpShopLink: 'Zum Modell →',
+        closeTitle: 'Sicher ausgestattet für jede Fahrt in Europa.', closeBtn: 'Jetzt B21AP wählen ↑',
+        specEyebrow: 'TECHNISCHE DATEN', specTitle: 'Klare Werte nach EU-Standard.', specIntro: 'Metrische Einheiten (BAR, kg, mm, °C) mit konservativ geprüften Werkswerten.',
+        spModel: 'Modell', spPeak: 'Spitzenstrom / Startstrom', spEngine: 'Freigegebene 12V-Motoren', spEngineV: 'Bis 9,0 L Benzin · bis 6,0 L Diesel (nicht für 24V)',
+        spPressure: 'Max. Kompressordruck', spPressureV: '11,0 BAR (160 PSI) · 25-mm-Zylinder + Lüfter · ±1 PSI · 0,05 BAR · < 80 dB (1 m) · 10 Min. Zyklus',
+        spCapacity: 'Akku-Kapazität & Energie', spCapacityV: '4× 5.000 mAh / 3,7 V · 20.000 mAh · 74 Wh (unter 100 Wh)',
+        spTemp: 'Betriebstemperatur (DE-Freigabe)', spTempV: 'Entladen −10 °C bis +45 °C · Laden 0 °C bis +45 °C · Übertemp-Schutz 75 °C',
+        spUsb: 'USB-C & USB-A Anschlüsse', spUsbV: 'USB-C PD 45 W (2-Wege, ≤ 2 Std. voll) · USB-A 18 W (Dual 5V/4,6A) · 30 s Auto-Off',
+        spSafety: '10-fach Schutzschaltung (EC5)', spSafetyV: 'Verpolung > 1,0 V · Klemmen ≥ 80 °C · < 7,0 V Cutoff · 40 ± 5 s Timeout · Relais-Test · 2,5 s Reset',
+        spLed: 'LED-Notbeleuchtung', spLedV: 'Arbeitslicht Weiß · Warnblinken Rot (200 ms) · SOS (3-3-3) · USB-unabhängig',
+        spWeight: 'Gewicht (Gerät / Komplettset)', spDim: 'Abmessungen', spWh: 'EU-Versand & Erfüllung', spRep: 'EU-Bevollmächtigter & Normen',
+        boxEyebrow: 'LIEFERUMFANG', boxTitle: 'Alles griffbereit im EVA-Koffer.', boxIntro: 'Jeder B21AP wird komplett mit Smart-Klemmen, Geflecht-Luftschlauch und 4 Ventiladaptern geliefert.',
+        bItem1: 'SuntNeew B21AP 12V Starthilfe & 11 BAR Kompressor (1,2 kg)', bItem2: 'Schwere Smart-Starthilfeklemmen mit 10-fach-Schutzschaltung', bItem3: 'Hitzebeständiger Geflecht-Luftschlauch',
+        bItem4: '4 Ventiladapter (Presta/Fahrrad, Ballnadel, 2× Freizeit-Düsen)', bItem5: 'USB-C Ladekabel', bItem6: 'Robuster EVA-Hartschalenkoffer (Gesamtgewicht ca. 1,95 kg)', bItem7: 'Mehrsprachige Bedienungsanleitung (DE / EN / FR)',
+        manEyebrow: 'HANDBÜCHER & COMPLIANCE', manTitle: 'B21AP Handbuch als PDF laden.', manIntro: 'Direkte Downloads der offiziellen EU-Anleitungen vom SuntNeew EU-CDN.',
+        manTag1: 'Empfohlen für EU', manDesc1: 'Vollständige mehrsprachige Bedienungsanleitung inkl. Fehlertabelle, Sicherungshinweisen und EU-Konformitätserklärung.',
+        manDesc2: 'Englischsprachiges Handbuch als kompakte Referenz für unterwegs.', manOpen: 'PDF öffnen / laden ↗',
+        revBadge: 'Judge.me EU · Marktstart Europa', revTitle: 'Verifizierte EU-Kundenbewertungen',
+        revBody: 'Für den europäischen Shop werden ausschließlich verifizierte EU-Käuferbewertungen angezeigt (US-Bewertungen werden bewusst nicht importiert). Nach Eingang der ersten DE/EU-Bestellungen erscheinen hier verifizierte Rezensionen.',
+        revBtn: 'Fragen oder Support-Anfrage senden →',
+        faqTitle: 'Häufige Fragen vor dem Kauf.',
+        q1: 'Welche Fahrzeuge kann der B21AP starten?', a1: 'Der B21AP liefert 5.000 A Spitzenstrom (2.500 A Startstrom) für 12V-Fahrzeuge bis 9,0 L Benzin oder 6,0 L Diesel. Nicht für 24V-LKW geeignet.',
+        q2: 'Bei welchen Temperaturen funktioniert das Gerät sicher?', a2: 'Für Europa ist der konservative Betriebsbereich −10 °C bis +45 °C freigegeben. Bei Dauerlagerung im Fahrzeug empfehlen wir alle 3 Monate eine Kontrollladung. Mit 74 Wh liegt der Akku unter dem gängigen 100-Wh-Fluglimit (Airline vorab prüfen).',
+        q3: 'Wie schnell pumpt der Kompressor auf BAR mit Auto-Stopp?', a3: 'Der 25-mm-Metallzylinder (±1 PSI Genauigkeit, < 80 dB in 1 m Abstand) füllt einen 195/60R15-PKW-Reifen in ca. 4–6 Minuten auf Sollwert (bis 11,0 BAR / 160 PSI) und stoppt automatisch. Neben 4 Presets merkt sich der Freedom-Modus Ihren Wunschdruck. Empfehlung: Nach 10 Minuten Dauerbetrieb 10 Minuten abkühlen lassen.',
+        q4: 'Woher wird versendet und fallen Zollgebühren an?', a4: 'Der Versand erfolgt direkt ab unserem deutschen Lager in Herford innerhalb von 2 Werktagen Bearbeitung zzgl. 2–5 Werktagen Laufzeit nach DE, AT, NL, BE, FR, IT und ES — mit 0 € Zoll.',
+        q5: 'Wie hoch sind Garantie, Widerruf und EU-Konformität?', a5: '2 Jahre Herstellergarantie, 14 Tage gesetzliches EU-Widerrufsrecht und vollständige CE-, RoHS-, UN38.3-, BattG- sowie ElektroG-Konformität über unseren EU-Bevollmächtigten VAT SPEED SL (Madrid).',
+        stickySpec: '5.000 A · 11 BAR · inkl. MwSt. · Lager DE', stickyTop: 'Nach oben ↑'
+      },
+      en: {
+        bentoSwipe: '← Swipe: 3 Use-Case Highlights →',
+        bcHome: 'Home', bcCat: '12V Jump Starters & Inflators', zoomBtn: 'Zoom +',
+        galleryHelp: 'Move over the image to browse photos. Click to enlarge.',
+        galleryHelpMob: 'Swipe to explore · Tap an image to enlarge.',
+        gModePhotos: 'Photos (7)', gMode3d: '3D View',
+        hero3dBadge: '360° STUDIO · 220 × 143 × 55.5 MM',
+        hero3dHint: 'Drag for 360°',
+        hero3dJump: '5-Layer 3D Teardown ↓',
+        hero3dLoading: 'Loading 3D studio…',
+        ass0Title: '2-Year EU Warranty', ass0Body: 'Two-year manufacturer warranty from delivery covering defects under normal use. Statutory EU consumer rights remain unaffected.', ass0Link: 'Warranty & support details ↗',
+        ass1Title: '14-Day Right of Withdrawal', ass1Body: 'EU customers may withdraw from purchase within 14 days of delivery under EU distance-selling law.', ass1Link: 'Withdrawal & returns ↗',
+        ass2Title: 'Herford Warehouse (DE) · €0 Duty', ass2Body: 'Ships from Herford, Germany: 2 business days handling + 2–5 business days transit (Mon–Fri) to DE, AT, NL, BE, FR, IT, and ES with €0 customs duty.', ass2Link: 'Check shipping specs ↗',
+        ass3Title: 'Manual EN/FR/DE (PDF)', ass3Body: 'Official B21AP user manual with safety instructions in English, French, and German.', ass3Link: 'Open PDF manuals ↗',
+        ass4Title: 'CE · RoHS · EU-REP Madrid', ass4Body: 'Authorized EU Representative: VAT SPEED SL, Calle Antonio Salvador 99, 28026 Madrid, Spain. Full BattG & ElektroG compliance.', ass4Link: 'Compliance & docs ↗',
+        heroEyebrow: 'B21AP · 12V JUMP STARTER & AIR COMPRESSOR',
+        heroTitle: 'SuntNeew B21AP 12V 5,000A Jump Starter with 11 BAR Air Compressor',
+        heroSpecLine: 'Rated −10 °C to +45 °C · EVA Hard Case (1.2 kg unit / 1.95 kg kit)',
+        priceMeta: 'incl. VAT · Free shipping from Herford (DE)',
+        stockLine: isAvailable ? 'In stock in Germany — dispatches in 2 business days (+ 2–5 days transit)' : 'Currently out of stock',
+        ssLbl1: '12V Peak Current', ssVal2: '9.0L / 6.0L', ssLbl2: 'Petrol / Diesel', ssLbl3: '160 PSI Auto-Stop', ssLbl4: '20,000 mAh · PD 45W',
+        hl1Strong: '12V engines up to 9.0L petrol / 6.0L diesel', hl1Text: '— 2,500A starting current, conservatively rated −10 °C to +45 °C.',
+        hl2Strong: '25 mm Metal Compressor (11.0 BAR / ±1 PSI)', hl2Text: '— inflates 195/60R15 tires in ~4–6 min with auto-stop & fan.',
+        hl3Strong: '2-Way USB-C PD 45 W (≤ 2 h full) & Smart Clamps', hl3Text: '— fast device charging & 10-layer protection (reverse > 1.0 V).',
+        hl4Strong: '5 Modes (4 Presets + Freedom Memory) & 4 Units', hl4Text: '— BAR, PSI, KPA, kg/cm² in 0.05 BAR steps (< 80 dB).',
+        hl5Strong: '1.2 kg unit in EVA case (220 × 143 × 55.5 mm)', hl5Text: '— includes braided hose, 4 nozzles & fault-isolated 3-mode LED.',
+        fitTitle: 'Does B21AP fit my vehicle?', fitSub: '12V compatibility check',
+        fitPkw: 'Petrol Car', fitSuv: 'Diesel SUV', fitVan: 'Van / Camper', fitMoto: 'Motorcycle', fitLkw: '24V Truck',
+        btnAtc: 'Add to EU Bag', btnSoldOut: 'Out of Stock', btnSpecJump: 'Inspect Specs & Dimensions ↓',
+        payLabel: 'Payment:', docStripTitle: 'EU Docs:', docStripAll: 'All downloads →',
+        tabFeatures: 'Features', tab3d: '3D Inside', tabSpecs: 'Technical Specs', tabBox: 'In the Box', tabManual: 'Manual', tabReviews: 'Reviews',
+        featIntroEyebrow: 'B21AP / ALL-IN-ONE ROAD PROTECTION', featIntroTitle: 'Product Features',
+        featIntroLead: '5,000A 12V jump-starting power and an 11.0 BAR (160 PSI) auto-stop tire inflator together in one trunk-ready kit.',
+        bHeroEyebrow: '01 / PRECISION IN BAR, NOT GUESSWORK',
+        bHeroTitle: 'Dial in 2.5 BAR — and let auto-stop shut it off.',
+        bHeroBody: 'The 25 mm metal cylinder with dedicated cooling fan reads ±1 PSI / 0.05 BAR steps and fills a 195/60R15 tire in ~4–6 min (< 80 dB) across 5 modes incl. Freedom memory.',
+        bSt1: '25 mm · ±1 PSI', bSt2: '195/60R15 Auto-Stop', bSt3: '+ Freedom Memory',
+        bC1Kick: 'COLD CRANKING', bC1Title: '5,000A Peak 12V Output', bC1Body: 'Starts up to 9.0L petrol and 6.0L diesel. Conservatively rated −10 °C to +45 °C.',
+        bC2Kick: '74 WH & PD 45W', bC2Title: 'Two-Way Charging in ≤ 2 Hours', bC2Body: '4× 5,000 mAh / 74 Wh (< 100 Wh), bidirectional 45 W USB-C PD + 18 W USB-A (shared 5V/4.6A) & 30 s auto-off.',
+        bC3Kick: 'COMPLETE ACCESSORIES', bC3Title: 'Smart Clamps & 4 Nozzles', bC3Body: 'Spark-proof clamps, braided air hose, and 4 valve adapters for car, bike & sports.',
+        bDarkKick: 'SAFETY & EU COMPLIANCE', bDarkTitle: '10-layer protection without guesswork.', bDarkBody: 'Measured hardware thresholds: blocks reverse polarity > 1.0 V, clamp temp ≥ 80 °C, 75 °C discharge cutoff, < 7.0 V drop, or 40 ± 5 s timeout — with relay check, 2.5 s reset & fault-isolated 3-mode LED (White / 200 ms Red Strobe / SOS 3-3-3).',
+        bDs1: '75 °C Cutoff · EU Range', bDs2: 'EU-REP · Madrid, ES', bDs3: 'Unit / EVA Kit', bDs4: '2 + 2–5 Days · €0\u00A0Duty',
+        bBoxKick: 'IN THE BOX', bBoxTitle: 'Organized EVA Carry Kit', bBoxBody: 'B21AP unit, smart clamps, braided hose, 4 nozzles, USB-C cable & DE/EN/FR manual.',
+        prepEyebrow: 'BEFORE YOUR FIRST TRIP', prepTitle: 'Ready before you need it.', prepIntro: 'Charge B21AP via USB-C PD and verify clamps and valve adapters at home.',
+        p1T: 'Charge with PD 45W', p1D: 'Fully charge before road trips (≤ 2 h via PD 45 W) and top off every 3 months in storage.',
+        p2T: 'Confirm 12V system', p2D: 'Rated for 12V vehicles up to 9.0L petrol / 6.0L diesel; never connect to 24V.',
+        p3T: 'Check clamp indicator', p3D: 'Seat clamps securely and wait for steady green ready signal before ignition.',
+        p4T: 'Pick BAR preset', p4D: 'Choose Car, Motorcycle, Bike, Ball, or Freedom mode (with target memory) — auto-stop cuts off at ±1 PSI.',
+        prepLink: 'Read the B21AP manual →',
+        cmpEyebrow: 'LINEUP COMPARISON', cmpTitle: 'Which 12V jump starter fits your vehicle?', cmpIntro: 'Quiet comparison of the three core EU models — zero clutter above the fold.',
+        cmpBtnM7: 'B21AP vs. M7', cmpBtnA20: 'B21AP vs. A20',
+        cmpColSpec: 'Specification', cmpBadgeNow: 'Current Selection', cmpBadgeShort: 'Selected', cmpBadgeAlt: 'Alternative', cmpInclVat: '(incl. VAT)',
+        cmpRoleB21ap: 'Flagship · 2-in-1 + PD 45W', cmpRoleM7: 'Lightweight 0.76 kg Combo', cmpRoleA20: 'Glovebox Compact Booster',
+        cmpRowPeak: 'Peak Current (12V)', cmpM7Peak: '4,000 A', cmpA20Peak: '1,500 A', cmpRowPump: 'Built-in Compressor', cmpM7Pump: '10.3 BAR (150 PSI) Auto-Stop', cmpNoPump: '— (Jump Starter Only)',
+        cmpRowBatt: 'Battery & USB-C', cmpM7Batt: '12,000 mAh (44.4 Wh) · USB-C In', cmpA20Batt: '8,000 mAh (29.6 Wh) · Dual USB-A', cmpRowWeight: 'Unit Weight', cmpM7Weight: '0.76 kg', cmpCompact: '0.42 kg', cmpRowPrice: 'EU Price / Status', cmpShopLink: 'View model →',
+        closeTitle: 'Ready for everything down European roads.', closeBtn: 'Choose B21AP above ↑',
+        specEyebrow: 'TECHNICAL SPECIFICATIONS', specTitle: 'Clear metric EU specs.', specIntro: 'Metric units first (BAR, kg, mm, °C) with conservatively verified factory operating range.',
+        spModel: 'Model', spPeak: 'Peak / Starting Current', spEngine: '12V Engine Rating', spEngineV: 'Up to 9.0L Petrol · 6.0L Diesel (12V only)',
+        spPressure: 'Max Inflator Pressure', spPressureV: '11.0 BAR (160 PSI) · 25 mm cylinder + fan · ±1 PSI · 0.05 BAR · < 80 dB (1 m) · 10 min cycle',
+        spCapacity: 'Battery Capacity & Energy', spCapacityV: '4× 5,000 mAh / 3.7 V · 20,000 mAh · 74 Wh (under 100 Wh)',
+        spTemp: 'Operating Temp (EU Conservative)', spTempV: 'Discharge −10 °C to +45 °C · Charge 0 °C to +45 °C · 75 °C thermal cutoff',
+        spUsb: 'USB-C & USB-A Ports', spUsbV: 'USB-C PD 45 W (2-way, ≤ 2 h full) · USB-A 18 W (dual 5V/4.6A) · 30 s auto-off',
+        spSafety: '10-Layer Hardware Safety (EC5)', spSafetyV: 'Reverse > 1.0 V · Clamp ≥ 80 °C · < 7.0 V cutoff · 40 ± 5 s timeout · Relay test · 2.5 s reset',
+        spLed: 'LED Emergency Lighting', spLedV: 'White Work Light · Red Warning Strobe (200 ms) · Red SOS (3-3-3) · USB-isolated',
+        spWeight: 'Weight (Unit / Full Kit)', spDim: 'Dimensions', spWh: 'EU Fulfillment & Dispatch', spRep: 'Authorized EU-REP & Standards',
+        boxEyebrow: 'IN THE BOX', boxTitle: 'Complete EVA kit ready to pack.', boxIntro: 'Every B21AP kit ships with heavy-duty smart clamps, braided hose, and 4 valve nozzles.',
+        bItem1: 'SuntNeew B21AP 12V Jump Starter & 11 BAR Compressor (1.2 kg)', bItem2: 'Heavy-duty smart jump clamps with 10-layer protection', bItem3: 'Heat-resistant braided air hose',
+        bItem4: '4 nozzle adapters (Presta/Bike, ball needle, 2× leisure nozzles)', bItem5: 'USB-C charging cable', bItem6: 'EVA hard carrying case (approx. 1.95 kg full kit)', bItem7: 'Multilingual User Manual (DE / EN / FR)',
+        manEyebrow: 'MANUALS & COMPLIANCE', manTitle: 'Download your B21AP PDF guide.', manIntro: 'Official multilingual PDFs served directly from the SuntNeew EU CDN.',
+        manTag1: 'Recommended for EU', manDesc1: 'Complete multilingual manual covering safety warnings, troubleshooting, and EU declarations.',
+        manDesc2: 'English standalone user guide for quick reference.', manOpen: 'Open / Download PDF ↗',
+        revBadge: 'Judge.me EU · European Launch', revTitle: 'Verified EU Customer Reviews',
+        revBody: 'Only verified European buyer reviews belong here (US reviews are intentionally not imported). Verified EU buyer reviews will appear here as orders are completed.',
+        revBtn: 'Questions or support inquiry →',
+        faqTitle: 'Questions before you order.',
+        q1: 'Which vehicles can B21AP jump-start?', a1: 'B21AP outputs 5,000A peak (2,500A starting) current for 12V engines up to 9.0L petrol or 6.0L diesel. Never use on 24V commercial rigs.',
+        q2: 'What operating temperatures and storage limits apply?', a2: 'Conservative EU operating range is −10 °C to +45 °C. Top up every 3 months during trunk storage. With 74 Wh capacity, it stays below typical 100 Wh cabin limits (verify with your airline).',
+        q3: 'How fast does it inflate tires in BAR with auto-stop?', a3: 'The 25 mm metal cylinder (±1 PSI accuracy, < 80 dB at 1 m) fills a 195/60R15 car tire in approx. 4–6 minutes up to 11.0 BAR (160 PSI) and shuts off automatically. Includes 4 presets plus Freedom mode with target memory. Let cool 10 min after 10 min continuous run.',
+        q4: 'Where does it ship from and are duties charged?', a4: 'Ships directly from Herford, Germany (2 business days handling + 2–5 business days transit) to DE, AT, NL, BE, FR, IT, and ES with €0 customs duty.',
+        q5: 'What warranty, withdrawal, and compliance cover B21AP?', a5: '2-year manufacturer warranty, 14-day EU statutory withdrawal, and full CE, RoHS, UN38.3, BattG & ElektroG compliance via EU-REP VAT SPEED SL (Madrid).',
+        stickySpec: '5,000A · 11 BAR · incl. VAT · DE Warehouse', stickyTop: 'Back to top ↑'
+      }
+    };
+
+    // 8b. Mobile 2-Column Compare Switcher (B21AP vs. M7 / A20)
+    let currentCmpModel = 'm7';
+    const CMP_ALT_DATA = {
+      de: {
+        m7: {
+          url: M7_URL,
+          img: M7_IMG,
+          name: 'SuntNeew M7',
+          role: 'Leichtes 0,76 kg Kombi-Gerät',
+          peak: '4.000 A',
+          pump: '10,3 BAR (150 PSI) Auto-Stopp',
+          batt: '12.000 mAh (44,4 Wh) · USB-C In',
+          weight: '0,76 kg',
+          price: M7_PRICE ? (M7_PRICE + ' →') : 'Im EU-Shop →'
+        },
+        a20: {
+          url: A20_URL,
+          img: A20_IMG,
+          name: 'SuntNeew A20',
+          role: 'Kompakt fürs Handschuhfach',
+          peak: '1.500 A',
+          pump: '— (Nur Starthilfe)',
+          batt: '8.000 mAh (29,6 Wh) · Dual USB-A',
+          weight: '0,42 kg',
+          price: A20_PRICE ? (A20_PRICE + ' →') : 'Im EU-Shop →'
+        }
+      },
+      en: {
+        m7: {
+          url: M7_URL,
+          img: M7_IMG,
+          name: 'SuntNeew M7',
+          role: 'Lightweight 0.76 kg Combo',
+          peak: '4,000 A',
+          pump: '10.3 BAR (150 PSI) Auto-Stop',
+          batt: '12,000 mAh (44.4 Wh) · USB-C In',
+          weight: '0.76 kg',
+          price: M7_PRICE ? (M7_PRICE + ' →') : 'View model →'
+        },
+        a20: {
+          url: A20_URL,
+          img: A20_IMG,
+          name: 'SuntNeew A20',
+          role: 'Glovebox Compact Booster',
+          peak: '1,500 A',
+          pump: '— (Jump Starter Only)',
+          batt: '8,000 mAh (29.6 Wh) · Dual USB-A',
+          weight: '0.42 kg',
+          price: A20_PRICE ? (A20_PRICE + ' →') : 'View model →'
+        }
+      }
+    };
+    const cmpButtons = Array.from(root.querySelectorAll('[data-cmp-model]'));
+    const cmpAltLink = document.getElementById('cmp-m-alt-link');
+    const cmpAltImg = document.getElementById('cmp-m-alt-img');
+    const cmpAltName = document.getElementById('cmp-m-alt-name');
+    const cmpAltRole = document.getElementById('cmp-m-alt-role');
+    const cmpValPeak = document.getElementById('cmp-m-val-peak');
+    const cmpValPump = document.getElementById('cmp-m-val-pump');
+    const cmpValBatt = document.getElementById('cmp-m-val-batt');
+    const cmpValWeight = document.getElementById('cmp-m-val-weight');
+    const cmpValPrice = document.getElementById('cmp-m-val-price');
+    function renderMobileCompare(modelKey) {
+      currentCmpModel = modelKey === 'a20' ? 'a20' : 'm7';
+      cmpButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.cmpModel === currentCmpModel ? 'true' : 'false'));
+      const item = CMP_ALT_DATA[currentLang]?.[currentCmpModel];
+      if (!item) return;
+      if (cmpAltLink) cmpAltLink.href = item.url;
+      if (cmpAltImg) { cmpAltImg.src = item.img; cmpAltImg.alt = item.name; }
+      if (cmpAltName) cmpAltName.textContent = item.name;
+      if (cmpAltRole) cmpAltRole.textContent = item.role;
+      if (cmpValPeak) cmpValPeak.textContent = item.peak;
+      if (cmpValPump) cmpValPump.textContent = item.pump;
+      if (cmpValBatt) cmpValBatt.textContent = item.batt;
+      if (cmpValWeight) cmpValWeight.textContent = item.weight;
+      if (cmpValPrice) { cmpValPrice.textContent = item.price; cmpValPrice.href = item.url; }
+    }
+    cmpButtons.forEach((b) => b.addEventListener('click', () => renderMobileCompare(b.dataset.cmpModel)));
+
+    function applyLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'de';
+      const dict = I18N[currentLang];
+      if (!dict) return;
+      root.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      updateHighlightLabel(Boolean(hlList && hlList.getAttribute('data-collapsed') === 'false'));
+      renderFit(currentFitKey);
+      renderMobileCompare(currentCmpModel);
+      window.b21ap3dSetLang?.(currentLang);
+    }
+
+    // Apply initial Shopify storefront locale (no visible flash when locale is 'en' or 'de')
+    applyLang(currentLang);
+  })();
+</script>
+
+<script type="module">
+  import { initB21ap3dViewer, initB21apHero3dShowcase } from {{ 'suntneew-b21ap-3d-viewer.js' | asset_url | json }};
+
+  const root = document.querySelector('[data-b21ap-eu-pdp]');
+  const initialLang = root?.dataset.lang === 'en' ? 'en' : 'de';
+  const cfg = window.__B21AP_3D_CONFIG || {};
+
+  const mount = document.getElementById('b21ap-3d-mount');
+  let viewer = null;
+  if (mount) {
+    initB21ap3dViewer(mount, initialLang, cfg).then((v) => {
+      viewer = v;
+      window.b21ap3dSetLang = (lang) => viewer?.setLang(lang);
+    }).catch((err) => console.error('B21AP 3D viewer init failed:', err));
+  }
+
+  const hero3dHost = document.getElementById('eu-hero-3d-host');
+  let hero3d = null;
+  const galleryPair = root?.querySelector('.product-gallery .gallery-pair');
+  const hero3dPanel = document.getElementById('eu-hero-3d-panel');
+  const galleryHelpCap = document.getElementById('gallery-help-caption');
+  const galleryModeBtns = Array.from(root?.querySelectorAll('[data-gallery-mode]') || []);
+
+  async function setHeroGalleryMode(mode) {
+    const is3d = mode === '3d';
+    galleryModeBtns.forEach((b) => {
+      const active = b.dataset.galleryMode === (is3d ? '3d' : 'photos');
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (galleryPair) galleryPair.hidden = is3d;
+    if (galleryHelpCap) galleryHelpCap.hidden = is3d;
+    if (hero3dPanel) hero3dPanel.hidden = !is3d;
+    if (is3d) {
+      if (!hero3d && hero3dHost) {
+        hero3d = await initB21apHero3dShowcase(hero3dHost, cfg);
+      }
+      await hero3d?.ensureStarted();
+    } else {
+      hero3d?.pause();
+    }
+  }
+
+  galleryModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setHeroGalleryMode(btn.dataset.galleryMode));
+  });
+
+  document.addEventListener('b21ap:tab', (e) => {
+    if (e.detail?.tab === '3d') {
+      hero3d?.pause();
+      viewer?.ensureStarted();
+    }
+  });
+
+  root?.querySelectorAll('[data-jump-3d]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const layer = btn.getAttribute('data-jump-3d') || 'overview';
+      hero3d?.pause();
+      window.b21apSwitchTab?.('3d', layer === 'overview');
+      viewer?.focusLayer(layer);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "SuntNeew B21AP EU PDP",
+  "tag": "section",
+  "class": "section-b21ap-eu-pdp",
+  "settings": [
+    {
+      "type": "url",
+      "id": "glb_url",
+      "label": "3D GLB CDN URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SuntNeew B21AP EU PDP"
+    }
+  ]
+}
+{% endschema %}

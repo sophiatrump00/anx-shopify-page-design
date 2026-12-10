@@ -1,0 +1,344 @@
+{
+  "de": {
+    "ui": {
+      "kicker": "EU ENGINEERING LAB · ECHTE CAD-ARCHITEKTUR",
+      "title": "B21AP Innenaufbau in 3D erkunden.",
+      "sub": "Getrennte Kammern für 25-mm-Metallkompressor und 74-Wh-Zellpaket — direkt auf Basis der B21AP-Konstruktionsdaten.",
+      "scrollCue": "Scrollen, um alle 5 Ebenen zu erkunden",
+      "nextPrefix": "Nächster",
+      "backToOverview": "Zurück zur Übersicht",
+      "overviewBtn": "Übersicht",
+      "labDataBtn": "Technische Messwerte anzeigen",
+      "labDataClose": "Messwerte ausblenden",
+      "prev": "‹ Zurück",
+      "next": "Weiter ›",
+      "play": "▶ Tour",
+      "pause": "⏸ Pause",
+      "reset": "↺",
+      "loadingStage1": "3D-Engine wird initialisiert…",
+      "loadingStage2": "CAD-Baugruppe (1,2 MB) wird decodiert…",
+      "launchBtn": "Interaktive 3D-Innenansicht starten",
+      "launchSub": "Lädt komprimiertes 3D-CAD-Modell (~1,2 MB) · Läuft lokal im Browser",
+      "dragHint": "Ziehen zum Drehen · Scrollen wechselt Ebenen",
+      "loading": "3D-CAD-Modell wird geladen…",
+      "error": "WebGL konnte nicht gestartet werden. Statische X-Ray-Ansicht aktiv.",
+      "convFit": "✓ 220 × 143 × 55,5 mm · 1,2 kg",
+      "convWarranty": "✓ 2 Jahre EU-Gewährleistung",
+      "convShip": "✓ Versand aus DE-Lager",
+      "convNote": "12V-Fahrzeuge bis 9,0 L Benzin / 6,0 L Diesel · inkl. EVA-Hartschalenkoffer",
+      "convPrice": "€119,99",
+      "convSub": "inkl. 19 % MwSt. · 5.000 A · 11,0 BAR",
+      "convCta": "In den Warenkorb"
+    },
+    "views": {
+      "overview": {
+        "pill": "Übersicht",
+        "eyebrow": "GESAMTARCHITEKTUR · 220 × 143 × 55,5 MM",
+        "heroStat": "220 × 143",
+        "heroSub": "55,5 mm · 1,2 kg · 12V All-in-One",
+        "title": "B21AP Architektur. Ebene für Ebene.",
+        "summary": "Ziehen für 360°-Drehung oder einfach nach unten scrollen — jede Ebene zerlegt das Gehäuse automatisch in die 5 geprüften Schutz- und Leistungsmodule.",
+        "specs": [
+          ["Abmessungen (CAD / Handbuch)", "220 × 143 × 55,5 mm"],
+          ["Gewicht (Gerät / Set)", "1,2 kg / ca. 1,95 kg inkl. EVA-Koffer"],
+          ["Schnittstellen oben", "11,0 BAR Luftanschluss · USB-C PD 45 W · USB-A 18 W · LED"],
+          ["Schnittstelle rechts", "12V EC5 Starthilfe-Port mit roter Silikonkappe"]
+        ],
+        "pins": [
+          { "label": "11,0 BAR Luftport", "pos": [-0.042, 0.032, -0.105], "group": "grp_compressor" },
+          { "label": "USB-C PD 45 W · USB-A 18 W", "pos": [-0.002, 0.032, -0.105], "group": "grp_pcba" },
+          { "label": "LED Warn- & SOS-Licht", "pos": [0.038, 0.032, -0.105], "group": "grp_led" },
+          { "label": "12V EC5 Starthilfe", "pos": [0.072, 0.030, -0.056], "group": "grp_safety_ec5" }
+        ]
+      },
+      "compressor": {
+        "order": 1,
+        "pill": "01 · 25-mm-Kompressor",
+        "orbitTitle": "25-mm-Kompressor",
+        "orbitStat": "11,0 BAR",
+        "orbitAnchor": [-0.085, 0.030, -0.040],
+        "eyebrow": "EBENE 01 / 25-MM-METALLZYLINDER & LÜFTER",
+        "heroStat": "11,0 BAR",
+        "heroSub": "160 PSI · ±1 PSI · 25-mm-Zylinder",
+        "title": "11,0 BAR (160 PSI) mit mechanischem Lüfter & ±1 PSI Sensorik.",
+        "summary": "Links im Gehäuse sitzt der gekapselte 25-mm-Metallkolben-Kompressor samt eigenem Lüfterrad und Messing-Gewindeanschluss — füllt einen 195/60R15-Reifen in ca. 4–6 Min. mit Auto-Stopp.",
+        "engSpecs": ["11,0 BAR / 160 PSI", "±1 PSI · 0,05 BAR", "5 Modi + Speicher", "< 80 dB · 10 Min."],
+        "specs": [
+          ["Druckbereich & Präzision", "3–160 PSI (bis 11,0 BAR) · ±1 PSI · 0,05 BAR Schritt"],
+          ["5 Betriebsmodi", "Auto · Motorrad · Fahrrad · Ball + Freedom-Modus (mit Speicher)"],
+          ["Geräusch & Arbeitszyklus", "< 80 dB (1 m) · 10 Min. Betrieb / 10 Min. Abkühlpause"],
+          ["4 Anzeigeeinheiten", "BAR · PSI · KPA · kg/cm² mit 30-Sek.-Auto-Standby"]
+        ],
+        "pins": [
+          { "label": "25-mm-Metallzylinder", "pos": [-0.042, 0.028, -0.045], "group": "grp_compressor" },
+          { "label": "Integriertes Lüfterrad", "pos": [-0.042, 0.026, 0.045], "group": "grp_compressor" },
+          { "label": "Messing-Luftport", "pos": [-0.042, 0.032, -0.106], "group": "grp_compressor" }
+        ]
+      },
+      "cells": {
+        "order": 2,
+        "pill": "02 · 74 Wh Zellen",
+        "orbitTitle": "74 Wh Zellen",
+        "orbitStat": "5.000 A",
+        "orbitAnchor": [0.065, 0.025, 0.055],
+        "eyebrow": "EBENE 02 / 4-SCHICHT-ZELLPAKET & WÄRMETRENNUNG",
+        "heroStat": "74 Wh",
+        "heroSub": "20.000 mAh · 5.000 A Spitze",
+        "title": "74 Wh Hochleistungszellen — physisch vom Kompressor getrennt.",
+        "summary": "Vier 5.000-mAh-Zellen (3,7 V, gesamt 74 Wh — unter 100 Wh) liegen im rechten Fach, baulich durch Innenrippen von der Kompressorwärme getrennt. Freigegeben für 12V-Motoren bis 9,0 L Benzin / 6,0 L Diesel.",
+        "engSpecs": ["4× 5.000 mAh (74 Wh)", "2.500 A / 5.000 A", "9,0 L Benzin · 6,0 L Diesel", "−10 bis +45 °C · Schutz 75 °C"],
+        "specs": [
+          ["Zellkonfiguration", "4× 5.000 mAh / 3,7 V · 20.000 mAh · 74 Wh (< 100 Wh)"],
+          ["Start- / Spitzenstrom", "2.500 A Startstrom · 5.000 A Spitzenstrom (12V)"],
+          ["Freigegebene Hubräume", "Bis 9,0 L Benzin · bis 6,0 L Diesel (nicht für 24V)"],
+          ["Konservative EU-Temp.", "Entladen −10 °C bis +45 °C · Laden 0 °C bis +45 °C · Schutz 75 °C"]
+        ],
+        "pins": [
+          { "label": "4× 5.000 mAh Zellpaket (74 Wh)", "pos": [0.022, 0.024, 0.020], "group": "grp_cells" },
+          { "label": "Thermische Trennrippe", "pos": [-0.016, 0.026, 0.010], "group": "grp_shell_bottom" }
+        ]
+      },
+      "pcba": {
+        "order": 3,
+        "pill": "03 · PD 45 W Dual-PCB",
+        "orbitTitle": "PD 45 W Dual-PCB",
+        "orbitStat": "≤ 2 Std.",
+        "orbitAnchor": [-0.015, 0.050, -0.095],
+        "eyebrow": "EBENE 03 / DUAL-PCBA & BIDIREKTIONALES PD 45 W",
+        "heroStat": "PD 45 W",
+        "heroSub": "≤ 2 Std. voll · Dual-PCBA",
+        "title": "Vollwertiges 2-Wege USB-C PD 45 W in ≤ 2 Stunden geladen.",
+        "summary": "Zwei getrennte Platinen steuern Leistungsmanagement und Anzeige präzise: USB-C PD 45 W lädt das Gerät selbst in unter 2 Stunden und versorgt Laptops oder Kameras — ergänzt durch USB-A 18 W.",
+        "engSpecs": ["USB-C PD 45 W 2-Wege", "≤ 2 Std. Vollladung", "USB-A 18 W · Dual 5V/4,6A", "30 s Auto-Standby"],
+        "specs": [
+          ["USB-C PD 45 W (Ein/Aus)", "5V/3A · 9V/3A · 12V/3A · 15V/3A · 20V/2,25A (≤ 2 Std. voll)"],
+          ["USB-A 18 W Ausgang", "5V/3A · 9V/2A · 12V/1,5A (Dual-Port geteilt 5V/4,6A)"],
+          ["Display- & Tasten-PCB", "Mikroschalter-Matrix & 30-Sek.-Auto-Abschaltung"],
+          ["Lagerungsempfehlung", "−10 °C bis +50 °C · alle 3 Monate nachladen"]
+        ],
+        "pins": [
+          { "label": "Steuer- & Display-PCB02", "pos": [0.005, 0.036, -0.010], "group": "grp_pcba" },
+          { "label": "Leistungs-PCB01 (PD 45 W)", "pos": [0.012, 0.028, -0.072], "group": "grp_pcba" },
+          { "label": "USB-C PD 45 W / USB-A 18 W", "pos": [-0.002, 0.032, -0.105], "group": "grp_pcba" }
+        ]
+      },
+      "safety": {
+        "order": 4,
+        "pill": "04 · EC5 & 10-fach Schutz",
+        "orbitTitle": "EC5 & 10-fach Schutz",
+        "orbitStat": "8AWG",
+        "orbitAnchor": [0.092, 0.032, -0.055],
+        "eyebrow": "EBENE 04 / EC5-STARKSTROMPORT & HARDWARE-SCHUTZ",
+        "heroStat": "10-FACH",
+        "heroSub": "EC5 8AWG · Quantifiziert",
+        "title": "Quantifizierte 10-fach Schutzschaltung statt Werbesprüchen.",
+        "summary": "Der versenkte 12V-EC5-Anschluss arbeitet mit dem 8AWG-Smart-Klemmenmodul zusammen: harte Schwellenwerte verhindern Schäden bei Verpolung, Kurzschluss, Relais-Verschweißung oder Überhitzung.",
+        "engSpecs": ["Verpolung > 1,0 V", "Klemmen ≥ 80 °C Stopp", "< 7,0 V · 40 ± 5 s Limit", "Relais-Test · 2,5 s Reset"],
+        "specs": [
+          ["Verpolung & Kurzschluss", "Sperrung ab > 1,0 V Verpolung · funkenfreier Kurzschlussschutz"],
+          ["Temperatur & Relais", "Klemmen-Abschaltung ≥ 80 °C ± 10 °C · Relais-Klebeprüfung beim Start"],
+          ["Zeit- & Spannungsgrenzen", "40 ± 5 s Timeout · Abschaltung < 7,0 V (300 ms) · 2,5 s Reset bei Abfall"],
+          ["Klemmen-Statusanzeige", "Grün blinkend (Bereit) · Grün fest (Start) · Rot + Warnton (Fehler)"]
+        ],
+        "pins": [
+          { "label": "12V EC5 Kupferkontakte", "pos": [0.062, 0.028, -0.056], "group": "grp_safety_ec5" },
+          { "label": "Rote EC5-Schutzkappe", "pos": [0.073, 0.030, -0.056], "group": "grp_safety_ec5" }
+        ]
+      },
+      "enclosure": {
+        "order": 5,
+        "pill": "05 · LED & 1,2 kg Schutz",
+        "orbitTitle": "LED & 1,2 kg Schutz",
+        "orbitStat": "3 Modi",
+        "orbitAnchor": [-0.055, 0.042, 0.085],
+        "eyebrow": "EBENE 05 / UNABHÄNGIGES LED-LICHT & ABS-GEHÄUSE",
+        "heroStat": "3 MODI",
+        "heroSub": "LED unabhängig · 1,2 kg ABS",
+        "title": "3-Stufen-Notlicht mit fehlertoleranter Schaltung.",
+        "summary": "Das separate LED-Modul bietet weißes Arbeitslicht, rotes 200-ms-Warnblinken und internationales SOS (3× kurz, 3× lang, 3× kurz) — und bleibt selbst bei ausgelöstem USB-Überstromschutz voll einsatzfähig.",
+        "engSpecs": ["Weiß · 200 ms Rot · SOS", "USB-unabhängige LED", "1,2 kg Gerät · 1,95 kg Set", "CE · RoHS · UN38.3"],
+        "specs": [
+          ["3 LED-Modi", "Arbeitslicht Weiß · Warnblinken Rot (200 ms) · SOS (3-3-3)"],
+          ["Unabhängige Ausfallsicherheit", "USB-Schutzabschaltung stoppt LED nicht · LED beeinträchtigt USB nicht"],
+          ["Gehäuse & Bedienfeld", "Schlagfestes ABS mit umlaufenden Kühl- & Griffrippen"],
+          ["EU-Konformität", "CE · RoHS · UN38.3 · BattG · ElektroG (VAT SPEED SL, Madrid)"]
+        ],
+        "pins": [
+          { "label": "LED-Platine & Linse", "pos": [0.038, 0.032, -0.104], "group": "grp_led" },
+          { "label": "5-Tasten-Silikonfeld", "pos": [0.000, 0.044, 0.032], "group": "grp_shell_top" }
+        ]
+      }
+    }
+  },
+  "en": {
+    "ui": {
+      "kicker": "EU ENGINEERING LAB · VERIFIED CAD ARCHITECTURE",
+      "title": "Explore B21AP Inside Out in 3D.",
+      "sub": "Physically separated chambers for the 25 mm metal air compressor and 74 Wh lithium cell pack — built straight from B21AP CAD data.",
+      "scrollCue": "Scroll to explore all 5 layers",
+      "nextPrefix": "Next",
+      "backToOverview": "Back to Overview",
+      "overviewBtn": "Overview",
+      "labDataBtn": "View lab & spec details",
+      "labDataClose": "Hide lab & spec details",
+      "prev": "‹ Prev",
+      "next": "Next ›",
+      "play": "▶ Tour",
+      "pause": "⏸ Pause",
+      "reset": "↺",
+      "loadingStage1": "Initializing 3D engine…",
+      "loadingStage2": "Decoding CAD assembly (1.2 MB)…",
+      "launchBtn": "Launch Interactive 3D Cutaway",
+      "launchSub": "Loads compressed 3D CAD assembly (~1.2 MB) · Runs locally in browser",
+      "dragHint": "Drag to orbit · Scroll changes layers",
+      "loading": "Loading 3D CAD assembly…",
+      "error": "WebGL unavailable. Showing static X-Ray cutaway.",
+      "convFit": "✓ 220 × 143 × 55.5 mm · 1.2 kg",
+      "convWarranty": "✓ 2-Year EU Warranty",
+      "convShip": "✓ Dispatched from DE Warehouse",
+      "convNote": "12V vehicles up to 9.0L petrol / 6.0L diesel · incl. EVA hard case",
+      "convPrice": "€119.99",
+      "convSub": "incl. 19% VAT · 5,000 A · 11.0 BAR",
+      "convCta": "Add to cart"
+    },
+    "views": {
+      "overview": {
+        "pill": "Overview",
+        "eyebrow": "FULL ARCHITECTURE · 220 × 143 × 55.5 MM",
+        "heroStat": "220 × 143",
+        "heroSub": "55.5 mm · 1.2 kg · 12V All-in-One",
+        "title": "B21AP Architecture. Layer by Layer.",
+        "summary": "Drag to rotate 360° or simply scroll down — each band separates the chassis into its 5 verified power and protection modules.",
+        "specs": [
+          ["Dimensions (CAD / Manual)", "220 × 143 × 55.5 mm"],
+          ["Weight (Unit / EVA Kit)", "1.2 kg / approx. 1.95 kg incl. EVA hard case"],
+          ["Top Interfaces", "11.0 BAR Air Port · USB-C PD 45 W · USB-A 18 W · LED"],
+          ["Right Side Port", "12V EC5 jump-start socket with red silicone flap"]
+        ],
+        "pins": [
+          { "label": "11.0 BAR Air Port", "pos": [-0.042, 0.032, -0.105], "group": "grp_compressor" },
+          { "label": "USB-C PD 45 W · USB-A 18 W", "pos": [-0.002, 0.032, -0.105], "group": "grp_pcba" },
+          { "label": "LED Work & SOS Light", "pos": [0.038, 0.032, -0.105], "group": "grp_led" },
+          { "label": "12V EC5 Jump Port", "pos": [0.072, 0.030, -0.056], "group": "grp_safety_ec5" }
+        ]
+      },
+      "compressor": {
+        "order": 1,
+        "pill": "01 · 25 mm Compressor",
+        "orbitTitle": "25 mm Compressor",
+        "orbitStat": "11.0 BAR",
+        "orbitAnchor": [-0.085, 0.030, -0.040],
+        "eyebrow": "LAYER 01 / 25 MM METAL CYLINDER & COOLING FAN",
+        "heroStat": "11.0 BAR",
+        "heroSub": "160 PSI · ±1 PSI · 25 mm Cylinder",
+        "title": "11.0 BAR (160 PSI) metal piston pump with ±1 PSI accuracy.",
+        "summary": "Seated in the left chamber, the 25 mm metal cylinder pairs with a dedicated cooling fan and brass screw-in port — inflating a 195/60R15 car tire in approx. 4–6 min with auto-stop.",
+        "engSpecs": ["11.0 BAR / 160 PSI", "±1 PSI · 0.05 BAR", "5 Modes + Memory", "< 80 dB · 10 Min Cycle"],
+        "specs": [
+          ["Pressure & Step Precision", "3–160 PSI (up to 11.0 BAR) · ±1 PSI · 0.05 BAR step"],
+          ["5 Inflation Modes", "Car · Motorcycle · Bike · Ball + Freedom Mode (with memory)"],
+          ["Noise & Duty Cycle", "< 80 dB at 1 m · 10 min run / 10 min cooldown"],
+          ["4 Display Units", "BAR · PSI · KPA · kg/cm² with 30 s auto-standby"]
+        ],
+        "pins": [
+          { "label": "25 mm Metal Cylinder", "pos": [-0.042, 0.028, -0.045], "group": "grp_compressor" },
+          { "label": "Integrated Cooling Fan", "pos": [-0.042, 0.026, 0.045], "group": "grp_compressor" },
+          { "label": "Brass Air Outlet", "pos": [-0.042, 0.032, -0.106], "group": "grp_compressor" }
+        ]
+      },
+      "cells": {
+        "order": 2,
+        "pill": "02 · 74 Wh Cells",
+        "orbitTitle": "74 Wh Cells",
+        "orbitStat": "5,000 A",
+        "orbitAnchor": [0.065, 0.025, 0.055],
+        "eyebrow": "LAYER 02 / 4-STACK CELLS & THERMAL ISOLATION",
+        "heroStat": "74 Wh",
+        "heroSub": "20,000 mAh · 5,000 A Peak",
+        "title": "74 Wh high-rate cells — physically isolated from pump heat.",
+        "summary": "Four 5,000 mAh (3.7 V) cells totaling 74 Wh (< 100 Wh) sit in a separate right-hand bay buffered by internal structural ribs. Rated for 12V vehicles up to 9.0L petrol / 6.0L diesel.",
+        "engSpecs": ["4× 5,000 mAh (74 Wh)", "2,500 A / 5,000 A", "9.0L Gas · 6.0L Diesel", "−10 to +45 °C · 75 °C Cutoff"],
+        "specs": [
+          ["Cell Architecture", "4× 5,000 mAh / 3.7 V · 20,000 mAh · 74 Wh (< 100 Wh)"],
+          ["Cranking / Peak Current", "2,500 A cranking · 5,000 A peak (12V systems only)"],
+          ["Compatible Engines", "Up to 9.0L petrol · up to 6.0L diesel (not for 24V)"],
+          ["Conservative EU Temp", "Discharge −10 °C to +45 °C · Charge 0 °C to +45 °C · 75 °C cutoff"]
+        ],
+        "pins": [
+          { "label": "4× 5,000 mAh Cell Stack (74 Wh)", "pos": [0.022, 0.024, 0.020], "group": "grp_cells" },
+          { "label": "Thermal Partition Rib", "pos": [-0.016, 0.026, 0.010], "group": "grp_shell_bottom" }
+        ]
+      },
+      "pcba": {
+        "order": 3,
+        "pill": "03 · PD 45 W Dual-PCB",
+        "orbitTitle": "PD 45 W Dual-PCB",
+        "orbitStat": "≤ 2 h",
+        "orbitAnchor": [-0.015, 0.050, -0.095],
+        "eyebrow": "LAYER 03 / DUAL-PCBA & TWO-WAY USB-C PD 45 W",
+        "heroStat": "PD 45 W",
+        "heroSub": "≤ 2 h Full Recharge · Dual-PCBA",
+        "title": "True bidirectional 45 W USB-C PD — full recharge in ≤ 2 h.",
+        "summary": "Separate power and control PCBs deliver 45 W USB-C PD input/output (recharging B21AP in ≤ 2 hours and powering laptops or cameras) alongside 18 W USB-A output.",
+        "engSpecs": ["USB-C PD 45 W Two-Way", "≤ 2 h Full Recharge", "USB-A 18 W · Dual 5V/4.6A", "30 s Auto-Off Guard"],
+        "specs": [
+          ["USB-C PD 45 W (In/Out)", "5V/3A · 9V/3A · 12V/3A · 15V/3A · 20V/2.25A (≤ 2 h full)"],
+          ["USB-A 18 W Output", "5V/3A · 9V/2A · 12V/1.5A (shared 5V/4.6A dual-port)"],
+          ["Control & Display PCB", "Tactile switch matrix & 30 s auto-off guard"],
+          ["Storage Care", "−10 °C to +50 °C · top up every 3 months"]
+        ],
+        "pins": [
+          { "label": "Display & Control PCB02", "pos": [0.005, 0.036, -0.010], "group": "grp_pcba" },
+          { "label": "Power Management PCB01", "pos": [0.012, 0.028, -0.072], "group": "grp_pcba" },
+          { "label": "USB-C PD 45 W / USB-A 18 W", "pos": [-0.002, 0.032, -0.105], "group": "grp_pcba" }
+        ]
+      },
+      "safety": {
+        "order": 4,
+        "pill": "04 · EC5 & 10-Layer Safety",
+        "orbitTitle": "EC5 & 10-Layer Safety",
+        "orbitStat": "8AWG",
+        "orbitAnchor": [0.092, 0.032, -0.055],
+        "eyebrow": "LAYER 04 / EC5 PORT & QUANTIFIED 10-LAYER SAFETY",
+        "heroStat": "10-LAYER",
+        "heroSub": "EC5 8AWG · Quantified Guards",
+        "title": "Measured hardware thresholds — zero guesswork.",
+        "summary": "The recessed 12V EC5 port pairs with the 8AWG smart clamp module to enforce strict voltage, thermal, and timing limits before releasing cranking current.",
+        "engSpecs": ["Reverse > 1.0 V Block", "Clamp Cutoff ≥ 80 °C", "< 7.0 V · 40 ± 5 s Limit", "Relay Check · 2.5 s Reset"],
+        "specs": [
+          ["Polarity & Short-Circuit", "Blocks reverse connection > 1.0 V · spark-proof clamp protection"],
+          ["Thermal & Relay Guard", "Clamp cutoff ≥ 80 °C ± 10 °C · relay-weld check on power-up"],
+          ["Timing & Load Limits", "40 ± 5 s timeout · < 7.0 V (300 ms) cutoff · 2.5 s detach reset"],
+          ["Smart Clamp Indicators", "Flashing green (standby) · solid green (ready) · red + buzzer (fault)"]
+        ],
+        "pins": [
+          { "label": "12V EC5 Copper Terminals", "pos": [0.062, 0.028, -0.056], "group": "grp_safety_ec5" },
+          { "label": "Red EC5 Protective Flap", "pos": [0.073, 0.030, -0.056], "group": "grp_safety_ec5" }
+        ]
+      },
+      "enclosure": {
+        "order": 5,
+        "pill": "05 · LED & 1.2 kg Shell",
+        "orbitTitle": "LED & 1.2 kg Shell",
+        "orbitStat": "3 Modes",
+        "orbitAnchor": [-0.055, 0.042, 0.085],
+        "eyebrow": "LAYER 05 / INDEPENDENT LED & 1.2 KG ABS SHELL",
+        "heroStat": "3 MODES",
+        "heroSub": "Isolated LED · 1.2 kg ABS",
+        "title": "3-mode emergency lighting with independent fault tolerance.",
+        "summary": "A dedicated LED module delivers steady white light, 200 ms red warning strobe, and international SOS — staying operational even if USB overcurrent protection trips.",
+        "engSpecs": ["White · 200 ms Red · SOS", "USB-Isolated LED", "1.2 kg Unit · 1.95 kg Kit", "CE · RoHS · UN38.3"],
+        "specs": [
+          ["3 LED Modes", "White Work Light · Red Warning Strobe (200 ms) · Red SOS (3-3-3)"],
+          ["Fault Isolation", "USB protection trip does not cut LED · LED does not halt USB"],
+          ["Rugged Compact Shell", "ABS housing with ribbed grip & compressor cooling louvers"],
+          ["EU Compliance", "CE · RoHS · UN38.3 · BattG · ElektroG (VAT SPEED SL, Madrid)"]
+        ],
+        "pins": [
+          { "label": "LED Board & Diffuser", "pos": [0.038, 0.032, -0.104], "group": "grp_led" },
+          { "label": "5-Key Silicone Pad", "pos": [0.000, 0.044, 0.032], "group": "grp_shell_top" }
+        ]
+      }
+    }
+  }
+}
