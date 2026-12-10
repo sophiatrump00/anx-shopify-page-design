@@ -44,11 +44,21 @@
     }, { passive: true });
     var sp = new URLSearchParams(window.location.search || "");
     var medium = (sp.get("utm_medium") || "").toLowerCase();
-    var isPaidGoogle = !!(sp.get("gclid") || sp.get("gad_source") || sp.get("wbraid") || sp.get("gbraid") || medium === "cpc" || medium === "ppc" || medium === "paid");
-    window.clarity("set", "traffic_bucket", isPaidGoogle ? "google_paid" : "organic_or_direct");
+    var utmSource = (sp.get("utm_source") || "").toLowerCase();
+    var isMetaPaid = !!(sp.get("fbclid") || utmSource === "facebook" || utmSource === "fb" || utmSource === "ig" || utmSource === "instagram" || utmSource === "meta");
+    var isPaidGoogle = !isMetaPaid && !!(sp.get("gclid") || sp.get("gad_source") || sp.get("wbraid") || sp.get("gbraid") || utmSource === "google" || medium === "cpc" || medium === "ppc" || medium === "paid");
+    var trafficBucket = isMetaPaid ? "meta_paid" : (isPaidGoogle ? "google_paid" : "organic_or_direct");
+    window.clarity("set", "traffic_bucket", trafficBucket);
     var ua = navigator.userAgent || "";
     var isIpadDisguise = (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || /iPad/i.test(ua);
     var isMobileTouch = !isIpadDisguise && (/Mobi|Android|iPhone|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && window.innerWidth <= 767));
     window.clarity("set", "device_hint", isIpadDisguise ? "ipad_touch" : (isMobileTouch ? "mobile_touch" : "desktop_pointer"));
   } catch (_) {}
 </script>
+<script
+  src="{{ 'suntneew-atc-context.js' | asset_url }}"
+  defer
+  data-page-type="{{ request.page_type | escape }}"
+  {%- if product %} data-product-handle="{{ product.handle | escape }}"{% endif %}
+  data-ga4-id="G-X7ZGZXJPHK"
+></script>
