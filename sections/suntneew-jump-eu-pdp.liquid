@@ -141,17 +141,50 @@
 
           <div class="gallery-assurances-slot" id="gallery-assurances-slot">
             <div class="assurances" id="purchase-assurances" role="group" aria-label="{% if is_de %}Versand &amp; EU-Support{% else %}Shipping &amp; EU Support{% endif %}">
-              <details>
-                <summary>{% if is_de %}2 Jahre EU-Garantie{% else %}2-Year EU Warranty{% endif %}</summary>
-                <div class="faq-answer"><p>{% if is_de %}Direkter EU-Support mit 24 Monaten Herstellergarantie.{% else %}Direct EU support with 24-month warranty.{% endif %}</p></div>
+              <details name="jump-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+                  <span><strong>{% if is_de %}2 Jahre EU-Garantie{% else %}2-Year EU Warranty{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}2 Jahre EU-Garantie{% else %}2-Year EU Warranty{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}Direkter EU-Support mit 24 Monaten Herstellergarantie.{% else %}Direct EU support with 24-month warranty.{% endif %}</p>
+                </div>
               </details>
-              <details>
-                <summary>{% if is_de %}14 Tage Widerrufsrecht{% else %}14-Day EU Return{% endif %}</summary>
-                <div class="faq-answer"><p>{% if is_de %}Unkomplizierte Rückgabe innerhalb von 14 Tagen ab Erhalt.{% else %}Statutory 14-day EU withdrawal right from delivery.{% endif %}</p></div>
+              <details name="jump-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M4 7h16v12H4z"></path><path d="m4 10 8 4 8-4M8 5h8"></path></svg>
+                  <span><strong>{% if is_de %}14 Tage Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}14 Tage Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}Unkomplizierte Rückgabe innerhalb von 14 Tagen ab Erhalt.{% else %}Statutory 14-day EU withdrawal right from delivery.{% endif %}</p>
+                </div>
               </details>
-              <details>
-                <summary>{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · 0 Customs{% endif %}</summary>
-                <div class="faq-answer"><p>{% if is_de %}2 Werktage Bearbeitung + 2–5 Werktage Versand direkt aus Deutschland.{% else %}2 business days handling + 2–5 business days transit from Germany.{% endif %}</p></div>
+              <details name="jump-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+                  <span><strong>{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · €0 Duty{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · €0 Duty{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}2 Werktage Bearbeitung + 2–5 Werktage Versand direkt aus Deutschland.{% else %}2 business days handling + 2–5 business days transit from Germany.{% endif %}</p>
+                </div>
+              </details>
+              <details name="jump-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 20v-7m0 0-4-4m4 4 4-4M4 17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"></path></svg>
+                  <span><strong>{% if is_de %}Handbuch EN/FR/DE (PDF){% else %}Manual EN/FR/DE (PDF){% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}Handbuch EN/FR/DE (PDF){% else %}Manual EN/FR/DE (PDF){% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}Dreispachige EU-Anleitung &amp; Konformitätsdaten jederzeit abrufbar.{% else %}Trilingual EU manual &amp; compliance details ready below.{% endif %}</p>
+                  <a href="#manuals" data-jump-tab="manuals">{% if is_de %}Handbuch ansehen ↗{% else %}View manual ↗{% endif %}</a>
+                </div>
               </details>
             </div>
           </div>

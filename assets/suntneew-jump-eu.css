@@ -441,3 +441,100 @@
     padding: 2px 7px;
   }
 }
+
+/* Live Prestige Theme Layout & Gallery Overrides */
+.sn-jump-eu-pdp .page {
+  display: block;
+  max-width: none;
+  width: 100%;
+  gap: 0;
+  margin: 0;
+}
+.sn-jump-eu-pdp .product-hero {
+  width: 100%;
+  max-width: 1280px;
+}
+.sn-jump-eu-pdp .product-gallery .gallery-pair,
+.sn-jump-eu-pdp .eu-hero-3d-panel {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+.sn-jump-eu-pdp .eu-bento-hero__media,
+.sn-jump-eu-pdp .eu-bento-hero__media button,
+.sn-jump-eu-pdp .eu-bento-card__media,
+.sn-jump-eu-pdp .eu-bento-card__media button {
+  position: relative;
+  overflow: hidden;
+}
+.sn-jump-eu-pdp .gallery-pair .pair-track {
+  gap: 0;
+  scroll-behavior: smooth;
+}
+.sn-jump-eu-pdp .gallery-pair .feature-card {
+  flex: 0 0 100%;
+  width: 100%;
+  border: 0;
+}
+.sn-jump-eu-pdp .gallery-arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  color: #181818;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
+  cursor: pointer;
+  padding: 0 0 2px;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+.sn-jump-eu-pdp .gallery-arrow:hover {
+  background: #ffffff;
+}
+.sn-jump-eu-pdp .gallery-prev { left: 12px; }
+.sn-jump-eu-pdp .gallery-next { right: 12px; }
+.sn-jump-eu-pdp .eu-gallery-dots {
+  display: none;
+}
+@media (max-width: 700px) {
+  .sn-jump-eu-pdp .gallery-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    top: 44%;
+  }
+  .sn-jump-eu-pdp .gallery-pair .gallery-thumbnails {
+    display: none;
+  }
+  .sn-jump-eu-pdp .eu-gallery-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 0 12px;
+    background: #ffffff;
+    border-top: 1px solid #f0f0f2;
+  }
+  .sn-jump-eu-pdp .eu-gallery-dots .dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: #d4d4d8;
+    cursor: pointer;
+  }
+  .sn-jump-eu-pdp .eu-gallery-dots .dot.active {
+    width: 20px;
+    background: #181818;
+  }
+}
