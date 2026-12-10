@@ -834,7 +834,8 @@
     modelUrl: {{ glb_url | json }},
     localesUrl: {{ 'suntneew-b21ap-3d-locales.json' | asset_url | json }},
     posterUrl: {{ 'suntneew-b21ap-3d-poster-xray.webp' | asset_url | json }},
-    dracoDecoderPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'
+    dracoDecoderPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/',
+    livePrice: {{ live_price | json }}
   };
 
   (function () {
