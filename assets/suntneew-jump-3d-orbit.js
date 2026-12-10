@@ -97,7 +97,7 @@ export function initJumpStarter3DViewer(opts) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.14;
+  renderer.toneMappingExposure = 1.04;
   renderer.domElement.className = 'js-360-canvas js-3d-webgl-canvas';
   host.appendChild(renderer.domElement);
 
@@ -107,19 +107,22 @@ export function initJumpStarter3DViewer(opts) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
+  if ('environmentIntensity' in scene) {
+    scene.environmentIntensity = 0.78;
+  }
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd4d7dd, 0.85));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9ca3af, 0.30));
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.48);
-  keyLight.position.set(1.8, 2.6, 2.2);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.75);
+  keyLight.position.set(2.4, 3.2, 2.5);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xeef2ff, 0.85);
-  fillLight.position.set(-2.2, 1.2, 1.4);
+  const fillLight = new THREE.DirectionalLight(0xeef2ff, 0.42);
+  fillLight.position.set(-2.5, 1.1, 1.6);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xffffff, 1.15);
-  rimLight.position.set(0.2, 2.0, -2.5);
+  const rimLight = new THREE.DirectionalLight(0xffffff, 1.45);
+  rimLight.position.set(-0.3, 2.2, -2.8);
   scene.add(rimLight);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
@@ -145,7 +148,37 @@ export function initJumpStarter3DViewer(opts) {
   let rafId = null;
   let destroyed = false;
   let loadedModel = null;
+  let shadowMesh = null;
+  let shadowTex = null;
   let pendingAccentHex = opts.accentColor || null;
+
+  function addContactShadow(box, size, maxDim) {
+    if (shadowMesh) {
+      scene.remove(shadowMesh);
+      shadowMesh.geometry.dispose();
+      shadowMesh.material.dispose();
+    }
+    if (shadowTex) shadowTex.dispose();
+    const cv = document.createElement('canvas');
+    cv.width = 256;
+    cv.height = 256;
+    const ctx = cv.getContext('2d');
+    const grad = ctx.createRadialGradient(128, 128, 12, 128, 128, 124);
+    grad.addColorStop(0.0, 'rgba(15, 23, 42, 0.24)');
+    grad.addColorStop(0.45, 'rgba(15, 23, 42, 0.11)');
+    grad.addColorStop(1.0, 'rgba(15, 23, 42, 0.0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
+    shadowTex = new THREE.CanvasTexture(cv);
+    const pw = Math.max(size.x * 1.45, maxDim * 0.65);
+    const pd = Math.max(size.z * 1.65, maxDim * 0.55);
+    const geo = new THREE.PlaneGeometry(pw, pd);
+    const mat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+    shadowMesh = new THREE.Mesh(geo, mat);
+    shadowMesh.rotation.x = -Math.PI / 2;
+    shadowMesh.position.set(0, box.min.y - maxDim * 0.004, 0);
+    scene.add(shadowMesh);
+  }
 
   function applyAccentColor(hex) {
     pendingAccentHex = hex;
@@ -300,6 +333,16 @@ export function initJumpStarter3DViewer(opts) {
       if (destroyed) return;
       const model = gltf.scene;
       loadedModel = model;
+      model.traverse((child) => {
+        if (!child.isMesh || !child.material) return;
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        for (const m of mats) {
+          if ('envMapIntensity' in m) {
+            m.envMapIntensity = (m.metalness >= 0.45) ? 1.15 : 0.80;
+            m.needsUpdate = true;
+          }
+        }
+      });
       scene.add(model);
       if (pendingAccentHex) applyAccentColor(pendingAccentHex);
 
@@ -311,6 +354,7 @@ export function initJumpStarter3DViewer(opts) {
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 0.2;
 
+      addContactShadow(box, size, maxDim);
       if (hasDims) {
         buildDimensionBrackets(box, maxDim);
       }
@@ -371,6 +415,11 @@ export function initJumpStarter3DViewer(opts) {
       ro.disconnect();
       controls.dispose();
       dracoLoader.dispose();
+      if (shadowMesh) {
+        shadowMesh.geometry.dispose();
+        shadowMesh.material.dispose();
+      }
+      if (shadowTex) shadowTex.dispose();
       pmrem.dispose();
       envTex.dispose();
       renderer.dispose();

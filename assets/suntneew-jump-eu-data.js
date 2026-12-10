@@ -448,8 +448,8 @@ window.SN_EU_MODELS = {
     variantLabelDe: '8.000 mAh EU-Farbvariante',
     variantLabelEn: '8,000 mAh EU Color Variant',
     variants: [
-      { id: 'orange', labelDe: '8000mAh Signalorange', labelEn: '8000mAh Signal Orange', swatch: '#ea580c', accentHex: '#ea580c', gallery01: 'assets/a20-gallery-01-orange.webp', poster3d: 'assets/3d/a20-3d-poster.webp' },
-      { id: 'red', labelDe: '8000mAh Karmesinrot', labelEn: '8000mAh Crimson Red', swatch: '#c81e1e', accentHex: '#c81e1e', gallery01: 'assets/a20-gallery-01-red.webp', poster3d: 'assets/3d/a20-3d-poster-red.webp' },
+      { id: 'orange', labelDe: '8000mAh Signalorange', labelEn: '8000mAh Signal Orange', swatch: '#e84905', accentHex: '#e84905', gallery01: 'assets/a20-gallery-01-orange.webp', gallery02: 'assets/a20-gallery-02-jumpstart.webp', poster3d: 'assets/3d/a20-3d-poster.webp' },
+      { id: 'red', labelDe: '8000mAh Karmesinrot', labelEn: '8000mAh Crimson Red', swatch: '#c81b1b', accentHex: '#c81b1b', gallery01: 'assets/a20-gallery-01-red.webp', gallery02: 'assets/a20-gallery-02-jumpstart-red.webp', poster3d: 'assets/3d/a20-3d-poster-red.webp' },
     ],
     ratingText: '5,0 / 5 (EU)',
     ctaDe: 'In den Warenkorb',
@@ -576,7 +576,7 @@ window.SN_EU_MODELS = {
       ],
       cards: [
         { kickDe: 'GANZJAHRES-EINSATZ', kickEn: 'ALL-SEASON RATED', titleDe: 'Verlässlicher Zellschutz im Winter & Sommer', titleEn: 'Built for European winter & summer roads', bodyDe: 'Robuste ABS+PC+TPU-Konstruktion mit integrierter 90 °C Temperaturabschaltung.', bodyEn: 'Durable ABS+PC+TPU housing paired with 90 °C thermal safety monitoring.', img: 'assets/a20-bento-01-temp-allseason.webp', pillDe: 'ABS+PC+TPU · 90 °C CUTOFF', pillEn: 'ABS+PC+TPU · 90 °C CUTOFF' },
-        { kickDe: 'PKW · KOMBI · ALLTAG', kickEn: 'CARS · WAGONS · DAILY COMMUTE', titleDe: 'Ideal für Stadtverkehr & Urlaubsreisen', titleEn: 'Ready for daily commutes & holiday drives', bodyDe: 'Deckt gängige 12V-Kompaktwagen, Kombis und Transporter bis 6,0 L Benzin / 3,0 L Diesel ab.', bodyEn: 'Covers everyday 12V hatchbacks, wagons and vans up to 6.0L petrol / 3.0L diesel.', img: 'assets/a20-bento-02-scenarios.webp', pillDe: 'BIS 6,0 L BENZIN · 3,0 L DIESEL', pillEn: 'UP TO 6.0L P · 3.0L D' },
+        { kickDe: 'KOMPAKT FÜRS HANDSCHUHFACH', kickEn: 'GLOVEBOX-READY FIT', titleDe: 'Passt mühelos ins Handschuhfach (0,42 kg)', titleEn: 'Slides cleanly into any glovebox (0.42 kg)', bodyDe: 'Deckt gängige 12V-PKW, Kombis und Transporter bis 6,0 L Benzin / 3,0 L Diesel im Taschenformat ab.', bodyEn: 'Compact 180 × 90 × 48 mm format ready for 12V hatchbacks, wagons and vans up to 6.0L petrol / 3.0L diesel.', img: 'assets/a20-bento-02-scenarios.webp', pillDe: '180 × 90 × 48 MM · 0,42 KG', pillEn: '180 × 90 × 48 MM · 0.42 KG' },
         { kickDe: '10AWG EC5 SICHERHEIT', kickEn: '10AWG EC5 SAFEGUARDS', titleDe: 'Intelligente Klemmen mit 30s/5s Timeout', titleEn: 'Smart clamps with 30s/5s protection logic', bodyDe: 'Schützt vor Verpolung, Funkenbildung und Überhitzung — ohne riskante Zwangsüberbrückung.', bodyEn: 'Guards against reverse polarity, sparks and overheating — zero risky forced-short override.', img: 'assets/a20-bento-03-clamps-outdoor.webp', pillDe: 'VERPOLUNGS- & FUNKENSCHUTZ', pillEn: 'SPARK & POLARITY GUARD' },
       ],
       darkTitleDe: 'Kompakte Sicherheit ohne riskante BOOST-Kurzschluss-Taste.', darkTitleEn: 'Safe Protection Without Forced-Short Risk.',
@@ -744,12 +744,13 @@ window.SN_EU_MODELS = {
         altEn: 'SuntNeew U23 CAD dimensions (155 × 55 × 55 mm)',
         isCad: true,
         cadPins: [
-          { style: 'left:18.5%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);', cls: 'eu-cad-dim', de: '155 mm', en: '155 mm' },
-          { style: 'left:34.5%;top:85.5%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '55 mm', en: '55 mm' },
-          { style: 'left:75%;top:49%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '55 mm', en: '55 mm' },
-          { style: 'left:56.5%;top:44.5%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'IN/OUT · 100 % LED-Anzeige', en: 'IN/OUT · 100% LED Display' },
-          { style: 'left:56.5%;top:58%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'EC5 · USB-A (5V/2,4A) · USB-C', en: 'EC5 · USB-A (5V/2.4A) · USB-C' },
-          { style: 'left:75%;top:18%;transform:translate(-50%,-100%);', cls: 'eu-cad-label', de: '150 lm (5 W) LED-Stirnlinse', en: '150 lm (5W) LED Lens' },
+          { style: 'left:15.5%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);', cls: 'eu-cad-dim', de: '155 mm', en: '155 mm' },
+          { style: 'left:31.5%;top:85.5%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '55 mm', en: '55 mm' },
+          { style: 'left:74.2%;top:42.5%;transform:translateX(-50%);', cls: 'eu-cad-dim', de: '55 mm', en: '55 mm' },
+          { style: 'left:54.5%;top:43.3%;transform:translateY(-50%);', cls: 'eu-cad-label', de: '100 % Display · Taste', en: '100% Display · Button' },
+          { style: 'left:45.5%;top:60.4%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'USB-C (5V/2A) · USB-A', en: 'USB-C (5V/2A) · USB-A' },
+          { style: 'left:45.5%;top:71.7%;transform:translateY(-50%);', cls: 'eu-cad-label', de: 'EC5 10AWG Starthilfe', en: 'EC5 10AWG Jump Port' },
+          { style: 'left:74.2%;top:14.5%;transform:translate(-50%,-100%);', cls: 'eu-cad-label', de: '150 lm (5 W) Parabol-LED', en: '150 lm (5W) Parabolic LED' },
         ],
         overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '155 × 55 × 55 MM · 0,35 KG', en: '155 × 55 × 55 MM · 0.35 KG' }],
       },
@@ -783,7 +784,7 @@ window.SN_EU_MODELS = {
         { val: '150 lm', de: '5W LED · 3 Modi', en: '5W LED · 3 Modes' },
       ],
       cards: [
-        { kickDe: '−20 °C ~ +60 °C BETRIEB', kickEn: '−20 °C ~ +60 °C RATED', titleDe: 'Einsatzbereit im Winter wie Sommer', titleEn: 'Tested across cold & warm climates', bodyDe: 'Zuverlässiger Start bei Kälte und Sommerhitze für PKW, Motorrad und Campingfahrzeug.', bodyEn: 'Consistent starting performance from frosty mornings to hot summer parking.', img: 'assets/u23-bento-01-temp-allseason.webp', pillDe: '−20 °C BIS +60 °C', pillEn: '−20 °C TO +60 °C' },
+        { kickDe: '150 LM PARABOL-LED · −20~+60 °C', kickEn: '150 LM PARABOLIC LED · ALL-SEASON', titleDe: 'Integrierter 150-lm-Reflektor im Oktogon-Gehäuse', titleEn: 'Recessed 150 lm parabolic reflector & octagonal body', bodyDe: 'Präziser Parabol-Reflektor mit 3 Modi (Dauerlicht, Blinken, SOS) im robusten Oktogon-Gehäuse für −20 °C bis +60 °C.', bodyEn: 'Deep parabolic chrome reflector (Steady, Strobe, SOS) built into a chamfered octagonal shell rated −20 °C to +60 °C.', img: 'assets/u23-bento-01-temp-allseason.webp', pillDe: '150 LM · −20 °C BIS +60 °C', pillEn: '150 LM · −20 °C TO +60 °C' },
         { kickDe: 'USB-C 5V/2A & USB-A 5V/2,4A', kickEn: 'USB-C 5V/2A & USB-A 5V/2.4A', titleDe: 'Handy & Camping-Ausrüstung laden', titleEn: 'Power mobile gear at camp', bodyDe: 'Lädt über USB-C (5V/2A) in 3–4 Std. und versorgt Smartphones über USB-A (5V/2,4A).', bodyEn: 'Recharges via 5V/2A USB-C in 3–4 h and delivers 5V/2.4A USB-A power.', img: 'assets/u23-bento-02-outdoor-charging.webp', pillDe: '3–4 STD. · USB-A 5V/2,4A', pillEn: '3–4 H · USB-A 5V/2.4A' },
         { kickDe: '10AWG EC5 · UL 2743 GEPRÜFT', kickEn: '10AWG EC5 · UL 2743 LISTED', titleDe: '85 °C Cutoff & Verpolungsschutz', titleEn: '85 °C thermal cutoff & spark guard', bodyDe: 'Intelligente Klemmen mit Summer-Alarm schalten bei 85 °C ab (75 °C Freigabe) und schützen vor Kurzschluss.', bodyEn: 'Smart clamps cut off at 85 °C (75 °C recovery) and prevent sparks or reverse polarity.', img: 'assets/u23-bento-03-clamps-shield.webp', pillDe: 'UL 2743 · 85 °C CUTOFF', pillEn: 'UL 2743 · 85 °C CUTOFF' },
       ],
@@ -973,14 +974,23 @@ window.SN_EU_MODELS = {
             const pickedMeta = model.variants.find((x) => x.id === vid) || model.variants[0];
             syncBuyState();
             renderVariants();
-            // Swap Slide 01 & Thumb 01 + 3D Accent Color
+            // Swap Slide 01 & 02 & Thumbs + 3D Accent Color
             const g1Url = resolveAsset(pickedMeta.gallery01);
             const s1 = root.querySelector('#feature-gallery-01 img');
             if (s1 && g1Url) s1.src = g1Url;
             const s1Btn = root.querySelector('#feature-gallery-01 [data-zoom-src]');
             if (s1Btn && g1Url) s1Btn.setAttribute('data-zoom-src', g1Url);
-            const th1 = root.querySelector('.gallery-thumbnails button img');
+            const th1 = root.querySelectorAll('.gallery-thumbnails button img')[0];
             if (th1 && g1Url) th1.src = g1Url;
+            const g2Url = pickedMeta.gallery02 ? resolveAsset(pickedMeta.gallery02) : '';
+            if (g2Url) {
+              const s2 = root.querySelector('#feature-gallery-02 img');
+              if (s2) s2.src = g2Url;
+              const s2Btn = root.querySelector('#feature-gallery-02 [data-zoom-src]');
+              if (s2Btn) s2Btn.setAttribute('data-zoom-src', g2Url);
+              const th2 = root.querySelectorAll('.gallery-thumbnails button img')[1];
+              if (th2) th2.src = g2Url;
+            }
             const p3d = root.querySelector('#eu-hero-360-host .js-360-poster-preview');
             if (p3d && pickedMeta.poster3d) p3d.src = resolveAsset(pickedMeta.poster3d);
             if (studio3d?.setAccentColor && pickedMeta.accentHex) studio3d.setAccentColor(pickedMeta.accentHex);
@@ -1017,7 +1027,10 @@ window.SN_EU_MODELS = {
     const dotsBar = root.querySelector('#gallery-dots');
     if (track) {
       track.innerHTML = model.gallery.map((g, idx) => {
-        const src = resolveAsset(idx === 0 && meta?.gallery01 ? meta.gallery01 : g.src);
+        const src = resolveAsset(
+          idx === 0 && meta?.gallery01 ? meta.gallery01 :
+          (idx === 1 && meta?.gallery02 ? meta.gallery02 : g.src)
+        );
         const badges = (g.overlays || []).filter((o) => o.type === 'badge').map((o) =>
           `<span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? o.en : o.de}</span></span>`
         ).join('');
@@ -1041,7 +1054,10 @@ window.SN_EU_MODELS = {
     }
     if (thumbBar) {
       thumbBar.innerHTML = model.gallery.map((g, idx) => {
-        const src = resolveAsset(idx === 0 && meta?.gallery01 ? meta.gallery01 : g.thumb);
+        const src = resolveAsset(
+          idx === 0 && meta?.gallery01 ? meta.gallery01 :
+          (idx === 1 && meta?.gallery02 ? meta.gallery02 : g.thumb)
+        );
         return `<button type="button" data-carousel-tab="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}" aria-label="${isEn ? g.badgeEn : g.badgeDe}"><img src="${src}" alt="" width="88" height="88" loading="lazy"></button>`;
       }).join('');
     }
