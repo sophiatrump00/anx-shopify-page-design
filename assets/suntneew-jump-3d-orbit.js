@@ -333,14 +333,21 @@ export function initJumpStarter3DViewer(opts) {
       if (destroyed) return;
       const model = gltf.scene;
       loadedModel = model;
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 4);
       model.traverse((child) => {
         if (!child.isMesh || !child.material) return;
         const mats = Array.isArray(child.material) ? child.material : [child.material];
         for (const m of mats) {
           if ('envMapIntensity' in m) {
             m.envMapIntensity = (m.metalness >= 0.45) ? 1.15 : 0.80;
-            m.needsUpdate = true;
           }
+          for (const tk of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
+            if (m[tk]) {
+              m[tk].anisotropy = maxAniso;
+              m[tk].needsUpdate = true;
+            }
+          }
+          m.needsUpdate = true;
         }
       });
       scene.add(model);
