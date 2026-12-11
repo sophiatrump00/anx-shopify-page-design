@@ -1,0 +1,493 @@
+{%- liquid
+  assign m_code = section.settings.model_code | default: 'wl5a' | downcase
+  assign cur_var = product.selected_or_first_available_variant
+  assign cur_iso = request.locale.iso_code | default: 'de' | downcase
+  assign is_de = false
+  if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
+    assign is_de = true
+  endif
+  assign live_price = cur_var.price | money
+  assign upper_code = m_code | upcase
+  assign prod_prefix = routes.root_url | append: 'products/' | replace: '//', '/'
+-%}
+
+{{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-b21ap-eu.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-rv-eu.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-home-eu.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="sn-a20-pdp sn-b21ap-eu-pdp sn-rv-eu-pdp sn-home-eu-pdp"
+  id="top"
+  data-sn-home-eu-pdp
+  data-model="{{ m_code }}"
+  data-lang="{% if is_de %}de{% else %}en{% endif %}"
+  data-variant-id="{{ cur_var.id }}"
+>
+  <script type="application/json" data-sn-home-config>
+    {
+      "modelCode": {{ m_code | json }},
+      "lang": "{% if is_de %}de{% else %}en{% endif %}",
+      "demoMode": false,
+      "cartAddUrl": {{ routes.cart_add_url | json }},
+      "selectedVariantId": {{ cur_var.id | json }},
+      "logoDarkUrl": {{ 'suntneew-logo-ai-dark.png' | asset_url | json }},
+      "logoLightUrl": {{ 'suntneew-logo-ai-white.png' | asset_url | json }},
+      "variants": [
+        {%- for v in product.variants -%}
+          {
+            "id": {{ v.id | json }},
+            "title": {{ v.title | json }},
+            "price": {{ v.price | json }},
+            "available": {{ v.available | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "assets": {
+        "sn-home-wl5a-gallery-01-main.webp": {{ 'sn-home-wl5a-gallery-01-main.webp' | asset_url | json }},
+        "sn-home-wl5a-gallery-03-ports.webp": {{ 'sn-home-wl5a-gallery-03-ports.webp' | asset_url | json }},
+        "sn-home-wl5a-gallery-06-dims.webp": {{ 'sn-home-wl5a-gallery-06-dims.webp' | asset_url | json }},
+        "sn-home-wl5a-sp-solar-house.webp": {{ 'sn-home-wl5a-sp-solar-house.webp' | asset_url | json }},
+        "sn-home-wl5a-sp-app-bms.webp": {{ 'sn-home-wl5a-sp-app-bms.webp' | asset_url | json }},
+        "sn-home-wl5a-sp-parallel-wall.webp": {{ 'sn-home-wl5a-sp-parallel-wall.webp' | asset_url | json }},
+        "sn-home-lv-sp-cutaway.webp": {{ 'sn-home-lv-sp-cutaway.webp' | asset_url | json }},
+        "sn-home-wl10b-gallery-01-main.webp": {{ 'sn-home-wl10b-gallery-01-main.webp' | asset_url | json }},
+        "sn-home-wl10b-gallery-03b-ports.webp": {{ 'sn-home-wl10b-gallery-03b-ports.webp' | asset_url | json }},
+        "sn-home-wl10b-gallery-06-dims.webp": {{ 'sn-home-wl10b-gallery-06-dims.webp' | asset_url | json }},
+        "sn-home-wl10b-sp-parallel-bank.webp": {{ 'sn-home-wl10b-sp-parallel-bank.webp' | asset_url | json }},
+        "sn-home-vh-gallery-01-lineup.webp": {{ 'sn-home-vh-gallery-01-lineup.webp' | asset_url | json }},
+        "sn-home-vh10a-gallery-01-main.webp": {{ 'sn-home-vh10a-gallery-01-main.webp' | asset_url | json }},
+        "sn-home-vh15a-gallery-01-main.webp": {{ 'sn-home-vh15a-gallery-01-main.webp' | asset_url | json }},
+        "sn-home-vh-gallery-03-ports.webp": {{ 'sn-home-vh-gallery-03-ports.webp' | asset_url | json }},
+        "sn-home-vh-gallery-06-dims.webp": {{ 'sn-home-vh-gallery-06-dims.webp' | asset_url | json }},
+        "sn-home-vh-sp-outdoor-villa.webp": {{ 'sn-home-vh-sp-outdoor-villa.webp' | asset_url | json }},
+        "sn-home-vh-sp-cutaway.webp": {{ 'sn-home-vh-sp-cutaway.webp' | asset_url | json }},
+        "sn-home-wl5a-bento-hero-16x9.webp": {{ 'sn-home-wl5a-bento-hero-16x9.webp' | asset_url | json }},
+        "sn-home-wl10b-bento-hero-16x9.webp": {{ 'sn-home-wl10b-bento-hero-16x9.webp' | asset_url | json }},
+        "sn-home-vh-bento-hero-16x9.webp": {{ 'sn-home-vh-bento-hero-16x9.webp' | asset_url | json }},
+        "sn-home-bento-silent-wl5a.webp": {{ 'sn-home-bento-silent-wl5a.webp' | asset_url | json }},
+        "sn-home-bento-delivery-pallet.webp": {{ 'sn-home-bento-delivery-pallet.webp' | asset_url | json }}
+      }
+    }
+  </script>
+
+  <div class="preview-frame" id="preview-frame">
+    <div class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">{% if is_de %}Startseite{% else %}Home{% endif %}</a>
+        <span aria-hidden="true"> / </span>
+        <a href="{{ routes.collections_url }}/home-energy-storage">{% if is_de %}Heimspeicher (LFP){% else %}Residential LFP Storage{% endif %}</a>
+        <span aria-hidden="true"> / </span>
+        <span class="sn-breadcrumb-current" id="sn-home-crumb-cur">SuntNeew {{ upper_code }}</span>
+      </nav>
+
+      <section class="product-hero" id="gallery">
+        <div class="product-gallery">
+          <div class="eu-gallery-mode-bar" role="tablist" aria-label="{% if is_de %}Ansicht wählen{% else %}Select view{% endif %}">
+            <button type="button" class="eu-gmode-btn active" role="tab" aria-selected="true" data-gallery-mode="photos">{% if is_de %}Fotos (7){% else %}Photos (7){% endif %}</button>
+            <button type="button" class="eu-gmode-btn" role="tab" aria-selected="false" data-gallery-mode="3d">{% if is_de %}3D Ansicht (360°){% else %}3D View (360°){% endif %}</button>
+          </div>
+
+          <div class="feature-pair gallery-pair" data-carousel="gallery">
+            <div class="pair-track" id="pair-gallery" tabindex="0" role="region" aria-label="{{ product.title | escape }}"></div>
+            <button type="button" class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="{% if is_de %}Vorheriges Bild{% else %}Previous image{% endif %}">‹</button>
+            <button type="button" class="gallery-arrow gallery-next" id="gallery-next" aria-label="{% if is_de %}Nächstes Bild{% else %}Next image{% endif %}">›</button>
+            <div class="pair-tabs gallery-thumbnails" id="gallery-thumbs" aria-label="{% if is_de %}Miniaturen{% else %}Thumbnails{% endif %}"></div>
+            <div class="eu-gallery-dots" id="gallery-dots" aria-hidden="true"></div>
+          </div>
+
+          <div class="eu-hero-3d-panel" id="eu-hero-3d-panel" hidden>
+            <div class="sn-rv-3d-hero-wrap">
+              <div id="eu-hero-360-host"></div>
+              <div class="sn-rv-3d-footbar">
+                <span>{% if is_de %}Interaktives 360°-CAD-Modell (Front / Anschlüsse / Rückseite){% else %}Interactive 360° CAD view (Front / Ports / Rear){% endif %}</span>
+                <button type="button" class="sn-rv-3d-footbar__btn" data-jump-tab="planner">{% if is_de %}System- &amp; Anschlussplaner öffnen ↓{% else %}Open System &amp; Port Planner ↓{% endif %}</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="gallery-help">{% if is_de %}Wischen zum Entdecken · Tippen zum Vergrößern.{% else %}Swipe to explore · Tap to zoom.{% endif %}</p>
+
+          <div class="gallery-assurances-slot" id="gallery-assurances-slot">
+            <div class="assurances" id="purchase-assurances" role="group" aria-label="{% if is_de %}EU-Garantie &amp; Spedition{% else %}EU Warranty &amp; Freight{% endif %}">
+              <details name="home-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+                  <span><strong>{% if is_de %}10 Jahre EU-Garantie{% else %}10-Year EU Warranty{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}10 Jahre EU-Garantie{% else %}10-Year EU Warranty{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}10 Jahre eingeschränkte EU-Herstellergarantie ab Zustellung bei fachgerechter Inbetriebnahme durch einen Elektrofachbetrieb.{% else %}Ten-year limited EU manufacturer warranty when commissioned by a qualified electrician within datasheet limits.{% endif %}</p>
+                </div>
+              </details>
+              <details name="home-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+                  <span><strong>{% if is_de %}UN3480 Spedition ab Pfungstadt (DE){% else %}UN3480 Pallet from Pfungstadt (DE){% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}UN3480 Spedition ab Pfungstadt (DE){% else %}UN3480 Pallet from Pfungstadt (DE){% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}Versicherte Palettenfracht mit Hebebühne und telefonischer Terminabsprache direkt ab Lager Pfungstadt, Deutschland.{% else %}Insured Class 9 pallet freight with hydraulic tail-lift unloading and phone delivery scheduling from Pfungstadt, Germany.{% endif %}</p>
+                </div>
+              </details>
+              <details name="home-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M4 7h16v12H4z"></path><path d="m4 10 8 4 8-4M8 5h8"></path></svg>
+                  <span><strong>{% if is_de %}14 Tage EU-Widerrufsrecht{% else %}14-Day EU Withdrawal Right{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}14 Tage EU-Widerrufsrecht{% else %}14-Day EU Withdrawal Right{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}Gesetzliches 14-tägiges EU-Verbraucher-Widerrufsrecht ab Erhalt der Palettenlieferung.{% else %}Statutory 14-day EU consumer withdrawal right from pallet delivery date.{% endif %}</p>
+                </div>
+              </details>
+              <details name="home-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 20v-7m0 0-4-4m4 4 4-4M4 17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"></path></svg>
+                  <span><strong>{% if is_de %}CAN/RS485 · Deye / Victron / Growatt / SMA{% else %}CAN/RS485 · Deye / Victron / Growatt / SMA{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}Getestete Wechselrichter-Protokolle{% else %}Tested Inverter Protocols{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}Im Testbetrieb über CAN/RS485 mit Deye, Victron, Growatt und SMA geprüft (aktuell ohne formelles Dritt-Zertifikatsschreiben).{% else %}Protocol-tested over CAN/RS485 with Deye, Victron, Growatt, and SMA (no formal third-party written letter on file).{% endif %}</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-summary" id="sales-summary">
+          <p class="eyebrow" id="sn-home-eyebrow">SUNTNEEW EU / {{ upper_code }}</p>
+          <h1 id="sn-home-title">{{ product.title | escape }}</h1>
+          <p class="product-spec-line" id="sn-home-spec-line"></p>
+
+          <div class="eu-price-block">
+            <div class="eu-price-row">
+              <strong class="eu-price-main" id="sn-home-price-display">{{ live_price }}</strong>
+              <span class="eu-price-meta" id="sn-home-price-meta">{% if is_de %}inkl. 19 % MwSt. · zzgl. UN3480 Speditionsversand ab Lager Pfungstadt (DE){% else %}incl. 19% VAT · excl. UN3480 pallet freight from Pfungstadt, Germany{% endif %}</span>
+            </div>
+            <div class="eu-stock-line">
+              <span class="eu-stock-dot" aria-hidden="true"></span>
+              <span id="sn-home-stock-text">{% if is_de %}Lager Pfungstadt (DE) · Planbare UN3480-Palette mit Hebebühne &amp; Termin-Avis{% else %}Pfungstadt Warehouse (DE) · Scheduled UN3480 tail-lift pallet dispatch{% endif %}</span>
+            </div>
+          </div>
+
+          <div class="eu-spec-strip" id="sn-home-spec-strip" role="list" aria-label="{% if is_de %}Kernwerte{% else %}Key Specs{% endif %}"></div>
+          <ul class="product-highlights" id="sn-home-highlights"></ul>
+
+          <div class="sn-home-series-block">
+            <span class="sn-home-series-label">{% if is_de %}Heimspeicher-Modell wählen{% else %}Select Home Storage Series{% endif %}</span>
+            <div class="sn-home-pill-row">
+              <a class="sn-home-pill{% if m_code == 'wl5a' %} is-active{% endif %}" data-series-link="wl5a" href="{{ prod_prefix }}suntneew-wl5a-5-12-kwh-low-voltage-home-battery">WL5A <small>5,12 kWh LV</small></a>
+              <a class="sn-home-pill{% if m_code == 'wl10b' %} is-active{% endif %}" data-series-link="wl10b" href="{{ prod_prefix }}suntneew-wl10b-10-24-kwh-low-voltage-home-battery">WL10B <small>10,24 kWh LV</small></a>
+              <a class="sn-home-pill{% if m_code == 'vh' %} is-active{% endif %}" data-series-link="vh" href="{{ prod_prefix }}suntneew-vh-high-voltage-home-energy-storage-system">VH <small>10–15 kWh HV</small></a>
+            </div>
+          </div>
+
+          <div class="sn-home-series-block" id="sn-home-vh-variant-slot" hidden>
+            <span class="sn-home-series-label">{% if is_de %}Ausbaustufe wählen (VH10A / VH15A){% else %}Select Stack Configuration (VH10A / VH15A){% endif %}</span>
+            <div class="sn-home-pill-row" id="sn-home-vh-variant-pills"></div>
+          </div>
+
+          <div class="eu-fit-check" id="sn-home-fit-check">
+            <div class="eu-fit-check__head">
+              <span class="eu-fit-check__title" id="sn-home-fit-title"></span>
+              <span class="eu-fit-check__sub">{% if is_de %}Einsatz- &amp; WR-Check{% else %}Setup &amp; Inverter Check{% endif %}</span>
+            </div>
+            <div class="eu-fit-pills" id="sn-home-fit-pills" role="group"></div>
+            <div class="eu-fit-result is-ok" id="sn-home-fit-result" aria-live="polite"></div>
+          </div>
+
+          <div class="sn-home-freight-note" id="sn-home-freight-note"></div>
+
+          <form id="buy-form" action="{{ routes.cart_add_url }}" method="post">
+            <input type="hidden" name="id" id="sn-home-variant-input" value="{{ cur_var.id }}">
+            <div class="eu-purchase-row">
+              <div class="quantity-control" aria-label="{% if is_de %}Stückzahl wählen{% else %}Select quantity{% endif %}">
+                <button type="button" id="qty-minus" aria-label="−">−</button>
+                <input id="qty-input" name="quantity" type="text" inputmode="numeric" value="1" aria-label="Menge">
+                <button type="button" id="qty-plus" aria-label="+">+</button>
+              </div>
+              <button id="purchase-button" class="purchase-button" type="submit">
+                <span id="purchase-label">{% if is_de %}In den Warenkorb{% else %}Add to Bag{% endif %}</span>
+              </button>
+            </div>
+            <button id="sn-home-inquiry-btn" type="button" class="sn-home-secondary-btn">
+              {% if is_de %}Wechselrichter-Check &amp; Speditionsanfrage →{% else %}Inverter Check &amp; Pallet Inquiry →{% endif %}
+            </button>
+          </form>
+
+          <div class="cart-feedback-eu" id="cart-feedback" role="status" aria-live="polite" hidden>
+            <span id="cart-feedback-text"></span>
+            <button type="button" id="cart-feedback-close" aria-label="×" style="border:0;background:none;font-size:16px;cursor:pointer;color:#181818">×</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="product-nav content" role="tablist" aria-label="{% if is_de %}Produktbereiche{% else %}Product sections{% endif %}">
+        <a class="active" href="#features" role="tab" aria-selected="true" data-pdp-tab="features">{% if is_de %}Funktionen{% else %}Features{% endif %}</a>
+        <a href="#planner" role="tab" aria-selected="false" data-pdp-tab="planner"><span>{% if is_de %}System &amp; Skalierung{% else %}System &amp; Scaling{% endif %}</span> <span class="nav-badge">PLANER</span></a>
+        <a href="#specs" role="tab" aria-selected="false" data-pdp-tab="specs">{% if is_de %}Technische Daten{% else %}Specifications{% endif %}</a>
+        <a href="#freight" role="tab" aria-selected="false" data-pdp-tab="freight">{% if is_de %}Montage &amp; Spedition{% else %}Install &amp; Freight{% endif %}</a>
+        <a href="#docs" role="tab" aria-selected="false" data-pdp-tab="docs"><span>{% if is_de %}Dokumente &amp; Support{% else %}Docs &amp; Support{% endif %}</span> <span class="nav-badge">EU</span></a>
+        <a href="#faq" role="tab" aria-selected="false" data-pdp-tab="faq">FAQ</a>
+      </nav>
+
+      <div class="pdp-tab-panels">
+        <div class="pdp-tab-panel" data-tab-panel="features">
+          <section class="eu-bento-showcase" id="sn-home-bento" aria-label="Highlights"></section>
+
+          <section class="pdp-section preparation" id="before-use">
+            <p class="eyebrow">{% if is_de %}VOR DER INSTALLATION{% else %}BEFORE INSTALLATION{% endif %}</p>
+            <h2>{% if is_de %}Klare Technik-Checkliste für Hausbesitzer &amp; Elektromeister.{% else %}Clear Engineering Checklist for Homeowners &amp; Installers.{% endif %}</h2>
+            <div class="preparation-grid">
+              <article class="prep-card"><h3>01 · {% if is_de %}Spannung &amp; Protokoll{% else %}Voltage &amp; Protocol{% endif %}</h3><p>{% if is_de %}WL5A/WL10B arbeiten im 51,2V-LV-Fenster (44,8–57,6 V). VH arbeitet im HV-Bereich (102,4V bzw. 153,6V). Immer CAN/RS485 am Wechselrichter abgleichen.{% else %}WL5A/WL10B operate at 51.2V LV (44.8–57.6V). VH operates at 102.4V / 153.6V HV. Verify CAN/RS485 compatibility before purchase.{% endif %}</p></article>
+              <article class="prep-card"><h3>02 · {% if is_de %}Schutzart &amp; Aufstellort{% else %}Ingress &amp; Placement{% endif %}</h3><p>{% if is_de %}WL5A &amp; WL10B sind IP54 (trockener Technikraum / überdachte Garage). Nur das VH-Turmsystem bietet IP65 für Innen- und Außenmontage.{% else %}WL5A &amp; WL10B carry IP54 (indoor utility room or covered garage). Only the VH tower offers IP65 indoor/outdoor sealing.{% endif %}</p></article>
+              <article class="prep-card"><h3>03 · {% if is_de %}Traglast &amp; Befestigung{% else %}Weight &amp; Mounting{% endif %}</h3><p>{% if is_de %}WL5A (52 kg) &amp; WL10B (88 kg) auf Beton/Vollziegel oder Boden; VH (115–166 kg) steht auf Nivellierfüßen mit rückseitiger Wand-Kippsicherung.{% else %}WL5A (52 kg) &amp; WL10B (88 kg) mount on solid masonry/floor; VH (115–166 kg) stands on floor leveling feet with rear anti-tip rails.{% endif %}</p></article>
+              <article class="prep-card"><h3>04 · {% if is_de %}Fachbetrieb-Abnahme{% else %}Qualified Installer{% endif %}</h3><p>{% if is_de %}Netzgekoppelte Heimspeicher müssen durch einen eingetragenen Elektrofachbetrieb nach VDE-AR-N 4105 verdrahtet und in Betrieb genommen werden.{% else %}Grid-tied residential batteries must be wired and commissioned by a qualified licensed electrician per local electrical code.{% endif %}</p></article>
+            </div>
+          </section>
+
+          <section class="eu-compare-section" id="compare">
+            <div class="eu-compare-head">
+              <p class="eyebrow">{% if is_de %}MODELLVERGLEICH{% else %}LINEUP COMPARISON{% endif %}</p>
+              <h2>{% if is_de %}Alle 4 SuntNeew EU-Heimspeicher-Konfigurationen im Überblick{% else %}All 4 SuntNeew EU Home Storage Configurations Side by Side{% endif %}</h2>
+            </div>
+            <div class="eu-compare-scroll">
+              <table class="eu-compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{% if is_de %}Kriterium{% else %}Specification{% endif %}</th>
+                    <th scope="col"><a class="sn-rv-compare-link" href="{{ prod_prefix }}suntneew-wl5a-5-12-kwh-low-voltage-home-battery"><span class="eu-compare-badge" data-cmp-badge="wl5a" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">WL5A (5,12 kWh)</span></a></th>
+                    <th scope="col"><a class="sn-rv-compare-link" href="{{ prod_prefix }}suntneew-wl10b-10-24-kwh-low-voltage-home-battery"><span class="eu-compare-badge" data-cmp-badge="wl10b" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">WL10B (10,24 kWh)</span></a></th>
+                    <th scope="col"><a class="sn-rv-compare-link" href="{{ prod_prefix }}suntneew-vh-high-voltage-home-energy-storage-system"><span class="eu-compare-badge" data-cmp-badge="vh10a" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">VH10A (10,24 kWh)</span></a></th>
+                    <th scope="col"><a class="sn-rv-compare-link" href="{{ prod_prefix }}suntneew-vh-high-voltage-home-energy-storage-system"><span class="eu-compare-badge" data-cmp-badge="vh15a" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">VH15A (15,36 kWh)</span></a></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">{% if is_de %}Architektur / Spannung{% else %}Voltage Architecture{% endif %}</th><td>51,2 V LV (100 Ah)</td><td>51,2 V LV (200 Ah)</td><td><strong>102,4 V HV</strong> (2 Mod.)</td><td><strong>153,6 V HV</strong> (3 Mod.)</td></tr>
+                  <tr><th scope="row">{% if is_de %}Max. Dauerentladung{% else %}Continuous Output{% endif %}</th><td>100 A (~5,1 kW)</td><td><strong>200 A (~10,2 kW)</strong></td><td>50 A (~5,1 kW)</td><td>50 A (~7,7 kW)</td></tr>
+                  <tr><th scope="row">{% if is_de %}Schutzart{% else %}Ingress Rating{% endif %}</th><td>IP54</td><td>IP54</td><td><strong>IP65 (Innen/Außen)</strong></td><td><strong>IP65 (Innen/Außen)</strong></td></tr>
+                  <tr><th scope="row">{% if is_de %}Maße (H × B × T){% else %}Dimensions (H × W × D){% endif %}</th><td>645 × 525 × 170 mm</td><td>1165 × 525 × 170 mm</td><td>1060 × 650 × 225 mm</td><td>1470 × 650 × 225 mm</td></tr>
+                  <tr><th scope="row">{% if is_de %}Nettogewicht{% else %}Weight{% endif %}</th><td><strong>52 kg</strong></td><td>88 kg</td><td>115 ± 1 kg</td><td>166 ± 1 kg</td></tr>
+                  <tr><th scope="row">{% if is_de %}Kommunikation{% else %}Communication{% endif %}</th><td>CAN / RS485 / Wi-Fi / BT</td><td>CAN / RS485 / Wi-Fi / BT</td><td>CAN / RS485</td><td>CAN / RS485</td></tr>
+                  <tr><th scope="row">{% if is_de %}Erweiterbarkeit{% else %}Expandability{% endif %}</th><td>Bis 9× (46,08 kWh)</td><td><strong>Bis 9× (92,16 kWh)</strong></td><td>2-Modul HV-Turm</td><td>3-Modul HV-Turm</td></tr>
+                  <tr><th scope="row">{% if is_de %}Garantie{% else %}EU Warranty{% endif %}</th><td>10 Jahre EU</td><td>10 Jahre EU</td><td>10 Jahre EU</td><td>10 Jahre EU</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="planner" id="planner" hidden>
+          <div class="sn-home-planner-wrap">
+            <section>
+              <div class="sn-home-block-head">
+                <p class="eyebrow">{% if is_de %}SYSTEM-SKALIERUNG{% else %}MODULAR CAPACITY PLANNER{% endif %}</p>
+                <h2>{% if is_de %}Speichergröße, Wandbreite &amp; Autarkiereserve interaktiv berechnen.{% else %}Plan Capacity, Footprint &amp; Overnight Autonomy.{% endif %}</h2>
+                <p>{% if is_de %}Testen Sie den parallelen Ausbau (WL5A / WL10B) oder vergleichen Sie den 2- bzw. 3-Modul-Turm der VH-Hochvoltserie.{% else %}Simulate parallel expansion (WL5A / WL10B) or toggle 2- vs. 3-module configurations on the VH high-voltage stack.{% endif %}</p>
+              </div>
+              <div id="sn-home-scaler-mount"></div>
+            </section>
+
+            <section>
+              <div class="sn-home-block-head">
+                <p class="eyebrow">{% if is_de %}ANSCHLUSS- &amp; SCHUTZFELD{% else %}PORTS &amp; SAFETY ARCHITECTURE{% endif %}</p>
+                <h2>{% if is_de %}Alle Klemmen, Schutzschalter &amp; Kommunikationsports im Detail.{% else %}Terminals, DC Breaker &amp; Inverter Ports Annotated.{% endif %}</h2>
+                <p>{% if is_de %}Klicken Sie auf die nummerierten Punkte für die Anschlussdetails Ihres Elektrofachbetriebs.{% else %}Select any numbered callout below for electrical commissioning details.{% endif %}</p>
+              </div>
+              <div id="sn-home-ports-mount"></div>
+            </section>
+
+            <section>
+              <div class="sn-home-block-head">
+                <p class="eyebrow">{% if is_de %}WECHSELRICHTER-KOMPATIBILITÄT{% else %}INVERTER PROTOCOL MATRIX{% endif %}</p>
+                <h2>{% if is_de %}Getestete CAN / RS485 Protokolle (Deye, Victron, Growatt, SMA).{% else %}Tested CAN / RS485 Protocols (Deye, Victron, Growatt, SMA).{% endif %}</h2>
+              </div>
+              <div id="sn-home-inverters-mount"></div>
+            </section>
+          </div>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="specs" hidden>
+          <section class="pdp-section detail-grid" id="specs">
+            <div class="detail-head">
+              <p class="eyebrow">{% if is_de %}TECHNISCHE DATEN{% else %}TECHNICAL SPECIFICATIONS{% endif %}</p>
+              <h2>{% if is_de %}Geprüfte Konfigurationsdaten nach EU-Metrik.{% else %}Verified Metric Configuration Data.{% endif %}</h2>
+            </div>
+            <div class="detail-body"><dl class="spec-table" id="sn-home-spec-table"></dl></div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="freight" hidden>
+          <section class="pdp-section" id="freight">
+            <div class="sn-home-block-head">
+              <p class="eyebrow">{% if is_de %}MONTAGE &amp; UN3480 SPEDITION{% else %}INSTALLATION &amp; UN3480 PALLET FREIGHT{% endif %}</p>
+              <h2>{% if is_de %}Vom Lager Pfungstadt bis zur fachgerechten Inbetriebnahme.{% else %}From Pfungstadt Warehouse to Electrician Commissioning.{% endif %}</h2>
+            </div>
+
+            <div class="sn-home-steps-grid">
+              <article class="sn-home-step-card">
+                <span>STEP 01 · PFUNGSTADT (DE)</span>
+                <h3>{% if is_de %}UN3480 Palettenversand{% else %}UN3480 Class 9 Pallet{% endif %}</h3>
+                <p>{% if is_de %}Alle Heimspeicher (&gt;31,5 kg) werden stehend auf einer Euro-Palette verzurrt und sicher direkt aus Pfungstadt versendet.{% else %}Every cabinet (&gt;31.5 kg) ships upright on a strapped Euro pallet directly from our Pfungstadt, Germany hub.{% endif %}</p>
+              </article>
+              <article class="sn-home-step-card">
+                <span>STEP 02 · AVIS &amp; HEBEBÜHNE</span>
+                <h3>{% if is_de %}Terminabsprache &amp; Entladung{% else %}Tail-Lift &amp; Appointment{% endif %}</h3>
+                <p>{% if is_de %}Der Spediteur kündigt die Zustellung vorab telefonisch an und entlädt die Palette per hydraulischer Hebebühne bis Bordsteinkante.{% else %}Carrier calls ahead to confirm your delivery window and unloads safely via hydraulic tail-lift at curbside.{% endif %}</p>
+              </article>
+              <article class="sn-home-step-card">
+                <span>STEP 03 · ELEKTROMEISTER</span>
+                <h3>{% if is_de %}Montage &amp; BMS-Abgleich{% else %}Mounting &amp; BMS Sync{% endif %}</h3>
+                <p>{% if is_de %}Befestigung an tragfester Wand bzw. Bodenaufstellung sowie Anschluss von DC-Leitung und CAN/RS485 durch den Fachbetrieb.{% else %}Solid masonry wall/floor mounting, DC cabling, and CAN/RS485 inverter commissioning by a licensed electrician.{% endif %}</p>
+              </article>
+            </div>
+
+            <div class="preparation-grid">
+              <article class="prep-card">
+                <h3>{% if is_de %}Im Lieferumfang enthalten{% else %}Included Hardware{% endif %}</h3>
+                <ul class="product-highlights" id="sn-home-box-included"></ul>
+              </article>
+              <article class="prep-card">
+                <h3>{% if is_de %}Bauseits / durch Elektrobetrieb bereitzustellen{% else %}Site &amp; Electrician Supplied{% endif %}</h3>
+                <ul class="product-highlights" id="sn-home-box-electrician"></ul>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="docs" hidden>
+          <section class="pdp-section detail-grid manuals-section" id="docs">
+            <div class="detail-head">
+              <p class="eyebrow">{% if is_de %}DOKUMENTE, COMPLIANCE &amp; GARANTIE{% else %}DOCUMENTS, COMPLIANCE &amp; WARRANTY{% endif %}</p>
+              <h2>SuntNeew {{ upper_code }} — {% if is_de %}Status &amp; EU-Support{% else %}Status &amp; EU Support{% endif %}</h2>
+            </div>
+            <div class="detail-body">
+              <div class="sn-manual-cards">
+                <article class="sn-manual-card">
+                  <div class="sn-manual-card__doc" aria-hidden="true"><span>MANUAL · DE/EN</span></div>
+                  <div class="sn-manual-card__body">
+                    <span class="sn-manual-card__tag">{% if is_de %}IN VORBEREITUNG{% else %}IN PREPARATION{% endif %}</span>
+                    <h3 class="sn-manual-card__title">{% if is_de %}Installationshandbuch &amp; Konfigurationsdaten{% else %}Installation Manual &amp; Config Pack{% endif %}</h3>
+                    <p class="sn-manual-card__desc">{% if is_de %}Das modellgenaue PDF-Handbuch befindet sich in der finalen EU-Freigabe. Alle geprüften Parameter sind bereits auf dieser Seite sowie der Support-Seite hinterlegt.{% else %}Model-matched installation PDF is in preparation; all verified configuration data is live on this page and the support page.{% endif %}</p>
+                    <div class="sn-manual-card__actions">
+                      <a class="sn-manual-btn" id="sn-home-support-link" href="/pages/support-wl5a">{% if is_de %}Support-Seite öffnen ↗{% else %}Open support page ↗{% endif %}</a>
+                    </div>
+                  </div>
+                </article>
+                <article class="sn-manual-card">
+                  <div class="sn-manual-card__doc" aria-hidden="true"><span>CE · IEC · UN38.3</span></div>
+                  <div class="sn-manual-card__body">
+                    <span class="sn-manual-card__tag">10Y EU WARRANTY · EU-REP</span>
+                    <h3 class="sn-manual-card__title">VAT SPEED SL (Madrid, ES)</h3>
+                    <p class="sn-manual-card__desc">{% if is_de %}CE-EMC, IEC 62619, UN38.3 &amp; SDS Unterlagen werden mit der Support-Paket-Freigabe veröffentlicht. Für Vorab-Prüfung durch Ihren Elektriker nutzen Sie unseren Technik-Check.{% else %}CE-EMC, IEC 62619, UN38.3 &amp; SDS records publish alongside the support pack release. Request pre-commissioning review anytime.{% endif %}</p>
+                    <div class="sn-manual-card__actions">
+                      <button type="button" class="sn-manual-btn sn-manual-btn--ghost" id="sn-home-docs-inquiry-btn">{% if is_de %}Technik-Check anfragen →{% else %}Request pre-order tech review →{% endif %}</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="faq" hidden>
+          <section class="pdp-section sn-faq-section" id="faq">
+            <div class="sn-faq-head">
+              <p class="eyebrow">FAQ</p>
+              <h2>{% if is_de %}Häufige Fragen zu Kauf, Spedition &amp; Wechselrichter.{% else %}Frequently Asked Questions.{% endif %}</h2>
+            </div>
+            <div class="sn-faq-list faq-group" id="sn-home-faq-list"></div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="sticky-buy" id="sticky-buy" aria-label="{% if is_de %}Schnellkauf{% else %}Quick Buy{% endif %}" hidden>
+        <div class="sticky-buy-inner">
+          <div>
+            <strong id="sticky-title">SuntNeew {{ upper_code }}</strong>
+            <strong id="sticky-price-display" style="margin-left:10px">{{ live_price }}</strong>
+          </div>
+          <button id="sticky-purchase-button" class="purchase-button sticky-atc-button" type="button">
+            <span id="sticky-purchase-label">{% if is_de %}In den Warenkorb{% else %}Add to Bag{% endif %}</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog class="sn-rv-dialog" id="sn-home-image-dialog" aria-labelledby="sn-home-dialog-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e2e8f0">
+      <h2 id="sn-home-dialog-title" style="margin:0;font-size:15px">SuntNeew {{ upper_code }}</h2>
+      <button type="button" id="sn-home-dialog-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:6px 14px;font-weight:600;cursor:pointer">✕</button>
+    </div>
+    <div style="padding:16px;text-align:center">
+      <img id="sn-home-dialog-img" src="{{ 'sn-home-wl5a-gallery-01-main.webp' | asset_url }}" width="1200" height="1200" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;">
+    </div>
+  </dialog>
+
+  <dialog class="sn-home-inquiry-dialog" id="sn-home-inquiry-dialog" aria-labelledby="sn-inq-heading">
+    <div class="sn-home-inq-head">
+      <h2 id="sn-inq-heading">{% if is_de %}Wechselrichter-Check &amp; UN3480 Speditionsanfrage{% else %}Inverter Compatibility &amp; UN3480 Freight Inquiry{% endif %}</h2>
+      <button type="button" id="sn-home-inq-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:5px 12px;font-weight:600;cursor:pointer">✕</button>
+    </div>
+    <form class="sn-home-inq-body" id="sn-home-inq-form">
+      <div class="sn-home-inq-field">
+        <label for="sn-inq-model">{% if is_de %}Gewähltes Speichermodell{% else %}Selected Battery Model{% endif %}</label>
+        <input id="sn-inq-model" type="text" readonly value="SuntNeew {{ upper_code }}">
+      </div>
+      <div class="sn-home-inq-field">
+        <label for="sn-inq-inverter">{% if is_de %}Wechselrichter (Marke &amp; Modell){% else %}Inverter Brand &amp; Model{% endif %}</label>
+        <input id="sn-inq-inverter" type="text" placeholder="e.g. Deye SUN-10K-SG04LP3 / Victron MultiPlus-II">
+      </div>
+      <div class="sn-home-inq-field">
+        <label for="sn-inq-plz">{% if is_de %}Liefer-PLZ &amp; Land{% else %}Delivery Postal Code &amp; Country{% endif %}</label>
+        <input id="sn-inq-plz" type="text" placeholder="e.g. 64319 Pfungstadt, DE">
+      </div>
+      <div class="sn-home-inq-field">
+        <label for="sn-inq-role">{% if is_de %}Rolle{% else %}Inquiry Role{% endif %}</label>
+        <select id="sn-inq-role">
+          <option value="homeowner">{% if is_de %}Privatkunde / PV-Betreiber{% else %}Homeowner / PV Owner{% endif %}</option>
+          <option value="installer">{% if is_de %}Elektrofachbetrieb / Installateur{% else %}Certified Electrician / Installer{% endif %}</option>
+        </select>
+      </div>
+      <div class="sn-home-inq-status" id="sn-inq-status" hidden></div>
+      <div class="sn-home-inq-actions">
+        <a id="sn-home-contact-fallback" href="/pages/contact-us?sku={{ product.handle | escape }}" style="font-size:12.5px;color:#52525b;text-decoration:underline;">{% if is_de %}Direkt zum Kontaktformular ↗{% else %}Open full contact page ↗{% endif %}</a>
+        <button type="submit" class="cn-pill cn-pill--dark">{% if is_de %}Vorab-Check absenden{% else %}Submit Tech &amp; Freight Check{% endif %}</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+<script defer src="{{ 'suntneew-home-3d-orbit.js' | asset_url }}"></script>
+<script defer src="{{ 'suntneew-home-eu-data.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "SuntNeew Home EU PDP",
+  "tag": "section",
+  "class": "section-home-eu-pdp",
+  "settings": [
+    {
+      "type": "select",
+      "id": "model_code",
+      "label": "Home Storage Model",
+      "default": "wl5a",
+      "options": [
+        { "value": "wl5a", "label": "WL5A (51.2V 100Ah · 5.12 kWh)" },
+        { "value": "wl10b", "label": "WL10B (51.2V 200Ah · 10.24 kWh)" },
+        { "value": "vh", "label": "VH (VH10A 10.24 kWh / VH15A 15.36 kWh)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SuntNeew Home EU PDP"
+    }
+  ]
+}
+{% endschema %}
