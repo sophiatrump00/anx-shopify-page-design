@@ -1,0 +1,500 @@
+{%- liquid
+  assign m_code = section.settings.model_code | default: 'g31' | downcase
+  assign cur_var = product.selected_or_first_available_variant
+  assign cur_iso = request.locale.iso_code | default: 'de' | downcase
+  assign is_de = false
+  if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
+    assign is_de = true
+  endif
+  assign live_price = cur_var.price | money
+  assign upper_code = m_code | upcase
+  assign prod_prefix = routes.root_url | append: 'products/' | replace: '//', '/'
+-%}
+
+{{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-b21ap-eu.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-rv-eu.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="sn-a20-pdp sn-b21ap-eu-pdp sn-rv-eu-pdp"
+  id="top"
+  data-sn-rv-eu-pdp
+  data-model="{{ m_code }}"
+  data-lang="{% if is_de %}de{% else %}en{% endif %}"
+  data-variant-id="{{ cur_var.id }}"
+  data-available="{{ cur_var.available | json }}"
+>
+  <script type="application/json" data-sn-rv-config>
+    {
+      "modelCode": {{ m_code | json }},
+      "lang": "{% if is_de %}de{% else %}en{% endif %}",
+      "cartAddUrl": {{ routes.cart_add_url | json }},
+      "selectedVariantId": {{ cur_var.id | json }},
+      "engineUrl": {{ 'suntneew-battery-3d.min.js' | asset_url | json }},
+      "dracoJsUrl": {{ 'draco_wasm_wrapper.js' | asset_url | json }},
+      "dracoWasmTxtUrl": {{ 'draco_decoder_wasm.txt' | asset_url | json }},
+      "variants": [
+        {%- for v in product.variants -%}
+          {
+            "id": {{ v.id | json }},
+            "title": {{ v.title | json }},
+            "price": {{ v.price | json }},
+            "compareAtPrice": {{ v.compare_at_price | default: 0 | json }},
+            "available": {{ v.available | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      {%- case m_code -%}
+        {%- when 'g24' -%}
+          "glbUrl": {% if section.settings.glb_url != blank %}{{ section.settings.glb_url | json }}{% else %}{{ "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g24-exterior.glb?v=1796970609" | json }}{% endif %},
+          "labelUrl": {{ 'suntneew-g24-front-label.webp' | asset_url | json }},
+          "chunks": [
+            {{ 'suntneew-100ah-m00.txt' | asset_url | json }},
+            {{ 'suntneew-100ah-m01.txt' | asset_url | json }},
+            {{ 'suntneew-100ah-m02.txt' | asset_url | json }},
+            {{ 'suntneew-100ah-m03.txt' | asset_url | json }}
+          ],
+          "assets": {
+            "sn-rv-g24-bento-01-compact-bay.webp": {{ 'sn-rv-g24-bento-01-compact-bay.webp' | asset_url | json }},
+            "sn-rv-g24-bento-hero-16x9.webp": {{ 'sn-rv-g24-bento-hero-16x9.webp' | asset_url | json }},
+            "sn-rv-g24-bento-v3-4p4s-bank.webp": {{ 'sn-rv-g24-bento-v3-4p4s-bank.webp' | asset_url | json }},
+            "sn-rv-g24-bento-v3-bluetooth-app.webp": {{ 'sn-rv-g24-bento-v3-bluetooth-app.webp' | asset_url | json }},
+            "sn-rv-g24-bento-v3-bms-vibration.webp": {{ 'sn-rv-g24-bento-v3-bms-vibration.webp' | asset_url | json }},
+            "sn-rv-g24-bento-v3-lift-9kg.webp": {{ 'sn-rv-g24-bento-v3-lift-9kg.webp' | asset_url | json }},
+            "sn-rv-g24-bento-v3-size-topdown.webp": {{ 'sn-rv-g24-bento-v3-size-topdown.webp' | asset_url | json }},
+            "sn-rv-g24-gallery-01-main.webp": {{ 'sn-rv-g24-gallery-01-main.webp' | asset_url | json }},
+            "sn-rv-g24-gallery-03-bay-install.webp": {{ 'sn-rv-g24-gallery-03-bay-install.webp' | asset_url | json }},
+            "sn-rv-g24-gallery-05-terminals.webp": {{ 'sn-rv-g24-gallery-05-terminals.webp' | asset_url | json }},
+            "sn-rv-g24-gallery-06-dimensions.webp": {{ 'sn-rv-g24-gallery-06-dimensions.webp' | asset_url | json }},
+            "sn-rv-g24-gallery-07-inbox.webp": {{ 'sn-rv-g24-gallery-07-inbox.webp' | asset_url | json }},
+            "sn-rv-g24-gallery-sp-fit.webp": {{ 'sn-rv-g24-gallery-sp-fit.webp' | asset_url | json }},
+            "sn-rv-g24-gallery-sp-weight.webp": {{ 'sn-rv-g24-gallery-sp-weight.webp' | asset_url | json }}
+          }
+        {%- when '230ah' -%}
+          "glbUrl": {% if section.settings.glb_url != blank %}{{ section.settings.glb_url | json }}{% else %}{{ "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230ah-exterior.glb?v=1796970819" | json }}{% endif %},
+          "labelUrl": {{ 'suntneew-230ah-front-label.webp' | asset_url | json }},
+          "chunks": [
+            {{ 'suntneew-230ah-m00.txt' | asset_url | json }},
+            {{ 'suntneew-230ah-m01.txt' | asset_url | json }},
+            {{ 'suntneew-230ah-m02.txt' | asset_url | json }},
+            {{ 'suntneew-230ah-m03.txt' | asset_url | json }}
+          ],
+          "assets": {
+            "sn-rv-230ah-bento-02-evening-load.webp": {{ 'sn-rv-230ah-bento-02-evening-load.webp' | asset_url | json }},
+            "sn-rv-230ah-bento-03-parallel-bay.webp": {{ 'sn-rv-230ah-bento-03-parallel-bay.webp' | asset_url | json }},
+            "sn-rv-230ah-bento-hero-16x9.webp": {{ 'sn-rv-230ah-bento-hero-16x9.webp' | asset_url | json }},
+            "sn-rv-230ah-bento-v3-induction-coffee.webp": {{ 'sn-rv-230ah-bento-v3-induction-coffee.webp' | asset_url | json }},
+            "sn-rv-230ah-bento-v3-solar-fastcharge.webp": {{ 'sn-rv-230ah-bento-v3-solar-fastcharge.webp' | asset_url | json }},
+            "sn-rv-230ah-bento-v3-swap-lightweight.webp": {{ 'sn-rv-230ah-bento-v3-swap-lightweight.webp' | asset_url | json }},
+            "sn-rv-230ah-gallery-01-main.webp": {{ 'sn-rv-230ah-gallery-01-main.webp' | asset_url | json }},
+            "sn-rv-230ah-gallery-03-bluetooth.webp": {{ 'sn-rv-230ah-gallery-03-bluetooth.webp' | asset_url | json }},
+            "sn-rv-230ah-gallery-04-winter-bay.webp": {{ 'sn-rv-230ah-gallery-04-winter-bay.webp' | asset_url | json }},
+            "sn-rv-230ah-gallery-06-dimensions.webp": {{ 'sn-rv-230ah-gallery-06-dimensions.webp' | asset_url | json }},
+            "sn-rv-230ah-gallery-07-inbox.webp": {{ 'sn-rv-230ah-gallery-07-inbox.webp' | asset_url | json }},
+            "sn-rv-230ah-gallery-sp-charging.webp": {{ 'sn-rv-230ah-gallery-sp-charging.webp' | asset_url | json }},
+            "sn-rv-230ah-gallery-sp-cutaway.webp": {{ 'sn-rv-230ah-gallery-sp-cutaway.webp' | asset_url | json }},
+            "sn-rv-230ah-gallery-sp-weight.webp": {{ 'sn-rv-230ah-gallery-sp-weight.webp' | asset_url | json }}
+          }
+        {%- when '314ah' -%}
+          "glbUrl": {% if section.settings.glb_url != blank %}{{ section.settings.glb_url | json }}{% else %}{{ "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-314ah-exterior.glb?v=1796970834" | json }}{% endif %},
+          "labelUrl": {{ 'suntneew-314ah-front-label.webp' | asset_url | json }},
+          "chunks": [
+            {{ 'suntneew-230ah-m00.txt' | asset_url | json }},
+            {{ 'suntneew-230ah-m01.txt' | asset_url | json }},
+            {{ 'suntneew-230ah-m02.txt' | asset_url | json }},
+            {{ 'suntneew-230ah-m03.txt' | asset_url | json }}
+          ],
+          "assets": {
+            "sn-rv-314ah-bento-02-pro-install.webp": {{ 'sn-rv-314ah-bento-02-pro-install.webp' | asset_url | json }},
+            "sn-rv-314ah-bento-03-docs-bench.webp": {{ 'sn-rv-314ah-bento-03-docs-bench.webp' | asset_url | json }},
+            "sn-rv-314ah-bento-hero-16x9.webp": {{ 'sn-rv-314ah-bento-hero-16x9.webp' | asset_url | json }},
+            "sn-rv-314ah-bento-v3-cutaway-density.webp": {{ 'sn-rv-314ah-bento-v3-cutaway-density.webp' | asset_url | json }},
+            "sn-rv-314ah-bento-v3-morning-autarky.webp": {{ 'sn-rv-314ah-bento-v3-morning-autarky.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-01-main.webp": {{ 'sn-rv-314ah-gallery-01-main.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-02-low-solar.webp": {{ 'sn-rv-314ah-gallery-02-low-solar.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-03-bluetooth.webp": {{ 'sn-rv-314ah-gallery-03-bluetooth.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-04-remote-work.webp": {{ 'sn-rv-314ah-gallery-04-remote-work.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-06-dimensions.webp": {{ 'sn-rv-314ah-gallery-06-dimensions.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-07-inbox.webp": {{ 'sn-rv-314ah-gallery-07-inbox.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-sp-4p4s.webp": {{ 'sn-rv-314ah-gallery-sp-4p4s.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-sp-same-size.webp": {{ 'sn-rv-314ah-gallery-sp-same-size.webp' | asset_url | json }},
+            "sn-rv-314ah-gallery-sp-winter.webp": {{ 'sn-rv-314ah-gallery-sp-winter.webp' | asset_url | json }}
+          }
+        {%- else -%}
+          "glbUrl": {% if section.settings.glb_url != blank %}{{ section.settings.glb_url | json }}{% else %}{{ "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g31-exterior.glb?v=1796970585" | json }}{% endif %},
+          "labelUrl": {{ 'suntneew-g31-front-label.webp' | asset_url | json }},
+          "chunks": [
+            {{ 'suntneew-100ah-m00.txt' | asset_url | json }},
+            {{ 'suntneew-100ah-m01.txt' | asset_url | json }},
+            {{ 'suntneew-100ah-m02.txt' | asset_url | json }},
+            {{ 'suntneew-100ah-m03.txt' | asset_url | json }}
+          ],
+          "assets": {
+            "sn-rv-g31-bento-01-bluetooth.webp": {{ 'sn-rv-g31-bento-01-bluetooth.webp' | asset_url | json }},
+            "sn-rv-g31-bento-02-lightweight.webp": {{ 'sn-rv-g31-bento-02-lightweight.webp' | asset_url | json }},
+            "sn-rv-g31-bento-03-install.webp": {{ 'sn-rv-g31-bento-03-install.webp' | asset_url | json }},
+            "sn-rv-g31-bento-hero-16x9.webp": {{ 'sn-rv-g31-bento-hero-16x9.webp' | asset_url | json }},
+            "sn-rv-g31-bento-v3-4p4s-solar.webp": {{ 'sn-rv-g31-bento-v3-4p4s-solar.webp' | asset_url | json }},
+            "sn-rv-g31-bento-v3-cells-0c.webp": {{ 'sn-rv-g31-bento-v3-cells-0c.webp' | asset_url | json }},
+            "sn-rv-g31-bento-v3-marine-ip65.webp": {{ 'sn-rv-g31-bento-v3-marine-ip65.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-01-2pk.webp": {{ 'sn-rv-g31-gallery-01-2pk.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-01-4pk.webp": {{ 'sn-rv-g31-gallery-01-4pk.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-01-main.webp": {{ 'sn-rv-g31-gallery-01-main.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-06-dimensions.webp": {{ 'sn-rv-g31-gallery-06-dimensions.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-07-inbox.webp": {{ 'sn-rv-g31-gallery-07-inbox.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-sp-charging.webp": {{ 'sn-rv-g31-gallery-sp-charging.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-sp-cutaway.webp": {{ 'sn-rv-g31-gallery-sp-cutaway.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-sp-ip65.webp": {{ 'sn-rv-g31-gallery-sp-ip65.webp' | asset_url | json }},
+            "sn-rv-g31-gallery-sp-weight.webp": {{ 'sn-rv-g31-gallery-sp-weight.webp' | asset_url | json }}
+          }
+      {%- endcase -%}
+    }
+  </script>
+
+  <div class="preview-frame" id="preview-frame">
+    <div class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">{% if is_de %}Startseite{% else %}Home{% endif %}</a>
+        <span aria-hidden="true"> / </span>
+        <a href="{{ routes.collections_url }}/rv-batteries">{% if is_de %}12V LiFePO4 Versorgungsbatterien{% else %}12V LiFePO4 Deep Cycle Batteries{% endif %}</a>
+        <span aria-hidden="true"> / </span>
+        <span>SuntNeew {{ upper_code }}</span>
+      </nav>
+
+      <section class="product-hero" id="gallery">
+        <div class="product-gallery">
+          <div class="eu-gallery-mode-bar" role="tablist" aria-label="{% if is_de %}Produktansicht wählen{% else %}Select product view{% endif %}">
+            <button type="button" class="eu-gmode-btn active" role="tab" aria-selected="true" data-gallery-mode="photos">{% if is_de %}Fotos (7){% else %}Photos (7){% endif %}</button>
+            <button type="button" class="eu-gmode-btn" role="tab" aria-selected="false" data-gallery-mode="3d">{% if is_de %}3D Ansicht{% else %}3D View{% endif %}</button>
+          </div>
+
+          <div class="feature-pair gallery-pair" data-carousel="gallery">
+            <div class="pair-track" id="pair-gallery" tabindex="0" role="region" aria-label="{{ product.title }}"></div>
+            <button type="button" class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="{% if is_de %}Vorheriges Bild{% else %}Previous image{% endif %}">‹</button>
+            <button type="button" class="gallery-arrow gallery-next" id="gallery-next" aria-label="{% if is_de %}Nächstes Bild{% else %}Next image{% endif %}">›</button>
+            <div class="pair-tabs gallery-thumbnails" id="gallery-thumbs" aria-label="{% if is_de %}Miniaturen{% else %}Thumbnails{% endif %}"></div>
+            <div class="eu-gallery-dots" id="gallery-dots" aria-hidden="true"></div>
+          </div>
+
+          <div class="eu-hero-3d-panel" id="eu-hero-3d-panel" hidden>
+            <div class="sn-rv-3d-hero-wrap">
+              <div id="eu-hero-360-host"></div>
+              <div class="sn-rv-3d-footbar">
+                <span id="hero-3d-dims-label"></span>
+                <button type="button" class="sn-rv-3d-footbar__btn" data-jump-tab="3d">{% if is_de %}5-Schichten-Innenaufbau öffnen ↓{% else %}Open 5-Layer 3D Teardown ↓{% endif %}</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="gallery-help" id="gallery-help-caption">{% if is_de %}Wischen zum Entdecken · Tippen zum Vergrößern.{% else %}Swipe to explore · Tap to zoom.{% endif %}</p>
+
+          <div class="gallery-assurances-slot" id="gallery-assurances-slot">
+            <div class="assurances" id="purchase-assurances" role="group" aria-label="{% if is_de %}Versand &amp; EU-Support{% else %}Shipping &amp; EU Support{% endif %}">
+              <details name="rv-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+                  <span><strong>{% if is_de %}5 Jahre EU-Garantie{% else %}5-Year EU Warranty{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}5 Jahre EU-Garantie{% else %}5-Year EU Warranty{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}5 Jahre eingeschränkte EU-Herstellergarantie ab Zustellung bei Material- und Verarbeitungsfehlern.{% else %}Five-year limited EU manufacturer warranty covering material and workmanship defects.{% endif %}</p>
+                </div>
+              </details>
+              <details name="rv-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M4 7h16v12H4z"></path><path d="m4 10 8 4 8-4M8 5h8"></path></svg>
+                  <span><strong>{% if is_de %}14 Tage Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}14 Tage Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}Gesetzliches 14-tägiges EU-Widerrufsrecht ohne Angabe von Gründen ab Zustellung.{% else %}Statutory 14-day EU consumer withdrawal right from delivery date.{% endif %}</p>
+                </div>
+              </details>
+              <details name="rv-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+                  <span><strong>{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · €0 Duty{% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · €0 Duty{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}2 Werktage Bearbeitung + 2–5 Werktage Laufzeit (Mo–Fr) direkt aus Herford, Deutschland.{% else %}2 business days handling + 2–5 business days transit (Mon–Fri) from Herford, Germany.{% endif %}</p>
+                </div>
+              </details>
+              <details name="rv-assurance">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 20v-7m0 0-4-4m4 4 4-4M4 17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"></path></svg>
+                  <span><strong>{% if is_de %}Handbuch EN/FR/DE (PDF){% else %}Manual EN/FR/DE (PDF){% endif %}</strong></span>
+                  <span class="assurance-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assurance-panel">
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}Handbuch EN/FR/DE (PDF){% else %}Manual EN/FR/DE (PDF){% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}Dreisprachige Anleitung sowie CE-EMC / RoHS Zertifikate direkt als PDF ladbar.{% else %}Trilingual manual plus verified CE-EMC &amp; RoHS compliance PDFs below.{% endif %}</p>
+                  <a href="#manuals" data-jump-tab="manuals">{% if is_de %}Dokumente öffnen ↗{% else %}Open documents ↗{% endif %}</a>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-summary" id="sales-summary">
+          <p class="eyebrow" id="product-eyebrow">SUNTNEEW EU / {{ upper_code }}{% if m_code == 'g31' %} · {% if is_de %}IP65 ZERTIFIZIERT{% else %}IP65 CERTIFIED{% endif %}{% endif %}</p>
+          <h1 id="product-title">{{ product.title }}</h1>
+          <p class="product-spec-line" id="product-spec-line"></p>
+
+          <div class="eu-price-block">
+            <div class="eu-price-row">
+              <strong class="eu-price-main" id="eu-price-display">{{ live_price }}</strong>
+              <s class="eu-compare-price" id="eu-compare-display"{% unless cur_var.compare_at_price > cur_var.price %} hidden{% endunless %}>{{ cur_var.compare_at_price | money }}</s>
+              <span class="eu-price-meta" id="eu-price-meta">{% if is_de %}inkl. 19 % MwSt. · Kostenloser Versand ab Lager Herford (DE){% else %}incl. VAT · Free Shipping from Herford, Germany{% endif %}</span>
+            </div>
+            <div class="eu-stock-line">
+              <span class="eu-stock-dot" aria-hidden="true"></span>
+              <span>{% if is_de %}Auf Lager in Deutschland — Versand in 2 Werktagen (+ 2–5 Werktage Laufzeit){% else %}In Stock in Germany — Ships in 2 Business Days (+ 2–5 Days Transit){% endif %}</span>
+            </div>
+          </div>
+
+          <div class="eu-spec-strip" id="eu-spec-strip" role="list" aria-label="{% if is_de %}Kernwerte{% else %}Key Specs{% endif %}"></div>
+          <ul class="product-highlights" id="product-highlights"></ul>
+
+          <div class="eu-fit-check" id="eu-fit-check">
+            <div class="eu-fit-check__head">
+              <span class="eu-fit-check__title" id="fit-title">{% if is_de %}Passt die {{ upper_code }} zu meinem Setup?{% else %}Does {{ upper_code }} fit my 12V setup?{% endif %}</span>
+              <span class="eu-fit-check__sub">{% if is_de %}12V-Kompatibilität prüfen{% else %}Check 12V setup compatibility{% endif %}</span>
+            </div>
+            <div class="eu-fit-pills" role="group" aria-label="{% if is_de %}Einsatzbereich wählen{% else %}Select setup type{% endif %}">
+              <button type="button" data-fit="camper" aria-pressed="true">{% if is_de %}Wohnmobil / Van{% else %}Campervan / RV{% endif %}</button>
+              <button type="button" data-fit="solar" aria-pressed="false">{% if is_de %}Solar / Off-Grid{% else %}Solar / Off-Grid{% endif %}</button>
+              <button type="button" data-fit="marine" aria-pressed="false">{% if is_de %}Boot / Trolling{% else %}Boat / Trolling{% endif %}</button>
+              <button type="button" data-fit="inverter" aria-pressed="false">{% if is_de %}230V-Inverter (2kW+){% else %}230V Inverter (2kW+){% endif %}</button>
+              <button type="button" data-fit="bank48" aria-pressed="false">24V / 48V (4P4S)</button>
+            </div>
+            <div class="eu-fit-result is-ok" id="eu-fit-result" aria-live="polite"></div>
+          </div>
+
+          <div id="eu-dynamic-variant-slot"></div>
+
+          <form id="buy-form" action="{{ routes.cart_add_url }}" method="post">
+            <input type="hidden" name="id" value="{{ cur_var.id }}">
+            <div class="eu-purchase-row">
+              <div class="quantity-control" aria-label="{% if is_de %}Stückzahl wählen{% else %}Select quantity{% endif %}">
+                <button type="button" id="qty-minus" aria-label="−">−</button>
+                <input id="qty-input" name="quantity" type="text" inputmode="numeric" value="1" aria-label="Menge">
+                <button type="button" id="qty-plus" aria-label="+">+</button>
+              </div>
+              <button id="purchase-button" class="purchase-button" type="submit"{% unless cur_var.available %} disabled{% endunless %}>
+                <span id="purchase-label">{% if cur_var.available %}{% if is_de %}In den Warenkorb{% else %}Add to Bag{% endif %}{% else %}{% if is_de %}Ausverkauft{% else %}Out of Stock{% endif %}{% endif %}</span>
+              </button>
+            </div>
+            <button id="buy-now-button" type="button" class="buy-now" data-jump-tab="3d">{% if is_de %}5-Schichten-3D-Innenaufbau ansehen ↓{% else %}Inspect 5-Layer 3D Architecture ↓{% endif %}</button>
+          </form>
+
+          <div class="cart-feedback-eu" id="cart-feedback" role="status" aria-live="polite" hidden>
+            <span id="cart-feedback-text"></span>
+            <button type="button" id="cart-feedback-close" aria-label="×" style="border:0;background:none;font-size:16px;cursor:pointer;color:#181818">×</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="product-nav content" role="tablist" aria-label="{% if is_de %}Produktbereiche{% else %}Product sections{% endif %}">
+        <a class="active" href="#features" role="tab" aria-selected="true" data-pdp-tab="features">{% if is_de %}Funktionen{% else %}Features{% endif %}</a>
+        <a href="#architecture-3d" role="tab" aria-selected="false" data-pdp-tab="3d"><span>{% if is_de %}3D Innenaufbau{% else %}3D Inside{% endif %}</span> <span class="nav-badge">3D</span></a>
+        <a href="#specs" role="tab" aria-selected="false" data-pdp-tab="specs">{% if is_de %}Technische Daten{% else %}Specifications{% endif %}</a>
+        <a href="#box" role="tab" aria-selected="false" data-pdp-tab="box">{% if is_de %}Lieferumfang{% else %}In the Box{% endif %}</a>
+        <a href="#manuals" role="tab" aria-selected="false" data-pdp-tab="manuals"><span>{% if is_de %}Handbuch{% else %}Manual{% endif %}</span> <span class="nav-badge">PDF</span></a>
+        <a href="#faq" role="tab" aria-selected="false" data-pdp-tab="faq">FAQ</a>
+      </nav>
+
+      <div class="pdp-tab-panels">
+        <div class="pdp-tab-panel" data-tab-panel="features">
+          <section class="eu-bento-showcase" id="showcase-bento" aria-label="Highlights"></section>
+
+          <section class="pdp-section preparation" id="before-use">
+            <p class="eyebrow">{% if is_de %}VOR DEM EINBAU{% else %}BEFORE INSTALLATION{% endif %}</p>
+            <h2>{% if is_de %}Bereit für über 10 Jahre autarke Nutzung.{% else %}Built for a decade of off-grid reliability.{% endif %}</h2>
+            <p class="section-intro" id="prep-intro"></p>
+            <div class="preparation-grid" id="prep-grid"></div>
+          </section>
+
+          <section class="eu-compare-section" id="compare">
+            <div class="eu-compare-head">
+              <p class="eyebrow">{% if is_de %}MODELLVERGLEICH{% else %}LINEUP COMPARISON{% endif %}</p>
+              <h2>{% if is_de %}Alle 4 SuntNeew 12,8V LiFePO4-Modelle im EU-Vergleich{% else %}All 4 SuntNeew 12.8V LiFePO4 Models Side by Side{% endif %}</h2>
+            </div>
+            <div class="eu-compare-scroll">
+              <table class="eu-compare-table" id="eu-compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{% if is_de %}Kriterium{% else %}Specification{% endif %}</th>
+                    <th scope="col"><a class="sn-rv-compare-link" href="{{ prod_prefix }}suntneew-12-8v-100ah-lifepo4-rv-battery-group-31"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">G31 IP65</span></a></th>
+                    <th scope="col"><a class="sn-rv-compare-link" href="{{ prod_prefix }}suntneew-12-8v-100ah-lifepo4-rv-battery-group-24"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">{% if is_de %}G24 Kompakt{% else %}G24 Compact{% endif %}</span></a></th>
+                    <th scope="col"><a class="sn-rv-compare-link" href="{{ prod_prefix }}suntneew-12-8v-230ah-lifepo4-rv-battery"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">230Ah</span></a></th>
+                    <th scope="col"><a class="sn-rv-compare-link" href="{{ prod_prefix }}suntneew-12-8v-314ah-lifepo4-rv-battery"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">314Ah</span></a></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">{% if is_de %}Nennenergie{% else %}Rated Energy{% endif %}</th><td>1.280 Wh (100 Ah)</td><td>1.280 Wh (100 Ah)</td><td>2.944 Wh (230 Ah)</td><td>4.019,2 Wh (314 Ah)</td></tr>
+                  <tr><th scope="row">{% if is_de %}Dauerleistung (BMS){% else %}Continuous BMS{% endif %}</th><td>100 A · 1.280 W</td><td>100 A · 1.280 W</td><td><strong>200 A · 2.560 W</strong></td><td>157 A · 2.010 W</td></tr>
+                  <tr><th scope="row">{% if is_de %}Schutzart{% else %}Ingress Rating{% endif %}</th><td><strong>{% if is_de %}IP65 zertifiziert{% else %}IP65 certified{% endif %}</strong></td><td>{% if is_de %}Trockeneinbau{% else %}Dry cabin mount{% endif %}</td><td>{% if is_de %}Trockeneinbau{% else %}Dry cabin mount{% endif %}</td><td>{% if is_de %}Trockeneinbau{% else %}Dry cabin mount{% endif %}</td></tr>
+                  <tr><th scope="row">{% if is_de %}Maße (L × B × H){% else %}Dimensions (L × W × H){% endif %}</th><td>339 × 185 × 218 mm</td><td><strong>260 × 170 × 212 mm</strong></td><td>522 × 268 × 222 mm</td><td>522 × 268 × 222 mm</td></tr>
+                  <tr><th scope="row">{% if is_de %}Gewicht{% else %}Weight{% endif %}</th><td>9,6 kg</td><td><strong>9,4 kg</strong></td><td>20,6 kg</td><td>26,0 kg</td></tr>
+                  <tr><th scope="row">{% if is_de %}Max. Ladestrom{% else %}Max Charge Current{% endif %}</th><td>{% if is_de %}100 A (30 A empf.){% else %}100 A (30 A rec.){% endif %}</td><td>{% if is_de %}100 A (30 A empf.){% else %}100 A (30 A rec.){% endif %}</td><td>115 A (~2 h)</td><td>{% if is_de %}157 A (63 A empf.){% else %}157 A (63 A rec.){% endif %}</td></tr>
+                  <tr><th scope="row">{% if is_de %}EU-Preis (inkl. MwSt.){% else %}EU Price (incl. VAT){% endif %}</th><td>€329,99</td><td>€319,99</td><td>€589,99</td><td>€689,99</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="3d" id="architecture-3d" hidden>
+          <section class="pdp-section" style="padding-inline:0;">
+            <div class="sn-rv-tab-3d-head">
+              <div>
+                <p class="eyebrow">{% if is_de %}INTERAKTIVER 5-SCHICHTEN-AUFBAU{% else %}INTERACTIVE 5-LAYER ARCHITECTURE{% endif %}</p>
+                <h2 id="tab-3d-heading">{% if is_de %}SuntNeew {{ upper_code }} — Innenleben in Echtzeit-WebGL erkunden{% else %}SuntNeew {{ upper_code }} — Inspect Internal Architecture in Live WebGL{% endif %}</h2>
+              </div>
+              <span class="sn-rv-wheel-note">{% if is_de %}Maus im 3D-Feld: Schichten wechseln · Ziehen: Drehen · Außerhalb: Seite scrollen{% else %}Mouse inside 3D: step layers · Drag: orbit · Outside: scroll page{% endif %}</span>
+            </div>
+            <div class="sn-rv-tab-3d-shell">
+              <div class="sn-rv-3d-stage sn-rv-3d-stage--tab" id="sn-rv-tab-3d-stage">
+                <div class="sn-rv-3d-mount" id="sn-rv-tab-3d-mount"></div>
+                <div class="sn-rv-3d-loader" id="sn-rv-tab-3d-loader">
+                  <div class="sn-rv-3d-loader__card">
+                    <span>{% if is_de %}Interaktives 3D-Modell wird geladen…{% else %}Loading interactive 3D architecture…{% endif %}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="specs" hidden>
+          <section class="pdp-section detail-grid" id="specs">
+            <div class="detail-head">
+              <p class="eyebrow">{% if is_de %}TECHNISCHE DATEN{% else %}TECHNICAL SPECIFICATIONS{% endif %}</p>
+              <h2>{% if is_de %}Klare Werte nach EU-Standard.{% else %}Verified EU Metric Specifications.{% endif %}</h2>
+            </div>
+            <div class="detail-body"><dl class="spec-table" id="spec-table"></dl></div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="box" hidden>
+          <section class="pdp-section detail-grid" id="box">
+            <div class="detail-head">
+              <p class="eyebrow">{% if is_de %}LIEFERUMFANG{% else %}IN THE BOX{% endif %}</p>
+              <h2>{% if is_de %}Komplettes Set ab Lager Herford.{% else %}Complete Hardware from Herford.{% endif %}</h2>
+            </div>
+            <div class="detail-body">
+              <ol class="package-list" id="package-list"></ol>
+              <div class="sn-box-diagram-wrap" style="margin-top:24px;">
+                <div class="image-module">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="" data-zoom-title="SuntNeew {{ upper_code }}" id="box-zoom-btn">
+                    <img id="box-tab-img" src="{{ 'sn-rv-g31-gallery-07-inbox.webp' | asset_url }}" width="1200" height="1200" loading="lazy" alt="SuntNeew {{ upper_code }}">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="manuals" hidden>
+          <section class="pdp-section detail-grid manuals-section" id="manuals">
+            <div class="detail-head">
+              <p class="eyebrow">{% if is_de %}HANDBÜCHER &amp; COMPLIANCE{% else %}MANUALS &amp; COMPLIANCE{% endif %}</p>
+              <h2 id="manuals-title">SuntNeew {{ upper_code }} — PDF &amp; {% if is_de %}Zertifikate{% else %}Certificates{% endif %}</h2>
+            </div>
+            <div class="detail-body">
+              <div class="sn-manual-cards">
+                <article class="sn-manual-card">
+                  <div class="sn-manual-card__doc" aria-hidden="true"><span>PDF · DE/EN/FR</span></div>
+                  <div class="sn-manual-card__body">
+                    <span class="sn-manual-card__tag">EU-CDN</span>
+                    <h3 class="sn-manual-card__title" id="manual-card-title">SuntNeew {{ upper_code }} — {% if is_de %}Bedienungsanleitung{% else %}User Manual{% endif %} (DE / EN / FR)</h3>
+                    <div class="sn-manual-card__actions" id="manual-actions"></div>
+                  </div>
+                </article>
+                <article class="sn-manual-card">
+                  <div class="sn-manual-card__doc" aria-hidden="true"><span>CE · UN38.3</span></div>
+                  <div class="sn-manual-card__body">
+                    <span class="sn-manual-card__tag">EU-REP</span>
+                    <h3 class="sn-manual-card__title">VAT SPEED SL (Madrid, ES)</h3>
+                    <p class="sn-manual-card__desc">{% if is_de %}CE-EMC, RoHS &amp; UN38.3 konform · Versand &amp; Lagerlogistik ab Herford (DE).{% else %}CE-EMC, RoHS &amp; UN38.3 compliant · Dispatched from Herford, Germany.{% endif %}</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="faq" hidden>
+          <section class="pdp-section sn-faq-section" id="faq">
+            <div class="sn-faq-head">
+              <p class="eyebrow">FAQ</p>
+              <h2>{% if is_de %}Häufige Fragen vor dem Einbau.{% else %}Frequently Asked Questions.{% endif %}</h2>
+            </div>
+            <div class="sn-faq-list faq-group" id="faq-list"></div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="sticky-buy" id="sticky-buy" aria-label="{% if is_de %}Schnellkauf{% else %}Quick Buy{% endif %}" hidden>
+        <div class="sticky-buy-inner">
+          <div>
+            <strong id="sticky-title">SuntNeew {{ upper_code }}</strong>
+            <strong id="sticky-price-display" style="margin-left:10px">{{ live_price }}</strong>
+          </div>
+          <button id="sticky-purchase-button" class="purchase-button sticky-atc-button" type="button"{% unless cur_var.available %} disabled{% endunless %}>
+            <span id="sticky-purchase-label">{% if cur_var.available %}{% if is_de %}In den Warenkorb{% else %}Add to Bag{% endif %}{% else %}{% if is_de %}Ausverkauft{% else %}Out of Stock{% endif %}{% endif %}</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog class="sn-rv-dialog" id="sn-rv-image-dialog" aria-labelledby="sn-rv-dialog-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e2e8f0">
+      <h2 id="sn-rv-dialog-title" style="margin:0;font-size:15px">SuntNeew {{ upper_code }}</h2>
+      <button type="button" id="sn-rv-dialog-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:6px 14px;font-weight:600;cursor:pointer">✕</button>
+    </div>
+    <div style="padding:16px;text-align:center">
+      <img id="sn-rv-dialog-img" src="{{ 'sn-rv-g31-gallery-01-main.webp' | asset_url }}" width="1200" height="1200" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;">
+    </div>
+  </dialog>
+</div>
+
+<script defer src="{{ 'suntneew-rv-3d-orbit.js' | asset_url }}"></script>
+<script defer src="{{ 'suntneew-rv-eu-data.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "SuntNeew RV EU PDP",
+  "tag": "section",
+  "class": "section-rv-eu-pdp",
+  "settings": [
+    {
+      "type": "select",
+      "id": "model_code",
+      "label": "RV Battery Model",
+      "default": "g31",
+      "options": [
+        { "value": "g31", "label": "G31 (12V 100Ah IP65)" },
+        { "value": "g24", "label": "G24 (12V 100Ah Compact)" },
+        { "value": "230ah", "label": "230Ah (200A BMS)" },
+        { "value": "314ah", "label": "314Ah (4.02 kWh)" }
+      ]
+    },
+    {
+      "type": "url",
+      "id": "glb_url",
+      "label": "Optional 3D GLB CDN Override"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SuntNeew RV EU PDP"
+    }
+  ]
+}
+{% endschema %}
