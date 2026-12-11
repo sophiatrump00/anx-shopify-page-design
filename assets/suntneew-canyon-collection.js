@@ -413,9 +413,10 @@
     const actions = document.createElement('div');
     actions.className = 'col-matcher-result__actions';
 
+    const locPrefix = window.location.pathname.startsWith('/de/') || window.location.pathname === '/de' ? '/de' : '';
     const pdpLink = document.createElement('a');
     pdpLink.className = 'col-pill is-active';
-    pdpLink.href = rec.url;
+    pdpLink.href = rec.url.startsWith('/de/') ? rec.url : (locPrefix + rec.url);
     pdpLink.textContent = 'Open Product Page →';
 
     const hlBtn = document.createElement('button');

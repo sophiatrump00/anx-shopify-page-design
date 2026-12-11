@@ -2753,6 +2753,26 @@
       });
     });
 
+    function syncTabFromHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      const map = {
+        '#architecture-3d': '3d',
+        '#pdp-3d-lab': '3d',
+        '#specs': 'specs',
+        '#box': 'box',
+        '#manuals': 'manuals',
+        '#faq': 'faq',
+        '#features': 'features',
+      };
+      const targetTab = map[h];
+      if (!targetTab) return;
+      switchTab(targetTab);
+      const scrollTarget = targetTab === '3d' ? root.querySelector('#architecture-3d') : root.querySelector('.product-nav');
+      scrollTarget?.scrollIntoView({ behavior: 'smooth' });
+    }
+    window.setTimeout(syncTabFromHash, 120);
+    window.addEventListener('hashchange', syncTabFromHash);
+
     root.querySelectorAll('.assurance-close').forEach((b) => {
       b.addEventListener('click', () => b.closest('details')?.removeAttribute('open'));
     });

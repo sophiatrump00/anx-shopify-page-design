@@ -5,12 +5,18 @@
   if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
     assign is_de = true
   endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
   assign live_price = cur_var.price | money
   assign glb_url = section.settings.glb_url | default: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-architecture.glb?v=1796865577'
   assign m7_prod = all_products['suntneew-m7-4000a-jump-starter-air-compressor']
   assign a20_prod = all_products['suntneew-a20-jump-starter-8000mah']
-  assign m7_url = m7_prod.url | default: '/products/suntneew-m7-4000a-jump-starter-air-compressor'
-  assign a20_url = a20_prod.url | default: '/products/suntneew-a20-jump-starter-8000mah'
+  assign m7_fallback = p_prefix | append: '/products/suntneew-m7-4000a-jump-starter-air-compressor'
+  assign a20_fallback = p_prefix | append: '/products/suntneew-a20-jump-starter-8000mah'
+  assign m7_url = m7_prod.url | default: m7_fallback
+  assign a20_url = a20_prod.url | default: a20_fallback
   assign m7_img_url = 'suntneew-eu-plp-jump-m7.webp' | asset_url
   assign a20_img_url = 'suntneew-eu-plp-jump-a20-orange.webp' | asset_url
   assign m7_price_str = ''
@@ -756,7 +762,7 @@
               <span class="eu-reviews-empty__badge" data-i18n="revBadge">Judge.me EU · Marktstart Europa</span>
               <h3 data-i18n="revTitle">Verifizierte EU-Kundenbewertungen</h3>
               <p data-i18n="revBody">Für den europäischen Shop werden ausschließlich verifizierte EU-Käuferbewertungen angezeigt (US-Bewertungen werden bewusst nicht importiert). Nach Eingang der ersten DE/EU-Bestellungen erscheinen hier verifizierte Rezensionen.</p>
-              <a class="sn-btn sn-btn--secondary" href="/pages/support" data-i18n="revBtn">Fragen oder Support-Anfrage senden →</a>
+              <a class="sn-btn sn-btn--secondary" href="{{ p_prefix }}/pages/support" data-i18n="revBtn">Fragen oder Support-Anfrage senden →</a>
             </div>
           </section>
         </div>

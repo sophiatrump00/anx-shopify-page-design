@@ -1,10 +1,20 @@
 {%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+
   assign ph = product.handle | default: 'suntneew-12-8v-230ah-lifepo4-rv-battery'
   assign cur_var = product.selected_or_first_available_variant
 
   assign cat_key = 'jump'
   assign cat_label = '12V Jump Starters'
-  assign cat_url = '/collections/jump-starters'
+  assign cat_url = p_prefix | append: '/collections/jump-starters'
   assign is_freight = false
   assign show_3d_btn = false
   assign lab_mode = 'jump'
@@ -13,8 +23,9 @@
   assign eyebrow_text = '12V ROADSIDE & DIESEL BOOSTER · MEERBUSCH PARCEL'
   assign sub_text = product.description | strip_html | strip_newlines | truncate: 220
   assign hl_lead = 'Engineered for European winter cranking, smart reverse-polarity clamping & VAT-inclusive dispatch from Germany.'
-  assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en.pdf?v=1796095965'
-  assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955'
+  assign manual_en = ''
+  assign manual_multi = ''
+  assign home_support_slug = ''
   assign extra_pdf_label = ''
   assign extra_pdf_url = ''
   assign ce_pdf_label = ''
@@ -27,14 +38,14 @@
   if ph contains 'lifepo4-rv-battery'
     assign cat_key = 'rv'
     assign cat_label = '12.8V LiFePO4 Batteries'
-    assign cat_url = '/collections/rv-batteries'
+    assign cat_url = p_prefix | append: '/collections/rv-batteries'
     assign show_3d_btn = true
     assign lab_mode = 'rv'
     assign warranty_label = '5-year EU RV LiFePO4 limited warranty'
   elsif ph contains 'wl5a' or ph contains 'wl10b' or ph contains '-vh-'
     assign cat_key = 'home'
     assign cat_label = '51.2V Home Storage'
-    assign cat_url = '/collections/home-energy-storage'
+    assign cat_url = p_prefix | append: '/collections/home-energy-storage'
     assign is_freight = true
     assign lab_mode = 'home'
     assign warranty_label = 'EU residential ESS warranty & pre-order pallet terms'
@@ -127,14 +138,17 @@
       assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-user-manual-en.pdf?v=1796096003'
       assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-user-manual-en-fr-de.pdf?v=1796095994'
     when 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery'
+      assign home_support_slug = 'support-wl5a'
       assign eyebrow_text = '51.2V 100AH · 5.12 KWH · UN3480 TAIL-LIFT PALLET'
       assign sub_text = 'Modular 51.2V 100Ah wall/rack residential solar reserve with CAN & RS485 inverter BMS communications. Ships via pre-quoted UN3480 pallet freight from Pfungstadt, DE.'
       assign hl_lead = 'Architectural 5.12 kWh lithium storage sized for European hybrid solar arrays and licensed electrical commissioning.'
     when 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery'
+      assign home_support_slug = 'support-wl10b'
       assign eyebrow_text = '51.2V 200AH · 10.24 KWH · UN3480 TAIL-LIFT PALLET'
       assign sub_text = 'High-capacity 51.2V 200Ah whole-home reserve (10.24 kWh) with CAN/RS485 inverter BMS and multi-unit parallel scalability.'
       assign hl_lead = 'Consolidates 10.24 kWh inside one slim residential cabinet before parallel expansion.'
     when 'suntneew-vh-high-voltage-home-energy-storage-system'
+      assign home_support_slug = 'support-vh'
       assign eyebrow_text = 'HIGH-VOLTAGE MODULAR ESS · 10–15 KWH · UN3480 PALLET'
       assign sub_text = 'Modular high-voltage residential energy storage stack for European three-phase hybrid inverters. Freight & technical compatibility quoted prior to dispatch.'
       assign hl_lead = 'High-voltage stackable architecture for residential solar & commercial storage commissioning.'
@@ -205,19 +219,19 @@
       <span class="pdp-lbl">Explore sibling models in this series</span>
       <div class="pdp-variants">
         {%- if cat_key == 'rv' -%}
-          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' %} is-active{% endif %}" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">100Ah (G31)</a>
-          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' %} is-active{% endif %}" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">100Ah (G24)</a>
-          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-230ah-lifepo4-rv-battery' %} is-active{% endif %}" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">230Ah High-Output</a>
-          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-314ah-lifepo4-rv-battery' %} is-active{% endif %}" href="/products/suntneew-12-8v-314ah-lifepo4-rv-battery">314Ah Max Reserve</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">100Ah (G31)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">100Ah (G24)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-230ah-lifepo4-rv-battery' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery">230Ah High-Output</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-12-8v-314ah-lifepo4-rv-battery' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-12-8v-314ah-lifepo4-rv-battery">314Ah Max Reserve</a>
         {%- elsif cat_key == 'home' -%}
-          <a class="pdp-var-btn{% if ph == 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery' %} is-active{% endif %}" href="/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">WL5A (5.12 kWh)</a>
-          <a class="pdp-var-btn{% if ph == 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery' %} is-active{% endif %}" href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">WL10B (10.24 kWh)</a>
-          <a class="pdp-var-btn{% if ph == 'suntneew-vh-high-voltage-home-energy-storage-system' %} is-active{% endif %}" href="/products/suntneew-vh-high-voltage-home-energy-storage-system">VH High-Voltage</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">WL5A (5.12 kWh)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">WL10B (10.24 kWh)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-vh-high-voltage-home-energy-storage-system' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-vh-high-voltage-home-energy-storage-system">VH High-Voltage</a>
         {%- else -%}
-          <a class="pdp-var-btn{% if ph == 'suntneew-b21ap-5000a-jump-starter-air-compressor' %} is-active{% endif %}" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">B21AP (5,000A)</a>
-          <a class="pdp-var-btn{% if ph == 'suntneew-m7-4000a-jump-starter-air-compressor' %} is-active{% endif %}" href="/products/suntneew-m7-4000a-jump-starter-air-compressor">M7 (4,000A)</a>
-          <a class="pdp-var-btn{% if ph == 'suntneew-c2-jump-starter-air-compressor' %} is-active{% endif %}" href="/products/suntneew-c2-jump-starter-air-compressor">C2 (4,000A)</a>
-          <a class="pdp-var-btn{% if ph == 'suntneew-a20-jump-starter-8000mah' %} is-active{% endif %}" href="/products/suntneew-a20-jump-starter-8000mah">A20 Compact</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-b21ap-5000a-jump-starter-air-compressor' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-b21ap-5000a-jump-starter-air-compressor">B21AP (5,000A)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-m7-4000a-jump-starter-air-compressor' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-m7-4000a-jump-starter-air-compressor">M7 (4,000A)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-c2-jump-starter-air-compressor' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-c2-jump-starter-air-compressor">C2 (4,000A)</a>
+          <a class="pdp-var-btn{% if ph == 'suntneew-a20-jump-starter-8000mah' %} is-active{% endif %}" href="{{ p_prefix }}/products/suntneew-a20-jump-starter-8000mah">A20 Compact</a>
         {%- endif -%}
       </div>
 
@@ -273,7 +287,7 @@
 
       <div class="pdp-cta-row">
         {%- if is_freight -%}
-          <a class="cn-pill cn-pill--dark" href="/pages/contact-us?sku={{ ph }}">Request UN3480 Pallet Quote</a>
+          <a class="cn-pill cn-pill--dark" href="{{ p_prefix }}/pages/contact-us?sku={{ ph }}">Request UN3480 Pallet Quote</a>
           <a class="cn-pill cn-pill--outline" href="#pdp-specs">View Inverter Specs</a>
         {%- else -%}
           <div class="pdp-qty-row" aria-label="Quantity">
@@ -531,6 +545,16 @@
             <span>{{ extra_pdf_label }}</span><span>Download ↗</span>
           </a>
         {%- endif -%}
+        {%- if manual_multi == blank and manual_en == blank and ce_pdf_url == blank and extra_pdf_url == blank -%}
+          {%- if home_support_slug != blank -%}
+            <a class="pdp-pdf-link" href="{{ p_prefix }}/pages/{{ home_support_slug }}">
+              <span>{% if is_de %}Online-Handbuch &amp; Technische Hinweise{% else %}Online Product Manual &amp; Specs{% endif %}</span><span>{% if is_de %}Öffnen →{% else %}Open →{% endif %}</span>
+            </a>
+          {%- endif -%}
+          <a class="pdp-pdf-link" href="{{ p_prefix }}/pages/contact-us?sku={{ ph }}">
+            <span>{% if is_de %}Technisches Datenblatt &amp; Wechselrichter-Liste anfordern{% else %}Request Technical Datasheet &amp; Inverter Protocol List{% endif %}</span><span>{% if is_de %}Anfragen →{% else %}Request →{% endif %}</span>
+          </a>
+        {%- endif -%}
       </div>
 
       <div style="font-size:13px;line-height:1.55;color:#2c2c2c;border-top:1px solid #dddddd;padding-top:14px;">
@@ -539,7 +563,7 @@
       </div>
 
       <div>
-        <a class="cn-pill cn-pill--outline" href="/pages/support" style="min-height:38px;font-size:13px;">Open Service Center &amp; Archives →</a>
+        <a class="cn-pill cn-pill--outline" href="{{ p_prefix }}/pages/support" style="min-height:38px;font-size:13px;">Open Service Center &amp; Archives →</a>
       </div>
     </aside>
   </div>
@@ -559,10 +583,10 @@
         <thead>
           <tr>
             <th>Specification</th>
-            <th><a href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">100Ah Group 31</a></th>
-            <th><a href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">100Ah Group 24</a></th>
-            <th><a href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">230Ah High-Output</a></th>
-            <th><a href="/products/suntneew-12-8v-314ah-lifepo4-rv-battery">314Ah Max Reserve</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">100Ah Group 31</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">100Ah Group 24</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery">230Ah High-Output</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-12-8v-314ah-lifepo4-rv-battery">314Ah Max Reserve</a></th>
           </tr>
         </thead>
         <tbody>
@@ -578,9 +602,9 @@
         <thead>
           <tr>
             <th>Specification</th>
-            <th><a href="/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">WL5A (5.12 kWh)</a></th>
-            <th><a href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">WL10B (10.24 kWh)</a></th>
-            <th><a href="/products/suntneew-vh-high-voltage-home-energy-storage-system">VH High-Voltage</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">WL5A (5.12 kWh)</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">WL10B (10.24 kWh)</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-vh-high-voltage-home-energy-storage-system">VH High-Voltage</a></th>
           </tr>
         </thead>
         <tbody>
@@ -594,10 +618,10 @@
         <thead>
           <tr>
             <th>Specification</th>
-            <th><a href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">SuntNeew B21AP</a></th>
-            <th><a href="/products/suntneew-m7-4000a-jump-starter-air-compressor">SuntNeew M7</a></th>
-            <th><a href="/products/suntneew-c2-jump-starter-air-compressor">SuntNeew C2</a></th>
-            <th><a href="/products/suntneew-a20-jump-starter-8000mah">SuntNeew A20</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-b21ap-5000a-jump-starter-air-compressor">SuntNeew B21AP</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-m7-4000a-jump-starter-air-compressor">SuntNeew M7</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-c2-jump-starter-air-compressor">SuntNeew C2</a></th>
+            <th><a href="{{ p_prefix }}/products/suntneew-a20-jump-starter-8000mah">SuntNeew A20</a></th>
           </tr>
         </thead>
         <tbody>

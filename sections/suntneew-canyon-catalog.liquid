@@ -1,4 +1,14 @@
 {%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+
   assign tractor_loop_url = 'https://cdn.shopify.com/videos/c/vp/52c41337fdc240c5874db5a51d3de180/52c41337fdc240c5874db5a51d3de180.HD-720p-2.1Mbps-103849375.mp4'
   assign tractor_full_url = 'https://cdn.shopify.com/videos/c/vp/cf81d9d6a4944db0aaa15b40e764308d/cf81d9d6a4944db0aaa15b40e764308d.HD-1080p-3.3Mbps-103849376.mp4'
 
@@ -7,10 +17,15 @@
   assign p_b21 = all_products['suntneew-b21ap-5000a-jump-starter-air-compressor']
   assign p_a20 = all_products['suntneew-a20-jump-starter-8000mah']
 
-  assign url_230 = p_230.url | default: '/products/suntneew-12-8v-230ah-lifepo4-rv-battery'
-  assign url_g31 = p_g31.url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
-  assign url_b21 = p_b21.url | default: '/products/suntneew-b21ap-5000a-jump-starter-air-compressor'
-  assign url_a20 = p_a20.url | default: '/products/suntneew-a20-jump-starter-8000mah'
+  assign fallback_230 = p_prefix | append: '/products/suntneew-12-8v-230ah-lifepo4-rv-battery'
+  assign fallback_g31 = p_prefix | append: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+  assign fallback_b21 = p_prefix | append: '/products/suntneew-b21ap-5000a-jump-starter-air-compressor'
+  assign fallback_a20 = p_prefix | append: '/products/suntneew-a20-jump-starter-8000mah'
+
+  assign url_230 = p_230.url | default: fallback_230
+  assign url_g31 = p_g31.url | default: fallback_g31
+  assign url_b21 = p_b21.url | default: fallback_b21
+  assign url_a20 = p_a20.url | default: fallback_a20
 -%}
 
 <!-- Screen 2: Canyon-style Bestsellers 4-Column Studio Showcase -->
@@ -18,10 +33,10 @@
   <div class="cn-bs-head">
     <h2 id="cn-bs-heading" class="cn-bs-title">Bestsellers</h2>
     <nav class="cn-bs-nav" aria-label="Browse categories">
-      <a href="/collections/rv-batteries">12.8V LiFePO4</a>
-      <a href="/collections/jump-starters">12V Jump Starters</a>
-      <a href="/collections/home-energy-storage">51.2V Home Storage</a>
-      <a href="/pages/power-calculator" class="cn-bs-nav__guide">Help me decide &rarr;</a>
+      <a href="{{ p_prefix }}/collections/rv-batteries">12.8V LiFePO4</a>
+      <a href="{{ p_prefix }}/collections/jump-starters">12V Jump Starters</a>
+      <a href="{{ p_prefix }}/collections/home-energy-storage">51.2V Home Storage</a>
+      <a href="{{ p_prefix }}/pages/power-calculator" class="cn-bs-nav__guide">Help me decide &rarr;</a>
     </nav>
   </div>
 
@@ -77,7 +92,7 @@
       <h3 class="cn-bento__title">Featured Pick: B21AP</h3>
       <p class="cn-bento__desc">€149.99 incl. VAT · 5,000A heavy-diesel boost, 160 PSI digital inflator &amp; PD 45W.</p>
       <div class="cn-bento__btns">
-        <a class="cn-pill cn-pill--dark" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Shop B21AP</a>
+        <a class="cn-pill cn-pill--dark" href="{{ p_prefix }}/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Shop B21AP</a>
       </div>
     </div>
   </div>
@@ -92,8 +107,8 @@
         <h3 class="cn-bento__title">12V Cold-Crank Series</h3>
         <p class="cn-bento__desc">Real tractor &amp; roadside starts from €62.99. Save 5% with code SN5 (€45+).</p>
         <div class="cn-bento__btns">
-          <a class="cn-pill cn-pill--white" href="/collections/jump-starters">Shop All Boosters</a>
-          <a class="cn-pill cn-pill--ghost-white" href="/products/suntneew-a20-jump-starter-8000mah">A20 · €69.99</a>
+          <a class="cn-pill cn-pill--white" href="{{ p_prefix }}/collections/jump-starters">Shop All Boosters</a>
+          <a class="cn-pill cn-pill--ghost-white" href="{{ p_prefix }}/products/suntneew-a20-jump-starter-8000mah">A20 · €69.99</a>
         </div>
       </div>
       <div class="cn-bento__media-ctrls" aria-label="Field test video controls">
@@ -118,8 +133,8 @@
       <h3 class="cn-bento__title">12.8V · 230Ah Off-Grid</h3>
       <p class="cn-bento__desc">2,944Wh · 2,560W continuous output at 20.6 kg. Ships free by DE parcel.</p>
       <div class="cn-bento__btns">
-        <a class="cn-pill cn-pill--white" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Shop 230Ah · €589.99</a>
-        <a class="cn-pill cn-pill--ghost-white" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-3d-lab">Inspect 3D Internals</a>
+        <a class="cn-pill cn-pill--white" href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Shop 230Ah · €589.99</a>
+        <a class="cn-pill cn-pill--ghost-white" href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery#architecture-3d">Inspect 3D Internals</a>
       </div>
     </div>
   </div>
@@ -131,8 +146,8 @@
       <h3 class="cn-bento__title">WL10B · 10.24 kWh</h3>
       <p class="cn-bento__desc">€2,799.00 excl. freight · 51.2V 200Ah whole-home reserve with CAN/RS485 comms.</p>
       <div class="cn-bento__btns">
-        <a class="cn-pill cn-pill--dark" href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">Explore WL10B</a>
-        <a class="cn-pill cn-pill--outline-dark" href="/pages/contact-us?sku=wl10b">Freight quote</a>
+        <a class="cn-pill cn-pill--dark" href="{{ p_prefix }}/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">Explore WL10B</a>
+        <a class="cn-pill cn-pill--outline-dark" href="{{ p_prefix }}/pages/contact-us?sku=wl10b">Freight quote</a>
       </div>
     </div>
   </div>

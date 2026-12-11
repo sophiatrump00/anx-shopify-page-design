@@ -84,7 +84,7 @@
         </div>
         <div class="sn-support__manual-actions">
           {%- if section.settings.manual_asset_name != blank -%}
-            <a class="sn-support__button" href="{{ section.settings.manual_asset_name | asset_url }}" target="_blank" rel="noopener">{{ section.settings.pdf_label }}</a>
+            <a class="sn-support__button" href="{{ support_manual_url }}" target="_blank" rel="noopener">{{ section.settings.pdf_label }}</a>
           {%- endif -%}
           {%- if section.settings.product_url != blank -%}
             <a class="sn-support__text-link" href="{{ section.settings.product_url }}">{{ section.settings.product_label }} <span aria-hidden="true">&rarr;</span></a>
@@ -146,7 +146,12 @@
                     {%- if doc_file != blank -%}
                       {%- assign doc_label = doc_parts[1] | strip -%}
                       {%- if doc_label == blank -%}{%- assign doc_label = 'Download document' -%}{%- endif -%}
-                      <li><a class="sn-support__compliance-download" href="{{ doc_file | asset_url }}" target="_blank" rel="noopener">{{ doc_label }}<span aria-hidden="true">&darr;</span></a></li>
+                      {%- if doc_file contains 'http://' or doc_file contains 'https://' -%}
+                        {%- assign doc_url = doc_file -%}
+                      {%- else -%}
+                        {%- assign doc_url = doc_file | asset_url -%}
+                      {%- endif -%}
+                      <li><a class="sn-support__compliance-download" href="{{ doc_url }}" target="_blank" rel="noopener">{{ doc_label }}<span aria-hidden="true">&darr;</span></a></li>
                     {%- endif -%}
                   {%- endfor -%}
                 </ul>

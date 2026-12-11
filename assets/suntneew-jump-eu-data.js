@@ -1322,6 +1322,23 @@ window.SN_EU_MODELS = {
       root.querySelector('.product-nav')?.scrollIntoView({ behavior: 'smooth' });
     }));
 
+    function syncTabFromHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      const map = {
+        '#specs': 'specs',
+        '#box': 'box',
+        '#manuals': 'manuals',
+        '#faq': 'faq',
+        '#features': 'features',
+      };
+      const targetTab = map[h];
+      if (!targetTab) return;
+      switchTab(targetTab);
+      root.querySelector('.product-nav')?.scrollIntoView({ behavior: 'smooth' });
+    }
+    window.setTimeout(syncTabFromHash, 120);
+    window.addEventListener('hashchange', syncTabFromHash);
+
     // Quantity & Live Shopify Ajax Cart
     let qty = 1;
     let adding = false;

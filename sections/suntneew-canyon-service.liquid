@@ -1,3 +1,14 @@
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+-%}
 <!-- Screen 5: 3-Column Borderless European Buying Reasons + Interactive Toolkit Modal -->
 <section id="service" class="cn-pillars">
   <div class="cn-pillar">
@@ -7,7 +18,7 @@
     </svg>
     <h4 class="cn-pillar__title">8G Anti-Vibration · Zero Glue</h4>
     <p class="cn-pillar__desc">Corner-braced, dual-strapped UL 1642 Grade-A cells inside a screw-locked enclosure — verified across 12 hours of 8G 3-axis vibration with a &lt;0.9 ms auto-recovery JBD BMS.</p>
-    <a class="cn-pill cn-pill--outline-dark" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-3d-lab">Inspect 3D Architecture</a>
+    <a class="cn-pill cn-pill--outline-dark" href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery#architecture-3d">Inspect 3D Architecture</a>
   </div>
 
   <div class="cn-pillar">
@@ -81,7 +92,7 @@
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="cn-pill cn-pill--dark" id="tk-rec-link" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Open Matched Product →</a>
+            <a class="cn-pill cn-pill--dark" id="tk-rec-link" href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Open Matched Product →</a>
             <button type="button" class="cn-pill cn-pill--outline-dark" data-tk-jump="wiring">Verify mm Dimensions</button>
           </div>
         </div>
@@ -118,7 +129,7 @@
         <div class="cn-tk-card">
           <h4>Open Document Portal</h4>
           <p>Download verified UN38.3, MSDS, CE-EMC, RoHS 2 &amp; EN/DE/FR manuals across the full European lineup.</p>
-          <a class="cn-pill cn-pill--outline-dark" href="/pages/manuals-certifications">Open Manuals Archive →</a>
+          <a class="cn-pill cn-pill--outline-dark" href="{{ p_prefix }}/pages/manuals-certifications">Open Manuals Archive →</a>
         </div>
       </div>
     </div>
@@ -136,7 +147,7 @@
         <div class="cn-tk-card">
           <h4>Direct Offer · Code SN5</h4>
           <p>Apply code <strong>SN5</strong> at checkout for <strong>5% off single-unit EU orders €45+</strong>.</p>
-          <a class="cn-pill cn-pill--dark" href="/collections/rv-batteries">Shop Parcel Catalog →</a>
+          <a class="cn-pill cn-pill--dark" href="{{ p_prefix }}/collections/rv-batteries">Shop Parcel Catalog →</a>
         </div>
       </div>
     </div>
@@ -145,6 +156,7 @@
 
 <script>
   (() => {
+    const P = '{{ p_prefix }}';
     const tkModal = document.getElementById('toolkit-modal');
     const closeTkBtn = document.getElementById('close-toolkit-modal-btn');
     if (!tkModal) return;
@@ -173,22 +185,22 @@
         shortEl.textContent = '100Ah G31';
         titleEl.textContent = '12.8V · 100Ah Group 31 (€329.99)';
         descEl.textContent = '1,280Wh · 100A BMS · Certified IP65 · 9.6 kg compact Group 31 enclosure.';
-        linkEl.href = '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
+        linkEl.href = P + '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
       } else if (bankWh <= 2944 && adjPeak <= 2560) {
         shortEl.textContent = '230Ah LFP';
         titleEl.textContent = '12.8V · 230Ah High-Output (€589.99)';
         descEl.textContent = '2,944Wh · 200A JBD BMS (2,560W continuous) handles heavy inverter loads at 20.6 kg.';
-        linkEl.href = '/products/suntneew-12-8v-230ah-lifepo4-rv-battery';
+        linkEl.href = P + '/products/suntneew-12-8v-230ah-lifepo4-rv-battery';
       } else if (bankWh <= 4019 && adjPeak <= 2000) {
         shortEl.textContent = '314Ah LFP';
         titleEl.textContent = '12.8V · 314Ah Max Reserve (€689.99)';
         descEl.textContent = '4,019.2Wh off-grid autonomy in a single 522 × 268 × 222 mm footprint.';
-        linkEl.href = '/products/suntneew-12-8v-314ah-lifepo4-rv-battery';
+        linkEl.href = P + '/products/suntneew-12-8v-314ah-lifepo4-rv-battery';
       } else {
         shortEl.textContent = '51.2V ESS';
         titleEl.textContent = 'Dual 230Ah Parallel or WL5A 5.12 kWh';
         descEl.textContent = 'For multi-day AC or residential backup, explore WL5A (5.12 kWh) or parallel 230Ah.';
-        linkEl.href = '/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery';
+        linkEl.href = P + '/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery';
       }
     };
 

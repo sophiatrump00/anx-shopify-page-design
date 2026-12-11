@@ -1,4 +1,13 @@
 {%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de' or cur_iso contains 'de-' or cur_iso contains 'de_'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
   assign col_handle = collection.handle | default: 'rv-batteries'
   assign is_jump = false
   assign is_home = false
@@ -52,9 +61,9 @@
     <div class="col-subnav__inner">
       <span class="col-subnav__title">{{ series_short }}</span>
       <nav class="col-subnav__links" aria-label="EU series navigation">
-        <a class="col-subnav__link{% if is_rv %} is-active{% endif %}" href="/collections/rv-batteries">12.8V LiFePO4</a>
-        <a class="col-subnav__link{% if is_jump %} is-active{% endif %}" href="/collections/jump-starters">12V Jump Starters</a>
-        <a class="col-subnav__link{% if is_home %} is-active{% endif %}" href="/collections/home-energy-storage">51.2V Home Storage</a>
+        <a class="col-subnav__link{% if is_rv %} is-active{% endif %}" href="{{ p_prefix }}/collections/rv-batteries">12.8V LiFePO4</a>
+        <a class="col-subnav__link{% if is_jump %} is-active{% endif %}" href="{{ p_prefix }}/collections/jump-starters">12V Jump Starters</a>
+        <a class="col-subnav__link{% if is_home %} is-active{% endif %}" href="{{ p_prefix }}/collections/home-energy-storage">51.2V Home Storage</a>
         <a class="col-subnav__link" href="#compare">Compare</a>
       </nav>
       <button type="button" class="col-subnav__cta" data-col-open-matcher>Find your match</button>
@@ -557,7 +566,7 @@
                 <p class="col-editorial-card__desc">Pre-quoted tail-lift delivery from Pfungstadt, DE with CAN &amp; RS485 inverter support. Confirm tariff and protocol before payment capture.</p>
                 <div class="col-editorial-card__actions">
                   <button type="button" class="col-editorial-card__btn" data-col-open-matcher>Check ESS Fit →</button>
-                  <a class="col-editorial-card__link" href="/pages/contact-us">Request Pallet Quote</a>
+                  <a class="col-editorial-card__link" href="{{ p_prefix }}/pages/contact-us">Request Pallet Quote</a>
                 </div>
               </div>
             </div>
@@ -668,10 +677,10 @@
               </tr>
               <tr>
                 <td>Product Page</td>
-                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31"><a class="col-table__link" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">Open G31 PDP →</a></td>
-                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24"><a class="col-table__link" href="/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">Open G24 PDP →</a></td>
-                <td data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery"><a class="col-table__link" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Open 230Ah PDP →</a></td>
-                <td data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery"><a class="col-table__link" href="/products/suntneew-12-8v-314ah-lifepo4-rv-battery">Open 314Ah PDP →</a></td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-31"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">Open G31 PDP →</a></td>
+                <td data-cmp-col="suntneew-12-8v-100ah-lifepo4-rv-battery-group-24"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-24">Open G24 PDP →</a></td>
+                <td data-cmp-col="suntneew-12-8v-230ah-lifepo4-rv-battery"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery">Open 230Ah PDP →</a></td>
+                <td data-cmp-col="suntneew-12-8v-314ah-lifepo4-rv-battery"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-12-8v-314ah-lifepo4-rv-battery">Open 314Ah PDP →</a></td>
               </tr>
             </tbody>
           </table>
@@ -742,15 +751,15 @@
               </tr>
               <tr>
                 <td>Product Page</td>
-                <td data-cmp-col="suntneew-b21ap-5000a-jump-starter-air-compressor"><a class="col-table__link" href="/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Open B21AP →</a></td>
-                <td data-cmp-col="suntneew-m7-4000a-jump-starter-air-compressor"><a class="col-table__link" href="/products/suntneew-m7-4000a-jump-starter-air-compressor">Open M7 →</a></td>
-                <td data-cmp-col="suntneew-c2-jump-starter-air-compressor"><a class="col-table__link" href="/products/suntneew-c2-jump-starter-air-compressor">Open C2 →</a></td>
-                <td data-cmp-col="suntneew-a3-jump-starter-16000mah"><a class="col-table__link" href="/products/suntneew-a3-jump-starter-16000mah">Open A3 →</a></td>
-                <td data-cmp-col="suntneew-u32-portable-car-jump-starter-10-000mah"><a class="col-table__link" href="/products/suntneew-u32-portable-car-jump-starter-10-000mah">Open U32 →</a></td>
-                <td data-cmp-col="suntneew-a20-jump-starter-8000mah"><a class="col-table__link" href="/products/suntneew-a20-jump-starter-8000mah">Open A20 →</a></td>
-                <td data-cmp-col="suntneew-u23-portable-car-jump-starter-8-000mah"><a class="col-table__link" href="/products/suntneew-u23-portable-car-jump-starter-8-000mah">Open U23 →</a></td>
-                <td data-cmp-col="suntneew-oj02-obd2-jump-starter"><a class="col-table__link" href="/products/suntneew-oj02-obd2-jump-starter">Open OJ02 →</a></td>
-                <td data-cmp-col="suntneew-kb700-fan-jump-starter-7-200mah"><a class="col-table__link" href="/products/suntneew-kb700-fan-jump-starter-7-200mah">Open KB700 →</a></td>
+                <td data-cmp-col="suntneew-b21ap-5000a-jump-starter-air-compressor"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-b21ap-5000a-jump-starter-air-compressor">Open B21AP →</a></td>
+                <td data-cmp-col="suntneew-m7-4000a-jump-starter-air-compressor"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-m7-4000a-jump-starter-air-compressor">Open M7 →</a></td>
+                <td data-cmp-col="suntneew-c2-jump-starter-air-compressor"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-c2-jump-starter-air-compressor">Open C2 →</a></td>
+                <td data-cmp-col="suntneew-a3-jump-starter-16000mah"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-a3-jump-starter-16000mah">Open A3 →</a></td>
+                <td data-cmp-col="suntneew-u32-portable-car-jump-starter-10-000mah"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-u32-portable-car-jump-starter-10-000mah">Open U32 →</a></td>
+                <td data-cmp-col="suntneew-a20-jump-starter-8000mah"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-a20-jump-starter-8000mah">Open A20 →</a></td>
+                <td data-cmp-col="suntneew-u23-portable-car-jump-starter-8-000mah"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-u23-portable-car-jump-starter-8-000mah">Open U23 →</a></td>
+                <td data-cmp-col="suntneew-oj02-obd2-jump-starter"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-oj02-obd2-jump-starter">Open OJ02 →</a></td>
+                <td data-cmp-col="suntneew-kb700-fan-jump-starter-7-200mah"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-kb700-fan-jump-starter-7-200mah">Open KB700 →</a></td>
               </tr>
             </tbody>
           </table>
@@ -785,9 +794,9 @@
               </tr>
               <tr>
                 <td>Inquiry</td>
-                <td data-cmp-col="suntneew-wl5a-5-12-kwh-low-voltage-home-battery"><a class="col-table__link" href="/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">Open WL5A &amp; Quote →</a></td>
-                <td data-cmp-col="suntneew-wl10b-10-24-kwh-low-voltage-home-battery"><a class="col-table__link" href="/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">Open WL10B &amp; Quote →</a></td>
-                <td data-cmp-col="suntneew-vh-high-voltage-home-energy-storage-system"><a class="col-table__link" href="/products/suntneew-vh-high-voltage-home-energy-storage-system">Open VH &amp; Quote →</a></td>
+                <td data-cmp-col="suntneew-wl5a-5-12-kwh-low-voltage-home-battery"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-wl5a-5-12-kwh-low-voltage-home-battery">Open WL5A &amp; Quote →</a></td>
+                <td data-cmp-col="suntneew-wl10b-10-24-kwh-low-voltage-home-battery"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery">Open WL10B &amp; Quote →</a></td>
+                <td data-cmp-col="suntneew-vh-high-voltage-home-energy-storage-system"><a class="col-table__link" href="{{ p_prefix }}/products/suntneew-vh-high-voltage-home-energy-storage-system">Open VH &amp; Quote →</a></td>
               </tr>
             </tbody>
           </table>
