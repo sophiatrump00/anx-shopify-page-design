@@ -33,8 +33,9 @@
         <div style="display:flex;flex-direction:column;gap:16px;">
           <article class="cn-tile">
             <span class="cn-tile__num">01</span>
-            <h3>{% if is_de %}Direkter E-Mail-Support{% else %}Direct Email Desk{% endif %}</h3>
+            <h3>{% if is_de %}Direkter E-Mail- &amp; Telefon-Support{% else %}Direct Email &amp; Phone Desk{% endif %}</h3>
             <p><strong>Email:</strong> <a href="mailto:info@suntneew.com">info@suntneew.com</a></p>
+            <p><strong>{% if is_de %}Telefon:{% else %}Phone:{% endif %}</strong> <a href="tel:+18409995077">+1 840 999 5077</a></p>
             <p>{% if is_de %}Servicezeiten: Montag – Freitag, 09:00 – 18:00 Uhr MEZ (Antwortzeit i. d. R. 1 Werktag).{% else %}Support Hours: Monday – Friday, 09:00 – 18:00 CET (typical response within 1 business day).{% endif %}</p>
           </article>
 
