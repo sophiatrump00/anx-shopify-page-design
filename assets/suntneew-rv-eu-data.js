@@ -341,8 +341,8 @@
         "overlays": [
           {
             "type": "badge",
-            "de": "MONTAGEFERTIG AB LAGER HERFORD (DE)",
-            "en": "READY TO INSTALL FROM HERFORD (DE)"
+            "de": "MONTAGEFERTIG AB LAGER PFUNGSTADT (DE)",
+            "en": "READY TO INSTALL FROM PFUNGSTADT (DE)"
           },
           {
             "type": "bl",
@@ -899,8 +899,8 @@
         "overlays": [
           {
             "type": "badge",
-            "de": "KOMPLETTSET AB LAGER HERFORD",
-            "en": "READY FROM HERFORD WAREHOUSE"
+            "de": "KOMPLETTSET AB LAGER PFUNGSTADT",
+            "en": "READY FROM PFUNGSTADT WAREHOUSE"
           },
           {
             "type": "bl",
@@ -1438,8 +1438,8 @@
         "overlays": [
           {
             "type": "badge",
-            "de": "KOMPLETTSET AB LAGER HERFORD (DE)",
-            "en": "HERFORD WAREHOUSE (DE) · €0 DUTY"
+            "de": "KOMPLETTSET AB LAGER PFUNGSTADT (DE)",
+            "en": "PFUNGSTADT WAREHOUSE (DE) · €0 DUTY"
           },
           {
             "type": "bl",
@@ -1959,8 +1959,8 @@
         "overlays": [
           {
             "type": "badge",
-            "de": "PAKETVERSAND AB HERFORD (DE)",
-            "en": "PARCEL DISPATCH FROM HERFORD (DE)"
+            "de": "PAKETVERSAND AB PFUNGSTADT (DE)",
+            "en": "PARCEL DISPATCH FROM PFUNGSTADT (DE)"
           },
           {
             "type": "bl",

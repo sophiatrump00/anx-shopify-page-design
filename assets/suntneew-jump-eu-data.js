@@ -128,7 +128,7 @@ window.SN_EU_MODELS = {
         altDe: 'SuntNeew C2 Lieferumfang im EVA-Koffer',
         altEn: 'SuntNeew C2 EVA case flatlay',
         overlays: [
-          { type: 'badge', cls: 'eu-ov-tl', de: 'KOMPLETTSET AB LAGER HERFORD (DE)', en: 'COMPLETE KIT · HERFORD WAREHOUSE' },
+          { type: 'badge', cls: 'eu-ov-tl', de: 'KOMPLETTSET AB LAGER MEERBUSCH (DE)', en: 'COMPLETE KIT · MEERBUSCH WAREHOUSE' },
           { type: 'card', cls: 'eu-ov-bl', titleDe: 'SOFORT STARTKLAR GELIEFERT', titleEn: 'EVERYTHING IN ONE HARD CASE', subDe: 'C2 Gerät · 10AWG EC5-Klemmen · Geflechtschlauch · 4 Adapter · USB-C · EVA · Handbuch', subEn: 'C2 Unit · 10AWG EC5 Clamps · Hose · 4 Nozzles · USB-C · EVA Case · Manual' },
         ],
       },
