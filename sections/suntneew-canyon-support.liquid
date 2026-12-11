@@ -29,19 +29,19 @@
   <div class="sc-grid">
     <!-- Card 1: EU Customer Portal -->
     <article class="sc-card">
-      <p class="sc-card__p">{% if is_de %}Melden Sie sich an, um Bestellungen, Rechnungen und Sendungsverfolgungen ab Lager Herford einzusehen.{% else %}Log in to view your registered batteries &amp; boosters, download order invoices, and track Herford parcel shipments.{% endif %}</p>
+      <p class="sc-card__p">{% if is_de %}Melden Sie sich an, um Bestellungen, Rechnungen und Sendungsverfolgungen ab unseren deutschen Lagern einzusehen.{% else %}Log in to view your registered batteries &amp; boosters, download order invoices, and track German warehouse parcel shipments.{% endif %}</p>
       <a class="sc-pill-btn" href="{{ routes.account_url }}">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
         {% if is_de %}Anmelden / Bestellungen{% else %}Log in / Orders{% endif %}
       </a>
     </article>
 
-    <!-- Card 2: Herford DE Dispatch -->
+    <!-- Card 2: German DE Dispatch -->
     <article class="sc-card">
-      <p class="sc-card__p">{% if is_de %}Versandlaufzeiten ab Herford (7 EU-Länder, 0 € Zoll), 14-Tage-Widerruf oder UN3480-Spedition über 31,5 kg prüfen.{% else %}Inspect Herford, Germany parcel lead times (7 EU countries, €0 customs), 14-day EU statutory returns, or &gt;31.5 kg UN3480 freight.{% endif %}</p>
+      <p class="sc-card__p">{% if is_de %}Versandlaufzeiten ab unseren deutschen Lagern (Pfungstadt &amp; Meerbusch, 7 EU-Länder, 0 € Zoll), 14-Tage-Widerruf oder UN3480-Spedition prüfen.{% else %}Inspect German warehouse parcel lead times (Pfungstadt &amp; Meerbusch, 7 EU countries, €0 customs), 14-day EU returns, or &gt;31.5 kg UN3480 freight.{% endif %}</p>
       <button type="button" class="sc-pill-btn" data-cat-btn="dispatch">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        {% if is_de %}Versand ab Herford &amp; Fracht{% else %}Herford Dispatch &amp; Freight{% endif %}
+        {% if is_de %}Deutscher Versand &amp; Fracht{% else %}German Dispatch &amp; Freight{% endif %}
       </button>
     </article>
 
@@ -149,8 +149,8 @@
         <a class="sc-pill-btn" href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}WEEE / BattG / LUCID →{% else %}WEEE / BattG / LUCID →{% endif %}</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="dispatch" hidden>
-        <strong>{% if is_de %}Versand ab Herford (DE), 7 EU-Länder &amp; MwSt.{% else %}Herford DE dispatch, 7 EU countries &amp; VAT terms{% endif %}</strong>
-        <p>{% if is_de %}Direktversand ab Herford, Deutschland nach DE, AT, NL, BE, FR, IT und ES: 2 Werktage Bearbeitung + 2–5 Werktage Paketlaufzeit, inkl. gesetzlicher MwSt., 0 € Zoll.{% else %}Ships direct from Herford, Germany to DE, AT, NL, BE, FR, IT and ES: 2 working days handling + 2–5 working days parcel transit, standard EU VAT included, €0 customs charges.{% endif %}</p>
+        <strong>{% if is_de %}Versand ab Deutschland (Pfungstadt &amp; Meerbusch), 7 EU-Länder &amp; MwSt.{% else %}German DE dispatch (Pfungstadt &amp; Meerbusch), 7 EU countries &amp; VAT{% endif %}</strong>
+        <p>{% if is_de %}Batterien &amp; Heimspeicher ab 64319 Pfungstadt (InterGO GmbH, Werner-von-Siemens-Str. 34, Tel. +49 155 63910358); Starthilfegeräte ab 40670 Meerbusch (MIC Logistik GmbH, Liegnitzer Straße 34, Tel. +49 2161 2942088): 2 Werktage Bearbeitung + 2–5 Werktage Paketlaufzeit, inkl. MwSt., 0 € Zoll.{% else %}LiFePO4 &amp; home storage ship from 64319 Pfungstadt (InterGO GmbH, Werner-von-Siemens-Str. 34, +49 155 63910358); jump starters from 40670 Meerbusch (MIC Logistik GmbH, Liegnitzer Straße 34, +49 2161 2942088): 2 working days handling + 2–5 working days parcel transit, EU VAT included, €0 customs.{% endif %}</p>
         <a class="sc-pill-btn" href="{{ p_prefix }}/pages/shipping-policy">{% if is_de %}EU-Versandbedingungen →{% else %}EU Shipping Policy →{% endif %}</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="dispatch" hidden>
@@ -170,13 +170,13 @@
       boosters: { eyebrow: '12V STARTHILFE & KOMPRESSOREN', title: 'B21AP, M7, C2 Kompressor-Daten & A20 Verpolungsschutz' },
       home: { eyebrow: '51,2V WOHNRAUM-HEIMSPEICHER', title: 'WL5A / WL10B / VH Kommunikation & UN3480-Spedition' },
       compliance: { eyebrow: 'EU-REP & TECHNISCHE DOKUMENTE', title: 'GPSR Madrid, EPR-Hinweise, Prüfberichte & Handbücher' },
-      dispatch: { eyebrow: 'VERSAND AB HERFORD (DE), GARANTIE & WIDERRUF', title: 'Lieferung in 7 EU-Länder, Garantiezeiten & Code SN5' }
+      dispatch: { eyebrow: 'VERSAND AB DEUTSCHLAND, GARANTIE & WIDERRUF', title: 'Lager Pfungstadt & Meerbusch, Garantiezeiten & Code SN5' }
     } : {
       lifepo4: { eyebrow: '12.8V CAMPERVAN & MARINE LIFEPO4', title: 'Millimeter dimensions, IP65 boundaries & BMS protection' },
       boosters: { eyebrow: '12V ROADSIDE & DIESEL JUMP STARTERS', title: 'B21AP, M7, C2 compressor specs & A20 polarity safety' },
       home: { eyebrow: '51.2V RESIDENTIAL HOME STORAGE', title: 'WL5A / WL10B / VH inverter comms & UN3480 pallet freight' },
       compliance: { eyebrow: 'EU-REP & TECHNICAL ARCHIVES', title: 'GPSR Madrid representation, safety dossiers & manuals' },
-      dispatch: { eyebrow: 'HERFORD DE DISPATCH, WARRANTY & RETURNS', title: 'Shipping across 7 EU countries, warranty periods & code SN5' }
+      dispatch: { eyebrow: 'GERMAN DE DISPATCH, WARRANTY & RETURNS', title: 'Pfungstadt & Meerbusch hubs, warranty periods & code SN5' }
     };
 
     let activeCat = window.location.hash === '#compliance' ? 'compliance' : 'lifepo4';

@@ -87,8 +87,8 @@
         "img": "sn-rv-g31-gallery-01-4pk.webp"
       }
     ],
-    "variantLabelDe": "Paketgröße wählen (ab Lager Herford)",
-    "variantLabelEn": "Select Pack Configuration (Herford, DE)",
+    "variantLabelDe": "Paketgröße wählen (ab Lager Pfungstadt)",
+    "variantLabelEn": "Select Pack Configuration (Pfungstadt, DE)",
     "limits": {
       "contA": 100,
       "contW": 1280,
@@ -473,7 +473,7 @@
           "en": "EU Certified Safety"
         }
       ],
-      "boxTitleDe": "Lieferumfang G31 (ab Lager Herford)",
+      "boxTitleDe": "Lieferumfang G31 (ab Lager Pfungstadt)",
       "boxBodyDe": "1× SuntNeew G31 LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen (Rot/Schwarz), Handbuch DE/EN/FR."
     },
     "prep": {
@@ -570,8 +570,8 @@
       {
         "kDe": "Garantie & EU-Versand",
         "kEn": "Warranty & EU Dispatch",
-        "vDe": "5 Jahre EU-Garantie · Versand ab Herford (DE) in 2 + 2–5 Werktagen",
-        "vEn": "5-year EU warranty · Dispatched from Herford, Germany"
+        "vDe": "5 Jahre EU-Garantie · Versand ab Pfungstadt (DE) in 2 + 2–5 Werktagen",
+        "vEn": "5-year EU warranty · Dispatched from Pfungstadt, Germany"
       }
     ],
     "boxItemsDe": [
@@ -607,9 +607,9 @@
       },
       {
         "qDe": "Wie lange dauert die Lieferung innerhalb Deutschlands und der EU?",
-        "aDe": "Versand direkt aus unserem Lager in Herford (NRW, Deutschland): Bearbeitung in 2 Werktagen + Paketlaufzeit von 2–5 Werktagen (Mo–Fr) ohne Zollgebühren und inkl. 19 % MwSt.",
+        "aDe": "Versand direkt aus unserem Lager in Pfungstadt (Hessen, Deutschland): Bearbeitung in 2 Werktagen + Paketlaufzeit von 2–5 Werktagen (Mo–Fr) ohne Zollgebühren und inkl. 19 % MwSt.",
         "qEn": "Where do EU orders ship from and how fast is delivery?",
-        "aEn": "Orders ship VAT-paid with zero customs fees from our Herford, Germany warehouse (2 business days handling + 2–5 business days transit, Mon–Fri)."
+        "aEn": "Orders ship VAT-paid with zero customs fees from our Pfungstadt, Germany warehouse (2 business days handling + 2–5 business days transit, Mon–Fri)."
       }
     ]
   },
@@ -1031,7 +1031,7 @@
           "en": "Verified EU Docs"
         }
       ],
-      "boxTitleDe": "Lieferumfang G24 (ab Lager Herford)",
+      "boxTitleDe": "Lieferumfang G24 (ab Lager Pfungstadt)",
       "boxBodyDe": "1× SuntNeew G24 LiFePO4 Batterie, 2× M8 Schrauben & Unterlegscheiben, 2× Polschutzkappen, Handbuch DE/EN/FR."
     },
     "prep": {
@@ -1116,8 +1116,8 @@
       {
         "kDe": "Garantie & EU-Versand",
         "kEn": "Warranty & Dispatch",
-        "vDe": "5 Jahre EU-Garantie · Versand ab Herford (DE)",
-        "vEn": "5-year EU warranty · Dispatched from Herford, DE"
+        "vDe": "5 Jahre EU-Garantie · Versand ab Pfungstadt (DE)",
+        "vEn": "5-year EU warranty · Dispatched from Pfungstadt, DE"
       }
     ],
     "boxItemsDe": [
@@ -1570,7 +1570,7 @@
           "en": "EU Certified Safety"
         }
       ],
-      "boxTitleDe": "Lieferumfang 230Ah (ab Lager Herford)",
+      "boxTitleDe": "Lieferumfang 230Ah (ab Lager Pfungstadt)",
       "boxBodyDe": "1× SuntNeew 230Ah LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen, Handbuch DE/EN/FR."
     },
     "prep": {
@@ -1643,8 +1643,8 @@
       {
         "kDe": "Garantie & EU-Versand",
         "kEn": "Warranty & Dispatch",
-        "vDe": "5 Jahre EU-Garantie · Versand ab Herford (DE)",
-        "vEn": "5-year EU warranty · Dispatched from Herford, DE"
+        "vDe": "5 Jahre EU-Garantie · Versand ab Pfungstadt (DE)",
+        "vEn": "5-year EU warranty · Dispatched from Pfungstadt, DE"
       }
     ],
     "boxItemsDe": [
@@ -2091,7 +2091,7 @@
           "en": "EU Certified Safety"
         }
       ],
-      "boxTitleDe": "Lieferumfang 314Ah (ab Lager Herford)",
+      "boxTitleDe": "Lieferumfang 314Ah (ab Lager Pfungstadt)",
       "boxBodyDe": "1× SuntNeew 314Ah LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen, Handbuch DE/EN/FR."
     },
     "prep": {
@@ -2158,8 +2158,8 @@
       {
         "kDe": "Garantie & EU-Versand",
         "kEn": "Warranty & Dispatch",
-        "vDe": "5 Jahre EU-Garantie · Versand ab Herford (DE)",
-        "vEn": "5-year EU warranty · Dispatched from Herford, DE"
+        "vDe": "5 Jahre EU-Garantie · Versand ab Pfungstadt (DE)",
+        "vEn": "5-year EU warranty · Dispatched from Pfungstadt, DE"
       }
     ],
     "boxItemsDe": [

@@ -125,7 +125,7 @@
     const btn = document.getElementById('cn-util-toggle');
     if (!btn) return;
     btn.addEventListener('click', () => {
-      showToast('Free EU parcel from Herford, DE (DE/AT/NL/BE/FR/IT/ES) · Use code SN5 for 5% off €45+');
+      showToast('Free EU parcel from Germany (DE/AT/NL/BE/FR/IT/ES) · Use code SN5 for 5% off €45+');
     });
   };
 

@@ -7,9 +7,9 @@
     assign is_jump = true
     assign series_key = 'jump'
     assign series_short = '12V Jump Starters'
-    assign eyebrow_text = '12V ROADSIDE & DIESEL BOOSTERS · HERFORD PARCEL DISPATCH'
+    assign eyebrow_text = '12V ROADSIDE & DIESEL BOOSTERS · MEERBUSCH PARCEL DISPATCH'
     assign h1_text = '12V Jump Starters'
-    assign lead_text = 'Split cleanly between digital air-compressor units (B21AP, M7, C2), compact emergency boosters (A20, A3, U23, U32), and OBD2 / utility tools. VAT-inclusive EUR pricing with free parcel delivery from Herford, Germany.'
+    assign lead_text = 'Split cleanly between digital air-compressor units (B21AP, M7, C2), compact emergency boosters (A20, A3, U23, U32), and OBD2 / utility tools. VAT-inclusive EUR pricing with free parcel delivery from Meerbusch, Germany.'
     assign cmp_title = 'Compare core 12V jump starters side-by-side'
     assign cmp_sub = 'Every unit includes reverse-polarity protection, EU VAT-inclusive pricing & 2-year booster warranty.'
     assign table_note = 'Code SN5 takes 5% off single-unit parcel orders €45+ at checkout. Compact A20 deliberately omits forced-short BOOST mode to safeguard vehicle electronics.'
@@ -22,20 +22,20 @@
     assign series_short = '51.2V Home Storage'
     assign eyebrow_text = '51.2V RESIDENTIAL SOLAR RESERVE · UN3480 PALLET FREIGHT'
     assign h1_text = '51.2V Home Storage'
-    assign lead_text = 'Modular wall & rack low-voltage and high-voltage LiFePO4 storage with CAN & RS485 BMS communications. Exceeds 31.5 kg parcel threshold — ships on pre-quoted EU tail-lift pallets from Herford, DE.'
+    assign lead_text = 'Modular wall & rack low-voltage and high-voltage LiFePO4 storage with CAN & RS485 BMS communications. Exceeds 31.5 kg parcel threshold — ships on pre-quoted EU tail-lift pallets from Pfungstadt, DE.'
     assign cmp_title = 'Compare residential storage architectures'
     assign cmp_sub = 'Confirm tail-lift pallet access & inverter BMS protocol compatibility prior to ordering.'
-    assign table_note = 'WL5A, WL10B, and VH exceed 31.5 kg parcel weight limits and ship strictly as UN3480 Class 9 tail-lift pallet freight from Herford, Germany (quote confirmed pre-order).'
+    assign table_note = 'WL5A, WL10B, and VH exceed 31.5 kg parcel weight limits and ship strictly as UN3480 Class 9 tail-lift pallet freight from Pfungstadt, Germany (quote confirmed pre-order).'
     assign fit_title = 'Verify inverter BMS compatibility & UN3480 pallet delivery'
-    assign fit_sub = 'Units >31.5 kg ship via pre-quoted tail-lift freight from Herford, DE'
+    assign fit_sub = 'Units >31.5 kg ship via pre-quoted tail-lift freight from Pfungstadt, DE'
     assign fit_cta = 'Check ESS Fit'
   else
     assign is_rv = true
     assign series_key = 'rv'
     assign series_short = '12.8V LiFePO4'
-    assign eyebrow_text = '12.8V CAMPERVAN & MARINE LIFEPO4 · HERFORD PARCEL DISPATCH'
+    assign eyebrow_text = '12.8V CAMPERVAN & MARINE LIFEPO4 · PFUNGSTADT PARCEL DISPATCH'
     assign h1_text = '12.8V LiFePO4 Batteries'
-    assign lead_text = 'From compact 100Ah Group 24/31 (IP65 on Group 31) to 200A / 2,560W continuous 230Ah and 4,019Wh long-stay 314Ah. Shipped direct from Herford, DE across 7 EU countries with EU VAT included.'
+    assign lead_text = 'From compact 100Ah Group 24/31 (IP65 on Group 31) to 200A / 2,560W continuous 230Ah and 4,019Wh long-stay 314Ah. Shipped direct from Pfungstadt, DE across 7 EU countries with EU VAT included.'
     assign cmp_title = 'Compare 12.8V LiFePO4 models side-by-side'
     assign cmp_sub = 'Measure physical bay millimeters before ordering — do not assume DIN H6/H8 under-seat fit without measuring.'
     assign table_note = 'For RV auxiliary & off-grid service banks only (not for engine cranking). Only 12.8V · 100Ah Group 31 holds certified IP65 ingress protection; G24, 230Ah & 314Ah are splash-resistant only with 0±3 °C low-temp charge cutoff.'
@@ -77,15 +77,15 @@
 
       <div class="col-trust-strip" aria-label="European fulfillment &amp; warranty">
         {%- if is_rv -%}
-          <span>Herford, DE Direct Dispatch (2–4 Business Days)</span>
+          <span>Pfungstadt, DE Direct Dispatch (2–5 Business Days)</span>
           <span>EU VAT Included · €0 Customs</span>
           <span>5-Year EU Limited Warranty</span>
         {%- elsif is_jump -%}
-          <span>Free EU Parcel Dispatch from Herford, DE</span>
+          <span>Free EU Parcel Dispatch from Meerbusch, DE</span>
           <span>EU VAT Included · Code SN5 (−5% €45+)</span>
           <span>2-Year EU Booster Warranty</span>
         {%- else -%}
-          <span>UN3480 Class 9 Tail-Lift Pallet (Herford, DE)</span>
+          <span>UN3480 Class 9 Tail-Lift Pallet (Pfungstadt, DE)</span>
           <span>CAN &amp; RS485 Inverter BMS</span>
           <span>Pre-Order Freight Quote Confirmed</span>
         {%- endif -%}
@@ -249,7 +249,7 @@
           {%- for prod in collection.products -%}
             {%- liquid
               assign h = prod.handle
-              assign badge_text = 'Herford DE Stock'
+              assign badge_text = 'German DE Stock'
               assign summary = prod.description | strip_html | truncate: 112
               assign custom_img = blank
               assign is_photo_stage = false
@@ -259,7 +259,7 @@
 
               assign chip_1 = ''
               assign chip_2 = ''
-              assign chip_3 = 'Herford DE Stock'
+              assign chip_3 = 'German DE Stock'
 
               assign f_cap = ''
               assign f_out = ''
@@ -554,7 +554,7 @@
               <div class="col-editorial-card__content">
                 <span class="col-editorial-card__eyebrow">EU FREIGHT &amp; COMMISSIONING</span>
                 <h2 class="col-editorial-card__title">UN3480 Pallet Freight &amp; BMS Pairing</h2>
-                <p class="col-editorial-card__desc">Pre-quoted tail-lift delivery from Herford, DE with CAN &amp; RS485 inverter support. Confirm tariff and protocol before payment capture.</p>
+                <p class="col-editorial-card__desc">Pre-quoted tail-lift delivery from Pfungstadt, DE with CAN &amp; RS485 inverter support. Confirm tariff and protocol before payment capture.</p>
                 <div class="col-editorial-card__actions">
                   <button type="button" class="col-editorial-card__btn" data-col-open-matcher>Check ESS Fit →</button>
                   <a class="col-editorial-card__link" href="/pages/contact-us">Request Pallet Quote</a>
@@ -601,7 +601,7 @@
             <div class="col-proof-banner__content">
               <span class="col-proof-tile__eyebrow">WINTER FIELD PROOF</span>
               <h3 class="col-proof-tile__title">Tested on Cold European Diesel &amp; Petrol Engines</h3>
-              <p class="col-proof-tile__desc">From glovebox 1,500A boosters (A20) to 5,000A heavy-diesel inflator units (B21AP) — VAT-inclusive free EU parcel delivery from Herford, DE.</p>
+              <p class="col-proof-tile__desc">From glovebox 1,500A boosters (A20) to 5,000A heavy-diesel inflator units (B21AP) — VAT-inclusive free EU parcel delivery from Meerbusch, DE.</p>
             </div>
           </section>
         {%- endif -%}

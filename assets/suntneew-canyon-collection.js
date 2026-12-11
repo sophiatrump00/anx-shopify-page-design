@@ -376,7 +376,7 @@
         handle: 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery',
         title: 'SuntNeew WL10B · 10.24 kWh Whole-Home Reserve',
         specs: '51.2V 200Ah LV · CAN & RS485 BMS · Parallel Ready · >31.5 kg UN3480 Pallet Freight',
-        note: 'Consolidates 10.24 kWh inside one slim cabinet; freight quoted pre-order from Herford, DE.',
+        note: 'Consolidates 10.24 kWh inside one slim cabinet; freight quoted pre-order from Pfungstadt, DE.',
         url: '/products/suntneew-wl10b-10-24-kwh-low-voltage-home-battery',
       };
     }

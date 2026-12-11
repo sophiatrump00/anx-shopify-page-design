@@ -19,9 +19,9 @@
       <h1 class="cn-h1">{% if is_de %}Kontakt &amp; Technischer Support{% else %}Contact SuntNeew Europe{% endif %}</h1>
       <p class="cn-lead">
         {%- if is_de -%}
-          Fragen zu Bestellungen ab Herford (DE), Einbaumaßen in Millimetern, Garantie, 14-Tage-Widerruf oder UN3480-Palettenversand? Unser EU-Team antwortet werktags innerhalb von 1 Arbeitstag.
+          Fragen zu Bestellungen ab unseren deutschen Lagern (Pfungstadt &amp; Meerbusch), Einbaumaßen in Millimetern, Garantie, 14-Tage-Widerruf oder UN3480-Palettenversand? Unser EU-Team antwortet werktags innerhalb von 1 Arbeitstag.
         {%- else -%}
-          Questions about orders dispatched from Herford (DE), millimeter bay fitment, warranty claims, 14-day EU returns, or UN3480 pallet freight? Our team replies within 1 business day.
+          Questions about orders dispatched from our German warehouses (Pfungstadt &amp; Meerbusch), millimeter bay fitment, warranty claims, 14-day EU returns, or UN3480 pallet freight? Our team replies within 1 business day.
         {%- endif -%}
       </p>
     </div>
@@ -41,14 +41,34 @@
 
           <article class="cn-tile">
             <span class="cn-tile__num">02</span>
-            <h3>{% if is_de %}Lager Herford &amp; Rücksendungen{% else %}Herford DE Dispatch &amp; Returns{% endif %}</h3>
+            <h3>{% if is_de %}Deutsche Versand- &amp; Rücksendelager (getrennte Adressen){% else %}German Dispatch &amp; Return Warehouses{% endif %}</h3>
             <p>
               {%- if is_de -%}
-                Versandstandort: Herford (32049), Deutschland · 2 Werktage Bearbeitung + 2–5 Werktage Laufzeit (Mo–Fr). Für Rücksendungen oder Widerruf senden wir Ihnen nach Kontaktaufnahme die RMA-Nummer und genaue Annahmeadresse.
+                <strong>12,8V LiFePO4-Batterien &amp; Heimspeicher (Lager C3):</strong><br>
+                InterGO GmbH (z. Hd. Hong Zhang-L089)<br>
+                Werner-von-Siemens-Str. 34, 64319 Pfungstadt, Hessen, Deutschland<br>
+                Tel.: <a href="tel:+4915563910358">+49 155 63910358</a>
               {%- else -%}
-                Dispatched from Herford (32049), Germany · 2 business days handling + 2–5 business days transit (Mon–Fri). Contact us before returning lithium items so we can issue your RMA reference and return dock details.
+                <strong>12.8V LiFePO4 Batteries &amp; Home Storage (Warehouse C3):</strong><br>
+                InterGO GmbH (Attn: Hong Zhang-L089)<br>
+                Werner-von-Siemens-Str. 34, 64319 Pfungstadt, Hessen, Germany<br>
+                Tel: <a href="tel:+4915563910358">+49 155 63910358</a>
               {%- endif -%}
             </p>
+            <p>
+              {%- if is_de -%}
+                <strong>12V Starthilfegeräte (Lager MIC · M):</strong><br>
+                MIC Logistik GmbH<br>
+                Liegnitzer Straße 34, 40670 Meerbusch, Deutschland<br>
+                Tel.: <a href="tel:+4921612942088">+49 2161 2942088</a> / <a href="tel:+4917681434939">+49 176 81434939</a>
+              {%- else -%}
+                <strong>12V Portable Jump Starters (MIC · M Warehouse):</strong><br>
+                MIC Logistik GmbH<br>
+                Liegnitzer Straße 34, 40670 Meerbusch, Germany<br>
+                Tel: <a href="tel:+4921612942088">+49 2161 2942088</a> / <a href="tel:+4917681434939">+49 176 81434939</a>
+              {%- endif -%}
+            </p>
+            <p>{% if is_de %}Bitte vor jeder Rücksendung info@suntneew.com für die RMA-Nummer kontaktieren.{% else %}Email info@suntneew.com before shipping any return so we can issue your RMA reference.{% endif %}</p>
             <div class="cn-tile__foot">
               <a class="cn-text-link" href="{{ p_prefix }}/pages/shipping-policy">{% if is_de %}Versandbedingungen →{% else %}Shipping Policy →{% endif %}</a>
               <a class="cn-text-link" href="{{ p_prefix }}/pages/return-policy">{% if is_de %}14-Tage-Widerruf →{% else %}14-Day Returns →{% endif %}</a>
@@ -110,7 +130,7 @@
               <div class="cn-field">
                 <label for="cn-contact-topic">{% if is_de %}Thema{% else %}Topic{% endif %}</label>
                 <select id="cn-contact-topic" name="contact[Topic]" data-contact-topic>
-                  <option value="Order & Herford DE Shipping">{% if is_de %}Bestellung &amp; Versand ab Herford (DE){% else %}Order &amp; Herford DE Shipping{% endif %}</option>
+                  <option value="Order & German DE Shipping">{% if is_de %}Bestellung &amp; Versand ab Lager DE{% else %}Order &amp; German Warehouse Shipping{% endif %}</option>
                   <option value="Technical & Fitment Advice">{% if is_de %}Technik &amp; Einbaumaß-Beratung{% else %}Technical &amp; Fitment Advice{% endif %}</option>
                   <option value="14-Day Withdrawal / Return">{% if is_de %}14-Tage-Widerruf / Rücksendung{% else %}14-Day Withdrawal / Return{% endif %}</option>
                   <option value="Warranty Claim">{% if is_de %}Garantie- / Gewährleistungsfall{% else %}Warranty Claim{% endif %}</option>

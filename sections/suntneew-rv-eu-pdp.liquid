@@ -215,12 +215,12 @@
               <details name="rv-assurance">
                 <summary>
                   <svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
-                  <span><strong>{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · €0 Duty{% endif %}</strong></span>
+                  <span><strong>{% if is_de %}Lager Pfungstadt (DE) · 0 € Zoll{% else %}Pfungstadt Warehouse (DE) · €0 Duty{% endif %}</strong></span>
                   <span class="assurance-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="assurance-panel">
-                  <div class="assurance-panel-heading"><strong>{% if is_de %}Lager Herford (DE) · 0 € Zoll{% else %}Herford Warehouse (DE) · €0 Duty{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
-                  <p>{% if is_de %}2 Werktage Bearbeitung + 2–5 Werktage Laufzeit (Mo–Fr) direkt aus Herford, Deutschland.{% else %}2 business days handling + 2–5 business days transit (Mon–Fri) from Herford, Germany.{% endif %}</p>
+                  <div class="assurance-panel-heading"><strong>{% if is_de %}Lager Pfungstadt (DE) · 0 € Zoll{% else %}Pfungstadt Warehouse (DE) · €0 Duty{% endif %}</strong><button type="button" class="assurance-close" aria-label="×">×</button></div>
+                  <p>{% if is_de %}2 Werktage Bearbeitung + 2–5 Werktage Laufzeit (Mo–Fr) direkt aus Pfungstadt, Deutschland.{% else %}2 business days handling + 2–5 business days transit (Mon–Fri) from Pfungstadt, Germany.{% endif %}</p>
                 </div>
               </details>
               <details name="rv-assurance">
@@ -248,7 +248,7 @@
             <div class="eu-price-row">
               <strong class="eu-price-main" id="eu-price-display">{{ live_price }}</strong>
               <s class="eu-compare-price" id="eu-compare-display"{% unless cur_var.compare_at_price > cur_var.price %} hidden{% endunless %}>{{ cur_var.compare_at_price | money }}</s>
-              <span class="eu-price-meta" id="eu-price-meta">{% if is_de %}inkl. 19 % MwSt. · Kostenloser Versand ab Lager Herford (DE){% else %}incl. VAT · Free Shipping from Herford, Germany{% endif %}</span>
+              <span class="eu-price-meta" id="eu-price-meta">{% if is_de %}inkl. 19 % MwSt. · Kostenloser Versand ab Lager Pfungstadt (DE){% else %}incl. VAT · Free Shipping from Pfungstadt, Germany{% endif %}</span>
             </div>
             <div class="eu-stock-line">
               <span class="eu-stock-dot" aria-hidden="true"></span>
@@ -384,7 +384,7 @@
           <section class="pdp-section detail-grid" id="box">
             <div class="detail-head">
               <p class="eyebrow">{% if is_de %}LIEFERUMFANG{% else %}IN THE BOX{% endif %}</p>
-              <h2>{% if is_de %}Komplettes Set ab Lager Herford.{% else %}Complete Hardware from Herford.{% endif %}</h2>
+              <h2>{% if is_de %}Komplettes Set ab Lager Pfungstadt.{% else %}Complete Hardware from Pfungstadt.{% endif %}</h2>
             </div>
             <div class="detail-body">
               <ol class="package-list" id="package-list"></ol>
@@ -420,7 +420,7 @@
                   <div class="sn-manual-card__body">
                     <span class="sn-manual-card__tag">EU-REP</span>
                     <h3 class="sn-manual-card__title">VAT SPEED SL (Madrid, ES)</h3>
-                    <p class="sn-manual-card__desc">{% if is_de %}CE-EMC, RoHS &amp; UN38.3 konform · Versand &amp; Lagerlogistik ab Herford (DE).{% else %}CE-EMC, RoHS &amp; UN38.3 compliant · Dispatched from Herford, Germany.{% endif %}</p>
+                    <p class="sn-manual-card__desc">{% if is_de %}CE-EMC, RoHS &amp; UN38.3 konform · Versand &amp; Lagerlogistik ab Pfungstadt (DE).{% else %}CE-EMC, RoHS &amp; UN38.3 compliant · Dispatched from Pfungstadt, Germany.{% endif %}</p>
                   </div>
                 </article>
               </div>

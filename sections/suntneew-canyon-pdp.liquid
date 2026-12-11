@@ -12,7 +12,7 @@
 
   assign eyebrow_text = '12V ROADSIDE & DIESEL BOOSTER · HERFORD PARCEL'
   assign sub_text = product.description | strip_html | strip_newlines | truncate: 220
-  assign hl_lead = 'Engineered for European winter cranking, smart reverse-polarity clamping & VAT-inclusive dispatch from Herford, Germany.'
+  assign hl_lead = 'Engineered for European winter cranking, smart reverse-polarity clamping & VAT-inclusive dispatch from Germany.'
   assign manual_en = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en.pdf?v=1796095965'
   assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955'
   assign extra_pdf_label = ''
@@ -128,7 +128,7 @@
       assign manual_multi = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-user-manual-en-fr-de.pdf?v=1796095994'
     when 'suntneew-wl5a-5-12-kwh-low-voltage-home-battery'
       assign eyebrow_text = '51.2V 100AH · 5.12 KWH · UN3480 TAIL-LIFT PALLET'
-      assign sub_text = 'Modular 51.2V 100Ah wall/rack residential solar reserve with CAN & RS485 inverter BMS communications. Ships via pre-quoted UN3480 pallet freight from Herford, DE.'
+      assign sub_text = 'Modular 51.2V 100Ah wall/rack residential solar reserve with CAN & RS485 inverter BMS communications. Ships via pre-quoted UN3480 pallet freight from Pfungstadt, DE.'
       assign hl_lead = 'Architectural 5.12 kWh lithium storage sized for European hybrid solar arrays and licensed electrical commissioning.'
     when 'suntneew-wl10b-10-24-kwh-low-voltage-home-battery'
       assign eyebrow_text = '51.2V 200AH · 10.24 KWH · UN3480 TAIL-LIFT PALLET'
@@ -197,7 +197,7 @@
       <div class="pdp-price-row">
         <span class="pdp-price" id="pdp-live-price">{{ cur_var.price | money }}</span>
         <span class="pdp-vat-note">
-          {%- if is_freight -%}excl. UN3480 pallet freight{%- else -%}incl. EU VAT · Free Herford DE parcel · Code SN5 −5%{%- endif -%}
+          {%- if is_freight -%}excl. UN3480 pallet freight{%- else -%}incl. EU VAT · Free German DE parcel · Code SN5 −5%{%- endif -%}
         </span>
       </div>
 
@@ -262,11 +262,11 @@
           <li>51.2V / HV Residential ESS</li>
           <li>CAN &amp; RS485 Inverter Comms</li>
           <li>Tail-Lift UN3480 Pallet Quote</li>
-          <li>Herford Germany Dispatch</li>
+          <li>Pfungstadt DE Dispatch</li>
         {%- else -%}
           <li>12V Engine Emergency Booster</li>
           <li>Reverse-Polarity Smart Clamps</li>
-          <li>Herford DE Free Parcel</li>
+          <li>Meerbusch DE Free Parcel</li>
           <li>2-Year EU Booster Warranty</li>
         {%- endif -%}
       </ul>
@@ -293,7 +293,7 @@
       </div>
 
       <div class="pdp-trust">
-        <div><span>✓</span><span><strong>Herford, Germany Warehouse:</strong> {% if is_freight %}UN3480 Class 9 tail-lift pallet confirmed pre-order across 7 EU countries.{% else %}2 working days handling + 2–5 working days parcel across DE, AT, NL, BE, FR, IT, ES (€0 customs).{% endif %}</span></div>
+        <div><span>✓</span><span><strong>{% if cat_key == 'jump' %}Meerbusch (40670), Germany Warehouse:{% else %}Pfungstadt (64319), Germany Warehouse:{% endif %}</strong> {% if is_freight %}UN3480 Class 9 tail-lift pallet confirmed pre-order across 7 EU countries.{% else %}2 working days handling + 2–5 working days parcel across DE, AT, NL, BE, FR, IT, ES (€0 customs).{% endif %}</span></div>
         <div><span>✓</span><span><strong>Warranty &amp; Return:</strong> {{ warranty_label }} · 14-day EU statutory withdrawal right.</span></div>
         <div><span>✓</span><span><strong>EU-REP Registered:</strong> VAT SPEED SL (Madrid, ES){% unless is_freight %} · Code SN5 saves 5% on €45+{% endunless %}.</span></div>
       </div>
@@ -346,7 +346,7 @@
         <div class="pdp-hl-card__media"><img src="{{ 'suntneew-canyon-editorial-home-wall.jpg' | asset_url }}" alt="Wall mounted LiFePO4 battery system" width="1400" height="787" loading="lazy" /></div>
         <span class="pdp-hl-card__kicker">UN3480 TAIL-LIFT PALLET</span>
         <h3 class="pdp-hl-card__title">Confirmed tariff before payment capture</h3>
-        <p class="pdp-hl-card__body">Over-31.5 kg lithium cabinets ship cleanly via scheduled Class 9 pallet carriers direct from Herford, Germany.</p>
+        <p class="pdp-hl-card__body">Over-31.5 kg lithium cabinets ship cleanly via scheduled Class 9 pallet carriers direct from Pfungstadt, Germany.</p>
       </article>
     {%- else -%}
       <article class="pdp-hl-card">
@@ -381,7 +381,7 @@
         {%- else -%}
           <span class="pdp-eyebrow" style="color:rgba(255,255,255,0.68);">RESIDENTIAL COMMISSIONING · CAN &amp; RS485 BMS</span>
           <h2 class="pdp-sec__h2" style="color:#ffffff;margin-bottom:6px;">Engineered for wall or rack European hybrid solar arrays.</h2>
-          <p class="pdp-sec__lead" style="color:rgba(255,255,255,0.74);">Pre-order UN3480 tail-lift pallet scheduling from Herford, Germany.</p>
+          <p class="pdp-sec__lead" style="color:rgba(255,255,255,0.74);">Pre-order UN3480 tail-lift pallet scheduling from Pfungstadt, Germany.</p>
         {%- endif -%}
       </div>
 
@@ -480,25 +480,25 @@
           <tr><td>Peak Cranking Current</td><td>5,000A Peak (Up to 9.0L Petrol / 6.0L Diesel)</td></tr>
           <tr><td>Air Compressor</td><td>160 PSI Max Auto-Stop Digital (BAR / PSI / kPa)</td></tr>
           <tr><td>Battery Capacity &amp; USB-C</td><td>20,000mAh High-Rate Lithium · USB-C PD 45W</td></tr>
-          <tr><td>Herford Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
+          <tr><td>Meerbusch Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
         {%- elsif ph contains 'm7' -%}
           <tr><td>Peak Cranking Current</td><td>4,000A Peak (Up to 8.0L Petrol / 5.0L Diesel)</td></tr>
           <tr><td>Air Compressor</td><td>150 PSI Auto-Stop Digital Tire Inflator</td></tr>
           <tr><td>Weight &amp; Housing</td><td>0.76 kg · UL94-V0 Flame-Retardant ABS</td></tr>
-          <tr><td>Herford Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
+          <tr><td>Meerbusch Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
         {%- elsif ph contains 'a20' -%}
           <tr><td>Peak Cranking Current</td><td>1,500A Peak (Up to 6.0L Petrol / 3.0L Diesel)</td></tr>
           <tr><td>Finishes</td><td>Crimson Red &amp; Signal Orange</td></tr>
           <tr><td>Safety Architecture</td><td>Reverse-polarity guard · No forced-short BOOST</td></tr>
-          <tr><td>Herford Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
+          <tr><td>Meerbusch Dispatch &amp; Warranty</td><td>Free EU Parcel · 2-Year EU Booster Warranty</td></tr>
         {%- elsif cat_key == 'home' -%}
           <tr><td>SKU / Architecture</td><td>{{ cur_var.sku | default: ph }} · {{ cat_label }}</td></tr>
           <tr><td>Inverter Communications</td><td>CAN &amp; RS485 Closed-Loop BMS Bridge</td></tr>
           <tr><td>EU Logistics Class</td><td>&gt;31.5 kg UN3480 Class 9 Tail-Lift Pallet Freight</td></tr>
-          <tr><td>Origin &amp; Warehouse</td><td>Made in China · Stocked in Herford, Germany</td></tr>
+          <tr><td>Origin &amp; Warehouse</td><td>Made in China · Stocked in Pfungstadt, Germany</td></tr>
         {%- else -%}
           <tr><td>Model SKU</td><td>{{ cur_var.sku | default: ph }}</td></tr>
-          <tr><td>Application</td><td>12V Vehicle Roadside Booster (Herford DE Dispatch)</td></tr>
+          <tr><td>Application</td><td>12V Vehicle Roadside Booster (Meerbusch DE Dispatch)</td></tr>
           <tr><td>Compliance</td><td>UN38.3 · MSDS · CE-EMC · RoHS · EU-REP Madrid</td></tr>
           <tr><td>Warranty</td><td>2-Year EU Booster Limited Warranty · 14-Day Return</td></tr>
         {%- endif -%}
@@ -620,7 +620,7 @@
       <details><summary>Why do home storage systems ship via freight quote?</summary><p>Units exceed 31.5 kg parcel courier thresholds and require UN3480 Class 9 tail-lift pallet delivery scheduled directly with the buyer.</p></details>
       <details><summary>Which inverter protocols are supported?</summary><p>Closed-loop CAN and RS485 BMS communications are integrated for compatible European hybrid solar inverters.</p></details>
     {%- else -%}
-      <details><summary>How fast does shipping from Herford, Germany take?</summary><p>Parcel units dispatch within 2 working days (Mon–Fri) from Herford, DE and deliver in 2–5 working days across DE, AT, NL, BE, FR, IT &amp; ES with €0 import customs.</p></details>
+      <details><summary>How fast does shipping from Germany take?</summary><p>Parcel units dispatch within 2 working days (Mon–Fri) from our German warehouses (64319 Pfungstadt for LiFePO4 batteries; 40670 Meerbusch for jump starters) and deliver in 2–5 working days across DE, AT, NL, BE, FR, IT &amp; ES with €0 import customs.</p></details>
       <details><summary>What warranty covers jump starters in Europe?</summary><p>All SuntNeew 12V jump starters carry a 2-year EU limited warranty plus a 14-day statutory EU return window.</p></details>
     {%- endif -%}
   </div>
