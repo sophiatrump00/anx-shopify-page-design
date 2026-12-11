@@ -1,0 +1,299 @@
+{{- 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag -}}
+
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+-%}
+
+<div class="cn-page" data-cn-faq>
+  <section class="cn-band cn-band--hero">
+    <div class="cn-wrap">
+      <p class="cn-eyebrow">{% if is_de %}HÄUFIGE FRAGEN (EU){% else %}FREQUENTLY ASKED QUESTIONS{% endif %}</p>
+      <h1 class="cn-h1">{% if is_de %}Antworten zu Versand, Technik &amp; EU-Garantie{% else %}EU Shipping, Specs &amp; Compliance FAQ{% endif %}</h1>
+      <p class="cn-lead">
+        {%- if is_de -%}
+          Alle Fakten zu Versand ab Herford (DE), 19 % MwSt., exakten Millimeter-Maßen unserer LiFePO4-Batterien, Starthilfe-Kompressoren, UN3480-Spedition und 14-Tage-Widerruf.
+        {%- else -%}
+          Clear answers on Herford (Germany) dispatch, VAT-inclusive EUR pricing, exact LiFePO4 bay dimensions, jump-starter specs, UN3480 pallet freight, and 14-day EU returns.
+        {%- endif -%}
+      </p>
+    </div>
+  </section>
+
+  <section class="cn-band">
+    <div class="cn-wrap">
+      <div class="cn-faq-tools">
+        <div class="cn-pill-tabs" role="tablist" aria-label="{% if is_de %}FAQ-Kategorien{% else %}FAQ categories{% endif %}">
+          <button type="button" class="cn-pill-tab is-active" data-faq-cat="all">{% if is_de %}Alle{% else %}All{% endif %}</button>
+          <button type="button" class="cn-pill-tab" data-faq-cat="shipping">{% if is_de %}Versand &amp; MwSt.{% else %}Shipping &amp; VAT{% endif %}</button>
+          <button type="button" class="cn-pill-tab" data-faq-cat="rv">{% if is_de %}12,8V LiFePO4 RV{% else %}12.8V LiFePO4 RV{% endif %}</button>
+          <button type="button" class="cn-pill-tab" data-faq-cat="jump">{% if is_de %}Starthilfe-Booster{% else %}Jump Starters{% endif %}</button>
+          <button type="button" class="cn-pill-tab" data-faq-cat="home">{% if is_de %}Heimspeicher 51,2V{% else %}51.2V Home Storage{% endif %}</button>
+          <button type="button" class="cn-pill-tab" data-faq-cat="legal">{% if is_de %}Widerruf, Garantie &amp; EPR{% else %}Returns, Warranty &amp; EPR{% endif %}</button>
+        </div>
+
+        <label class="cn-faq-search" aria-label="{% if is_de %}FAQ durchsuchen{% else %}Search FAQ{% endif %}">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#555" stroke-width="1.8"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l4 4"/></svg>
+          <input type="search" data-faq-search placeholder="{% if is_de %}Suchbegriff (z. B. Herford, IP65, SN5, B21AP)...{% else %}Search (e.g. Herford, IP65, SN5, B21AP)...{% endif %}" />
+        </label>
+      </div>
+
+      <div class="cn-faq-list" data-faq-list>
+        <details class="cn-faq-item" data-faq-item="shipping" open>
+          <summary>
+            <span><span class="cn-faq-item__cat">{% if is_de %}VERSAND{% else %}SHIPPING{% endif %}</span>{% if is_de %}Von wo wird meine Bestellung versendet und wie lange dauert die Lieferung?{% else %}Where do EU orders ship from and what are the delivery times?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Paketware (Starthilfegeräte und 12,8V-LiFePO4-Batterien bis 314Ah) wird direkt ab unserem Lager in Herford (32049), Deutschland versendet. Die Bearbeitung dauert 2 Werktage, die anschließende Laufzeit innerhalb Deutschlands und der Kern-EU (DE, AT, NL, BE, FR, IT, ES) 2–5 Werktage (Montag bis Freitag).
+            {%- else -%}
+              Parcel items (jump starters and 12.8V LiFePO4 RV batteries up to 314Ah) ship directly from our warehouse in Herford (32049), Germany. Handling takes 2 business days plus 2–5 business days transit (Monday–Friday) across DE, AT, NL, BE, FR, IT, and ES.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="shipping">
+          <summary>
+            <span><span class="cn-faq-item__cat">{% if is_de %}MWST &amp; ZOLL{% else %}VAT &amp; CUSTOMS{% endif %}</span>{% if is_de %}Sind die EUR-Preise inklusive Mehrwertsteuer und fallen Zollgebühren an?{% else %}Do EUR prices include VAT and are there any customs duties?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Ja. Alle Preise auf eu.suntneew.com sind Endpreise in EUR inklusive gesetzlicher Mehrwertsteuer (z. B. 19 % MwSt. in Deutschland; USt-IdNr. DE466377542). Durch den Versand ab Deutschland fallen innerhalb der unterstützten EU-Länder keine Einfuhrzölle an.
+            {%- else -%}
+              Yes. All prices on eu.suntneew.com are displayed in EUR inclusive of statutory EU VAT (e.g., 19% German MwSt.; VAT ID DE466377542). Because parcels dispatch from Germany, €0 import customs duties apply across supported EU destinations.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="shipping">
+          <summary>
+            <span><span class="cn-faq-item__cat">{% if is_de %}RABATTCODE{% else %}OFFER{% endif %}</span>{% if is_de %}Wie funktioniert der Rabattcode SN5?{% else %}How does discount code SN5 work?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Mit dem Code <strong>SN5</strong> erhalten Sie im Checkout 5 % Rabatt auf Einzelstück-Paketbestellungen ab 45 € Bestellwert (nicht kombinierbar mit automatischen Mengenrabatten oder Speditionsware).
+            {%- else -%}
+              Code <strong>SN5</strong> takes 5% off single-unit EU parcel orders of €45 or more at checkout. It applies to eligible parcel items rather than bulk tier packs or freight cabinets.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="rv">
+          <summary>
+            <span><span class="cn-faq-item__cat">LIFEPO4</span>{% if is_de %}Welche exakten Maße (L × B × H) haben G24, G31, 230Ah und 314Ah?{% else %}What are the exact millimeter dimensions of G24, G31, 230Ah, and 314Ah?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              • <strong>100Ah Group 24 (Kompakt):</strong> 260 × 170 × 212 mm (9,4 kg)<br>
+              • <strong>100Ah Group 31 (IP65):</strong> 339 × 185 × 218 mm (9,6 kg)<br>
+              • <strong>230Ah:</strong> 522 × 268 × 222 mm (20,6 kg)<br>
+              • <strong>314Ah:</strong> 522 × 268 × 222 mm (26,0 kg)<br>
+              Bitte messen Sie Ihren Batteriekasten oder Sitzsockel vor der Bestellung in Millimetern aus — es handelt sich um Standard-Bauformen (keine flachen europäischen DIN-Untersitzgehäuse).
+            {%- else -%}
+              • <strong>100Ah Group 24 Compact:</strong> 260 × 170 × 212 mm (9.4 kg)<br>
+              • <strong>100Ah Group 31 (IP65):</strong> 339 × 185 × 218 mm (9.6 kg)<br>
+              • <strong>230Ah:</strong> 522 × 268 × 222 mm (20.6 kg)<br>
+              • <strong>314Ah:</strong> 522 × 268 × 222 mm (26.0 kg)<br>
+              Always measure your compartment L × W × H in millimeters first — these are standard Group/prismatic cases rather than flat European DIN H6/H8 under-seat enclosures.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="rv">
+          <summary>
+            <span><span class="cn-faq-item__cat">BMS &amp; WINTER</span>{% if is_de %}Haben die Wohnmobil-Batterien einen Kälteschutz bei Frost oder eine Selbstheizung?{% else %}Do the RV batteries have low-temperature charging protection or self-heating?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Unsere 12,8V-LiFePO4-Batterien nutzen ein JBD Smart BMS mit aktiver <strong>Tieftemperatur-Ladeabschaltung bei 0 ± 3 °C</strong> zum Zellschutz und ermöglichen zuverlässige Entladung bis −20 °C. Hinweis: Es ist ein passiver BMS-Ladeschutz verbaut — keine aktive interne Heizmatte (keine Selbstheizung).
+            {%- else -%}
+              Our 12.8V LiFePO4 batteries integrate a JBD Smart BMS with <strong>0 ± 3 °C low-temperature charge cutoff</strong> to protect the Grade-A prismatic cells, while supporting discharge down to −20 °C. Note: this is passive BMS charge protection, not an internal heating pad (not self-heating).
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="rv">
+          <summary>
+            <span><span class="cn-faq-item__cat">IP65</span>{% if is_de %}Welche LiFePO4-Batterie ist offiziell nach IP65 zertifiziert?{% else %}Which RV LiFePO4 model holds certified IP65 ingress protection?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Die <strong>12,8V 100Ah Group 31 (G31)</strong> ist offiziell nach IP65 gegen Staub und Strahlwasser zertifiziert. Die Modelle G24, 230Ah und 314Ah sind für den geschützten Innenraum-/Batteriekasten-Einbau gegen Spritzwasser abgedichtet, jedoch nicht für Unterwasser- oder Hochdruckreiniger-Kontakt gedacht.
+            {%- else -%}
+              Only the <strong>12.8V 100Ah Group 31 (G31)</strong> holds a published IP65 compliance certificate. G24, 230Ah, and 314Ah enclosures are sealed for typical compartment dust and splash resistance only and should not be submerged or pressure-washed.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="rv">
+          <summary>
+            <span><span class="cn-faq-item__cat">{% if is_de %}ANSCHLUSS{% else %}WIRING{% endif %}</span>{% if is_de %}Welches Drehmoment gilt für M8-Polschrauben und können Batterien parallel geschaltet werden?{% else %}What torque applies to M8 terminals and can batteries be wired in parallel or series?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Ziehen Sie M8-Klemmen gleichmäßig mit dem im Handbuch angegebenen Drehmoment an und vermeiden Sie Unterlegscheiben zwischen Kabelschuh und Kontaktfläche. Für Reihen- und Parallelschaltungen achten Sie bitte auf identisches Modell, gleiche Charge sowie vorab auf ~100 % angeglichene Ruhespannungen (Details je Modell im PDF-Handbuch).
+            {%- else -%}
+              Tighten M8 terminal bolts evenly to the torque stated in the model manual without placing washers between the lug and terminal pad. Before parallel or series expansion, balance identical models to matching state of charge and follow the maximum string limits in the manual.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="jump">
+          <summary>
+            <span><span class="cn-faq-item__cat">{% if is_de %}KOMPRESSOR{% else %}COMPRESSOR{% endif %}</span>{% if is_de %}Worin unterscheiden sich B21AP, M7 und C2 (Starthilfe mit Kompressor)?{% else %}What is the difference between B21AP, M7, and C2 air-compressor jump starters?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              <strong>B21AP</strong> ist unser Flaggschiff mit 5.000A Spitzenstrom (bis 9,0L Benziner / 6,0L Diesel), 160 PSI Auto-Stop-Kompressor und 20.000 mAh / USB-C PD 45W. <strong>M7</strong> (0,76 kg leicht) und <strong>C2</strong> bieten 4.000A Spitzenstrom mit digitalem 150-PSI-Kompressor für PKW, SUV und Reisemobile.
+            {%- else -%}
+              <strong>B21AP</strong> delivers 5,000A peak (up to 9.0L petrol / 6.0L diesel), 160 PSI auto-stop compressor, and 20,000mAh USB-C PD 45W output. <strong>M7</strong> (0.76 kg compact chassis) and <strong>C2</strong> deliver 4,000A peak with a 150 PSI digital auto-stop air compressor.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="jump">
+          <summary>
+            <span><span class="cn-faq-item__cat">{% if is_de %}SICHERHEIT{% else %}SAFETY{% endif %}</span>{% if is_de %}Wie funktioniert der Verpolungsschutz (z. B. beim A20) und darf man 24V-LKW überbrücken?{% else %}How does reverse-polarity protection work and can 12V boosters jump 24V trucks?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Alle SuntNeew-Starthilfegeräte sind ausschließlich für <strong>12V-Bordnetze</strong> ausgelegt (nicht für 24V-Nutzfahrzeuge). Intelligente Klemmen erkennen Verpolung und Kurzschluss vor der Leistungsfreigabe. Der kompakte A20 verzichtet bewusst auf einen erzwungenen BOOST-Bypass, um empfindliche Bordelektronik zu schützen.
+            {%- else -%}
+              All SuntNeew portable boosters are engineered strictly for <strong>12V automotive electrical systems</strong> (never connect to 24V commercial rigs). Smart clamps detect reverse polarity and short circuits prior to energizing; compact models like A20 intentionally omit forced-short BOOST bypass to protect vehicle ECUs.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="home">
+          <summary>
+            <span><span class="cn-faq-item__cat">UN3480</span>{% if is_de %}Warum werden Heimspeicher (WL5A / WL10B / VH) per Palettenspedition geliefert?{% else %}Why do 51.2V &amp; HV home storage cabinets ship via pallet freight?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Wohnraum-Batteriespeicher übersteigen die 31,5-kg-Paketgrenze und unterliegen den ADR-Gefahrgutvorschriften (UN3480 Klasse 9). Sie werden ab Herford (DE) auf Hebebühnen-Paletten per Termin-Spedition ausgeliefert; Installation und Wechselrichter-Inbetriebnahme sollten durch eine Elektrofachkraft erfolgen.
+            {%- else -%}
+              Residential lithium cabinets exceed the 31.5 kg parcel limit and require ADR Class 9 UN3480 transport compliance. They ship from Herford, Germany on scheduled tail-lift pallets; grid-tied inverter installation should be performed by a qualified electrician.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="legal">
+          <summary>
+            <span><span class="cn-faq-item__cat">{% if is_de %}WIDERRUF{% else %}RETURNS{% endif %}</span>{% if is_de %}Wie nutze ich das 14-tägige EU-Widerrufsrecht und wohin geht die Rücksendung?{% else %}How do 14-day EU returns work and where are returns sent?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              EU-Verbraucher können binnen 14 Tagen ab Erhalt der Ware ohne Angabe von Gründen per E-Mail an <a href="mailto:info@suntneew.com">info@suntneew.com</a> widerrufen. Die Rückabwicklung erfolgt über unseren Lagerstandort in Herford (32049), Deutschland — nach Ihrer E-Mail erhalten Sie umgehend die RMA-Nummer und Lithium-Versandhinweise.
+            {%- else -%}
+              EU consumers may withdraw within 14 days of delivery by emailing <a href="mailto:info@suntneew.com">info@suntneew.com</a>. Returns are processed via our Herford (32049), Germany fulfillment center — our support desk provides your RMA reference and lithium parcel return instructions.
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="legal">
+          <summary>
+            <span><span class="cn-faq-item__cat">{% if is_de %}GARANTIE{% else %}WARRANTY{% endif %}</span>{% if is_de %}Welche Gewährleistung und Herstellergarantie gelten in der EU?{% else %}What statutory and commercial warranty applies in the EU?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              Für alle Produkte gilt die gesetzliche <strong>2-jährige EU-Gewährleistung</strong>. Zusätzlich bietet SuntNeew modellabhängige Herstellergarantien von bis zu 5 Jahren auf ausgewählte 12,8V-LiFePO4-Batterien und bis zu 2 Jahren auf Starthilfegeräte (<a href="/de/pages/warranty">Garantiebedingungen</a>).
+            {%- else -%}
+              Every product carries the mandatory <strong>2-year EU statutory warranty</strong> plus commercial manufacturer coverage up to 5 years on eligible 12.8V LiFePO4 RV batteries and up to 2 years on portable jump starters (<a href="/pages/warranty">Warranty Policy</a>).
+            {%- endif -%}
+          </div>
+        </details>
+
+        <details class="cn-faq-item" data-faq-item="legal">
+          <summary>
+            <span><span class="cn-faq-item__cat">EPR &amp; EU-REP</span>{% if is_de %}Wie sind WEEE, BattG, LUCID und der EU-Bevollmächtigte (GPSR) hinterlegt?{% else %}What are SuntNeew's German EPR registrations and GPSR EU Representative?{% endif %}</span>
+            <span class="cn-faq-item__plus">+</span>
+          </summary>
+          <div class="cn-faq-item__body">
+            {%- if is_de -%}
+              • <strong>WEEE (ElektroG):</strong> DE 57172382 · <strong>BattG:</strong> DE 25482550 · <strong>LUCID (VerpackG):</strong> DE4103453826098<br>
+              • <strong>EU-Bevollmächtigter (GPSR):</strong> VAT SPEED SL, Calle Antonio Salvador N99.1, 28026 Madrid, Spanien.<br>
+              Alle gesetzlichen Hinweise finden Sie im <a href="/de/pages/impressum">Impressum</a> sowie unter <a href="/de/pages/environmental-compliance">Entsorgungs- &amp; Umwelthinweise</a>.
+            {%- else -%}
+              • <strong>WEEE (ElektroG):</strong> DE 57172382 · <strong>BattG:</strong> DE 25482550 · <strong>LUCID (VerpackG):</strong> DE4103453826098<br>
+              • <strong>EU Responsible Person (GPSR):</strong> VAT SPEED SL, Calle Antonio Salvador N99.1, 28026 Madrid, Spain.<br>
+              Full disclosures are published on <a href="/pages/impressum">Impressum</a> and <a href="/pages/environmental-compliance">Environmental Compliance</a>.
+            {%- endif -%}
+          </div>
+        </details>
+      </div>
+
+      <div class="cn-doc-support-card">
+        <div>
+          <strong style="display:block;font-size:16px;font-weight:500;">
+            {%- if is_de -%}Keine passende Antwort gefunden?{%- else -%}Still need model-specific guidance?{%- endif -%}
+          </strong>
+          <span style="font-size:13.5px;color:#555555;">
+            {%- if is_de -%}Nutzen Sie unseren Leistungsrechner oder schreiben Sie direkt an info@suntneew.com.{%- else -%}Try the SuntNeew Power Planner or message our EU desk at info@suntneew.com.{%- endif -%}
+          </span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="cn-btn cn-btn--sm" href="{{ p_prefix }}/pages/power-calculator">{% if is_de %}Leistungsrechner{% else %}Power Planner{% endif %}</a>
+          <a class="cn-btn cn-btn--outline cn-btn--sm" href="{{ p_prefix }}/pages/support">{% if is_de %}Service Center{% else %}Service Center{% endif %}</a>
+          <a class="cn-btn cn-btn--outline cn-btn--sm" href="{{ p_prefix }}/pages/contact-us">{% if is_de %}Kontakt{% else %}Contact Us{% endif %}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector('[data-cn-faq]');
+    if (!root) return;
+    const tabs = [...root.querySelectorAll('[data-faq-cat]')];
+    const items = [...root.querySelectorAll('[data-faq-item]')];
+    const search = root.querySelector('[data-faq-search]');
+    let activeCat = 'all';
+
+    const filterFaq = () => {
+      const q = (search?.value || '').trim().toLowerCase();
+      tabs.forEach((t) => t.classList.toggle('is-active', !q && t.dataset.faqCat === activeCat));
+      items.forEach((el) => {
+        const matchesCat = activeCat === 'all' || el.dataset.faqItem === activeCat;
+        const matchesQ = !q || el.textContent.toLowerCase().includes(q);
+        el.hidden = q ? !matchesQ : !matchesCat;
+      });
+    };
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        activeCat = t.dataset.faqCat;
+        if (search) search.value = '';
+        filterFaq();
+      });
+    });
+    search?.addEventListener('input', filterFaq);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Canyon EU FAQ",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,161 @@
+{{- 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag -}}
+
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+-%}
+
+<div class="cn-page" data-cn-contact>
+  <section class="cn-band cn-band--hero">
+    <div class="cn-wrap">
+      <p class="cn-eyebrow">{% if is_de %}EU-KUNDENSERVICE{% else %}EU SUPPORT DESK{% endif %}</p>
+      <h1 class="cn-h1">{% if is_de %}Kontakt &amp; Technischer Support{% else %}Contact SuntNeew Europe{% endif %}</h1>
+      <p class="cn-lead">
+        {%- if is_de -%}
+          Fragen zu Bestellungen ab Herford (DE), Einbaumaßen in Millimetern, Garantie, 14-Tage-Widerruf oder UN3480-Palettenversand? Unser EU-Team antwortet werktags innerhalb von 1 Arbeitstag.
+        {%- else -%}
+          Questions about orders dispatched from Herford (DE), millimeter bay fitment, warranty claims, 14-day EU returns, or UN3480 pallet freight? Our team replies within 1 business day.
+        {%- endif -%}
+      </p>
+    </div>
+  </section>
+
+  <section class="cn-band">
+    <div class="cn-wrap">
+      <div class="cn-contact-grid">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <article class="cn-tile">
+            <span class="cn-tile__num">01</span>
+            <h3>{% if is_de %}Direkter E-Mail-Support{% else %}Direct Email Desk{% endif %}</h3>
+            <p><strong>Email:</strong> <a href="mailto:info@suntneew.com">info@suntneew.com</a></p>
+            <p>{% if is_de %}Servicezeiten: Montag – Freitag, 09:00 – 18:00 Uhr MEZ (Antwortzeit i. d. R. 1 Werktag).{% else %}Support Hours: Monday – Friday, 09:00 – 18:00 CET (typical response within 1 business day).{% endif %}</p>
+          </article>
+
+          <article class="cn-tile">
+            <span class="cn-tile__num">02</span>
+            <h3>{% if is_de %}Lager Herford &amp; Rücksendungen{% else %}Herford DE Dispatch &amp; Returns{% endif %}</h3>
+            <p>
+              {%- if is_de -%}
+                Versandstandort: Herford (32049), Deutschland · 2 Werktage Bearbeitung + 2–5 Werktage Laufzeit (Mo–Fr). Für Rücksendungen oder Widerruf senden wir Ihnen nach Kontaktaufnahme die RMA-Nummer und genaue Annahmeadresse.
+              {%- else -%}
+                Dispatched from Herford (32049), Germany · 2 business days handling + 2–5 business days transit (Mon–Fri). Contact us before returning lithium items so we can issue your RMA reference and return dock details.
+              {%- endif -%}
+            </p>
+            <div class="cn-tile__foot">
+              <a class="cn-text-link" href="{{ p_prefix }}/pages/shipping-policy">{% if is_de %}Versandbedingungen →{% else %}Shipping Policy →{% endif %}</a>
+              <a class="cn-text-link" href="{{ p_prefix }}/pages/return-policy">{% if is_de %}14-Tage-Widerruf →{% else %}14-Day Returns →{% endif %}</a>
+            </div>
+          </article>
+
+          <article class="cn-tile">
+            <span class="cn-tile__num">03</span>
+            <h3>{% if is_de %}Handbücher, Recht &amp; EU-REP{% else %}Manuals, Legal &amp; EU-REP{% endif %}</h3>
+            <p>
+              {%- if is_de -%}
+                Betreiber: Shanghai Shunxiangze Clean Energy Technology Co., Ltd. (VAT DE466377542) · EU-Bevollmächtigter: VAT SPEED SL, Calle Antonio Salvador N99.1, 28026 Madrid, Spanien.
+              {%- else -%}
+                Operator: Shanghai Shunxiangze Clean Energy Technology Co., Ltd. (VAT DE466377542) · EU-REP: VAT SPEED SL, Calle Antonio Salvador N99.1, 28026 Madrid, Spain.
+              {%- endif -%}
+            </p>
+            <div class="cn-tile__foot">
+              <a class="cn-text-link" href="{{ p_prefix }}/pages/manuals-certifications">{% if is_de %}Handbücher &amp; PDFs →{% else %}Manuals &amp; PDFs →{% endif %}</a>
+              <a class="cn-text-link" href="{{ p_prefix }}/pages/impressum">Impressum →</a>
+              <a class="cn-text-link" href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}WEEE / BattG / LUCID →{% else %}WEEE / BattG / LUCID →{% endif %}</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="cn-form-card">
+          <p class="cn-eyebrow">{% if is_de %}NACHRICHT SENDEN{% else %}SEND A MESSAGE{% endif %}</p>
+          <h2 class="cn-h2" style="font-size:24px;margin-bottom:18px;">
+            {%- if is_de -%}Wie können wir Ihnen helfen?{%- else -%}How can we help?{%- endif -%}
+          </h2>
+
+          {%- form 'contact', id: 'cn-contact-form' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="cn-alert cn-alert--success">
+                {%- if is_de -%}Vielen Dank für Ihre Nachricht. Unser EU-Support antwortet in der Regel innerhalb eines Werktags per E-Mail.{%- else -%}Thank you for contacting SuntNeew Europe. Our support team will reply via email within 1 business day.{%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- if form.errors -%}
+              <div class="cn-alert cn-alert--error">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div class="cn-form-grid">
+              <div class="cn-field">
+                <label for="cn-contact-name">{% if is_de %}Name *{% else %}Name *{% endif %}</label>
+                <input id="cn-contact-name" type="text" name="contact[name]" value="{{ customer.name | escape }}" required autocomplete="name" />
+              </div>
+
+              <div class="cn-field">
+                <label for="cn-contact-email">{% if is_de %}E-Mail *{% else %}Email *{% endif %}</label>
+                <input id="cn-contact-email" type="email" name="contact[email]" value="{{ customer.email | escape }}" required autocomplete="email" />
+              </div>
+
+              <div class="cn-field">
+                <label for="cn-contact-order">{% if is_de %}Bestellnummer / Modell (optional){% else %}Order Number / Model (optional){% endif %}</label>
+                <input id="cn-contact-order" type="text" name="contact[Order or Model]" placeholder="e.g. #EU1024 · G31 / B21AP" />
+              </div>
+
+              <div class="cn-field">
+                <label for="cn-contact-topic">{% if is_de %}Thema{% else %}Topic{% endif %}</label>
+                <select id="cn-contact-topic" name="contact[Topic]" data-contact-topic>
+                  <option value="Order & Herford DE Shipping">{% if is_de %}Bestellung &amp; Versand ab Herford (DE){% else %}Order &amp; Herford DE Shipping{% endif %}</option>
+                  <option value="Technical & Fitment Advice">{% if is_de %}Technik &amp; Einbaumaß-Beratung{% else %}Technical &amp; Fitment Advice{% endif %}</option>
+                  <option value="14-Day Withdrawal / Return">{% if is_de %}14-Tage-Widerruf / Rücksendung{% else %}14-Day Withdrawal / Return{% endif %}</option>
+                  <option value="Warranty Claim">{% if is_de %}Garantie- / Gewährleistungsfall{% else %}Warranty Claim{% endif %}</option>
+                  <option value="UN3480 Pallet Freight (>31.5 kg)" data-topic-key="freight">{% if is_de %}UN3480 Palettenversand (&gt;31,5 kg){% else %}UN3480 Pallet Freight (&gt;31.5 kg){% endif %}</option>
+                  <option value="B2B / Wholesale">{% if is_de %}B2B / Fachhandel{% else %}B2B / Wholesale{% endif %}</option>
+                </select>
+              </div>
+
+              <div class="cn-field cn-field--full">
+                <label for="cn-contact-body">{% if is_de %}Ihre Nachricht *{% else %}Message *{% endif %}</label>
+                <textarea id="cn-contact-body" name="contact[body]" required placeholder="{% if is_de %}Bitte geben Sie nach Möglichkeit Bestellnummer, Fahrzeug-/Einbaumaß oder PLZ an...{% else %}Please include your order number, model, bay dimensions, or delivery postal code if applicable...{% endif %}"></textarea>
+              </div>
+            </div>
+
+            <p style="margin:0 0 16px;font-size:12.5px;color:#666666;">
+              {%- if is_de -%}
+                Hinweise zur Verarbeitung Ihrer Anfrage finden Sie in unserer <a href="/de/pages/privacy-policy">Datenschutzerklärung (DSGVO)</a>.
+              {%- else -%}
+                See how we handle your inquiry in our <a href="/pages/privacy-policy">Privacy Policy (GDPR)</a>.
+              {%- endif -%}
+            </p>
+
+            <button class="cn-btn" type="submit">{% if is_de %}Nachricht absenden{% else %}Send Message{% endif %}</button>
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const topicParam = (params.get('topic') || '').toLowerCase();
+    if (!topicParam) return;
+    const select = document.querySelector('[data-contact-topic]');
+    if (!select) return;
+    const opt = select.querySelector(`option[data-topic-key="${topicParam}"]`);
+    if (opt) opt.selected = true;
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Canyon EU Contact",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

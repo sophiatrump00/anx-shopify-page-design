@@ -1,0 +1,182 @@
+{{- 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag -}}
+
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+-%}
+
+<div class="cn-page">
+  <section class="cn-band cn-band--hero">
+    <div class="cn-wrap">
+      <div class="cn-split-hero">
+        <div>
+          <p class="cn-eyebrow">{% if is_de %}ÜBER SUNTNEEW EUROPE{% else %}ABOUT SUNTNEEW EUROPE{% endif %}</p>
+          <h1 class="cn-h1">
+            {%- if is_de -%}
+              Zuverlässige LiFePO4- &amp; Starthilfetechnik — direkt ab Lager Deutschland.
+            {%- else -%}
+              Dependable LiFePO4 &amp; Roadside Power — Dispatched from Germany.
+            {%- endif -%}
+          </h1>
+          <p class="cn-lead">
+            {%- if is_de -%}
+              SuntNeew entwickelt tiefzyklusfeste 12,8V-LiFePO4-Batterien für Reisemobile und Boote, kompakte 12V-Starthilfegeräte mit Kompressor sowie modulare 51,2V-Heimspeicher. Alle EU-Bestellungen werden mit gesetzlicher Mehrwertsteuer ab Herford (32049), Deutschland ausgeliefert.
+            {%- else -%}
+              SuntNeew engineers 12.8V LiFePO4 RV batteries, portable 12V jump starters with digital air compressors, and modular 51.2V residential storage systems. EU storefront orders ship VAT-inclusive from Herford (32049), Germany with verified millimeter dimensions and full German EPR compliance.
+            {%- endif -%}
+          </p>
+          <div class="cn-actions">
+            <a class="cn-btn" href="{{ p_prefix }}/pages/shop">{% if is_de %}Alle 16 Modelle entdecken{% else %}Explore Full EU Lineup{% endif %}</a>
+            <a class="cn-btn cn-btn--outline" href="{{ p_prefix }}/pages/power-calculator">{% if is_de %}Leistungsrechner öffnen{% else %}Open Power Planner{% endif %}</a>
+          </div>
+        </div>
+        <figure class="cn-split-hero__media">
+          <img src="{{ 'suntneew-canyon-guide-rv-230ah-bay.jpg' | asset_url }}" alt="SuntNeew 12.8V LiFePO4 installation bay" width="1400" height="875" loading="eager" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cn-band">
+    <div class="cn-wrap">
+      <p class="cn-eyebrow">{% if is_de %}EU-LOGISTIK &amp; KONFORMITÄT{% else %}EU OPERATIONS &amp; COMPLIANCE{% endif %}</p>
+      <h2 class="cn-h2">{% if is_de %}Dokumentierte Technik. Transparente EU-Abwicklung.{% else %}Documented Engineering. Transparent EU Fulfillment.{% endif %}</h2>
+
+      <div class="cn-grid-4" style="margin-top:26px;">
+        <article class="cn-tile">
+          <span class="cn-tile__num">01</span>
+          <h3>{% if is_de %}Lager Herford (DE){% else %}Herford, Germany Hub{% endif %}</h3>
+          <p>
+            {%- if is_de -%}
+              2 Werktage Bearbeitung + 2–5 Werktage Paketlaufzeit (Mo–Fr). 0 € Zollgebühren in DE, AT, NL, BE, FR, IT und ES.
+            {%- else -%}
+              2 business days handling + 2–5 business days parcel transit (Mon–Fri). €0 customs duty across DE, AT, NL, BE, FR, IT, and ES.
+            {%- endif -%}
+          </p>
+          <div class="cn-tile__foot">
+            <a class="cn-text-link" href="{{ p_prefix }}/pages/shipping-policy">{% if is_de %}Versandbedingungen →{% else %}EU Shipping Policy →{% endif %}</a>
+          </div>
+        </article>
+
+        <article class="cn-tile">
+          <span class="cn-tile__num">02</span>
+          <h3>{% if is_de %}Echte Maße &amp; BMS-Grenzen{% else %}Published Specs &amp; BMS Limits{% endif %}</h3>
+          <p>
+            {%- if is_de -%}
+              Exakte Millimeter-Gehäusemaße für europäische Sitzkästen sowie JBD Smart BMS mit 0±3 °C-Ladeschutz und Entladung bis −20 °C.
+            {%- else -%}
+              Exact millimeter bay dimensions before you buy, Grade-A prismatic LiFePO4 cells, and JBD BMS 0±3 °C low-temperature charge cutoff.
+            {%- endif -%}
+          </p>
+          <div class="cn-tile__foot">
+            <a class="cn-text-link" href="{{ p_prefix }}/pages/manuals-certifications">{% if is_de %}Handbücher &amp; Daten →{% else %}Manuals &amp; Docs →{% endif %}</a>
+          </div>
+        </article>
+
+        <article class="cn-tile">
+          <span class="cn-tile__num">03</span>
+          <h3>{% if is_de %}Vollständige EU-EPR &amp; USt-ID{% else %}Verified VAT, EPR &amp; EU-REP{% endif %}</h3>
+          <p>
+            {%- if is_de -%}
+              USt-IdNr. DE466377542 · WEEE DE 57172382 · BattG DE 25482550 · LUCID DE4103453826098 · EU-Bevollmächtigter: VAT SPEED SL, Madrid.
+            {%- else -%}
+              German VAT DE466377542 · WEEE DE 57172382 · BattG DE 25482550 · LUCID DE4103453826098 · EU-REP: VAT SPEED SL (Madrid, Spain).
+            {%- endif -%}
+          </p>
+          <div class="cn-tile__foot">
+            <a class="cn-text-link" href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}Umwelt- &amp; EPR-Hinweise →{% else %}WEEE / BattG / LUCID →{% endif %}</a>
+          </div>
+        </article>
+
+        <article class="cn-tile">
+          <span class="cn-tile__num">04</span>
+          <h3>{% if is_de %}14 Tage Widerruf &amp; Garantie{% else %}14-Day Return &amp; EU Warranty{% endif %}</h3>
+          <p>
+            {%- if is_de -%}
+              14-tägiges gesetzliches EU-Widerrufsrecht, 2 Jahre gesetzliche Gewährleistung plus modellabhängige Herstellergarantie bis zu 5 Jahren.
+            {%- else -%}
+              Statutory 14-day EU right of withdrawal, 2-year EU legal warranty, plus up to 5-year commercial coverage via info@suntneew.com.
+            {%- endif -%}
+          </p>
+          <div class="cn-tile__foot">
+            <a class="cn-text-link" href="{{ p_prefix }}/pages/warranty">{% if is_de %}Garantiebedingungen →{% else %}Warranty Policy →{% endif %}</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cn-band cn-band--tint">
+    <div class="cn-wrap">
+      <p class="cn-eyebrow">{% if is_de %}PRODUKTWELTEN{% else %}PRODUCT SERIES{% endif %}</p>
+      <h2 class="cn-h2">{% if is_de %}Drei spezialisierte Energiesysteme{% else %}Three Focused Power Lineups{% endif %}</h2>
+
+      <div class="cn-grid-3" style="margin-top:26px;">
+        <a class="cn-series-card" href="{{ p_prefix }}/collections/rv-batteries">
+          <div class="cn-series-card__img">
+            <img src="{{ 'suntneew-canyon-cat-real-rv230.jpg' | asset_url }}" alt="12.8V LiFePO4 Batteries" width="900" height="675" loading="lazy" />
+          </div>
+          <div class="cn-series-card__body">
+            <h3>{% if is_de %}12,8V LiFePO4 Wohnmobil-Batterien{% else %}12.8V LiFePO4 RV Batteries{% endif %}</h3>
+            <p>{% if is_de %}Group 24, Group 31 (IP65), 230Ah &amp; 314Ah mit JBD Smart BMS und bis zu 4.000+ Zyklen.{% else %}Group 24, Group 31 (IP65), 230Ah &amp; 314Ah systems with JBD Smart BMS.{% endif %}</p>
+            <span class="cn-text-link" style="margin-top:auto;">{% if is_de %}Serie ansehen →{% else %}Explore Series →{% endif %}</span>
+          </div>
+        </a>
+
+        <a class="cn-series-card" href="{{ p_prefix }}/collections/jump-starters">
+          <div class="cn-series-card__img">
+            <img src="{{ 'suntneew-canyon-cat-real-b21ap.jpg' | asset_url }}" alt="12V Portable Jump Starters" width="900" height="675" loading="lazy" />
+          </div>
+          <div class="cn-series-card__body">
+            <h3>{% if is_de %}12V Starthilfe-Powerbanks{% else %}12V Portable Jump Starters{% endif %}</h3>
+            <p>{% if is_de %}Kompakte Notstart-Booster bis 5.000A Spitzenstrom sowie 150–160 PSI Kompressor-Modelle.{% else %}Compact emergency starters up to 5,000A peak plus 150–160 PSI digital air-compressor models.{% endif %}</p>
+            <span class="cn-text-link" style="margin-top:auto;">{% if is_de %}Serie ansehen →{% else %}Explore Series →{% endif %}</span>
+          </div>
+        </a>
+
+        <a class="cn-series-card" href="{{ p_prefix }}/collections/home-energy-storage">
+          <div class="cn-series-card__img">
+            <img src="{{ 'suntneew-canyon-cat-real-wl5a.jpg' | asset_url }}" alt="51.2V Home Energy Storage" width="900" height="675" loading="lazy" />
+          </div>
+          <div class="cn-series-card__body">
+            <h3>{% if is_de %}51,2V &amp; Hochvolt-Heimspeicher{% else %}51.2V &amp; HV Home Storage{% endif %}</h3>
+            <p>{% if is_de %}WL5A (5,12 kWh), WL10B (10,24 kWh) und VH-Systeme mit CAN/RS485-Schnittstelle per UN3480-Palette.{% else %}WL5A (5.12 kWh), WL10B (10.24 kWh) and VH cabinets via scheduled UN3480 pallet freight.{% endif %}</p>
+            <span class="cn-text-link" style="margin-top:auto;">{% if is_de %}Serie ansehen →{% else %}Explore Series →{% endif %}</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cn-band">
+    <div class="cn-wrap">
+      <div class="cn-doc-support-card" style="margin-top:0;">
+        <div>
+          <p class="cn-eyebrow" style="margin-bottom:4px;">{% if is_de %}BETREIBERGESELLSCHAFT{% else %}LEGAL OPERATOR{% endif %}</p>
+          <strong style="display:block;font-size:17px;font-weight:500;">Shanghai Shunxiangze Clean Energy Technology Co., Ltd.</strong>
+          <span style="font-size:13.5px;color:#555555;">1/F, No. 258 Pingyang Road, Minhang District, 201102 Shanghai · VAT DE466377542 · info@suntneew.com</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="cn-btn cn-btn--sm" href="{{ p_prefix }}/pages/impressum">{% if is_de %}Impressum ansehen{% else %}View Impressum{% endif %}</a>
+          <a class="cn-btn cn-btn--outline cn-btn--sm" href="{{ p_prefix }}/pages/for-business">{% if is_de %}B2B &amp; Fachhandel{% else %}Business &amp; Wholesale{% endif %}</a>
+          <a class="cn-btn cn-btn--outline cn-btn--sm" href="{{ p_prefix }}/pages/contact-us">{% if is_de %}Kontakt{% else %}Contact Us{% endif %}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Canyon EU About",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

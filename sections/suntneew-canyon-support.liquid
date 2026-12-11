@@ -1,63 +1,76 @@
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+-%}
+
 <!-- Canyon DE Service Center (/kundenservice/ style) -->
 <section class="sc-banner" aria-label="Service Center Banner">
   <img class="sc-banner__img" src="{{ 'suntneew-canyon-guide-rv-230ah-bay.jpg' | asset_url }}" alt="SuntNeew European electrical installation bay" width="1400" height="875" loading="eager" />
   <div class="sc-banner__inner">
     <h1 class="sc-banner__title">Service Center</h1>
-    <label class="sc-search-box" aria-label="Search support topics">
+    <label class="sc-search-box" aria-label="{% if is_de %}Support-Themen suchen{% else %}Search support topics{% endif %}">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#555" stroke-width="1.8"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l4 4"/></svg>
-      <input type="search" id="support-search" placeholder="Search topics (IP65, EU-REP, UN3480, 230Ah, SN5)..." />
+      <input type="search" id="support-search" placeholder="{% if is_de %}Themen suchen (IP65, EU-REP, UN3480, 230Ah, SN5)...{% else %}Search topics (IP65, EU-REP, UN3480, 230Ah, SN5)...{% endif %}" />
     </label>
     <div></div>
   </div>
 </section>
 
 <main class="sc-main">
-  <h2 class="sc-h2">Support for your SuntNeew systems</h2>
+  <h2 class="sc-h2">{% if is_de %}Hilfe &amp; Service für Ihre SuntNeew-Systeme{% else %}Support for your SuntNeew systems{% endif %}</h2>
 
   <div class="sc-grid">
     <!-- Card 1: EU Customer Portal -->
     <article class="sc-card">
-      <p class="sc-card__p">Log in to view your registered batteries &amp; boosters, download order invoices, and track Herford parcel shipments.</p>
+      <p class="sc-card__p">{% if is_de %}Melden Sie sich an, um Bestellungen, Rechnungen und Sendungsverfolgungen ab Lager Herford einzusehen.{% else %}Log in to view your registered batteries &amp; boosters, download order invoices, and track Herford parcel shipments.{% endif %}</p>
       <a class="sc-pill-btn" href="{{ routes.account_url }}">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-        Log in / Orders
+        {% if is_de %}Anmelden / Bestellungen{% else %}Log in / Orders{% endif %}
       </a>
     </article>
 
     <!-- Card 2: Herford DE Dispatch -->
     <article class="sc-card">
-      <p class="sc-card__p">Inspect Herford, Germany parcel lead times (7 EU countries, €0 customs), 14-day EU statutory returns, or &gt;31.5 kg UN3480 freight.</p>
+      <p class="sc-card__p">{% if is_de %}Versandlaufzeiten ab Herford (7 EU-Länder, 0 € Zoll), 14-Tage-Widerruf oder UN3480-Spedition über 31,5 kg prüfen.{% else %}Inspect Herford, Germany parcel lead times (7 EU countries, €0 customs), 14-day EU statutory returns, or &gt;31.5 kg UN3480 freight.{% endif %}</p>
       <button type="button" class="sc-pill-btn" data-cat-btn="dispatch">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        Herford Dispatch &amp; Freight
+        {% if is_de %}Versand ab Herford &amp; Fracht{% else %}Herford Dispatch &amp; Freight{% endif %}
       </button>
     </article>
 
     <!-- Card 3: Category filter pills -->
     <article class="sc-card">
-      <p class="sc-card__p">Find support by category:</p>
-      <div class="sc-cat-pills" role="tablist" aria-label="Support categories">
+      <p class="sc-card__p">{% if is_de %}Support nach Kategorie filtern:{% else %}Find support by category:{% endif %}</p>
+      <div class="sc-cat-pills" role="tablist" aria-label="{% if is_de %}Support-Kategorien{% else %}Support categories{% endif %}">
         <button type="button" class="sc-pill-btn is-active" data-cat-btn="lifepo4" role="tab" aria-selected="true">12.8V LiFePO4</button>
-        <button type="button" class="sc-pill-btn" data-cat-btn="boosters" role="tab" aria-selected="false">Jump Starters</button>
-        <button type="button" class="sc-pill-btn" data-cat-btn="home" role="tab" aria-selected="false">Home Storage 51.2V</button>
-        <button type="button" class="sc-pill-btn" data-cat-btn="compliance" role="tab" aria-selected="false">EU-REP &amp; Compliance</button>
-        <button type="button" class="sc-pill-btn" data-cat-btn="dispatch" role="tab" aria-selected="false">Warranty &amp; Returns</button>
+        <button type="button" class="sc-pill-btn" data-cat-btn="boosters" role="tab" aria-selected="false">{% if is_de %}Starthilfe-Booster{% else %}Jump Starters{% endif %}</button>
+        <button type="button" class="sc-pill-btn" data-cat-btn="home" role="tab" aria-selected="false">{% if is_de %}Heimspeicher 51,2V{% else %}Home Storage 51.2V{% endif %}</button>
+        <button type="button" class="sc-pill-btn" data-cat-btn="compliance" role="tab" aria-selected="false">{% if is_de %}EU-REP &amp; Konformität{% else %}EU-REP &amp; Compliance{% endif %}</button>
+        <button type="button" class="sc-pill-btn" data-cat-btn="dispatch" role="tab" aria-selected="false">{% if is_de %}Garantie &amp; Rückgabe{% else %}Warranty &amp; Returns{% endif %}</button>
       </div>
     </article>
 
     <!-- Row 2 Wide Card: SuntNeew Bluetooth App & Manuals -->
     <article class="sc-card sc-card--wide" id="manuals">
       <div>
-        <h3 class="sc-wide-title">SuntNeew Bluetooth 5.0 App &amp; Technical Manuals</h3>
-        <p class="sc-card__p">Everything your battery system needs, in one place.</p>
+        <h3 class="sc-wide-title">{% if is_de %}SuntNeew Bluetooth 5.0 App &amp; Handbücher{% else %}SuntNeew Bluetooth 5.0 App &amp; Technical Manuals{% endif %}</h3>
+        <p class="sc-card__p">{% if is_de %}Alle technischen Unterlagen für Ihr Batteriesystem an einem Ort.{% else %}Everything your battery system needs, in one place.{% endif %}</p>
         <ul class="sc-checklist">
-          <li><span>✓</span><span>Check live cell voltage, current draw &amp; 0±3 °C cold-charge protection status</span></li>
-          <li><span>✓</span><span>Open EN · DE · FR user manuals, UN38.3 / MSDS files &amp; terminal torque rules</span></li>
-          <li><span>✓</span><span>Verify EU-REP contact (VAT SPEED SL, Madrid) &amp; up to 5-year LiFePO4 warranty terms</span></li>
+          <li><span>✓</span><span>{% if is_de %}Zellspannung, Stromfluss &amp; 0±3 °C-Kälteschutzstatus prüfen{% else %}Check live cell voltage, current draw &amp; 0±3 °C cold-charge protection status{% endif %}</span></li>
+          <li><span>✓</span><span>{% if is_de %}DE · EN · FR Benutzerhandbücher, UN38.3 / MSDS &amp; M8-Drehmomentregeln öffnen{% else %}Open EN · DE · FR user manuals, UN38.3 / MSDS files &amp; terminal torque rules{% endif %}</span></li>
+          <li><span>✓</span><span>{% if is_de %}EU-REP (VAT SPEED SL, Madrid) &amp; bis zu 5 Jahre LiFePO4-Garantiebedingungen prüfen{% else %}Verify EU-REP contact (VAT SPEED SL, Madrid) &amp; up to 5-year LiFePO4 warranty terms{% endif %}</span></li>
         </ul>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-          <a class="sc-pill-btn" href="/pages/manuals-certifications">All Manuals &amp; CE/FCC Files →</a>
-          <a class="sc-pill-btn" href="/pages/contact-us">Contact EU Support Desk</a>
+          <a class="sc-pill-btn" href="{{ p_prefix }}/pages/manuals-certifications">{% if is_de %}Alle Handbücher &amp; Zertifikate →{% else %}All Manuals &amp; CE/FCC Files →{% endif %}</a>
+          <a class="sc-pill-btn" href="{{ p_prefix }}/pages/faq">FAQ →</a>
+          <a class="sc-pill-btn" href="{{ p_prefix }}/pages/contact-us">{% if is_de %}EU-Support kontaktieren{% else %}Contact EU Support Desk{% endif %}</a>
         </div>
       </div>
 
@@ -88,62 +101,62 @@
   <section class="sc-detail" id="support-detail-panel" aria-live="polite">
     <div class="sc-detail__head">
       <div>
-        <span class="sc-detail__eyebrow" id="sc-detail-eyebrow">12.8V CAMPERVAN &amp; MARINE LIFEPO4</span>
-        <h3 style="margin:6px 0 0;font-size:22px;font-weight:500;" id="sc-detail-title">Millimeter dimensions, IP65 boundaries &amp; BMS protection</h3>
+        <span class="sc-detail__eyebrow" id="sc-detail-eyebrow">{% if is_de %}12,8V WOHNMOBIL &amp; MARINE LIFEPO4{% else %}12.8V CAMPERVAN &amp; MARINE LIFEPO4{% endif %}</span>
+        <h3 style="margin:6px 0 0;font-size:22px;font-weight:500;" id="sc-detail-title">{% if is_de %}Millimeter-Maße, IP65-Grenzen &amp; BMS-Schutz{% else %}Millimeter dimensions, IP65 boundaries &amp; BMS protection{% endif %}</h3>
       </div>
-      <button type="button" class="sc-pill-btn" id="sc-reset-search-btn" hidden>Clear search</button>
+      <button type="button" class="sc-pill-btn" id="sc-reset-search-btn" hidden>{% if is_de %}Suche löschen{% else %}Clear search{% endif %}</button>
     </div>
 
     <div class="sc-detail__rows" id="sc-detail-rows">
       <div class="sc-detail__row" data-topic-cat="lifepo4">
-        <strong>Exact millimeter dimensions (Check before fitting under European seats)</strong>
-        <p>12.8V · 100Ah (G31) measures 339 × 185 × 218 mm (9.6 kg). Group 24 measures 260 × 170 × 212 mm (9.4 kg). Both 230Ah (20.6 kg) and 314Ah (26.0 kg) measure 522 × 268 × 222 mm. Always measure bay L × W × H in millimeters first — these are not standard European DIN H6/H8 enclosures.</p>
-        <span class="sc-detail__badge">Bay Sizing</span>
+        <strong>{% if is_de %}Exakte Millimeter-Maße (vor dem Einbau in Sitzkästen prüfen){% else %}Exact millimeter dimensions (Check before fitting under European seats){% endif %}</strong>
+        <p>{% if is_de %}12,8V · 100Ah (G31) misst 339 × 185 × 218 mm (9,6 kg). Group 24 misst 260 × 170 × 212 mm (9,4 kg). Sowohl 230Ah (20,6 kg) als auch 314Ah (26,0 kg) messen 522 × 268 × 222 mm. Bitte stets L × B × H im Fach vorab messen.{% else %}12.8V · 100Ah (G31) measures 339 × 185 × 218 mm (9.6 kg). Group 24 measures 260 × 170 × 212 mm (9.4 kg). Both 230Ah (20.6 kg) and 314Ah (26.0 kg) measure 522 × 268 × 222 mm. Always measure bay L × W × H in millimeters first — these are not standard European DIN H6/H8 enclosures.{% endif %}</p>
+        <span class="sc-detail__badge">{% if is_de %}Einbaumaße{% else %}Bay Sizing{% endif %}</span>
       </div>
       <div class="sc-detail__row" data-topic-cat="lifepo4">
-        <strong>IP65 &amp; daily splash boundaries</strong>
-        <p>Only 12.8V · 100Ah (Group 31) holds certified IP65 ingress protection. G24, 230Ah and 314Ah housings are sealed for daily dust and splash resistance only — do not submerge or pressure-wash.</p>
+        <strong>{% if is_de %}IP65 &amp; Spritzwassergrenzen{% else %}IP65 &amp; daily splash boundaries{% endif %}</strong>
+        <p>{% if is_de %}Nur die 12,8V · 100Ah (Group 31) besitzt ein offizielles IP65-Zertifikat. G24, 230Ah und 314Ah sind für normalen Staub- und Spritzwasserschutz im Einbaufach abgedichtet — nicht untertauchen oder hochdruckreinigen.{% else %}Only 12.8V · 100Ah (Group 31) holds certified IP65 ingress protection. G24, 230Ah and 314Ah housings are sealed for daily dust and splash resistance only — do not submerge or pressure-wash.{% endif %}</p>
         <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g31-ip65-certificate-public.pdf?v=1796096238" target="_blank" rel="noopener">G31 IP65 PDF ↗</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="lifepo4">
-        <strong>0±3 °C low-temp charging cutoff &amp; −20 °C discharge</strong>
-        <p>Built-in JBD Smart BMS cuts charging below 0±3 °C to protect Grade-A UL 1642 prismatic cells (passive cutoff only — not self-heating) while delivering reliable discharge down to −20 °C.</p>
-        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230ah-manual-en-fr-de.pdf?v=1796096144" target="_blank" rel="noopener">230Ah Manual ↗</a>
+        <strong>{% if is_de %}0±3 °C Tieftemperatur-Ladeschutz &amp; −20 °C Entladung{% else %}0±3 °C low-temp charging cutoff &amp; −20 °C discharge{% endif %}</strong>
+        <p>{% if is_de %}Das integrierte JBD Smart BMS trennt den Ladestrom unter 0±3 °C zum Zellschutz (passiver Schutz ohne Selbstheizung) und ermöglicht Entladung bis −20 °C.{% else %}Built-in JBD Smart BMS cuts charging below 0±3 °C to protect Grade-A UL 1642 prismatic cells (passive cutoff only — not self-heating) while delivering reliable discharge down to −20 °C.{% endif %}</p>
+        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230ah-manual-en-fr-de.pdf?v=1796096144" target="_blank" rel="noopener">{% if is_de %}230Ah Handbuch ↗{% else %}230Ah Manual ↗{% endif %}</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="boosters">
-        <strong>B21AP (5,000A) vs. M7 / C2 air-compressor jump starters</strong>
-        <p>B21AP delivers 5,000A peak, 160 PSI auto-stop inflation and 20,000mAh USB-C PD 45W output (up to 9.0L petrol / 6.0L diesel). M7 (0.76 kg) and C2 provide 4,000A peak with 150 PSI digital auto-stop.</p>
-        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955" target="_blank" rel="noopener">B21AP Manual ↗</a>
+        <strong>{% if is_de %}B21AP (5.000A) vs. M7 / C2 Kompressor-Starthilfe{% else %}B21AP (5,000A) vs. M7 / C2 air-compressor jump starters{% endif %}</strong>
+        <p>{% if is_de %}B21AP liefert 5.000A Spitzenstrom, 160 PSI Auto-Stop-Kompressor und 20.000 mAh USB-C PD 45W (bis 9,0L Benziner / 6,0L Diesel). M7 (0,76 kg) und C2 bieten 4.000A mit digitalem 150-PSI-Kompressor.{% else %}B21AP delivers 5,000A peak, 160 PSI auto-stop inflation and 20,000mAh USB-C PD 45W output (up to 9.0L petrol / 6.0L diesel). M7 (0.76 kg) and C2 provide 4,000A peak with 150 PSI digital auto-stop.{% endif %}</p>
+        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-user-manual-en-fr-de.pdf?v=1796095955" target="_blank" rel="noopener">{% if is_de %}B21AP Handbuch ↗{% else %}B21AP Manual ↗{% endif %}</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="boosters" hidden>
-        <strong>A20 reverse-polarity safety &amp; Crimson Red / Signal Orange</strong>
-        <p>Compact A20 (1,500A) is stocked in Crimson Red and Signal Orange and intentionally omits forced-short BOOST mode to safeguard vehicle electronics against clamp misconnection.</p>
-        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a20-user-manual-en-fr-de.pdf?v=1796095833" target="_blank" rel="noopener">A20 Manual ↗</a>
+        <strong>{% if is_de %}A20 Verpolungsschutz (Crimson Red / Signal Orange){% else %}A20 reverse-polarity safety &amp; Crimson Red / Signal Orange{% endif %}</strong>
+        <p>{% if is_de %}Der kompakte A20 (1.500A) ist in Crimson Red und Signal Orange erhältlich und verzichtet bewusst auf einen erzwungenen BOOST-Kurzschlussmodus zum Schutz der Fahrzeugelektronik.{% else %}Compact A20 (1,500A) is stocked in Crimson Red and Signal Orange and intentionally omits forced-short BOOST mode to safeguard vehicle electronics against clamp misconnection.{% endif %}</p>
+        <a class="sc-pill-btn" href="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a20-user-manual-en-fr-de.pdf?v=1796095833" target="_blank" rel="noopener">{% if is_de %}A20 Handbuch ↗{% else %}A20 Manual ↗{% endif %}</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="home" hidden>
-        <strong>51.2V WL5A (5.12 kWh), WL10B (10.24 kWh) &amp; VH pallet logistics</strong>
-        <p>Residential storage units exceed 31.5 kg parcel weight limits and ship as UN3480 Class 9 freight on pre-quoted tail-lift pallets with CAN &amp; RS485 BMS inverter bridge.</p>
-        <a class="sc-pill-btn" href="/pages/contact-us?topic=freight">Request Pallet Quote →</a>
+        <strong>{% if is_de %}51,2V WL5A (5,12 kWh), WL10B (10,24 kWh) &amp; VH Palettenlogistik{% else %}51.2V WL5A (5.12 kWh), WL10B (10.24 kWh) &amp; VH pallet logistics{% endif %}</strong>
+        <p>{% if is_de %}Heimspeicher überschreiten das 31,5-kg-Paketlimit und werden per UN3480-Klasse-9-Hebebühnenpalette nach Vorab-Angebot mit CAN &amp; RS485 BMS-Schnittstelle versendet.{% else %}Residential storage units exceed 31.5 kg parcel weight limits and ship as UN3480 Class 9 freight on pre-quoted tail-lift pallets with CAN &amp; RS485 BMS inverter bridge.{% endif %}</p>
+        <a class="sc-pill-btn" href="{{ p_prefix }}/pages/contact-us?topic=freight">{% if is_de %}Palettenangebot anfordern →{% else %}Request Pallet Quote →{% endif %}</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="compliance" id="compliance" hidden>
-        <strong>EU Responsible Person (GPSR Regulation (EU) 2023/988)</strong>
-        <p>Verified EU-REP: VAT SPEED SL · Calle Antonio Salvador N99.1, 28026 Madrid, Spain · services@vatspeed-eu.com. Retailer: Shanghai Shunxiangze Clean Energy Technology Co., Ltd. (VAT DE466377542).</p>
-        <a class="sc-pill-btn" href="/pages/impressum">Legal Notice (Impressum) →</a>
+        <strong>{% if is_de %}EU-Bevollmächtigter (GPSR Verordnung (EU) 2023/988) &amp; EPR{% else %}EU Responsible Person (GPSR Regulation (EU) 2023/988) &amp; EPR{% endif %}</strong>
+        <p>{% if is_de %}EU-REP: VAT SPEED SL · Calle Antonio Salvador N99.1, 28026 Madrid, Spanien · services@vatspeed-eu.com. Betreiber: Shanghai Shunxiangze Clean Energy Technology Co., Ltd. (VAT DE466377542 · WEEE DE 57172382 · BattG DE 25482550 · LUCID DE4103453826098).{% else %}Verified EU-REP: VAT SPEED SL · Calle Antonio Salvador N99.1, 28026 Madrid, Spain · services@vatspeed-eu.com. Retailer: Shanghai Shunxiangze Clean Energy Technology Co., Ltd. (VAT DE466377542 · WEEE DE 57172382 · BattG DE 25482550 · LUCID DE4103453826098).{% endif %}</p>
+        <a class="sc-pill-btn" href="{{ p_prefix }}/pages/impressum">Impressum →</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="compliance" hidden>
-        <strong>Open Safety Dossiers &amp; EN · DE · FR Manuals</strong>
-        <p>Download CE-EMC, RoHS 2, IP65 (G31) and EN/DE/FR user manuals across RV batteries and jump starters.</p>
-        <a class="sc-pill-btn" href="/pages/manuals-certifications">All Certificates &amp; PDFs →</a>
+        <strong>{% if is_de %}Prüfberichte, EPR-Hinweise &amp; EN · DE · FR Handbücher{% else %}Open Safety Dossiers &amp; EN · DE · FR Manuals{% endif %}</strong>
+        <p>{% if is_de %}CE-EMC, RoHS 2, IP65 (G31), gesetzliche BattG-/WEEE-Entsorgungshinweise sowie Handbücher für alle Modelle.{% else %}Download CE-EMC, RoHS 2, IP65 (G31), mandatory BattG/WEEE recycling notices, and EN/DE/FR user manuals.{% endif %}</p>
+        <a class="sc-pill-btn" href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}WEEE / BattG / LUCID →{% else %}WEEE / BattG / LUCID →{% endif %}</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="dispatch" hidden>
-        <strong>Herford DE dispatch, 7 EU countries &amp; VAT terms</strong>
-        <p>Ships direct from Herford, Germany to DE, AT, NL, BE, FR, IT and ES: 2 working days handling + 2–5 working days parcel transit, standard EU VAT included, €0 customs charges.</p>
-        <a class="sc-pill-btn" href="/pages/shipping-policy">EU Shipping Policy →</a>
+        <strong>{% if is_de %}Versand ab Herford (DE), 7 EU-Länder &amp; MwSt.{% else %}Herford DE dispatch, 7 EU countries &amp; VAT terms{% endif %}</strong>
+        <p>{% if is_de %}Direktversand ab Herford, Deutschland nach DE, AT, NL, BE, FR, IT und ES: 2 Werktage Bearbeitung + 2–5 Werktage Paketlaufzeit, inkl. gesetzlicher MwSt., 0 € Zoll.{% else %}Ships direct from Herford, Germany to DE, AT, NL, BE, FR, IT and ES: 2 working days handling + 2–5 working days parcel transit, standard EU VAT included, €0 customs charges.{% endif %}</p>
+        <a class="sc-pill-btn" href="{{ p_prefix }}/pages/shipping-policy">{% if is_de %}EU-Versandbedingungen →{% else %}EU Shipping Policy →{% endif %}</a>
       </div>
       <div class="sc-detail__row" data-topic-cat="dispatch" hidden>
-        <strong>5-Yr LiFePO4 / 2-Yr Booster Warranty &amp; 14-day EU withdrawal</strong>
-        <p>12.8V LiFePO4 batteries carry up to 5-year limited coverage; jump starters carry 2-year limited coverage; 14-day EU statutory return window. Code SN5 saves 5% on parcels €45+.</p>
-        <a class="sc-pill-btn" href="/pages/warranty">Warranty Terms →</a>
+        <strong>{% if is_de %}Bis 5 Jahre LiFePO4 / 2 Jahre Booster-Garantie &amp; 14-Tage-Widerruf{% else %}5-Yr LiFePO4 / 2-Yr Booster Warranty &amp; 14-day EU withdrawal{% endif %}</strong>
+        <p>{% if is_de %}Gesetzliche 2-Jahres-Gewährleistung plus bis zu 5 Jahre LiFePO4-Herstellergarantie / 2 Jahre auf Starthilfen; 14-Tage-Widerruf. Code SN5 spart 5 % ab 45 €.{% else %}12.8V LiFePO4 batteries carry up to 5-year limited coverage; jump starters carry 2-year limited coverage; 14-day EU statutory return window. Code SN5 saves 5% on parcels €45+.{% endif %}</p>
+        <a class="sc-pill-btn" href="{{ p_prefix }}/pages/warranty">{% if is_de %}Garantiebedingungen →{% else %}Warranty Terms →{% endif %}</a>
       </div>
     </div>
   </section>
@@ -151,7 +164,14 @@
 
 <script>
   (() => {
-    const CAT_META = {
+    const isDe = {{ is_de | json }};
+    const CAT_META = isDe ? {
+      lifepo4: { eyebrow: '12,8V WOHNMOBIL & MARINE LIFEPO4', title: 'Millimeter-Maße, IP65-Grenzen & BMS-Schutz' },
+      boosters: { eyebrow: '12V STARTHILFE & KOMPRESSOREN', title: 'B21AP, M7, C2 Kompressor-Daten & A20 Verpolungsschutz' },
+      home: { eyebrow: '51,2V WOHNRAUM-HEIMSPEICHER', title: 'WL5A / WL10B / VH Kommunikation & UN3480-Spedition' },
+      compliance: { eyebrow: 'EU-REP & TECHNISCHE DOKUMENTE', title: 'GPSR Madrid, EPR-Hinweise, Prüfberichte & Handbücher' },
+      dispatch: { eyebrow: 'VERSAND AB HERFORD (DE), GARANTIE & WIDERRUF', title: 'Lieferung in 7 EU-Länder, Garantiezeiten & Code SN5' }
+    } : {
       lifepo4: { eyebrow: '12.8V CAMPERVAN & MARINE LIFEPO4', title: 'Millimeter dimensions, IP65 boundaries & BMS protection' },
       boosters: { eyebrow: '12V ROADSIDE & DIESEL JUMP STARTERS', title: 'B21AP, M7, C2 compressor specs & A20 polarity safety' },
       home: { eyebrow: '51.2V RESIDENTIAL HOME STORAGE', title: 'WL5A / WL10B / VH inverter comms & UN3480 pallet freight' },
@@ -184,8 +204,10 @@
       });
 
       if (q) {
-        eyebrowEl.textContent = 'SEARCH RESULTS · "' + searchEl.value.trim().toUpperCase() + '"';
-        titleEl.textContent = matches ? `${matches} matching support records` : 'No matching records — try IP65, EU-REP, UN3480, 230Ah or SN5';
+        eyebrowEl.textContent = (isDe ? 'SUCHERGEBNISSE · "' : 'SEARCH RESULTS · "') + searchEl.value.trim().toUpperCase() + '"';
+        titleEl.textContent = matches
+          ? (isDe ? `${matches} passende Support-Einträge` : `${matches} matching support records`)
+          : (isDe ? 'Keine Treffer — versuchen Sie IP65, EU-REP, UN3480, 230Ah oder SN5' : 'No matching records — try IP65, EU-REP, UN3480, 230Ah or SN5');
       } else {
         const meta = CAT_META[activeCat] || CAT_META.lifepo4;
         eyebrowEl.textContent = meta.eyebrow;

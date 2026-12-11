@@ -1,14 +1,22 @@
 {{ 'suntneew-support.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag }}
 
-{%- assign support_url = pages['support'].url | default: '/pages/support' -%}
-{%- assign resources_url = pages['manuals-certifications'].url | default: '/pages/manuals-certifications' -%}
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign support_url = pages['support'].url | default: '/pages/support'
+  assign resources_url = pages['manuals-certifications'].url | default: '/pages/manuals-certifications'
+-%}
 
 <section class="sn-support sn-product-support" aria-labelledby="sn-product-support-heading">
   <div class="sn-support__shell sn-product-support__shell">
     <nav class="sn-product-support__breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ support_url }}">{{ section.settings.support_label }}</a>
+      <a href="{{ support_url }}">{% if is_de %}Service Center{% else %}{{ section.settings.support_label }}{% endif %}</a>
       <span aria-hidden="true">/</span>
-      <a href="{{ resources_url }}">{{ section.settings.resources_label }}</a>
+      <a href="{{ resources_url }}">{% if is_de %}Handbücher &amp; Zertifikate{% else %}{{ section.settings.resources_label }}{% endif %}</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{{ section.settings.model }}</span>
     </nav>

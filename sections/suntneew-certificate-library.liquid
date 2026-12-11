@@ -1,4 +1,17 @@
 {{ 'suntneew-certificates.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+-%}
 
 {%- assign product_groups = section.blocks | where: 'type', 'product_group' -%}
 {%- assign documents = section.blocks | where: 'type', 'document' -%}
@@ -6,13 +19,19 @@
 <section class="sn-cert-library" aria-labelledby="sn-cert-library-heading-{{ section.id }}">
   <header class="sn-cert-library__hero">
     <div class="sn-cert-library__shell sn-cert-library__hero-content">
-      {%- if section.settings.eyebrow != blank -%}<p class="sn-cert-library__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
-      <h1 id="sn-cert-library-heading-{{ section.id }}">{{ section.settings.heading }}</h1>
-      {%- if section.settings.intro != blank -%}<p class="sn-cert-library__intro">{{ section.settings.intro }}</p>{%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}<p class="sn-cert-library__eyebrow">{% if is_de %}SICHERHEIT &amp; EU-KONFORMITÄT{% else %}{{ section.settings.eyebrow }}{% endif %}</p>{%- endif -%}
+      <h1 id="sn-cert-library-heading-{{ section.id }}">{% if is_de %}Öffentliche Produktdokumente &amp; Zertifikate{% else %}{{ section.settings.heading }}{% endif %}</h1>
+      {%- if section.settings.intro != blank -%}<p class="sn-cert-library__intro">{% if is_de %}Modellbezogene Konformitätsunterlagen und Prüfberichte für SuntNeew Europe (eu.suntneew.com).{% else %}{{ section.settings.intro }}{% endif %}</p>{%- endif -%}
     </div>
   </header>
 
   <div class="sn-cert-library__shell sn-cert-library__content">
+    <div class="sn-cert-library__eu-bar" aria-label="{% if is_de %}EU-Pflichtangaben{% else %}EU Statutory Registrations{% endif %}">
+      <div class="sn-cert-library__eu-pill"><strong>{% if is_de %}USt-IdNr. (DE){% else %}German VAT ID{% endif %}</strong>DE466377542</div>
+      <div class="sn-cert-library__eu-pill"><strong>WEEE / BattG</strong>DE 57172382 · DE 25482550</div>
+      <div class="sn-cert-library__eu-pill"><strong>LUCID (VerpackG)</strong>DE4103453826098</div>
+      <div class="sn-cert-library__eu-pill"><strong>EU-REP (GPSR)</strong>VAT SPEED SL, Madrid · <a href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}EPR-Hinweise →{% else %}EPR Notice →{% endif %}</a></div>
+    </div>
     {%- if product_groups.size > 0 -%}
       <nav class="sn-cert-library__index" aria-label="{{ section.settings.index_label | escape }}">
         <span class="sn-cert-library__index-label">{{ section.settings.index_label }}</span>
@@ -133,7 +152,7 @@
   "settings": [
     {"type":"text","id":"eyebrow","label":"Eyebrow","default":"SAFETY & COMPLIANCE"},
     {"type":"text","id":"heading","label":"Heading","default":"Public product documents"},
-    {"type":"textarea","id":"intro","label":"Intro","default":"Model-matched documents for products sold on SuntNeew.com. Choose your product and download the public copy."},
+    {"type":"textarea","id":"intro","label":"Intro","default":"Model-matched documents for products sold on eu.suntneew.com. Choose your product and download the public copy."},
     {"type":"text","id":"index_label","label":"Product index label","default":"Browse products"},
     {"type":"text","id":"standards_label","label":"Standards label","default":"Standards"},
     {"type":"text","id":"documents_label","label":"Documents label","default":"Public documents"},

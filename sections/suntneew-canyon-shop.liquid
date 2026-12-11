@@ -1,0 +1,156 @@
+{{- 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag -}}
+
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+
+  assign col_rv = collections['rv-batteries']
+  assign col_jump = collections['jump-starters']
+  assign col_home = collections['home-energy-storage']
+-%}
+
+<div class="cn-page">
+  <section class="cn-band cn-band--hero">
+    <div class="cn-wrap">
+      <p class="cn-eyebrow">{% if is_de %}GESAMTSORTIMENT · EU-LAGER HERFORD{% else %}FULL EU LINEUP · HERFORD DISPATCH{% endif %}</p>
+      <h1 class="cn-h1">{% if is_de %}Alle SuntNeew EU-Produkte{% else %}All SuntNeew Europe Systems{% endif %}</h1>
+      <p class="cn-lead">
+        {%- if is_de -%}
+          Alle Preise in EUR inkl. gesetzlicher MwSt. Kostenloser Paketversand für 12,8V-LiFePO4-Batterien &amp; Starthilfegeräte ab Herford (DE); Heimspeicher per UN3480-Palette.
+        {%- else -%}
+          All prices in EUR incl. statutory VAT. Free parcel dispatch from Herford (Germany) on 12.8V LiFePO4 batteries &amp; jump starters; home cabinets via UN3480 pallet freight.
+        {%- endif -%}
+      </p>
+
+      <div class="cn-pill-tabs" style="margin-top:22px;">
+        <a class="cn-pill-tab is-active" href="#shop-rv">{% if is_de %}12,8V LiFePO4 RV{% else %}12.8V LiFePO4 RV{% endif %} ({{ col_rv.products_count | default: 4 }})</a>
+        <a class="cn-pill-tab" href="#shop-jump">{% if is_de %}12V Starthilfe{% else %}12V Jump Starters{% endif %} ({{ col_jump.products_count | default: 9 }})</a>
+        <a class="cn-pill-tab" href="#shop-home">{% if is_de %}51,2V &amp; HV Heimspeicher{% else %}51.2V &amp; HV Home Storage{% endif %} ({{ col_home.products_count | default: 3 }})</a>
+        <a class="cn-pill-tab" href="{{ p_prefix }}/pages/power-calculator">{% if is_de %}Auswahlhilfe →{% else %}Power Planner →{% endif %}</a>
+      </div>
+    </div>
+  </section>
+
+  {%- if col_rv and col_rv.products.size > 0 -%}
+    <section class="cn-band" id="shop-rv">
+      <div class="cn-wrap">
+        <div class="cn-shop-head">
+          <div>
+            <p class="cn-eyebrow">12.8V LIFEPO4</p>
+            <h2 class="cn-h2">{% if is_de %}Wohnmobil- &amp; Marine-Batterien{% else %}RV &amp; Marine LiFePO4 Batteries{% endif %}</h2>
+          </div>
+          <a class="cn-btn cn-btn--outline cn-btn--sm" href="{{ col_rv.url }}">{% if is_de %}Zur Serie &amp; Vergleich →{% else %}Filter &amp; Compare Series →{% endif %}</a>
+        </div>
+
+        <div class="cn-shop-grid">
+          {%- for prod in col_rv.products limit: 20 -%}
+            <a class="cn-shop-card" href="{{ prod.url }}">
+              <div class="cn-shop-card__stage">
+                {%- if prod.featured_image -%}
+                  <img src="{{ prod.featured_image | image_url: width: 640 }}" alt="{{ prod.title | escape }}" loading="lazy" width="640" height="480" />
+                {%- endif -%}
+              </div>
+              <div class="cn-shop-card__body">
+                <h3 class="cn-shop-card__title">{{ prod.title }}</h3>
+                <div class="cn-shop-card__price-row">
+                  <div>
+                    <span class="cn-shop-card__price">{{ prod.price | money }}</span>
+                    <span class="cn-shop-card__vat">{% if is_de %}inkl. MwSt.{% else %}incl. VAT{% endif %}</span>
+                  </div>
+                  <span class="cn-text-link">{% if is_de %}Details →{% else %}View →{% endif %}</span>
+                </div>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if col_jump and col_jump.products.size > 0 -%}
+    <section class="cn-band cn-band--tint" id="shop-jump">
+      <div class="cn-wrap">
+        <div class="cn-shop-head">
+          <div>
+            <p class="cn-eyebrow">12V ROADSIDE</p>
+            <h2 class="cn-h2">{% if is_de %}Starthilfegeräte &amp; Kompressoren{% else %}Jump Starters &amp; Air Compressors{% endif %}</h2>
+          </div>
+          <a class="cn-btn cn-btn--outline cn-btn--sm" href="{{ col_jump.url }}">{% if is_de %}Alle Modelle filtern →{% else %}Filter &amp; Compare Series →{% endif %}</a>
+        </div>
+
+        <div class="cn-shop-grid">
+          {%- for prod in col_jump.products limit: 20 -%}
+            <a class="cn-shop-card" href="{{ prod.url }}">
+              <div class="cn-shop-card__stage">
+                {%- if prod.featured_image -%}
+                  <img src="{{ prod.featured_image | image_url: width: 640 }}" alt="{{ prod.title | escape }}" loading="lazy" width="640" height="480" />
+                {%- endif -%}
+              </div>
+              <div class="cn-shop-card__body">
+                <h3 class="cn-shop-card__title">{{ prod.title }}</h3>
+                <div class="cn-shop-card__price-row">
+                  <div>
+                    <span class="cn-shop-card__price">{{ prod.price | money }}</span>
+                    <span class="cn-shop-card__vat">{% if is_de %}inkl. MwSt.{% else %}incl. VAT{% endif %}</span>
+                  </div>
+                  <span class="cn-text-link">{% if is_de %}Details →{% else %}View →{% endif %}</span>
+                </div>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if col_home and col_home.products.size > 0 -%}
+    <section class="cn-band" id="shop-home">
+      <div class="cn-wrap">
+        <div class="cn-shop-head">
+          <div>
+            <p class="cn-eyebrow">51.2V &amp; HIGH VOLTAGE</p>
+            <h2 class="cn-h2">{% if is_de %}Wohnraum-Energiespeicher{% else %}Residential Home Energy Storage{% endif %}</h2>
+          </div>
+          <a class="cn-btn cn-btn--outline cn-btn--sm" href="{{ col_home.url }}">{% if is_de %}Zur Serie →{% else %}Explore Series →{% endif %}</a>
+        </div>
+
+        <div class="cn-shop-grid">
+          {%- for prod in col_home.products limit: 20 -%}
+            <a class="cn-shop-card" href="{{ prod.url }}">
+              <div class="cn-shop-card__stage">
+                {%- if prod.featured_image -%}
+                  <img src="{{ prod.featured_image | image_url: width: 640 }}" alt="{{ prod.title | escape }}" loading="lazy" width="640" height="480" />
+                {%- endif -%}
+              </div>
+              <div class="cn-shop-card__body">
+                <h3 class="cn-shop-card__title">{{ prod.title }}</h3>
+                <div class="cn-shop-card__price-row">
+                  <div>
+                    <span class="cn-shop-card__price">{{ prod.price | money }}</span>
+                    <span class="cn-shop-card__vat">{% if is_de %}UN3480-Palette{% else %}UN3480 pallet{% endif %}</span>
+                  </div>
+                  <span class="cn-text-link">{% if is_de %}Details →{% else %}View →{% endif %}</span>
+                </div>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Canyon EU Shop All",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

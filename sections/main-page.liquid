@@ -1,53 +1,82 @@
-{%- liquid
-  assign is_suntneew_about_page = false
-  assign is_suntneew_return_policy_page = false
-  assign is_suntneew_impressum_page = false
+{{- 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag -}}
 
-  if page.handle == 'about-us'
-    assign is_suntneew_about_page = true
-  elsif page.handle == 'return-policy'
-    assign is_suntneew_return_policy_page = true
-  elsif page.handle == 'impressum'
-    assign is_suntneew_impressum_page = true
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
   endif
 
-  assign page_max_width = section.settings.content_width
-
-  if is_suntneew_about_page
-    assign page_max_width = '1200px'
+  assign policy_handles = 'impressum,environmental-compliance,shipping-policy,return-policy,warranty,privacy-policy,terms-conditions,intellectual-property-rights' | split: ','
+  assign is_policy_doc = false
+  if policy_handles contains page.handle
+    assign is_policy_doc = true
   endif
 -%}
 
-{%- if is_suntneew_about_page or is_suntneew_return_policy_page or is_suntneew_impressum_page -%}
-  {{- 'suntneew-static-pages.css' | asset_url | stylesheet_tag -}}
-{%- endif -%}
-
-<style>
-  #shopify-section-{{ section.id }} {
-    --page-max-width: {{ page_max_width }};
-  }
-</style>
-
-<div class="container">
-  <div class="page-spacer">
-    <div class="page{% if is_suntneew_about_page %} page--suntneew-about{% elsif is_suntneew_return_policy_page %} page--suntneew-policy{% elsif is_suntneew_impressum_page %} page--suntneew-impressum{% endif %}">
-      <h1 class="h1 text-center" id="PageHeading-{{ section.id }}">
-        {%- if is_suntneew_about_page -%}
-          About SuntNeew
+<div class="cn-doc-shell">
+  <header class="cn-doc-head">
+    <div class="cn-wrap">
+      <p class="cn-eyebrow">
+        {%- if is_policy_doc -%}
+          {%- if is_de -%}EU-RECHT &amp; RICHTLINIEN{%- else -%}EU COMPLIANCE &amp; POLICIES{%- endif -%}
         {%- else -%}
-          {{- page.title -}}
+          SUNTNEEW EUROPE
         {%- endif -%}
-      </h1>
+      </p>
+      <h1 class="cn-h1" id="PageHeading-{{ section.id }}">{{ page.title }}</h1>
+      <p class="cn-doc-meta">
+        {%- if is_de -%}
+          eu.suntneew.com · Preise in EUR inkl. MwSt. · Versand ab Herford (32049), Deutschland · Shanghai Shunxiangze Clean Energy Technology Co., Ltd.
+        {%- else -%}
+          eu.suntneew.com · Prices in EUR incl. VAT · Dispatched from Herford (32049), Germany · Shanghai Shunxiangze Clean Energy Technology Co., Ltd.
+        {%- endif -%}
+      </p>
+    </div>
+  </header>
 
-      {%- if is_suntneew_about_page -%}
-        {%- render 'suntneew-about-page', section_id: section.id -%}
-      {%- elsif is_suntneew_return_policy_page -%}
-        {%- render 'suntneew-return-policy' -%}
-      {%- elsif page.content != empty -%}
-        <div class="prose">
-          {{ page.content }}
-        </div>
+  <div class="cn-wrap">
+    <div class="cn-doc-layout{% unless is_policy_doc %} cn-doc-layout--single{% endunless %}">
+      {%- if is_policy_doc -%}
+        <nav class="cn-doc-nav" aria-label="{% if is_de %}Rechtliche Hinweise{% else %}Legal & Policy Navigation{% endif %}">
+          <p class="cn-doc-nav__title">{% if is_de %}Pflichtangaben &amp; Richtlinien{% else %}Legal &amp; EU Policies{% endif %}</p>
+          <a href="{{ p_prefix }}/pages/impressum"{% if page.handle == 'impressum' %} class="is-active" aria-current="page"{% endif %}>Impressum (§ 5 DDG)</a>
+          <a href="{{ p_prefix }}/pages/environmental-compliance"{% if page.handle == 'environmental-compliance' %} class="is-active" aria-current="page"{% endif %}>{% if is_de %}Umwelt &amp; EPR (BattG / WEEE){% else %}WEEE / BattG / LUCID{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/shipping-policy"{% if page.handle == 'shipping-policy' %} class="is-active" aria-current="page"{% endif %}>{% if is_de %}EU-Versandbedingungen{% else %}EU Shipping Policy{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/return-policy"{% if page.handle == 'return-policy' %} class="is-active" aria-current="page"{% endif %}>{% if is_de %}Widerruf &amp; 14-Tage-Rückgabe{% else %}14-Day Withdrawal &amp; Returns{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/warranty"{% if page.handle == 'warranty' %} class="is-active" aria-current="page"{% endif %}>{% if is_de %}Gewährleistung &amp; Garantie{% else %}Warranty Policy{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/privacy-policy"{% if page.handle == 'privacy-policy' %} class="is-active" aria-current="page"{% endif %}>{% if is_de %}Datenschutz (DSGVO){% else %}Privacy Policy (GDPR){% endif %}</a>
+          <a href="{{ p_prefix }}/pages/terms-conditions"{% if page.handle == 'terms-conditions' %} class="is-active" aria-current="page"{% endif %}>{% if is_de %}AGB{% else %}Terms &amp; Conditions{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/intellectual-property-rights"{% if page.handle == 'intellectual-property-rights' %} class="is-active" aria-current="page"{% endif %}>{% if is_de %}Schutzrechte{% else %}Intellectual Property{% endif %}</a>
+        </nav>
       {%- endif -%}
+
+      <div class="cn-doc-body">
+        {%- if page.content != blank -%}
+          <div class="cn-doc-prose">
+            {{ page.content }}
+          </div>
+        {%- endif -%}
+
+        <aside class="cn-doc-support-card">
+          <div>
+            <strong style="display:block;font-size:16px;font-weight:500;">
+              {%- if is_de -%}Fragen zu Bestellung, Widerruf oder Konformität?{%- else -%}Questions about your EU order, return, or compliance?{%- endif -%}
+            </strong>
+            <span style="font-size:13.5px;color:#555555;">
+              {%- if is_de -%}Direkter EU-Kundenservice: info@suntneew.com (Mo–Fr, 09:00–18:00 MEZ){%- else -%}Direct EU Support Desk: info@suntneew.com (Mon–Fri, 09:00–18:00 CET){%- endif -%}
+            </span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="cn-btn cn-btn--sm" href="{{ p_prefix }}/pages/contact-us">{% if is_de %}Kontakt aufnehmen{% else %}Contact Support{% endif %}</a>
+            <a class="cn-btn cn-btn--outline cn-btn--sm" href="{{ p_prefix }}/pages/support">{% if is_de %}Service Center{% else %}Service Center{% endif %}</a>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 </div>
@@ -63,26 +92,11 @@
       "id": "content_width",
       "label": "Content width",
       "options": [
-        {
-          "value": "60ch",
-          "label": "Small"
-        },
-        {
-          "value": "80ch",
-          "label": "Medium"
-        },
-        {
-          "value": "100ch",
-          "label": "Large"
-        },
-        {
-          "value": "120ch",
-          "label": "X-Large"
-        },
-        {
-          "value": "100%",
-          "label": "Full width"
-        }
+        { "value": "60ch", "label": "Small" },
+        { "value": "80ch", "label": "Medium" },
+        { "value": "100ch", "label": "Large" },
+        { "value": "120ch", "label": "X-Large" },
+        { "value": "100%", "label": "Full width" }
       ],
       "default": "80ch"
     }

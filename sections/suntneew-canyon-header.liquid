@@ -1,8 +1,16 @@
 {%- liquid
   assign root_href = routes.root_url
   assign cur_iso = request.locale.iso_code | default: 'en' | downcase
-  assign lang_chip = 'DE | EN'
+  assign is_de = false
   if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+  assign lang_chip = 'DE | EN'
+  if is_de
     assign lang_chip = 'DE | DE'
   endif
   assign is_col_page = false
@@ -18,14 +26,14 @@
 <header class="cn-header" id="site-header">
   <div class="cn-header__main">
     <div class="cn-header__left">
-      <button type="button" class="cn-menu-btn" id="open-canyon-nav" aria-label="Open navigation menu" aria-expanded="false">
+      <button type="button" class="cn-menu-btn" id="open-canyon-nav" aria-label="{% if is_de %}Navigationsmenü öffnen{% else %}Open navigation menu{% endif %}" aria-expanded="false">
         <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 1h20M0 7h20M0 13h20"/></svg>
       </button>
       <nav class="cn-header__nav" aria-label="Primary">
         <button type="button" class="cn-nav-trigger{% if is_col_page %} is-current{% endif %}" data-drawer-open="shop">Shop</button>
         <button type="button" class="cn-nav-trigger" data-drawer-open="downloads">Downloads</button>
-        <button type="button" class="cn-nav-trigger" data-drawer-open="guides">Guides</button>
-        <a class="cn-nav-trigger{% if is_support_page %} is-current{% endif %}" href="/pages/support"{% if is_support_page %} aria-current="page"{% endif %}>Support</a>
+        <button type="button" class="cn-nav-trigger" data-drawer-open="guides">{% if is_de %}Ratgeber{% else %}Guides{% endif %}</button>
+        <a class="cn-nav-trigger{% if is_support_page %} is-current{% endif %}" href="{{ p_prefix }}/pages/support"{% if is_support_page %} aria-current="page"{% endif %}>Support</a>
       </nav>
     </div>
 
@@ -34,15 +42,15 @@
     </a>
 
     <div class="cn-header__right">
-      <form class="cn-search" action="{{ routes.search_url }}" method="get" role="search" aria-label="Search systems">
+      <form class="cn-search" action="{{ routes.search_url }}" method="get" role="search" aria-label="{% if is_de %}Produkte suchen{% else %}Search systems{% endif %}">
         <input type="hidden" name="type" value="product" />
         <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#555" stroke-width="1.8"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l4 4"/></svg>
-        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search ..." aria-label="Search SuntNeew products" />
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{% if is_de %}Suchen ...{% else %}Search ...{% endif %}" aria-label="{% if is_de %}SuntNeew Produkte suchen{% else %}Search SuntNeew products{% endif %}" />
       </form>
-      <a class="cn-icon-btn" href="{{ routes.account_url }}" aria-label="EU Account">
+      <a class="cn-icon-btn" href="{{ routes.account_url }}" aria-label="{% if is_de %}EU-Kundenkonto{% else %}EU Account{% endif %}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c1.5-3.4 4.2-4.8 7-4.8s5.5 1.4 7 4.8"/></svg>
       </a>
-      <button type="button" class="cn-icon-btn" data-cn-open-bag aria-label="Shopping Bag">
+      <button type="button" class="cn-icon-btn" data-cn-open-bag aria-label="{% if is_de %}Warenkorb{% else %}Shopping Bag{% endif %}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12h11.4l2.2-8H6.2"/></svg>
         <span data-cn-bag-count>{{ cart.item_count }}</span>
       </button>
@@ -72,9 +80,9 @@
     <div class="cn-left-rail__top">
       <button type="button" class="cn-left-back" id="drawer-back-btn" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
-        <span id="drawer-back-label">Back</span>
+        <span id="drawer-back-label">{% if is_de %}Zurück{% else %}Back{% endif %}</span>
       </button>
-      <button type="button" class="cn-left-close" id="close-canyon-nav" aria-label="Close navigation">
+      <button type="button" class="cn-left-close" id="close-canyon-nav" aria-label="{% if is_de %}Menü schließen{% else %}Close navigation{% endif %}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
     </div>
@@ -83,96 +91,104 @@
       <div data-rail-view="root">
         <button type="button" class="cn-left-row" data-drill="shop">Shop</button>
         <button type="button" class="cn-left-row" data-drill="downloads">Downloads</button>
-        <button type="button" class="cn-left-row" data-drill="guides">Guides</button>
-        <a class="cn-left-row cn-left-row--link" href="/pages/support">Support</a>
+        <button type="button" class="cn-left-row" data-drill="guides">{% if is_de %}Ratgeber{% else %}Guides{% endif %}</button>
+        <a class="cn-left-row cn-left-row--link" href="{{ p_prefix }}/pages/support">Support</a>
       </div>
 
       <div data-rail-view="shop" hidden>
-        <a class="cn-drill-item" href="/collections/rv-batteries">
-          <span class="cn-drill-item__title">12.8V LiFePO4 Batteries</span>
-          <span class="cn-drill-item__sub">100Ah, 230Ah &amp; 314Ah campervan &amp; marine banks.</span>
+        <a class="cn-drill-item" href="{{ p_prefix }}/collections/rv-batteries">
+          <span class="cn-drill-item__title">{% if is_de %}12,8V LiFePO4 Batterien{% else %}12.8V LiFePO4 Batteries{% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}100Ah, 230Ah &amp; 314Ah für Wohnmobil &amp; Boot.{% else %}100Ah, 230Ah &amp; 314Ah campervan &amp; marine banks.{% endif %}</span>
         </a>
-        <a class="cn-drill-item" href="/collections/jump-starters">
-          <span class="cn-drill-item__title">12V Jump Starters</span>
-          <span class="cn-drill-item__sub">5,000A air-compressor boosters &amp; compact packs.</span>
+        <a class="cn-drill-item" href="{{ p_prefix }}/collections/jump-starters">
+          <span class="cn-drill-item__title">{% if is_de %}12V Starthilfegeräte{% else %}12V Jump Starters{% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}5.000A Kompressor-Booster &amp; kompakte Packs.{% else %}5,000A air-compressor boosters &amp; compact packs.{% endif %}</span>
         </a>
-        <a class="cn-drill-item" href="/collections/home-energy-storage">
-          <span class="cn-drill-item__title">51.2V Home Storage</span>
-          <span class="cn-drill-item__sub">5.12 kWh &amp; 10.24 kWh residential solar reserves.</span>
+        <a class="cn-drill-item" href="{{ p_prefix }}/collections/home-energy-storage">
+          <span class="cn-drill-item__title">{% if is_de %}51,2V Heimspeicher{% else %}51.2V Home Storage{% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}5,12 kWh &amp; 10,24 kWh Solar-Speichersysteme.{% else %}5.12 kWh &amp; 10.24 kWh residential solar reserves.{% endif %}</span>
+        </a>
+        <a class="cn-drill-item" href="{{ p_prefix }}/pages/shop">
+          <span class="cn-drill-item__title">{% if is_de %}Alle 16 Modelle ansehen{% else %}View All 16 Models{% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}Komplettübersicht inkl. EUR-Preise.{% else %}Complete EU lineup with EUR VAT-inclusive pricing.{% endif %}</span>
         </a>
       </div>
 
       <div data-rail-view="downloads" hidden>
-        <a class="cn-drill-item" href="/pages/manuals-certifications">
-          <span class="cn-drill-item__title">EU Compliance &amp; EU-REP</span>
-          <span class="cn-drill-item__sub">UN38.3, MSDS, CE, RoHS 2 &amp; Madrid GPSR dossier.</span>
+        <a class="cn-drill-item" href="{{ p_prefix }}/pages/manuals-certifications">
+          <span class="cn-drill-item__title">{% if is_de %}Handbücher &amp; EU-Konformität{% else %}EU Compliance &amp; Manuals{% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}UN38.3, MSDS, CE, RoHS 2 &amp; Madrid GPSR.{% else %}UN38.3, MSDS, CE, RoHS 2 &amp; Madrid GPSR dossier.{% endif %}</span>
         </a>
-        <a class="cn-drill-item" href="/pages/support#manuals">
-          <span class="cn-drill-item__title">User Manuals (EN · DE · FR)</span>
-          <span class="cn-drill-item__sub">Technical guides &amp; torque specs for all EU models.</span>
+        <a class="cn-drill-item" href="{{ p_prefix }}/pages/technology">
+          <span class="cn-drill-item__title">{% if is_de %}Zertifikatsbibliothek{% else %}Certificate Library{% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}Prüfberichte &amp; EPR-Nummern nach Modell.{% else %}Public test reports &amp; EPR numbers by model.{% endif %}</span>
         </a>
-        <a class="cn-drill-item" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-3d-lab">
-          <span class="cn-drill-item__title">8G Structural Build</span>
-          <span class="cn-drill-item__sub">Screw-locked housing, Grade-A cells &amp; JBD BMS.</span>
+        <a class="cn-drill-item" href="{{ p_prefix }}/pages/support#manuals">
+          <span class="cn-drill-item__title">{% if is_de %}Benutzerhandbücher (DE · EN · FR){% else %}User Manuals (EN · DE · FR){% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}Technische Leitfäden &amp; Drehmomentwerte.{% else %}Technical guides &amp; torque specs for all EU models.{% endif %}</span>
         </a>
       </div>
 
       <div data-rail-view="guides" hidden>
         <a class="cn-drill-item" href="{{ root_href }}#closing-showcase" data-close-drawer>
           <span class="cn-drill-item__title">B21AP vs. M7</span>
-          <span class="cn-drill-item__sub">5,000A diesel reserve vs. 0.76 kg portability.</span>
+          <span class="cn-drill-item__sub">{% if is_de %}5.000A Diesel-Reserve vs. 0,76 kg Handlichkeit.{% else %}5,000A diesel reserve vs. 0.76 kg portability.{% endif %}</span>
         </a>
-        <a class="cn-drill-item" href="/collections/rv-batteries#compare">
+        <a class="cn-drill-item" href="{{ p_prefix }}/collections/rv-batteries#compare">
           <span class="cn-drill-item__title">100Ah vs. 230Ah vs. 314Ah</span>
-          <span class="cn-drill-item__sub">Millimeter bay fit &amp; 2,560W inverter matching.</span>
+          <span class="cn-drill-item__sub">{% if is_de %}Millimeter-Maße &amp; 2.560W Wechselrichter-Check.{% else %}Millimeter bay fit &amp; 2,560W inverter matching.{% endif %}</span>
         </a>
-        <a class="cn-drill-item" href="/pages/shipping-policy">
-          <span class="cn-drill-item__title">Parcel vs. Tail-Lift Pallet</span>
-          <span class="cn-drill-item__sub">Free EU parcel &amp; &gt;31.5 kg UN3480 freight explained.</span>
+        <a class="cn-drill-item" href="{{ p_prefix }}/pages/faq">
+          <span class="cn-drill-item__title">{% if is_de %}Häufige Fragen (FAQ){% else %}EU FAQ &amp; Fitment Help{% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}Kälteschutz, IP65, Widerruf &amp; Herford-Versand.{% else %}Low-temp cutoff, IP65, returns &amp; Herford dispatch.{% endif %}</span>
+        </a>
+        <a class="cn-drill-item" href="{{ p_prefix }}/pages/shipping-policy">
+          <span class="cn-drill-item__title">{% if is_de %}Paket vs. Hebebühnen-Palette{% else %}Parcel vs. Tail-Lift Pallet{% endif %}</span>
+          <span class="cn-drill-item__sub">{% if is_de %}Kostenloser Paketversand &amp; &gt;31,5 kg UN3480-Fracht.{% else %}Free EU parcel &amp; &gt;31.5 kg UN3480 freight explained.{% endif %}</span>
         </a>
       </div>
     </div>
 
     <div class="cn-left-zone2">
-      <a class="cn-left-icon-row" href="/pages/power-calculator">
+      <a class="cn-left-icon-row" href="{{ p_prefix }}/pages/power-calculator">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg>
-        <span>Power Calculator</span>
+        <span>{% if is_de %}Leistungsrechner{% else %}Power Calculator{% endif %}</span>
       </a>
-      <a class="cn-left-icon-row" href="/pages/support">
+      <a class="cn-left-icon-row" href="{{ p_prefix }}/pages/support">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01" stroke-linecap="round"/></svg>
-        <span>Support Center</span>
+        <span>Service Center</span>
       </a>
       <a class="cn-left-icon-row" href="{{ routes.account_url }}">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c1.4-3.2 3.8-4.5 6.5-4.5s5.1 1.3 6.5 4.5"/></svg>
-        <span>Login / Register</span>
+        <span>{% if is_de %}Anmelden / Registrieren{% else %}Login / Register{% endif %}</span>
       </a>
-      <a class="cn-left-icon-row" href="/pages/shipping-policy">
+      <a class="cn-left-icon-row" href="{{ p_prefix }}/pages/shipping-policy">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="11"/><path d="M15 9h4l3 3v5h-7V9z"/><circle cx="6.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>
-        <span>EU Shipping &amp; Dispatch</span>
+        <span>{% if is_de %}EU-Versand ab Herford{% else %}EU Shipping &amp; Dispatch{% endif %}</span>
       </a>
     </div>
 
     <div class="cn-left-zone3">
-      <a class="cn-left-sec-link" href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-specs">
+      <a class="cn-left-sec-link" href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery#specs">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5">
           <path d="M12 3a9 9 0 0 1 7.8 4.5" stroke="#e2554f"/>
           <path d="M19.8 7.5A9 9 0 0 1 16.5 19.8" stroke="#f2a93b"/>
           <path d="M16.5 19.8A9 9 0 0 1 4.2 16.5" stroke="#41a86d"/>
           <path d="M4.2 16.5A9 9 0 0 1 12 3" stroke="#3c82dc"/>
         </svg>
-        <span>12V–48V Bay Fit Check</span>
+        <span>{% if is_de %}12V–48V Maße &amp; Einbau-Check{% else %}12V–48V Bay Fit Check{% endif %}</span>
       </a>
-      <a class="cn-left-sec-link" href="/pages/contact-us?topic=freight">
-        <span>UN3480 Pallet Quote (&gt;31.5 kg)</span>
+      <a class="cn-left-sec-link" href="{{ p_prefix }}/pages/contact-us?topic=freight">
+        <span>{% if is_de %}UN3480-Palettenangebot (&gt;31,5 kg){% else %}UN3480 Pallet Quote (&gt;31.5 kg){% endif %}</span>
       </a>
     </div>
 
     <div class="cn-left-locale">
       {%- assign toggle_target = '/de' -%}
-      {%- if cur_iso == 'de' -%}{%- assign toggle_target = '/' -%}{%- endif -%}
+      {%- if is_de -%}{%- assign toggle_target = '/' -%}{%- endif -%}
       <a class="cn-pill-chip" href="{{ toggle_target }}">
         <svg width="13" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span>{% if cur_iso == 'de' %}Switch to English (DE | EN){% else %}Wechseln zu Deutsch (DE | DE){% endif %}</span>
+        <span>{% if is_de %}Switch to English (DE | EN){% else %}Wechseln zu Deutsch (DE | DE){% endif %}</span>
       </a>
     </div>
   </aside>
@@ -183,21 +199,21 @@
   <div class="cn-drawer">
     <div>
       <div class="cn-drawer__head">
-        <strong style="font-size:20px;font-weight:500;">Your EU Bag</strong>
-        <button type="button" class="cn-pill-chip" id="close-cn-bag-btn" style="height:32px;">Close ×</button>
+        <strong style="font-size:20px;font-weight:500;">{% if is_de %}Ihr EU-Warenkorb{% else %}Your EU Bag{% endif %}</strong>
+        <button type="button" class="cn-pill-chip" id="close-cn-bag-btn" style="height:32px;">{% if is_de %}Schließen ×{% else %}Close ×{% endif %}</button>
       </div>
       <div id="cn-bag-items" style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
-        <p style="font-size:13.5px;color:#666;">Loading bag...</p>
+        <p style="font-size:13.5px;color:#666;">{% if is_de %}Warenkorb wird geladen...{% else %}Loading bag...{% endif %}</p>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #e6e6e6;padding-top:14px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;">
-        <span style="font-size:13px;color:#555;">Subtotal (incl. EU VAT)</span>
+        <span style="font-size:13px;color:#555;">{% if is_de %}Zwischensumme (inkl. MwSt.){% else %}Subtotal (incl. EU VAT){% endif %}</span>
         <strong id="cn-bag-total" style="font-size:22px;font-weight:500;">{{ cart.total_price | money }}</strong>
       </div>
-      <span style="font-size:12px;color:#767676;">Code <strong>SN5</strong> takes 5% off single-unit parcel orders €45+ at checkout.</span>
-      <a href="/checkout" class="cn-pill cn-pill--dark" style="width:100%;">Proceed to Checkout</a>
-      <a href="{{ routes.cart_url }}" class="cn-pill cn-pill--outline" style="width:100%;">View Full Cart</a>
+      <span style="font-size:12px;color:#767676;">{% if is_de %}Mit Code <strong>SN5</strong> sparen Sie 5 % auf Einzelpakete ab 45 € im Checkout.{% else %}Code <strong>SN5</strong> takes 5% off single-unit parcel orders €45+ at checkout.{% endif %}</span>
+      <a href="/checkout" class="cn-pill cn-pill--dark" style="width:100%;">{% if is_de %}Zur Kasse{% else %}Proceed to Checkout{% endif %}</a>
+      <a href="{{ routes.cart_url }}" class="cn-pill cn-pill--outline" style="width:100%;">{% if is_de %}Warenkorb ansehen{% else %}View Full Cart{% endif %}</a>
     </div>
   </div>
 </div>

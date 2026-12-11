@@ -1,32 +1,45 @@
 {{ 'suntneew-support.css' | asset_url | stylesheet_tag }}
+{{ 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag }}
 
-{%- assign support_url = pages['support'].url | default: '/pages/support' -%}
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+  assign support_url = pages['support'].url | default: '/pages/support'
+-%}
 
 <section class="sn-support sn-resource-directory" data-resource-directory="{{ section.id }}" aria-labelledby="sn-resource-directory-heading">
   <div class="sn-support__shell sn-resource-directory__shell">
     <nav class="sn-resource-directory__breadcrumb" aria-label="{{ section.settings.breadcrumb_label | escape }}">
-      <a href="{{ support_url }}">{{ section.settings.support_label }}</a>
+      <a href="{{ support_url }}">{% if is_de %}Service Center{% else %}{{ section.settings.support_label }}{% endif %}</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">{{ section.settings.breadcrumb_current }}</span>
+      <span aria-current="page">{% if is_de %}Handbücher &amp; Zertifikate{% else %}{{ section.settings.breadcrumb_current }}{% endif %}</span>
     </nav>
 
     <header class="sn-resource-directory__hero">
-      <p class="sn-support__eyebrow">{{ section.settings.eyebrow }}</p>
-      <h1 id="sn-resource-directory-heading">{{ section.settings.heading }}</h1>
-      <p>{{ section.settings.intro }}</p>
+      <p class="sn-support__eyebrow">{% if is_de %}PRODUKTDOKUMENTATION{% else %}{{ section.settings.eyebrow }}{% endif %}</p>
+      <h1 id="sn-resource-directory-heading">{% if is_de %}Handbücher &amp; Zertifikate{% else %}{{ section.settings.heading }}{% endif %}</h1>
+      <p>{% if is_de %}Suchen Sie nach Modellnummer oder Kategorie, um Handbücher, Einbaumaße und EU-Konformitätsunterlagen abzurufen.{% else %}{{ section.settings.intro }}{% endif %}</p>
     </header>
 
     <div class="sn-resource-directory__tools" role="search" aria-label="{{ section.settings.search_region_label | escape }}">
       <div class="sn-resource-directory__search">
-        <label for="{{ section.id }}-search">{{ section.settings.search_label }}</label>
-        <input id="{{ section.id }}-search" type="search" data-resource-search placeholder="{{ section.settings.search_placeholder | escape }}" autocomplete="off">
+        <label for="{{ section.id }}-search">{% if is_de %}Nach Modell oder Produkt suchen{% else %}{{ section.settings.search_label }}{% endif %}</label>
+        <input id="{{ section.id }}-search" type="search" data-resource-search placeholder="{% if is_de %}z. B. B21AP, G31, 230Ah...{% else %}{{ section.settings.search_placeholder | escape }}{% endif %}" autocomplete="off">
       </div>
       <div class="sn-resource-directory__filter">
-        <label for="{{ section.id }}-category">{{ section.settings.filter_label }}</label>
+        <label for="{{ section.id }}-category">{% if is_de %}Produktkategorie{% else %}{{ section.settings.filter_label }}{% endif %}</label>
         <select id="{{ section.id }}-category" data-resource-category>
-          <option value="">{{ section.settings.all_label }}</option>
-          <option value="jump-starters">{{ section.settings.jump_starters_label }}</option>
-          <option value="rv-batteries">{{ section.settings.rv_batteries_label }}</option>
+          <option value="">{% if is_de %}Alle Produkte{% else %}{{ section.settings.all_label }}{% endif %}</option>
+          <option value="jump-starters">{% if is_de %}12V Starthilfegeräte{% else %}{{ section.settings.jump_starters_label }}{% endif %}</option>
+          <option value="rv-batteries">{% if is_de %}12,8V LiFePO4 Wohnmobil-Batterien{% else %}{{ section.settings.rv_batteries_label }}{% endif %}</option>
+          <option value="home-energy-storage">{% if is_de %}51,2V &amp; HV Heimspeicher{% else %}{{ section.settings.home_energy_label }}{% endif %}</option>
         </select>
       </div>
       <div class="sn-resource-directory__result" data-resource-count aria-live="polite"></div>

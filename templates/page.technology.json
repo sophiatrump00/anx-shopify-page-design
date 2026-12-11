@@ -265,11 +265,71 @@
             "link": "",
             "public_copy_ready": true
           }
+        },
+        "c2_group": {
+          "type": "product_group",
+          "settings": {
+            "group_key": "jump-c2",
+            "anchor_id": "jump-c2",
+            "icon": "jump",
+            "family": "JUMP STARTERS",
+            "title": "C2 jump starter + compressor",
+            "model_line": "C2 · 4000A peak · 150 PSI digital air compressor",
+            "standards": "CE|RoHS|UN38.3|SDS|EU-REP VAT SPEED SL",
+            "support_url": "/pages/support-c2",
+            "support_label": "Manual & Support"
+          }
+        },
+        "b21ap_group": {
+          "type": "product_group",
+          "settings": {
+            "group_key": "jump-b21ap",
+            "anchor_id": "jump-b21ap",
+            "icon": "jump",
+            "family": "JUMP STARTERS",
+            "title": "B21AP jump starter + compressor",
+            "model_line": "B21AP · 5000A peak · 160 PSI · USB-C PD 45W",
+            "standards": "CE|RoHS|UN38.3|SDS|EU-REP VAT SPEED SL",
+            "support_url": "/pages/support-b21ap",
+            "support_label": "Manual & Support"
+          }
+        },
+        "m7_group": {
+          "type": "product_group",
+          "settings": {
+            "group_key": "jump-m7",
+            "anchor_id": "jump-m7",
+            "icon": "jump",
+            "family": "JUMP STARTERS",
+            "title": "M7 jump starter + compressor",
+            "model_line": "M7 · 4000A peak · 150 PSI · 0.76 kg",
+            "standards": "CE|RoHS|UN38.3|SDS|EU-REP VAT SPEED SL",
+            "support_url": "/pages/support-m7",
+            "support_label": "Manual & Support"
+          }
+        },
+        "oj02_group": {
+          "type": "product_group",
+          "settings": {
+            "group_key": "jump-oj02",
+            "anchor_id": "jump-oj02",
+            "icon": "jump",
+            "family": "JUMP STARTERS",
+            "title": "OJ02 OBD2 jump starter",
+            "model_line": "OJ02 · Portable 12V booster + OBD2 memory saver",
+            "standards": "CE|RoHS|UN38.3|SDS|EU-REP VAT SPEED SL",
+            "support_url": "/pages/support-oj02",
+            "support_label": "Manual & Support"
+          }
         }
       },
       "block_order": [
         "a20_group", "a20_fcc",
         "a3_group", "a3_fcc",
+        "b21ap_group",
+        "c2_group",
+        "m7_group",
+        "oj02_group",
         "kb700_group",
         "u23_group", "u23_fcc",
         "u32_group", "u32_fcc",
@@ -279,7 +339,7 @@
       "settings": {
         "eyebrow": "SAFETY & COMPLIANCE",
         "heading": "Public product documents",
-        "intro": "Model-matched documents for products sold on SuntNeew.com. Choose your product and download the public copy.",
+        "intro": "Model-matched compliance dossiers and public test reports for products sold on eu.suntneew.com (SuntNeew Europe).",
         "index_label": "Browse products",
         "standards_label": "Standards",
         "documents_label": "Public documents",

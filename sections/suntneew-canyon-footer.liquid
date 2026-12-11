@@ -1,21 +1,29 @@
 {%- liquid
   assign root_href = routes.root_url
   assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
 -%}
 
 <footer class="cn-footer">
   <div class="cn-wrap">
     <div class="cn-footer__news">
       <div>
-        <span class="cn-footer__news-label">First EU Order</span>
-        <button type="button" class="cn-pill cn-pill--outline-dark" onclick="navigator.clipboard?.writeText('SN5').catch(()=>{});window.SuntNeewToast?.('Code SN5 copied — 5% off EU orders €45+')">Direct Offer · Save 5% (SN5)</button>
+        <span class="cn-footer__news-label">{% if is_de %}Erste EU-Bestellung{% else %}First EU Order{% endif %}</span>
+        <button type="button" class="cn-pill cn-pill--outline-dark" onclick="navigator.clipboard?.writeText('SN5').catch(()=>{});window.SuntNeewToast?.('{% if is_de %}Code SN5 kopiert — 5 % Rabatt ab 45 €{% else %}Code SN5 copied — 5% off EU orders €45+{% endif %}')">{% if is_de %}Direkt-Rabatt · 5 % sparen (SN5){% else %}Direct Offer · Save 5% (SN5){% endif %}</button>
       </div>
       <div>
-        <span class="cn-footer__news-label">System Sizing</span>
-        <a class="cn-pill cn-pill--outline-dark" href="/pages/power-calculator">Power &amp; Runtime Calculator</a>
+        <span class="cn-footer__news-label">{% if is_de %}Systemauslegung{% else %}System Sizing{% endif %}</span>
+        <a class="cn-pill cn-pill--outline-dark" href="{{ p_prefix }}/pages/power-calculator">{% if is_de %}Leistungs- &amp; Laufzeitrechner{% else %}Power &amp; Runtime Calculator{% endif %}</a>
       </div>
       <div>
-        <span class="cn-footer__news-label">Herford Warehouse Dispatch</span>
+        <span class="cn-footer__news-label">{% if is_de %}Versand ab Lager Herford (DE){% else %}Herford Warehouse Dispatch{% endif %}</span>
         <div class="cn-social-row">
           <span class="cn-social-dot">DE</span>
           <span class="cn-social-dot">CE</span>
@@ -32,48 +40,52 @@
       </div>
 
       <div class="cn-footer__col">
-        <h4>Products</h4>
-        <a href="/collections/rv-batteries">12.8V LiFePO4 Batteries</a>
-        <a href="/collections/jump-starters">12V Jump Starters</a>
-        <a href="/collections/home-energy-storage">51.2V Home Storage</a>
-        <a href="/pages/shop">Full Lineup Overview</a>
+        <h4>{% if is_de %}Produkte{% else %}Products{% endif %}</h4>
+        <a href="{{ p_prefix }}/collections/rv-batteries">{% if is_de %}12,8V LiFePO4 Batterien{% else %}12.8V LiFePO4 Batteries{% endif %}</a>
+        <a href="{{ p_prefix }}/collections/jump-starters">{% if is_de %}12V Starthilfegeräte{% else %}12V Jump Starters{% endif %}</a>
+        <a href="{{ p_prefix }}/collections/home-energy-storage">{% if is_de %}51,2V Heimspeicher{% else %}51.2V Home Storage{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/shop">{% if is_de %}Alle Produkte{% else %}Full Lineup Overview{% endif %}</a>
       </div>
 
       <div class="cn-footer__col">
-        <h4>Engineering</h4>
-        <a href="/products/suntneew-12-8v-230ah-lifepo4-rv-battery#pdp-3d-lab">3D Cell Inspection</a>
-        <a href="/pages/power-calculator">Power Planner</a>
-        <a href="/pages/manuals-certifications">CE / RoHS / UN38.3</a>
-        <a href="/pages/support">Service Center</a>
+        <h4>{% if is_de %}Technik &amp; Hilfe{% else %}Engineering{% endif %}</h4>
+        <a href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery#specs">{% if is_de %}230Ah Technische Daten{% else %}230Ah Specifications{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/power-calculator">{% if is_de %}Leistungsrechner{% else %}Power Planner{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/manuals-certifications">{% if is_de %}Handbücher &amp; PDFs{% else %}Manuals &amp; Docs{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/technology">{% if is_de %}Zertifikate &amp; Konformität{% else %}Compliance &amp; Certs{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/faq">FAQ</a>
+        <a href="{{ p_prefix }}/pages/support">Service Center</a>
       </div>
 
       <div class="cn-footer__col">
-        <h4>EU Dispatch &amp; Policies</h4>
-        <a href="/pages/shipping-policy">EU Shipping Policy</a>
-        <a href="/pages/return-policy">14-Day Right of Withdrawal</a>
-        <a href="/pages/warranty">Warranty Policy</a>
-        <a href="/pages/terms-conditions">Terms &amp; Conditions</a>
+        <h4>{% if is_de %}Versand &amp; Richtlinien{% else %}EU Dispatch &amp; Policies{% endif %}</h4>
+        <a href="{{ p_prefix }}/pages/shipping-policy">{% if is_de %}EU-Versandbedingungen{% else %}EU Shipping Policy{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/return-policy">{% if is_de %}14-Tage-Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/warranty">{% if is_de %}Garantiebedingungen{% else %}Warranty Policy{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/terms-conditions">{% if is_de %}AGB{% else %}Terms &amp; Conditions{% endif %}</a>
       </div>
 
       <div class="cn-footer__col">
-        <h4>Company &amp; Legal</h4>
-        <a href="/pages/impressum">Legal Notice (Impressum)</a>
-        <a href="/pages/privacy-policy">Privacy Policy (GDPR)</a>
-        <a href="/pages/for-business">Business &amp; Wholesale</a>
-        <a href="/pages/contact-us">Contact Us</a>
+        <h4>{% if is_de %}Unternehmen &amp; Recht{% else %}Company &amp; Legal{% endif %}</h4>
+        <a href="{{ p_prefix }}/pages/impressum">{% if is_de %}Impressum (§ 5 DDG){% else %}Legal Notice (Impressum){% endif %}</a>
+        <a href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}WEEE / BattG / LUCID{% else %}WEEE / BattG / LUCID{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/privacy-policy">{% if is_de %}Datenschutz (DSGVO){% else %}Privacy Policy (GDPR){% endif %}</a>
+        <a href="{{ p_prefix }}/pages/about-us">{% if is_de %}Über SuntNeew{% else %}About SuntNeew{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/for-business">{% if is_de %}B2B &amp; Fachhandel{% else %}Business &amp; Wholesale{% endif %}</a>
+        <a href="{{ p_prefix }}/pages/contact-us">{% if is_de %}Kontakt{% else %}Contact Us{% endif %}</a>
       </div>
 
       <div class="cn-footer__col">
-        <h4>Compliance Desk</h4>
-        <span>Herford Warehouse, DE</span>
-        <span>2 Working Days Handling</span>
-        <span>Free Parcel: DE / AT / NL / BE / FR / IT / ES</span>
+        <h4>{% if is_de %}EU-Service &amp; Lager{% else %}Compliance Desk{% endif %}</h4>
+        <span>{% if is_de %}Lager Herford (32049), DE{% else %}Herford Warehouse, DE{% endif %}</span>
+        <span>{% if is_de %}2 Werktage Bearbeitung{% else %}2 Working Days Handling{% endif %}</span>
+        <span>{% if is_de %}Kostenloser Paketversand: DE / AT / NL / BE / FR / IT / ES{% else %}Free Parcel: DE / AT / NL / BE / FR / IT / ES{% endif %}</span>
         <a href="mailto:info@suntneew.com">info@suntneew.com</a>
       </div>
     </div>
 
     <div class="cn-footer__bottom">
-      <span>Shanghai Shunxiangze Clean Energy Technology Co., Ltd. · VAT DE466377542 · EU-REP: VAT SPEED SL (Calle Antonio Salvador N99.1, 28026 Madrid, ES)</span>
+      <span>Shanghai Shunxiangze Clean Energy Technology Co., Ltd. · VAT DE466377542 · WEEE DE 57172382 · BattG DE 25482550 · LUCID DE4103453826098 · EU-REP: VAT SPEED SL (Madrid, ES)</span>
       <a class="cn-pill-chip" href="{% if cur_iso == 'de' %}/{% else %}/de{% endif %}">
         {% if cur_iso == 'de' %}DE | DE · € EUR{% else %}DE | EN · € EUR{% endif %}
       </a>

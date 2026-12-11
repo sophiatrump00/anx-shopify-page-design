@@ -1,0 +1,172 @@
+{{- 'suntneew-canyon-pages.css' | asset_url | stylesheet_tag -}}
+
+{%- liquid
+  assign cur_iso = request.locale.iso_code | default: 'en' | downcase
+  assign is_de = false
+  if cur_iso == 'de'
+    assign is_de = true
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+-%}
+
+<div class="cn-page">
+  <section class="cn-band cn-band--hero">
+    <div class="cn-wrap">
+      <p class="cn-eyebrow">{% if is_de %}B2B · FACHHANDEL · SPEDITION{% else %}B2B · WHOLESALE · UN3480 FREIGHT{% endif %}</p>
+      <h1 class="cn-h1">
+        {%- if is_de -%}
+          Europäische B2B-Belieferung, Fachhandel &amp; UN3480-Palettenversand.
+        {%- else -%}
+          SuntNeew Europe Partner &amp; UN3480 Freight Desk.
+        {%- endif -%}
+      </h1>
+      <p class="cn-lead">
+        {%- if is_de -%}
+          Direktbezug für Reisemobil-Ausbauer, Kfz-Werkstätten, Flottenbetreiber und Solar-Installateure ab unserem Lager in Herford (32049), Deutschland — mit deutscher USt-IdNr. DE466377542 und vollständigen EU-Konformitätsunterlagen.
+        {%- else -%}
+          Direct EU stock from Herford (32049), Germany for RV dealerships, camper upfitters, automotive fleets, and solar installers — billed with German VAT ID DE466377542 and backed by CE, RoHS, UN38.3, and BattG/WEEE documentation.
+        {%- endif -%}
+      </p>
+    </div>
+  </section>
+
+  <section class="cn-band">
+    <div class="cn-wrap">
+      <div class="cn-grid-3">
+        <article class="cn-tile">
+          <span class="cn-tile__num">01</span>
+          <h3>{% if is_de %}Reisemobil-Ausbauer &amp; Marine{% else %}RV Upfitters &amp; Marine Dealers{% endif %}</h3>
+          <p>
+            {%- if is_de -%}
+              12,8V LiFePO4-Batterien (100Ah G24/G31, 230Ah, 314Ah) mit Staffelpreisen und 2 Werktagen Bearbeitung ab Herford (DE).
+            {%- else -%}
+              Volume pricing on 12.8V LiFePO4 batteries (100Ah G24/G31, 230Ah, 314Ah) dispatched from Herford, Germany within 2 business days.
+            {%- endif -%}
+          </p>
+        </article>
+
+        <article class="cn-tile">
+          <span class="cn-tile__num">02</span>
+          <h3>{% if is_de %}Kfz-Werkstätten &amp; Flotten{% else %}Automotive Workshops &amp; Fleets{% endif %}</h3>
+          <p>
+            {%- if is_de -%}
+              Robuste 12V-Starthilfegeräte (B21AP 5.000A, M7, C2, A3, A20, U23, U32, OJ02) für Pannenhilfe, Autohäuser und Fuhrparks.
+            {%- else -%}
+              Fleet and workshop bundles for B21AP (5,000A + 160 PSI), M7, C2, A3, A20, U23, U32, and OJ02 jump starters with EU-REP compliance.
+            {%- endif -%}
+          </p>
+        </article>
+
+        <article class="cn-tile">
+          <span class="cn-tile__num">03</span>
+          <h3>{% if is_de %}51,2V Heimspeicher &amp; UN3480-Palette{% else %}51.2V Home Storage &amp; UN3480 Freight{% endif %}</h3>
+          <p>
+            {%- if is_de -%}
+              Batterieschränke über 31,5 kg (WL5A, WL10B, VH) werden als Gefahrgutklasse 9 auf Hebebühnen-Paletten nach Vorab-Angebot geliefert.
+            {%- else -%}
+              Units exceeding 31.5 kg parcel limits (WL5A, WL10B, VH) ship via scheduled UN3480 Class 9 tail-lift pallet freight from Herford, DE.
+            {%- endif -%}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cn-band cn-band--tint">
+    <div class="cn-wrap">
+      <div class="cn-contact-grid">
+        <div>
+          <p class="cn-eyebrow">{% if is_de %}EU-HANDELSFAKTIONEN{% else %}EU COMMERCIAL READINESS{% endif %}</p>
+          <h2 class="cn-h2">{% if is_de %}Rechnungsstellung &amp; Compliance aus einer Hand{% else %}VAT Invoicing &amp; Documentation Ready{% endif %}</h2>
+          <p class="cn-lead" style="font-size:15px;">
+            {%- if is_de -%}
+              Wir stellen ordnungsgemäße EU-Rechnungen mit ausgewiesener deutscher USt-IdNr. (DE466377542) aus und liefern zu jedem Modell CE-EMC-, RoHS-, UN38.3- und SDS-Unterlagen.
+            {%- else -%}
+              Every B2B order includes proper EUR VAT invoicing (DE466377542) plus model-matched CE-EMC, RoHS, UN38.3, and SDS dossiers for EU customs and commercial compliance.
+            {%- endif -%}
+          </p>
+
+          <div class="cn-tile cn-tile--white" style="margin-top:22px;">
+            <h3>{% if is_de %}Direkter B2B-Kontakt{% else %}Direct Partner Contact{% endif %}</h3>
+            <p><strong>Email:</strong> <a href="mailto:info@suntneew.com">info@suntneew.com</a></p>
+            <p><strong>{% if is_de %}Abwicklung:{% else %}Fulfillment Hub:{% endif %}</strong> Herford (32049), Germany</p>
+            <p><strong>{% if is_de %}Betreiber:{% else %}Entity:{% endif %}</strong> Shanghai Shunxiangze Clean Energy Technology Co., Ltd. (VAT DE466377542)</p>
+            <div class="cn-tile__foot">
+              <a class="cn-text-link" href="{{ p_prefix }}/pages/technology">{% if is_de %}Zertifikatsbibliothek →{% else %}Certificate Library →{% endif %}</a>
+              <a class="cn-text-link" href="{{ p_prefix }}/pages/impressum">Impressum →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cn-form-card">
+          <p class="cn-eyebrow">{% if is_de %}ANFRAGE SENDEN{% else %}PARTNER INQUIRY{% endif %}</p>
+          <h3 style="margin:0 0 18px;font-size:22px;font-weight:500;">
+            {%- if is_de -%}B2B- oder Palettenangebot anfordern{%- else -%}Request Wholesale or Freight Quote{%- endif -%}
+          </h3>
+
+          {%- form 'contact', id: 'cn-b2b-form' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="cn-alert cn-alert--success">
+                {%- if is_de -%}Vielen Dank. Ihre B2B-Anfrage wurde übermittelt — wir antworten innerhalb eines Werktags.{%- else -%}Thank you. Your partner inquiry has been sent — our EU desk responds within 1 business day.{%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- if form.errors -%}
+              <div class="cn-alert cn-alert--error">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div class="cn-form-grid">
+              <div class="cn-field">
+                <label for="b2b-name">{% if is_de %}Ihr Name *{% else %}Full Name *{% endif %}</label>
+                <input id="b2b-name" type="text" name="contact[name]" value="{{ customer.name | escape }}" required autocomplete="name" />
+              </div>
+              <div class="cn-field">
+                <label for="b2b-email">{% if is_de %}Geschäftliche E-Mail *{% else %}Business Email *{% endif %}</label>
+                <input id="b2b-email" type="email" name="contact[email]" value="{{ customer.email | escape }}" required autocomplete="email" />
+              </div>
+              <div class="cn-field">
+                <label for="b2b-company">{% if is_de %}Firma / Unternehmen *{% else %}Company Name *{% endif %}</label>
+                <input id="b2b-company" type="text" name="contact[Company]" required />
+              </div>
+              <div class="cn-field">
+                <label for="b2b-vat">{% if is_de %}USt-IdNr. (optional){% else %}EU VAT ID (optional){% endif %}</label>
+                <input id="b2b-vat" type="text" name="contact[VAT ID]" placeholder="e.g. DE123456789" />
+              </div>
+              <div class="cn-field">
+                <label for="b2b-type">{% if is_de %}Anfragebereich{% else %}Inquiry Type{% endif %}</label>
+                <select id="b2b-type" name="contact[Inquiry Type]">
+                  <option value="RV / Camper Distribution">{% if is_de %}Reisemobil / Marine-Fachhandel{% else %}RV / Camper Distribution{% endif %}</option>
+                  <option value="Automotive / Fleet Bulk">{% if is_de %}Kfz-Werkstatt / Flottenbedarf{% else %}Automotive / Fleet Bulk{% endif %}</option>
+                  <option value="UN3480 Home Storage Pallet Quote">{% if is_de %}UN3480 Heimspeicher-Palettenangebot{% else %}UN3480 Home Storage Pallet Quote{% endif %}</option>
+                  <option value="OEM / Project Partnership">{% if is_de %}Projekt- / OEM-Partnerschaft{% else %}OEM / Project Partnership{% endif %}</option>
+                </select>
+              </div>
+              <div class="cn-field">
+                <label for="b2b-qty">{% if is_de %}Geschätzte Stückzahl / Modelle{% else %}Target Models &amp; Quantity{% endif %}</label>
+                <input id="b2b-qty" type="text" name="contact[Estimated Quantity]" placeholder="e.g. 20x G31 or 2x WL10B" />
+              </div>
+              <div class="cn-field cn-field--full">
+                <label for="b2b-body">{% if is_de %}Lieferland, PLZ &amp; Projektdetails *{% else %}Delivery Country, Postal Code &amp; Details *{% endif %}</label>
+                <textarea id="b2b-body" name="contact[body]" required></textarea>
+              </div>
+            </div>
+
+            <button class="cn-btn" type="submit">{% if is_de %}B2B-Anfrage absenden{% else %}Submit Partner Inquiry{% endif %}</button>
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Canyon EU Business",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}
