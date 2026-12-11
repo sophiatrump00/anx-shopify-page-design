@@ -1336,9 +1336,10 @@
     }
 
     function renderDocsTab(m, isDe) {
+      const locPrefix = isDe || window.location.pathname.startsWith('/de/') || window.location.pathname === '/de' ? '/de' : '';
       const link = $('#sn-home-support-link');
       if (link) {
-        link.href = m.supportSlug;
+        link.href = m.supportSlug.startsWith('/de/') ? m.supportSlug : (locPrefix + m.supportSlug);
         link.textContent = isDe ? `Offizielle ${m.code} Support-Seite öffnen ↗` : `Open official ${m.code} support page ↗`;
       }
       const reqBtn = $('#sn-home-docs-inquiry-btn');
@@ -1370,7 +1371,8 @@
       $('#sn-home-inquiry-btn').textContent = isDe
         ? 'Wechselrichter-Check & Speditionsanfrage →'
         : 'Inverter Check & Pallet Inquiry →';
-      $('#sn-home-contact-fallback').href = `/pages/contact-us?sku=${encodeURIComponent(m.handle)}`;
+      const locPrefix = isDe || window.location.pathname.startsWith('/de/') || window.location.pathname === '/de' ? '/de' : '';
+      $('#sn-home-contact-fallback').href = `${locPrefix}/pages/contact-us?sku=${encodeURIComponent(m.handle)}`;
     }
 
     function openInquiryDialog(preBrand) {
@@ -1441,6 +1443,25 @@
         if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
+
+    function syncTabFromHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      const map = {
+        '#features': 'features',
+        '#planner': 'planner',
+        '#specs': 'specs',
+        '#freight': 'freight',
+        '#docs': 'docs',
+        '#faq': 'faq',
+      };
+      const tk = map[h];
+      if (!tk) return;
+      activateTab(tk);
+      const nav = root.querySelector('.product-nav');
+      if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    window.setTimeout(syncTabFromHash, 120);
+    window.addEventListener('hashchange', syncTabFromHash);
 
     // Qty controls
     const qtyInput = $('#qty-input');

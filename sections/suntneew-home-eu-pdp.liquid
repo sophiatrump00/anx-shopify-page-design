@@ -8,6 +8,10 @@
   endif
   assign live_price = cur_var.price | money
   assign upper_code = m_code | upcase
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
   assign prod_prefix = routes.root_url | append: 'products/' | replace: '//', '/'
 -%}
 
@@ -374,7 +378,7 @@
                     <h3 class="sn-manual-card__title">{% if is_de %}Installationshandbuch &amp; Konfigurationsdaten{% else %}Installation Manual &amp; Config Pack{% endif %}</h3>
                     <p class="sn-manual-card__desc">{% if is_de %}Das modellgenaue PDF-Handbuch befindet sich in der finalen EU-Freigabe. Alle geprüften Parameter sind bereits auf dieser Seite sowie der Support-Seite hinterlegt.{% else %}Model-matched installation PDF is in preparation; all verified configuration data is live on this page and the support page.{% endif %}</p>
                     <div class="sn-manual-card__actions">
-                      <a class="sn-manual-btn" id="sn-home-support-link" href="/pages/support-wl5a">{% if is_de %}Support-Seite öffnen ↗{% else %}Open support page ↗{% endif %}</a>
+                      <a class="sn-manual-btn" id="sn-home-support-link" href="{{ p_prefix }}/pages/support-{{ m_code }}">{% if is_de %}Support-Seite öffnen ↗{% else %}Open support page ↗{% endif %}</a>
                     </div>
                   </div>
                 </article>
@@ -456,7 +460,7 @@
       </div>
       <div class="sn-home-inq-status" id="sn-inq-status" hidden></div>
       <div class="sn-home-inq-actions">
-        <a id="sn-home-contact-fallback" href="/pages/contact-us?sku={{ product.handle | escape }}" style="font-size:12.5px;color:#52525b;text-decoration:underline;">{% if is_de %}Direkt zum Kontaktformular ↗{% else %}Open full contact page ↗{% endif %}</a>
+        <a id="sn-home-contact-fallback" href="{{ p_prefix }}/pages/contact-us?sku={{ product.handle | escape }}" style="font-size:12.5px;color:#52525b;text-decoration:underline;">{% if is_de %}Direkt zum Kontaktformular ↗{% else %}Open full contact page ↗{% endif %}</a>
         <button type="submit" class="cn-pill cn-pill--dark">{% if is_de %}Vorab-Check absenden{% else %}Submit Tech &amp; Freight Check{% endif %}</button>
       </div>
     </form>
