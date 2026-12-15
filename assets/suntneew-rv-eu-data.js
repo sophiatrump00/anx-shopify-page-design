@@ -450,7 +450,9 @@
         }
       ],
       "darkTitleDe": "JBD Smart BMS (100 A) + 0 °C Tieftemperatur-Cut-off",
+      "darkTitleEn": "JBD Smart BMS (100 A) + 0 °C Low-Temperature Cut-Off",
       "darkBodyDe": "Mehr als 20 Schutzfunktionen überwachen jede Zelle gegen Überstrom, Kurzschluss, Überspannung und Laden unter dem Gefrierpunkt (0 °C Abschaltung).",
+      "darkBodyEn": "More than 20 integrated protection circuits monitor every cell against over-current, short-circuit, over-voltage, and freezing-temperature charging (0 °C cut-off).",
       "darkSpecs": [
         {
           "val": "100 A",
@@ -474,7 +476,9 @@
         }
       ],
       "boxTitleDe": "Lieferumfang G31 (ab Lager Pfungstadt)",
-      "boxBodyDe": "1× SuntNeew G31 LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen (Rot/Schwarz), Handbuch DE/EN/FR."
+      "boxTitleEn": "G31 Box Contents (Ships from Pfungstadt, DE)",
+      "boxBodyDe": "1× SuntNeew G31 LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen (Rot/Schwarz), Handbuch DE/EN/FR.",
+      "boxBodyEn": "1× SuntNeew G31 LiFePO4 battery, 2× M8 terminal bolts & washers, 2× insulating terminal caps (red/black), DE/EN/FR user manual."
     },
     "prep": {
       "introDe": "Drei kurze Prüfungen vor dem Einbau sichern volle Lebensdauer und störungsfreien Betrieb.",
@@ -1008,7 +1012,9 @@
         }
       ],
       "darkTitleDe": "JBD Smart BMS (100 A) + 0 ± 3 °C Ladeschutz",
+      "darkTitleEn": "JBD Smart BMS (100 A) + 0 ± 3 °C Cold-Charge Protection",
       "darkBodyDe": "Über 20 integrierte BMS-Schutzschaltungen verhindern Tiefentladung, Überstrom und Frostladung (0 ± 3 °C Cut-off). CE-EMC & UN38.3 geprüft.",
+      "darkBodyEn": "Over 20 built-in BMS safeguards prevent deep discharge, over-current, and sub-zero charging (0 ± 3 °C cut-off). CE-EMC & UN38.3 certified.",
       "darkSpecs": [
         {
           "val": "100 A",
@@ -1032,7 +1038,9 @@
         }
       ],
       "boxTitleDe": "Lieferumfang G24 (ab Lager Pfungstadt)",
-      "boxBodyDe": "1× SuntNeew G24 LiFePO4 Batterie, 2× M8 Schrauben & Unterlegscheiben, 2× Polschutzkappen, Handbuch DE/EN/FR."
+      "boxTitleEn": "G24 Box Contents (Ships from Pfungstadt, DE)",
+      "boxBodyDe": "1× SuntNeew G24 LiFePO4 Batterie, 2× M8 Schrauben & Unterlegscheiben, 2× Polschutzkappen, Handbuch DE/EN/FR.",
+      "boxBodyEn": "1× SuntNeew G24 LiFePO4 battery, 2× M8 terminal bolts & washers, 2× terminal protective caps, DE/EN/FR user manual."
     },
     "prep": {
       "introDe": "Prüfen Sie Einbaumaße und Ladeprofil vor dem Anschluss.",
@@ -1547,7 +1555,9 @@
         }
       ],
       "darkTitleDe": "JBD Smart BMS (200 A) · <0,9 ms Kurzschlussschutz",
+      "darkTitleEn": "JBD Smart BMS (200 A) · <0.9 ms Short-Circuit Protection",
       "darkBodyDe": "Entwickelt für hohe Einschaltströme moderner Wechselrichter mit präziser Temperaturkontrolle (0 °C Lade-Cut-off) und 8G 3-Achsen-Vibrationsfestigkeit.",
+      "darkBodyEn": "Engineered for high inverter inrush currents with precision thermal management (0 °C charge cut-off) and 8G 3-axis vibration durability.",
       "darkSpecs": [
         {
           "val": "200 A",
@@ -1571,7 +1581,9 @@
         }
       ],
       "boxTitleDe": "Lieferumfang 230Ah (ab Lager Pfungstadt)",
-      "boxBodyDe": "1× SuntNeew 230Ah LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen, Handbuch DE/EN/FR."
+      "boxTitleEn": "230Ah Box Contents (Ships from Pfungstadt, DE)",
+      "boxBodyDe": "1× SuntNeew 230Ah LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen, Handbuch DE/EN/FR.",
+      "boxBodyEn": "1× SuntNeew 230Ah LiFePO4 battery, 2× M8 terminal bolts & washers, 2× insulating caps, DE/EN/FR user manual."
     },
     "prep": {
       "introDe": "Bei 200 A Dauerleistung entscheiden Kabelquerschnitt und Absicherung über Sicherheit und Spannungsfall.",
@@ -2068,7 +2080,9 @@
         }
       ],
       "darkTitleDe": "157 A Dauerleistung · 63 A Empf. Ladestrom · ≥ 8.000 Zyklen",
+      "darkTitleEn": "157 A Continuous Output · 63 A Rec. Charge · ≥ 8,000 Cycles",
       "darkBodyDe": "Konservative 157 A / 2.010 W Dauerfreigabe schützen Zellen langfristig (200 A agiert rein als BMS-Kurzzeit-Schutzschwelle) — gebaut für über 10 Jahre Dauereinsatz.",
+      "darkBodyEn": "Conservative 157 A / 2,010 W continuous rating protects cells long-term (200 A acts strictly as BMS peak protection threshold) — built for 10+ years of continuous service.",
       "darkSpecs": [
         {
           "val": "157 A",
@@ -2092,7 +2106,9 @@
         }
       ],
       "boxTitleDe": "Lieferumfang 314Ah (ab Lager Pfungstadt)",
-      "boxBodyDe": "1× SuntNeew 314Ah LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen, Handbuch DE/EN/FR."
+      "boxTitleEn": "314Ah Box Contents (Ships from Pfungstadt, DE)",
+      "boxBodyDe": "1× SuntNeew 314Ah LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen, Handbuch DE/EN/FR.",
+      "boxBodyEn": "1× SuntNeew 314Ah LiFePO4 battery, 2× M8 terminal bolts & washers, 2× insulating caps, DE/EN/FR user manual."
     },
     "prep": {
       "introDe": "Bei 26,0 kg Gewicht und 4 kWh Energieinhalt zahlt sich sorgfältige Planung vor dem Einbau besonders aus.",
@@ -2216,6 +2232,9 @@
     let heroOrbit3d = null;
     let activeTab3dToken = 0;
     let enginePromise = null;
+    let orbitScriptPromise = null;
+    let dracoPromise = null;
+    let hero3dToken = 0;
 
     function formatEur(val) {
       const n = Number(val || 0);
@@ -2235,6 +2254,47 @@
         enginePromise = import(cfg.engineUrl);
       }
       return enginePromise || Promise.reject(new Error('Missing 3D engine URL'));
+    }
+
+    function loadOrbit3DScript(url) {
+      if (window.initRv3DViewer || window.initJumpStarter3DViewer) return Promise.resolve();
+      if (!url) return Promise.reject(new Error('Missing 3D orbit script URL'));
+      if (orbitScriptPromise) return orbitScriptPromise;
+      orbitScriptPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          orbitScriptPromise = null;
+          reject(new Error('Failed to load RV 3D orbit script'));
+        };
+        document.head.appendChild(s);
+      });
+      return orbitScriptPromise;
+    }
+
+    function resolveSelfHostedDraco(jsUrl, wasmTxtUrl) {
+      if (!jsUrl || !wasmTxtUrl) return Promise.resolve('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+      if (dracoPromise) return dracoPromise;
+      dracoPromise = (async () => {
+        try {
+          const js = new URL(jsUrl, window.location.href).href;
+          const res = await fetch(new URL(wasmTxtUrl, window.location.href).href);
+          if (!res.ok) throw new Error('Draco WASM txt fetch failed');
+          const b64 = (await res.text()).replace(/\s+/g, '');
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const wasm = URL.createObjectURL(new Blob([bytes], { type: 'application/wasm' }));
+          return { js, wasm };
+        } catch (err) {
+          dracoPromise = null;
+          console.warn('Self-hosted Draco fallback:', err);
+          return 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
+        }
+      })();
+      return dracoPromise;
     }
 
     function calcOrderPricing(qty) {
@@ -2375,23 +2435,39 @@
       root.querySelectorAll('#gallery-dots .dot').forEach((d, i) => d.classList.toggle('active', i === curSlide));
     }
 
-    function mountHeroExterior3D() {
+    async function mountHeroExterior3D() {
       const host = root.querySelector('#eu-hero-360-host');
-      const viewerFn = window.initRv3DViewer || window.initJumpStarter3DViewer;
-      if (!host || typeof viewerFn !== 'function' || !cfg.glbUrl) return;
+      const panel3d = root.querySelector('#eu-hero-3d-panel');
+      if (!host || !cfg.glbUrl) return;
+      const token = ++hero3dToken;
       if (heroOrbit3d) {
         heroOrbit3d.destroy();
         heroOrbit3d = null;
       }
-      host.innerHTML = '';
-      heroOrbit3d = viewerFn({
-        mount: host,
-        glbUrl: cfg.glbUrl,
-        posterUrl: resolveAsset(model.gallery[0]?.src),
-        dracoPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/',
-        lang: activeLang,
-        dims: { ...model.studio3d.dims, order: 'lwd', axisPrefix: true },
-      });
+      host.innerHTML = `<div style="display:grid;place-items:center;height:100%;min-height:320px;color:#52525b;font-size:13px;font-weight:500">${isEn ? 'Loading interactive 3D view\u2026' : 'Interaktive 3D-Ansicht wird geladen\u2026'}</div>`;
+      try {
+        const [, resolvedDraco] = await Promise.all([
+          loadOrbit3DScript(cfg.orbit3dUrl),
+          resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl),
+        ]);
+        if (token !== hero3dToken || panel3d?.hidden) return;
+        const viewerFn = window.initRv3DViewer || window.initJumpStarter3DViewer;
+        if (typeof viewerFn !== 'function') throw new Error('3D orbit viewer missing');
+        host.innerHTML = '';
+        heroOrbit3d = viewerFn({
+          mount: host,
+          glbUrl: cfg.glbUrl,
+          posterUrl: resolveAsset(model.gallery[0]?.src),
+          dracoPath: resolvedDraco,
+          lang: activeLang,
+          dims: { ...model.studio3d.dims, order: 'lwd', axisPrefix: true },
+        });
+      } catch (err) {
+        console.error('RV Hero 3D load error:', err);
+        if (token === hero3dToken) {
+          host.innerHTML = `<div style="display:grid;place-items:center;height:100%;min-height:320px;color:#71717a;font-size:13px">${isEn ? '3D view unavailable.' : '3D-Ansicht konnte nicht geladen werden.'}</div>`;
+        }
+      }
     }
 
     async function mount3DInstance(mountId, loaderId) {
@@ -2601,8 +2677,8 @@
           <article class="eu-bento-dark">
             <div>
               <span class="eu-bento-card__kicker">${isEn ? 'BMS SAFETY & EU COMPLIANCE' : 'BMS-SCHUTZ & EU-KONFORMIT\u00c4T'}</span>
-              <h3>${isEn ? b.darkTitleEn : b.darkTitleDe}</h3>
-              <p>${isEn ? b.darkBodyEn : b.darkBodyDe}</p>
+              <h3>${isEn ? (b.darkTitleEn || b.darkTitleDe || '') : (b.darkTitleDe || b.darkTitleEn || '')}</h3>
+              <p>${isEn ? (b.darkBodyEn || b.darkBodyDe || '') : (b.darkBodyDe || b.darkBodyEn || '')}</p>
             </div>
             <div class="eu-bento-dark-specs">
               ${b.darkSpecs.map((d) => `<div class="eu-bento-dark-cell"><strong>${d.val}</strong><span>${isEn ? d.en : d.de}</span></div>`).join('')}
@@ -2611,8 +2687,8 @@
           <article class="eu-bento-card">
             <div class="eu-bento-card__top">
               <span class="eu-bento-card__kicker">${isEn ? 'IN THE BOX' : 'IM LIEFERUMFANG'}</span>
-              <h3>${isEn ? b.boxTitleEn : b.boxTitleDe}</h3>
-              <p>${isEn ? b.boxBodyEn : b.boxBodyDe}</p>
+              <h3>${isEn ? (b.boxTitleEn || b.boxTitleDe || '') : (b.boxTitleDe || b.boxTitleEn || '')}</h3>
+              <p>${isEn ? (b.boxBodyEn || b.boxBodyDe || '') : (b.boxBodyDe || b.boxBodyEn || '')}</p>
             </div>
             <div class="eu-bento-card__media">
               <button type="button" data-zoom-trigger data-zoom-src="${inboxImg}" data-zoom-title="SuntNeew ${model.modelCode} \u2014 ${isEn ? 'In the Box' : 'Lieferumfang'}">
@@ -2846,8 +2922,20 @@
       onScroll();
     }
 
-    // Background 3D engine preload
-    load3DEngine().catch(() => {});
+    // On-demand hover/focus warm-up for 3D engines (never downloaded eagerly on page load)
+    const warmHero3D = () => {
+      if (cfg.orbit3dUrl) loadOrbit3DScript(cfg.orbit3dUrl).catch(() => {});
+      if (cfg.dracoJsUrl && cfg.dracoWasmTxtUrl) resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl).catch(() => {});
+    };
+    root.querySelectorAll('[data-gallery-mode="3d"]').forEach((el) => {
+      el.addEventListener('pointerenter', warmHero3D, { once: true });
+      el.addEventListener('focus', warmHero3D, { once: true });
+    });
+    const warmInside3D = () => { load3DEngine().catch(() => {}); };
+    root.querySelectorAll('[data-pdp-tab="3d"], [data-jump-tab="3d"]').forEach((el) => {
+      el.addEventListener('pointerenter', warmInside3D, { once: true });
+      el.addEventListener('focus', warmInside3D, { once: true });
+    });
   }
 
   document.querySelectorAll('[data-sn-rv-eu-pdp]').forEach(bootRvPdp);

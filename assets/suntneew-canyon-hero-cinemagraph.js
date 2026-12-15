@@ -255,8 +255,22 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
     return null;
   }
 
-  // Preload slides 1..N immediately in background
-  Promise.all(slides.slice(1).map((_, i) => loadSlideAssets(i + 1).catch(() => {})));
+  // Defer background preloading of slides 1..N until after initial page load & idle
+  const scheduleBgPreload = () => {
+    const run = () => {
+      Promise.all(slides.slice(1).map((_, i) => loadSlideAssets(i + 1).catch(() => {})));
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(run, { timeout: 2500 });
+    } else {
+      window.setTimeout(run, 800);
+    }
+  };
+  if (document.readyState === 'complete') {
+    scheduleBgPreload();
+  } else {
+    window.addEventListener('load', scheduleBgPreload, { once: true });
+  }
 
   const uCurrPhoto = gl.getUniformLocation(program, 'u_currPhoto');
   const uCurrMask = gl.getUniformLocation(program, 'u_currMask');

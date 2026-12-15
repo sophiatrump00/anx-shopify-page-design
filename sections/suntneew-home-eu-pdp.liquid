@@ -12,7 +12,7 @@
   if is_de
     assign p_prefix = '/de'
   endif
-  assign prod_prefix = routes.root_url | append: 'products/' | replace: '//', '/'
+  assign prod_prefix = routes.root_url | append: '/products/' | replace: '//', '/'
 -%}
 
 {{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
@@ -35,6 +35,7 @@
       "demoMode": false,
       "cartAddUrl": {{ routes.cart_add_url | json }},
       "selectedVariantId": {{ cur_var.id | json }},
+      "orbit3dUrl": {{ 'suntneew-home-3d-orbit.js' | asset_url | json }},
       "logoDarkUrl": {{ 'suntneew-logo-ai-dark.png' | asset_url | json }},
       "logoLightUrl": {{ 'suntneew-logo-ai-white.png' | asset_url | json }},
       "variants": [
@@ -211,7 +212,7 @@
             <div class="eu-purchase-row">
               <div class="quantity-control" aria-label="{% if is_de %}Stückzahl wählen{% else %}Select quantity{% endif %}">
                 <button type="button" id="qty-minus" aria-label="−">−</button>
-                <input id="qty-input" name="quantity" type="text" inputmode="numeric" value="1" aria-label="Menge">
+                <input id="qty-input" name="quantity" type="text" inputmode="numeric" value="1" aria-label="{% if is_de %}Menge{% else %}Quantity{% endif %}">
                 <button type="button" id="qty-plus" aria-label="+">+</button>
               </div>
               <button id="purchase-button" class="purchase-button" type="submit">
@@ -232,7 +233,7 @@
 
       <nav class="product-nav content" role="tablist" aria-label="{% if is_de %}Produktbereiche{% else %}Product sections{% endif %}">
         <a class="active" href="#features" role="tab" aria-selected="true" data-pdp-tab="features">{% if is_de %}Funktionen{% else %}Features{% endif %}</a>
-        <a href="#planner" role="tab" aria-selected="false" data-pdp-tab="planner"><span>{% if is_de %}System &amp; Skalierung{% else %}System &amp; Scaling{% endif %}</span> <span class="nav-badge">PLANER</span></a>
+        <a href="#planner" role="tab" aria-selected="false" data-pdp-tab="planner"><span>{% if is_de %}System &amp; Skalierung{% else %}System &amp; Scaling{% endif %}</span> <span class="nav-badge">{% if is_de %}PLANER{% else %}PLANNER{% endif %}</span></a>
         <a href="#specs" role="tab" aria-selected="false" data-pdp-tab="specs">{% if is_de %}Technische Daten{% else %}Specifications{% endif %}</a>
         <a href="#freight" role="tab" aria-selected="false" data-pdp-tab="freight">{% if is_de %}Montage &amp; Spedition{% else %}Install &amp; Freight{% endif %}</a>
         <a href="#docs" role="tab" aria-selected="false" data-pdp-tab="docs"><span>{% if is_de %}Dokumente &amp; Support{% else %}Docs &amp; Support{% endif %}</span> <span class="nav-badge">EU</span></a>
@@ -273,12 +274,12 @@
                 <tbody>
                   <tr><th scope="row">{% if is_de %}Architektur / Spannung{% else %}Voltage Architecture{% endif %}</th><td>51,2 V LV (100 Ah)</td><td>51,2 V LV (200 Ah)</td><td><strong>102,4 V HV</strong> (2 Mod.)</td><td><strong>153,6 V HV</strong> (3 Mod.)</td></tr>
                   <tr><th scope="row">{% if is_de %}Max. Dauerentladung{% else %}Continuous Output{% endif %}</th><td>100 A (~5,1 kW)</td><td><strong>200 A (~10,2 kW)</strong></td><td>50 A (~5,1 kW)</td><td>50 A (~7,7 kW)</td></tr>
-                  <tr><th scope="row">{% if is_de %}Schutzart{% else %}Ingress Rating{% endif %}</th><td>IP54</td><td>IP54</td><td><strong>IP65 (Innen/Außen)</strong></td><td><strong>IP65 (Innen/Außen)</strong></td></tr>
+                  <tr><th scope="row">{% if is_de %}Schutzart{% else %}Ingress Rating{% endif %}</th><td>IP54</td><td>IP54</td><td><strong>{% if is_de %}IP65 (Innen/Außen){% else %}IP65 (Indoor/Outdoor){% endif %}</strong></td><td><strong>{% if is_de %}IP65 (Innen/Außen){% else %}IP65 (Indoor/Outdoor){% endif %}</strong></td></tr>
                   <tr><th scope="row">{% if is_de %}Maße (H × B × T){% else %}Dimensions (H × W × D){% endif %}</th><td>645 × 525 × 170 mm</td><td>1165 × 525 × 170 mm</td><td>1060 × 650 × 225 mm</td><td>1470 × 650 × 225 mm</td></tr>
                   <tr><th scope="row">{% if is_de %}Nettogewicht{% else %}Weight{% endif %}</th><td><strong>52 kg</strong></td><td>88 kg</td><td>115 ± 1 kg</td><td>166 ± 1 kg</td></tr>
                   <tr><th scope="row">{% if is_de %}Kommunikation{% else %}Communication{% endif %}</th><td>CAN / RS485 / Wi-Fi / BT</td><td>CAN / RS485 / Wi-Fi / BT</td><td>CAN / RS485</td><td>CAN / RS485</td></tr>
-                  <tr><th scope="row">{% if is_de %}Erweiterbarkeit{% else %}Expandability{% endif %}</th><td>Bis 9× (46,08 kWh)</td><td><strong>Bis 9× (92,16 kWh)</strong></td><td>2-Modul HV-Turm</td><td>3-Modul HV-Turm</td></tr>
-                  <tr><th scope="row">{% if is_de %}Garantie{% else %}EU Warranty{% endif %}</th><td>10 Jahre EU</td><td>10 Jahre EU</td><td>10 Jahre EU</td><td>10 Jahre EU</td></tr>
+                  <tr><th scope="row">{% if is_de %}Erweiterbarkeit{% else %}Expandability{% endif %}</th><td>{% if is_de %}Bis 9× (46,08 kWh){% else %}Up to 9× (46.08 kWh){% endif %}</td><td><strong>{% if is_de %}Bis 9× (92,16 kWh){% else %}Up to 9× (92.16 kWh){% endif %}</strong></td><td>{% if is_de %}2-Modul HV-Turm{% else %}2-Module HV Tower{% endif %}</td><td>{% if is_de %}3-Modul HV-Turm{% else %}3-Module HV Tower{% endif %}</td></tr>
+                  <tr><th scope="row">{% if is_de %}Garantie{% else %}EU Warranty{% endif %}</th><td>{% if is_de %}10 Jahre EU{% else %}10-Year EU{% endif %}</td><td>{% if is_de %}10 Jahre EU{% else %}10-Year EU{% endif %}</td><td>{% if is_de %}10 Jahre EU{% else %}10-Year EU{% endif %}</td><td>{% if is_de %}10 Jahre EU{% else %}10-Year EU{% endif %}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -467,7 +468,6 @@
   </dialog>
 </div>
 
-<script defer src="{{ 'suntneew-home-3d-orbit.js' | asset_url }}"></script>
 <script defer src="{{ 'suntneew-home-eu-data.js' | asset_url }}"></script>
 
 {% schema %}

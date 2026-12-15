@@ -8,7 +8,7 @@
   endif
   assign live_price = cur_var.price | money
   assign upper_code = m_code | upcase
-  assign prod_prefix = routes.root_url | append: 'products/' | replace: '//', '/'
+  assign prod_prefix = routes.root_url | append: '/products/' | replace: '//', '/'
 -%}
 
 {{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
@@ -31,6 +31,7 @@
       "cartAddUrl": {{ routes.cart_add_url | json }},
       "selectedVariantId": {{ cur_var.id | json }},
       "engineUrl": {{ 'suntneew-battery-3d.min.js' | asset_url | json }},
+      "orbit3dUrl": {{ 'suntneew-rv-3d-orbit.js' | asset_url | json }},
       "dracoJsUrl": {{ 'draco_wasm_wrapper.js' | asset_url | json }},
       "dracoWasmTxtUrl": {{ 'draco_decoder_wasm.txt' | asset_url | json }},
       "variants": [
@@ -281,7 +282,7 @@
             <div class="eu-purchase-row">
               <div class="quantity-control" aria-label="{% if is_de %}Stückzahl wählen{% else %}Select quantity{% endif %}">
                 <button type="button" id="qty-minus" aria-label="−">−</button>
-                <input id="qty-input" name="quantity" type="text" inputmode="numeric" value="1" aria-label="Menge">
+                <input id="qty-input" name="quantity" type="text" inputmode="numeric" value="1" aria-label="{% if is_de %}Menge{% else %}Quantity{% endif %}">
                 <button type="button" id="qty-plus" aria-label="+">+</button>
               </div>
               <button id="purchase-button" class="purchase-button" type="submit"{% unless cur_var.available %} disabled{% endunless %}>
@@ -464,7 +465,6 @@
   </dialog>
 </div>
 
-<script defer src="{{ 'suntneew-rv-3d-orbit.js' | asset_url }}"></script>
 <script defer src="{{ 'suntneew-rv-eu-data.js' | asset_url }}"></script>
 
 {% schema %}

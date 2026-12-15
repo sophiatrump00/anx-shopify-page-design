@@ -1258,14 +1258,67 @@ window.SN_EU_MODELS = {
     root.querySelectorAll('.gallery-thumbnails button').forEach((b, i) => b.addEventListener('click', () => goSlide(i)));
     root.querySelectorAll('#gallery-dots .dot').forEach((d, i) => d.addEventListener('click', () => goSlide(i)));
 
+    let orbitScriptPromise = null;
+    let dracoPromise = null;
+    let hero3dToken = 0;
+
+    function loadOrbit3DScript(url) {
+      if (typeof window.initJumpStarter3DViewer === 'function') return Promise.resolve();
+      if (!url) return Promise.reject(new Error('Missing 3D orbit script URL'));
+      if (orbitScriptPromise) return orbitScriptPromise;
+      orbitScriptPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          orbitScriptPromise = null;
+          reject(new Error('Failed to load Jump 3D orbit script'));
+        };
+        document.head.appendChild(s);
+      });
+      return orbitScriptPromise;
+    }
+
+    function resolveSelfHostedDraco(jsUrl, wasmTxtUrl) {
+      if (!jsUrl || !wasmTxtUrl) return Promise.resolve('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+      if (dracoPromise) return dracoPromise;
+      dracoPromise = (async () => {
+        try {
+          const js = new URL(jsUrl, window.location.href).href;
+          const res = await fetch(new URL(wasmTxtUrl, window.location.href).href);
+          if (!res.ok) throw new Error('Draco WASM txt fetch failed');
+          const b64 = (await res.text()).replace(/\s+/g, '');
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const wasm = URL.createObjectURL(new Blob([bytes], { type: 'application/wasm' }));
+          return { js, wasm };
+        } catch (err) {
+          dracoPromise = null;
+          console.warn('Self-hosted Draco fallback:', err);
+          return 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
+        }
+      })();
+      return dracoPromise;
+    }
+
     // 3D Mode Toggle
     const gPair = root.querySelector('.gallery-pair');
     const panel3d = root.querySelector('#eu-hero-3d-panel');
     const host3d = root.querySelector('#eu-hero-360-host');
     const gHelp = root.querySelector('#gallery-help-caption');
     const modeBtns = root.querySelectorAll('[data-gallery-mode]');
+    const warmJump3D = () => {
+      if (cfg.orbit3dUrl) loadOrbit3DScript(cfg.orbit3dUrl).catch(() => {});
+      if (cfg.dracoJsUrl && cfg.dracoWasmTxtUrl) resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl).catch(() => {});
+    };
+    root.querySelectorAll('[data-gallery-mode="3d"]').forEach((el) => {
+      el.addEventListener('pointerenter', warmJump3D, { once: true });
+      el.addEventListener('focus', warmJump3D, { once: true });
+    });
     modeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const is3d = btn.dataset.galleryMode === '3d';
         modeBtns.forEach((b) => {
           const on = b === btn;
@@ -1275,18 +1328,34 @@ window.SN_EU_MODELS = {
         if (gPair) gPair.hidden = is3d;
         if (gHelp) gHelp.hidden = is3d;
         if (panel3d) panel3d.hidden = !is3d;
-        if (is3d && !studio3d && host3d && typeof window.initJumpStarter3DViewer === 'function') {
-          const glbUrl = cfg.glbUrl || resolveAsset(model.studio3d.glbUrl);
-          const posterUrl = resolveAsset(meta?.poster3d || model.studio3d.posterUrl);
-          studio3d = window.initJumpStarter3DViewer({
-            mount: host3d,
-            glbUrl,
-            posterUrl,
-            dracoPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/',
-            lang,
-            accentColor: meta?.accentHex || null,
-            dims: model.studio3d.dims,
-          });
+        if (is3d && !studio3d && host3d) {
+          const token = ++hero3dToken;
+          host3d.innerHTML = `<div style="display:grid;place-items:center;height:100%;min-height:320px;color:#52525b;font-size:13px;font-weight:500">${isEn ? 'Loading interactive 3D view\u2026' : 'Interaktive 3D-Ansicht wird geladen\u2026'}</div>`;
+          try {
+            const [, resolvedDraco] = await Promise.all([
+              loadOrbit3DScript(cfg.orbit3dUrl),
+              resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl),
+            ]);
+            if (token !== hero3dToken || panel3d?.hidden || studio3d) return;
+            if (typeof window.initJumpStarter3DViewer !== 'function') throw new Error('Jump 3D viewer missing');
+            const glbUrl = cfg.glbUrl || resolveAsset(model.studio3d.glbUrl);
+            const posterUrl = resolveAsset(meta?.poster3d || model.studio3d.posterUrl);
+            host3d.innerHTML = '';
+            studio3d = window.initJumpStarter3DViewer({
+              mount: host3d,
+              glbUrl,
+              posterUrl,
+              dracoPath: resolvedDraco,
+              lang,
+              accentColor: meta?.accentHex || null,
+              dims: model.studio3d.dims,
+            });
+          } catch (err) {
+            console.error('Jump 3D load error:', err);
+            if (token === hero3dToken) {
+              host3d.innerHTML = `<div style="display:grid;place-items:center;height:100%;min-height:320px;color:#71717a;font-size:13px">${isEn ? '3D view unavailable.' : '3D-Ansicht konnte nicht geladen werden.'}</div>`;
+            }
+          }
         }
       });
     });

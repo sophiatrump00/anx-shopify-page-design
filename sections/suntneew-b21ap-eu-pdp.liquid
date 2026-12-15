@@ -140,25 +140,25 @@
 
             <div class="pair-tabs gallery-thumbnails" aria-label="Produktbild-Miniaturen">
               <button type="button" data-carousel-tab="0" aria-pressed="true" aria-label="Bild 1: Komplettset">
-                <img src="{{ 'suntneew-b21ap-gallery-01-main.webp' | asset_url }}" alt="" width="88" height="88">
+                <img src="{{ 'suntneew-b21ap-gallery-01-main.webp' | asset_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
               <button type="button" data-carousel-tab="1" aria-pressed="false" aria-label="Bild 2: 2-in-1 11 BAR &amp; 5.000 A">
-                <img src="{{ 'suntneew-b21ap-gallery-02-eu-2in1.webp' | asset_url }}" alt="" width="88" height="88">
+                <img src="{{ 'suntneew-b21ap-gallery-02-eu-2in1.webp' | asset_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
               <button type="button" data-carousel-tab="2" aria-pressed="false" aria-label="Bild 3: 5.000 A Starthilfe">
-                <img src="{{ 'suntneew-b21ap-gallery-03-eu-jumpstart.webp' | asset_url }}" alt="" width="88" height="88">
+                <img src="{{ 'suntneew-b21ap-gallery-03-eu-jumpstart.webp' | asset_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
               <button type="button" data-carousel-tab="3" aria-pressed="false" aria-label="Bild 4: 11,0 BAR Kompressor">
-                <img src="{{ 'suntneew-b21ap-gallery-04-eu-compressor.webp' | asset_url }}" alt="" width="88" height="88">
+                <img src="{{ 'suntneew-b21ap-gallery-04-eu-compressor.webp' | asset_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
               <button type="button" data-carousel-tab="4" aria-pressed="false" aria-label="Bild 5: 4 Einsatzszenarien">
-                <img src="{{ 'suntneew-b21ap-gallery-05-eu-4scenes.webp' | asset_url }}" alt="" width="88" height="88">
+                <img src="{{ 'suntneew-b21ap-gallery-05-eu-4scenes.webp' | asset_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
               <button type="button" data-carousel-tab="5" aria-pressed="false" aria-label="Bild 6: CAD-Maße &amp; Anschlüsse">
-                <img src="{{ 'suntneew-b21ap-gallery-06-ports-dimensions.webp' | asset_url }}" alt="" width="88" height="88">
+                <img src="{{ 'suntneew-b21ap-gallery-06-ports-dimensions.webp' | asset_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
               <button type="button" data-carousel-tab="6" aria-pressed="false" aria-label="Bild 7: Lieferumfang Draufsicht">
-                <img src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" alt="" width="88" height="88">
+                <img src="{{ 'suntneew-b21ap-gallery-07-inbox-flatlay.webp' | asset_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
             </div>
           </div>
@@ -277,7 +277,7 @@
           </div>
 
           <!-- 4-Cell Spec Strip -->
-          <div class="eu-spec-strip" role="list" aria-label="Kernwerte">
+          <div class="eu-spec-strip" role="list" aria-label="{% if is_de %}Kernwerte{% else %}Key specs{% endif %}">
             <div class="eu-spec-cell" role="listitem">
               <span class="eu-spec-cell__val">5.000 A</span>
               <span class="eu-spec-cell__lbl" data-i18n="ssLbl1">{% if is_de %}12V Spitzenstrom{% else %}12V Peak Current{% endif %}</span>
@@ -329,7 +329,7 @@
             <div class="eu-purchase-row">
               <div class="quantity-control" aria-label="Stückzahl wählen">
                 <button type="button" id="qty-minus" aria-label="Weniger">−</button>
-                <input type="text" id="qty-input" name="quantity" value="1" readonly aria-label="Menge">
+                <input type="text" id="qty-input" name="quantity" value="1" readonly aria-label="{% if is_de %}Menge{% else %}Quantity{% endif %}">
                 <button type="button" id="qty-plus" aria-label="Mehr">+</button>
               </div>
               <button id="purchase-button" class="purchase-button" type="submit"{% unless cur_var.available %} disabled{% endunless %}>
@@ -396,7 +396,7 @@
             <article class="eu-bento-hero">
               <div class="eu-bento-hero__media">
                 <button type="button" data-zoom-trigger data-zoom-src="{{ 'suntneew-canyon-hero-b21ap-master.jpg' | asset_url }}" data-zoom-title="B21AP Einsatzszene — 2,5 BAR Auto-Stopp">
-                  <img src="{{ 'suntneew-canyon-hero-b21ap-master.jpg' | asset_url }}" width="1920" height="1072" alt="SuntNeew B21AP im Einsatz am PKW-Reifen auf europäischer Gebirgsstraße" loading="lazy" draggable="false">
+                  <img src="{{ 'suntneew-canyon-hero-b21ap-master.jpg' | asset_url }}" width="1920" height="1072" alt="SuntNeew B21AP im Einsatz am PKW-Reifen auf europäischer Gebirgsstraße" loading="lazy" decoding="async" draggable="false">
                   <span class="eu-showcase-zoom-hint" data-i18n="zoomBtn">Zoom +</span>
                 </button>
               </div>
@@ -830,7 +830,7 @@
       <button type="button" id="dialog-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:6px 14px;font-weight:600;cursor:pointer">✕</button>
     </div>
     <div class="zoom-scroll" style="padding:16px;text-align:center;">
-      <img id="dialog-img" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;">
+      <img id="dialog-img" src="{{ 'suntneew-b21ap-gallery-01-main.webp' | asset_url }}" width="1200" height="1200" loading="lazy" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;">
     </div>
   </dialog>
 </div>
@@ -840,7 +840,8 @@
     modelUrl: {{ glb_url | json }},
     localesUrl: {{ 'suntneew-b21ap-3d-locales.json' | asset_url | json }},
     posterUrl: {{ 'suntneew-b21ap-3d-poster-xray.webp' | asset_url | json }},
-    dracoDecoderPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/',
+    dracoJsUrl: {{ 'draco_wasm_wrapper.js' | asset_url | json }},
+    dracoWasmTxtUrl: {{ 'draco_decoder_wasm.txt' | asset_url | json }},
     livePrice: {{ live_price | json }}
   };
 
@@ -1361,23 +1362,81 @@
 </script>
 
 <script type="module">
-  import { initB21ap3dViewer, initB21apHero3dShowcase } from {{ 'suntneew-b21ap-3d-viewer.js' | asset_url | json }};
-
+  const VIEWER_URL = {{ 'suntneew-b21ap-3d-viewer.js' | asset_url | json }};
   const root = document.querySelector('[data-b21ap-eu-pdp]');
-  const initialLang = root?.dataset.lang === 'en' ? 'en' : 'de';
+  let desiredLang = root?.dataset.lang === 'en' ? 'en' : 'de';
   const cfg = window.__B21AP_3D_CONFIG || {};
+
+  let dracoPromise = null;
+  function resolveSelfHostedDraco(jsUrl, wasmTxtUrl) {
+    if (!jsUrl || !wasmTxtUrl) return Promise.resolve('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+    if (dracoPromise) return dracoPromise;
+    dracoPromise = (async () => {
+      try {
+        const js = new URL(jsUrl, window.location.href).href;
+        const res = await fetch(new URL(wasmTxtUrl, window.location.href).href);
+        if (!res.ok) throw new Error('Draco WASM txt fetch failed');
+        const b64 = (await res.text()).replace(/\s+/g, '');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const wasm = URL.createObjectURL(new Blob([bytes], { type: 'application/wasm' }));
+        return { js, wasm };
+      } catch (err) {
+        dracoPromise = null;
+        console.warn('Self-hosted Draco fallback:', err);
+        return 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
+      }
+    })();
+    return dracoPromise;
+  }
+
+  let b21apModulePromise = null;
+  function loadB21ap3D() {
+    if (!b21apModulePromise) {
+      b21apModulePromise = Promise.all([
+        import(VIEWER_URL),
+        resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl),
+      ]).then(([mod, dracoPath]) => {
+        cfg.dracoDecoderPath = dracoPath;
+        return { mod, dracoPath };
+      }).catch((err) => {
+        b21apModulePromise = null;
+        throw err;
+      });
+    }
+    return b21apModulePromise;
+  }
 
   const mount = document.getElementById('b21ap-3d-mount');
   let viewer = null;
-  if (mount) {
-    initB21ap3dViewer(mount, initialLang, cfg).then((v) => {
-      viewer = v;
-      window.b21ap3dSetLang = (lang) => viewer?.setLang(lang);
-    }).catch((err) => console.error('B21AP 3D viewer init failed:', err));
+  let viewerPromise = null;
+  function ensureInsideViewer() {
+    if (viewer) return Promise.resolve(viewer);
+    if (!mount) return Promise.resolve(null);
+    if (!viewerPromise) {
+      viewerPromise = loadB21ap3D().then(async ({ mod, dracoPath }) => {
+        const v = await mod.initB21ap3dViewer(mount, desiredLang, { ...cfg, dracoDecoderPath: dracoPath });
+        viewer = v;
+        viewer?.setLang?.(desiredLang);
+        return v;
+      }).catch((err) => {
+        viewerPromise = null;
+        console.error('B21AP 3D viewer init failed:', err);
+        return null;
+      });
+    }
+    return viewerPromise;
   }
+
+  window.b21ap3dSetLang = (lang) => {
+    desiredLang = lang === 'en' ? 'en' : 'de';
+    viewer?.setLang(desiredLang);
+  };
 
   const hero3dHost = document.getElementById('eu-hero-3d-host');
   let hero3d = null;
+  let hero3dPromise = null;
   const galleryPair = root?.querySelector('.product-gallery .gallery-pair');
   const hero3dPanel = document.getElementById('eu-hero-3d-panel');
   const galleryHelpCap = document.getElementById('gallery-help-caption');
@@ -1395,9 +1454,23 @@
     if (hero3dPanel) hero3dPanel.hidden = !is3d;
     if (is3d) {
       if (!hero3d && hero3dHost) {
-        hero3d = await initB21apHero3dShowcase(hero3dHost, cfg);
+        if (!hero3dPromise) {
+          hero3dPromise = loadB21ap3D().then(({ mod, dracoPath }) =>
+            mod.initB21apHero3dShowcase(hero3dHost, { ...cfg, dracoDecoderPath: dracoPath })
+          ).then((h) => {
+            hero3d = h;
+            return h;
+          }).catch((err) => {
+            hero3dPromise = null;
+            console.error('B21AP Hero 3D init failed:', err);
+            return null;
+          });
+        }
+        await hero3dPromise;
       }
-      await hero3d?.ensureStarted();
+      if (!hero3dPanel?.hidden) {
+        await hero3d?.ensureStarted();
+      }
     } else {
       hero3d?.pause();
     }
@@ -1407,21 +1480,37 @@
     btn.addEventListener('click', () => setHeroGalleryMode(btn.dataset.galleryMode));
   });
 
-  document.addEventListener('b21ap:tab', (e) => {
+  document.addEventListener('b21ap:tab', async (e) => {
     if (e.detail?.tab === '3d') {
       hero3d?.pause();
-      viewer?.ensureStarted();
+      const v = await ensureInsideViewer();
+      await v?.ensureStarted();
     }
   });
 
   root?.querySelectorAll('[data-jump-3d]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const layer = btn.getAttribute('data-jump-3d') || 'overview';
       hero3d?.pause();
       window.b21apSwitchTab?.('3d', layer === 'overview');
-      viewer?.focusLayer(layer);
+      const v = await ensureInsideViewer();
+      await v?.focusLayer(layer);
     });
   });
+
+  // Warm-up on hover/focus without eagerly loading 680 KB on page load
+  const warmB21ap3D = () => { loadB21ap3D().catch(() => {}); };
+  root?.querySelectorAll('[data-gallery-mode="3d"], [data-pdp-tab="3d"], [data-tab="3d"], [data-jump-3d]').forEach((el) => {
+    el.addEventListener('pointerenter', warmB21ap3D, { once: true });
+    el.addEventListener('focus', warmB21ap3D, { once: true });
+  });
+
+  // Boot 3D only if user navigated directly to #3d or #architecture-3d
+  const initialHash = (window.location.hash || '').toLowerCase();
+  if (initialHash === '#3d' || initialHash === '#architecture-3d') {
+    window.b21apSwitchTab?.('3d', true);
+    ensureInsideViewer().then((v) => v?.ensureStarted());
+  }
 </script>
 
 {% schema %}

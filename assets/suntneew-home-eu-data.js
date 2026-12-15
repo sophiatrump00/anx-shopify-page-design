@@ -1088,7 +1088,7 @@
             <button type="button" class="image-button" data-zoom-src="${url}" data-zoom-title="${alt}">
               <span class="eu-media-badge">${badge}</span>
               ${pins}
-              <img src="${url}" alt="${alt}" width="1200" height="1200" loading="eager" />
+              <img src="${url}" alt="${alt}" width="1200" height="1200" ${idx === 0 ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} />
               ${ovHtml}
               <span class="zoom-label">${isDe ? 'Vergrößern' : 'Zoom'}</span>
             </button>
@@ -1385,9 +1385,38 @@
       if (dlg.showModal) dlg.showModal();
     }
 
+    let orbitScriptPromise = null;
+    let home3dToken = 0;
+
+    function loadHomeOrbit3D(url) {
+      if (window.SuntNeewHome3D) return Promise.resolve();
+      if (!url) return Promise.reject(new Error('Missing Home 3D orbit script URL'));
+      if (orbitScriptPromise) return orbitScriptPromise;
+      orbitScriptPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          orbitScriptPromise = null;
+          reject(new Error('Failed to load Home 3D orbit script'));
+        };
+        document.head.appendChild(s);
+      });
+      return orbitScriptPromise;
+    }
+
+    const warmHome3D = () => {
+      if (config.orbit3dUrl) loadHomeOrbit3D(config.orbit3dUrl).catch(() => {});
+    };
+    $$('[data-gallery-mode="3d"]').forEach((el) => {
+      el.addEventListener('pointerenter', warmHome3D, { once: true });
+      el.addEventListener('focus', warmHome3D, { once: true });
+    });
+
     // Bind global UI events once
     $$('[data-gallery-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const mode = btn.getAttribute('data-gallery-mode');
         $$('[data-gallery-mode]').forEach((b) => {
           const act = b.getAttribute('data-gallery-mode') === mode;
@@ -1396,16 +1425,30 @@
         });
         const photosEl = root.querySelector('.gallery-pair');
         const panel3d = $('#eu-hero-3d-panel');
+        const host3d = $('#eu-hero-360-host');
         if (mode === '3d') {
           photosEl.hidden = true;
           panel3d.hidden = false;
-          if (!viewer3d && window.SuntNeewHome3D) {
-            viewer3d = window.SuntNeewHome3D.mount($('#eu-hero-360-host'), {
-              model: currentVariantInfo().orbitModel,
-              lang,
-              logoDarkUrl: config.logoDarkUrl,
-              logoLightUrl: config.logoLightUrl
-            });
+          if (!viewer3d && host3d) {
+            const token = ++home3dToken;
+            host3d.innerHTML = `<div style="display:grid;place-items:center;height:100%;min-height:320px;color:#52525b;font-size:13px;font-weight:500">${lang === 'de' ? 'Interaktive 3D-Ansicht wird geladen\u2026' : 'Loading interactive 3D view\u2026'}</div>`;
+            try {
+              await loadHomeOrbit3D(config.orbit3dUrl);
+              if (token !== home3dToken || panel3d.hidden || viewer3d) return;
+              if (!window.SuntNeewHome3D) throw new Error('Home 3D viewer missing');
+              host3d.innerHTML = '';
+              viewer3d = window.SuntNeewHome3D.mount(host3d, {
+                model: currentVariantInfo().orbitModel,
+                lang,
+                logoDarkUrl: config.logoDarkUrl,
+                logoLightUrl: config.logoLightUrl
+              });
+            } catch (err) {
+              console.error('Home 3D load error:', err);
+              if (token === home3dToken) {
+                host3d.innerHTML = `<div style="display:grid;place-items:center;height:100%;min-height:320px;color:#71717a;font-size:13px">${lang === 'de' ? '3D-Ansicht konnte nicht geladen werden.' : '3D view unavailable.'}</div>`;
+              }
+            }
           }
         } else {
           panel3d.hidden = true;
