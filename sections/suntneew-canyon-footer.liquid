@@ -89,12 +89,25 @@
 
     <div class="cn-footer__bottom">
       <span>© {{ 'now' | date: '%Y' }} SuntNeew Europe</span>
+      {%- assign eu_payment_types = 'visa,master,maestro,jcb,american_express,diners_club,discover,klarna' | split: ',' -%}
+      <ul class="cn-footer__payments" aria-label="{% if is_de %}Akzeptierte Zahlungsmethoden{% else %}Accepted payment methods{% endif %}">
+        {%- for type in eu_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'cn-footer__pay-icon' }}</li>
+        {%- endfor -%}
+      </ul>
       <a class="cn-pill-chip" href="{% if cur_iso == 'de' %}/{% else %}/de{% endif %}">
         {% if cur_iso == 'de' %}DE | DE · € EUR{% else %}DE | EN · € EUR{% endif %}
       </a>
     </div>
   </div>
 </footer>
+
+<style>
+  .cn-footer__bottom { flex-wrap: wrap; gap: 12px 18px; }
+  .cn-footer__payments { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .cn-footer__payments li { display: inline-flex; line-height: 0; }
+  .cn-footer__pay-icon { width: 38px; height: 24px; border-radius: 3px; display: block; }
+</style>
 
 {% schema %}
 {
