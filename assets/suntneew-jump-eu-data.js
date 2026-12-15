@@ -846,6 +846,809 @@ window.SN_EU_MODELS = {
       { qDe: 'Wie lange dauert das Aufladen des U23?', qEn: 'How long does the U23 take to recharge?', aDe: 'Über den USB-C Eingang (5V/2A) beträgt die volle Ladezeit ca. 3–4 Stunden.', aEn: 'Via its 5V/2A USB-C input, a full recharge takes approximately 3–4 hours.' },
     ],
   },
+  m7: {
+    modelCode: 'M7',
+    sku: 'SN-EU-JS-M7',
+    handle: 'suntneew-m7-4000a-jump-starter-air-compressor',
+    modelTag: 'M7',
+    eyebrow: 'SUNTNEEW EU / M7',
+    titleDe: 'M7 4.000A 12V-Starthilfe & 10,3 BAR Kompressor',
+    titleEn: 'M7 4,000A 12V Jump Starter & 10.3 BAR Air Compressor',
+    specLineDe: '19-Zylinder 150 PSI Kompressor · 12.000 mAh / 44,4 Wh · UL94-V0 Gehäuse (0,76 kg)',
+    specLineEn: '19-cylinder 150 PSI compressor · 12,000 mAh / 44.4 Wh · UL94-V0 shell (0.76 kg)',
+    kpis: [
+      { val: '4.000 A', de: '12V Spitzenstrom', en: '12V Peak Current' },
+      { valDe: '8,0L / 5,0L', valEn: '8.0L / 5.0L', de: 'Benzin / Diesel', en: 'Petrol / Diesel' },
+      { val: '10,3 BAR', de: '150 PSI · 19-Zyl.', en: '150 PSI · 19-Cyl.' },
+      { val: '0,76 kg', de: '12.000 mAh · 44,4 Wh', en: '12,000 mAh · 44.4 Wh' },
+    ],
+    subtitleDe: '4.000 A Spitzenstrom für Motoren bis 8,0 L Benzin & 5,0 L Diesel · 19-Zylinder-Kompressor bis 10,3 BAR (150 PSI, 18 L/min) mit 4 Presets + Frei-Modus · 84 lm LED · nur 0,76 kg.',
+    subtitleEn: '4,000 A peak current for engines up to 8.0L petrol & 5.0L diesel · 19-cylinder compressor up to 10.3 BAR (150 PSI, 18 L/min) with 4 presets + custom mode · 84 lm LED · only 0.76 kg.',
+    priceEur: 95.99,
+    compareAtEur: 139.99,
+    variantLabelDe: 'EU-Edition · 12.000 mAh (4.000 A + 10,3 BAR)',
+    variantLabelEn: 'EU Edition · 12,000 mAh (4,000 A + 10.3 BAR)',
+    variants: null,
+    ratingText: '5,0 / 5 (EU)',
+    ctaDe: 'In den Warenkorb',
+    ctaEn: 'Add to cart',
+    limits: { gasL: 8.0, dieselL: 5.0 },
+    hasCompressor: true,
+    manualUrl: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-m7-user-manual-en-fr-de.pdf?v=1796096015',
+    extraDocs: [
+      { labelDe: 'Handbuch EN (PDF) ↗', labelEn: 'Manual EN (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-m7-user-manual-en.pdf?v=1796096029' },
+    ],
+    studio3d: null,
+    heroVideo: null,
+    videos: [],
+    chipsDe: ['4.000 A Starthilfe', '10,3 BAR (150 PSI) Pumpe', '8,0 L Benzin · 5,0 L Diesel', '12.000 mAh · 44,4 Wh', '84 lm LED (3 Modi)', 'Nur 0,76 kg · UL94-V0'],
+    chipsEn: ['4,000 A Jump Start', '10.3 BAR (150 PSI) Pump', '8.0L Petrol · 5.0L Diesel', '12,000 mAh · 44.4 Wh', '84 lm LED (3 Modes)', 'Only 0.76 kg · UL94-V0'],
+    gallery: [
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-01-hero.jpg?v=1796109263',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-01-hero.jpg?v=1796109263',
+        badgeDe: 'M7 · 4.000 A + 10,3 BAR',
+        badgeEn: 'M7 · 4,000 A + 10.3 BAR',
+        altDe: 'SuntNeew M7 4.000A Starthilfe mit Smart-Klemmen, Geflecht-Luftschlauch und 4 Düsen',
+        altEn: 'SuntNeew M7 4,000A jump starter with smart clamps, braided air hose, and 4 air nozzles',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '4.000 A · 8,0 L BENZIN / 5,0 L DIESEL', en: '4,000 A · 8.0L PETROL / 5.0L DIESEL' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-02-jump-4000a.jpg?v=1796109263',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-02-jump-4000a.jpg?v=1796109263',
+        badgeDe: '12V-STARTHILFE · 4.000 A',
+        badgeEn: '12V JUMP START · 4,000 A',
+        altDe: '4.000 A Spitzenstrom für 12V-Motoren bis 8,0 L Benzin und 5,0 L Diesel',
+        altEn: '4,000A peak current for 12V vehicles up to 8.0L gas and 5.0L diesel',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '2.000 A STARTKLASSE · −20~+60 °C', en: '2,000 A START CLASS · −20~+60 °C' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-03-compressor-150psi.jpg?v=1796109263',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-03-compressor-150psi.jpg?v=1796109263',
+        badgeDe: '19-ZYLINDER · 10,3 BAR',
+        badgeEn: '19-CYLINDER · 10.3 BAR',
+        altDe: '19-Zylinder 150 PSI Kompressor mit 4 Presets und Digitalanzeige',
+        altEn: '19-cylinder 150 PSI air compressor with 4 preset modes and digital display',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '18 L/MIN · 82 W · AUTO-STOPP', en: '18 L/MIN · 82 W · AUTO-STOP' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-04-vehicles.jpg?v=1796109263',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-04-vehicles.jpg?v=1796109263',
+        badgeDe: 'BREITE 12V-ABDECKUNG',
+        badgeEn: 'WIDE 12V COVERAGE',
+        altDe: 'Für PKW, SUV, Transporter und Motorrad bis 8,0 L Benzin / 5,0 L Diesel',
+        altEn: 'Wide 12V vehicle coverage: cars, SUVs, pickup trucks, and motorcycles',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'PKW · SUV · TRANSPORTER · MOTORRAD', en: 'CAR · SUV · VAN · MOTORCYCLE' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-05-compact-5in1.jpg?v=1796109263',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-05-compact-5in1.jpg?v=1796109263',
+        badgeDe: 'HANDSCHUHFACH · 0,76 KG',
+        badgeEn: 'GLOVEBOX · 0.76 KG',
+        altDe: 'Kompaktes 220 × 95 × 45 mm Gehäuse mit nur 0,76 kg Gewicht',
+        altEn: 'Compact 220 x 95 x 45 mm glove-box ready design (0.76 kg)',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '220 × 95 × 45 MM · 0,76 KG', en: '220 × 95 × 45 MM · 0.76 KG' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-06-smart-clamps.jpg?v=1796109263',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-06-smart-clamps.jpg?v=1796109263',
+        badgeDe: '9-FACH-SCHUTZ',
+        badgeEn: '9 SAFEGUARDS',
+        altDe: 'Intelligente Starthilfeklemmen mit 9 integrierten Schutzschaltungen',
+        altEn: 'Smart jumper clamps with 9 built-in safety protections',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'VERPOLUNGS- & FUNKENSCHUTZ', en: 'REVERSE POLARITY & SPARK-PROOF' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-07-led-modes.jpg?v=1796109263',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-07-led-modes.jpg?v=1796109263',
+        badgeDe: '84 LM LED · 3 MODI',
+        badgeEn: '84 LM LED · 3 MODES',
+        altDe: '12-LED Notlicht (84 lm, 6000K) mit Dauerlicht, Blinken und SOS',
+        altEn: '3-mode 84 lm LED light: Constant, Strobe, and SOS distress',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'DAUERLICHT · BLINKEN · SOS', en: 'STEADY · STROBE · SOS' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-08-how-to-inflate.jpg?v=1796109263',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-08-how-to-inflate.jpg?v=1796109263',
+        badgeDe: '4-SCHRITT AUTO-STOPP',
+        badgeEn: '4-STEP AUTO-STOP',
+        altDe: '4-Schritt-Reifenfüllung mit automatischer Abschaltung bei Zieldruck',
+        altEn: '4-step tire inflation workflow with auto shut-off',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'BAR · PSI · KPA · KG/CM²', en: 'BAR · PSI · KPA · KG/CM²' }],
+      },
+    ],
+    bento: {
+      introEyebrowDe: 'M7 / 4-IN-1 PANNENHELFER', introEyebrowEn: 'M7 / 4-IN-1 ROADSIDE SYSTEM',
+      introTitleDe: 'Funktionen im Überblick', introTitleEn: 'Core Capabilities',
+      introLeadDe: '4.000 A Spitzenstrom, 19-Zylinder 10,3 BAR Kompressor (18 L/min), USB-A Powerbank bis 18 W und 84 lm LED im flammhemmenden UL94-V0 Gehäuse (0,76 kg).',
+      introLeadEn: '4,000 A peak output, 19-cylinder 10.3 BAR compressor (18 L/min), USB-A charging up to 18 W and 84 lm LED inside a flame-retardant UL94-V0 shell (0.76 kg).',
+      heroImg: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-02-jump-4000a.jpg?v=1796109263',
+      heroPillDe: '4.000 A · 10,3 BAR · 0,76 KG', heroPillEn: '4,000 A · 10.3 BAR · 0.76 KG',
+      heroEyebrowDe: '01 / KOMPAKTES KRAFTPAKET', heroEyebrowEn: '01 / COMPACT 4-IN-1 POWERHOUSE',
+      heroTitleDe: 'Startet 8,0 L Benzin & 5,0 L Diesel — pumpt bis 10,3 BAR.', heroTitleEn: 'Starts 8.0L petrol & 5.0L diesel — inflates up to 10.3 BAR.',
+      heroBodyDe: 'Der M7 kombiniert 4.000 A 12V-Startleistung mit einem 19-Zylinder-Kolbenkompressor (82 W) und zweistufigem Anlaufstrom zum Schutz empfindlicher Reifenventile.',
+      heroBodyEn: 'M7 pairs 4,000 A 12V cranking output with an 82 W 19-cylinder piston compressor featuring gentle dual-stage initial airflow to protect tire valves.',
+      heroStats: [
+        { val: '4.000 A', de: '2.000 A Startklasse', en: '2,000 A Start Class' },
+        { val: '10,3 BAR', de: '18 L/min · 4 Presets', en: '18 L/min · 4 Presets' },
+        { val: '0,76 kg', de: '220 × 95 × 45 mm', en: '220 × 95 × 45 mm' },
+      ],
+      cards: [
+        { kickDe: '19-ZYLINDER · 4 PRESETS + FREI', kickEn: '19-CYLINDER · 4 PRESETS + CUSTOM', titleDe: 'Zweistufiger 150 PSI Kompressor mit Auto-Stopp', titleEn: 'Dual-stage 150 PSI compressor with auto-stop', bodyDe: 'Sanfter 50-s-Anlauf bis 1,0 BAR, danach volle 18 L/min; schaltet bei Zieldruck automatisch ab (E-5 Thermoschutz nach 10 Min.).', bodyEn: 'Gentle 50 s ramp up to 1.0 BAR before full 18 L/min airflow; stops automatically at target pressure (10 min E-5 thermal safeguard).', img: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-03-compressor-150psi.jpg?v=1796109263', pillDe: 'BAR / PSI / KPA · ±1 PSI', pillEn: 'BAR / PSI / KPA · ±1 PSI' },
+        { kickDe: 'UL94-V0 · 44,4 WH AKKU', kickEn: 'UL94-V0 · 44.4 WH BATTERY', titleDe: '0,76 kg leicht im Handschuhfach verstaut', titleEn: '0.76 kg glovebox-ready footprint', bodyDe: 'Flammhemmendes ABS + PC + TPU Gehäuse (220 × 95 × 45 mm) mit USB-C Eingang und USB-A Schnelllade-Ausgang bis 18 W.', bodyEn: 'Flame-retardant ABS + PC + TPU shell (220 × 95 × 45 mm) with USB-C input and USB-A output up to 18 W.', img: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-05-compact-5in1.jpg?v=1796109263', pillDe: 'USB-A BIS 18 W · 0,76 KG', pillEn: 'USB-A UP TO 18 W · 0.76 KG' },
+        { kickDe: '12 LEDS · 84 LUMEN (6000K)', kickEn: '12 LEDS · 84 LUMENS (6000K)', titleDe: '3-Modi Notlicht & Weitwinkel-LCD', titleEn: '3-mode emergency LED & wide LCD', bodyDe: 'Dauerlicht, Blinken und SOS für nächtliche Pannen bei −20 °C bis +60 °C; Einheiten per 3-s-Druck auf M wechseln.', bodyEn: 'Steady, Strobe and SOS lighting from −20 °C to +60 °C; long-press M for 3 seconds to switch BAR, PSI, KPA or kg/cm².', img: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-07-led-modes.jpg?v=1796109263', pillDe: '−20 °C ~ +60 °C BETRIEB', pillEn: '−20 °C TO +60 °C RATED' },
+      ],
+      darkTitleDe: '9-fach Smart-Klemmen & UL94-V0 Schutzarchitektur.', darkTitleEn: '9-Layer Smart Clamp & UL94-V0 Safeguards.',
+      darkBodyDe: 'DO-Port Smart-Klemmen schützen gegen Verpolung, Kurzschluss, Über-/Unterspannung, Relais-Kleben, Überlast und Übertemperatur; klare Fehlercodes E-1 / E-2 / E-5 am Display.',
+      darkBodyEn: 'DO-port smart clamps guard against reverse polarity, short circuit, over/under-voltage, relay sticking, overload and over-temperature with clear E-1 / E-2 / E-5 display codes.',
+      darkSpecs: [
+        { val: '−20 °C ~ +60 °C', de: 'Entladung · UL94-V0', en: 'Discharge · UL94-V0' },
+        { val: 'VAT SPEED SL', de: 'EU-REP · CE · UL 2743', en: 'EU-REP · CE · UL 2743' },
+        { val: '0,76 kg', de: '220 × 95 × 45 mm', en: '220 × 95 × 45 mm' },
+        { val: 'Meerbusch (DE)', de: '2 + 2–5 Werktage · 0 € Zoll', en: '2 + 2–5 Bus. Days · 0 Customs' },
+      ],
+      boxTitleDe: 'Komplettes M7-Set mit Nylontasche & 4 Düsen', boxTitleEn: 'Complete M7 Kit with Storage Bag & 4 Nozzles',
+      boxBodyDe: 'M7-Gerät, Smart-Klemmen (DO-Port), Geflecht-Luftschlauch, 4 Ventiladapter, USB-C Kabel, Aufbewahrungstasche & Handbuch.',
+      boxBodyEn: 'M7 unit, DO-port smart clamps, braided air hose, 4 air nozzles, USB-C cable, nylon carry bag & manual.',
+      boxImg: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-01-hero.jpg?v=1796109263',
+    },
+    prep: {
+      introDe: 'Laden Sie den M7 vor der ersten Fahrt per USB-C (5V/2A) vollständig auf und prüfen Sie Luftschlauch und Smart-Klemmen.',
+      introEn: 'Charge M7 fully via 5V/2A USB-C before your trip and verify the braided hose and smart clamps.',
+      steps: [
+        { tDe: 'Per USB-C aufladen', tEn: 'Charge via USB-C', dDe: 'Mit 5V/2A Netzteil in ca. 5 Stunden vollständig laden.', dEn: 'Recharge fully in approx. 5 hours with a 5V/2A adapter.' },
+        { tDe: '12V-System prüfen', tEn: 'Verify 12V battery', dDe: 'Für 12V-Fahrzeuge bis 8,0 L Benzin & 5,0 L Diesel (nicht 24V).', dEn: 'For 12V vehicles up to 8.0L petrol & 5.0L diesel (never 24V).' },
+        { tDe: 'Klemmen sicher setzen', tEn: 'Connect smart clamps', dDe: 'DO-Stecker einstecken, Rot an (+) und Schwarz an (−) anlegen.', dEn: 'Insert DO plug firmly, attach red to (+) and black to (−).' },
+        { tDe: 'Druckmodus wählen', tEn: 'Pick preset & BAR', dDe: '3 s auf M drücken für BAR/PSI; Auto-Stopp bei Zieldruck.', dEn: 'Hold M for 3 s to select BAR/PSI; stops at target pressure.' },
+      ],
+    },
+    specs: [
+      { kDe: 'Modell / SKU', kEn: 'Model / SKU', vDe: 'SuntNeew M7 (CY-M7-12000 / SN-EU-JS-M7)', vEn: 'SuntNeew M7 (CY-M7-12000 / SN-EU-JS-M7)' },
+      { kDe: 'Spitzenstrom / Startstrom', kEn: 'Peak / Starting Current', vDe: '4.000 A / 2.000 A Startklasse (12 V)', vEn: '4,000 A / 2,000 A starting class (12V)' },
+      { kDe: 'Freigegebene 12V-Motoren', kEn: 'Engine Limits (12V)', vDe: 'Bis 8,0 L Benzin · bis 5,0 L Diesel (nicht für 24V)', vEn: 'Up to 8.0L petrol · up to 5.0L diesel (12V only)' },
+      { kDe: 'Kompressor & Luftstrom', kEn: 'Compressor & Airflow', vDe: '0,2–10,3 BAR (3–150 PSI) · 19-Zylinder (18 L/min · 82 W) · 4 Presets + Frei', vEn: '0.2–10.3 BAR (3–150 PSI) · 19-cylinder (18 L/min · 82 W) · 4 presets + custom' },
+      { kDe: 'Genauigkeit & Thermoschutz', kEn: 'Gauge & Duty Protection', vDe: '±1 PSI (3–50 PSI) · Sanftanlauf 50 s · E-5 Pause nach 10 Min. (120 s Abkühlung)', vEn: '±1 PSI (3–50 PSI) · 50 s soft-start · E-5 auto-lockout after 10 min (120 s cooldown)' },
+      { kDe: 'Akku & USB-Ports', kEn: 'Battery & USB', vDe: '12.000 mAh / 44,4 Wh (14,8 V) · USB-C In 5V/2A (~5 h) · USB-A Out bis 18 W', vEn: '12,000 mAh / 44.4 Wh (14.8V) · USB-C In 5V/2A (~5 h) · USB-A Out up to 18 W' },
+      { kDe: 'Smart-Klemmen', kEn: 'Smart Clamps', vDe: 'DO-Port · Verpolung, Kurzschluss, Über-/Unterspannung, Überlast & Übertemperatur', vEn: 'DO-port · reverse polarity, short circuit, over/under-voltage, overload & temp cutoff' },
+      { kDe: 'LED-Notbeleuchtung', kEn: 'LED Emergency Light', vDe: '12 LEDs · 84 lm (6000K) · Dauerlicht / Blinken / SOS', vEn: '12 LEDs · 84 lm (6000K) · Steady / Strobe / SOS' },
+      { kDe: 'Gehäuse, Maße & Gewicht', kEn: 'Housing, Size & Weight', vDe: 'UL94-V0 ABS + PC + TPU · 220 × 95 × 45 mm · 0,76 kg', vEn: 'UL94-V0 ABS + PC + TPU · 220 × 95 × 45 mm · 0.76 kg' },
+      { kDe: 'Temperatur & EU-REP', kEn: 'Temp & EU Compliance', vDe: 'Entladung −20 °C ~ +60 °C · Ladung 0 °C ~ +35 °C · VAT SPEED SL (Madrid, ES)', vEn: 'Discharge −20 °C to +60 °C · Charge 0 °C to +35 °C · VAT SPEED SL (Madrid, ES)' },
+    ],
+    boxItemsDe: [
+      'SuntNeew M7 12V Starthilfe & 10,3 BAR Kompressor (0,76 kg)',
+      'Smart-Starthilfeklemmen mit DO-Anschlusskabel',
+      'Geflecht-Luftschlauch mit Schnellkupplung',
+      '4 Ventiladapter (Ballnadel, Kegel- & Presta-Adapterset)',
+      'USB-A auf USB-C Ladekabel',
+      'Nylon-Aufbewahrungstasche mit Kordelzug',
+      'Bedienungsanleitung (DE / EN / FR)',
+    ],
+    boxItemsEn: [
+      'SuntNeew M7 12V Jump Starter & 10.3 BAR Compressor (0.76 kg)',
+      'Smart Battery Clamps & DO-Port Jumper Cable',
+      'Quick-Connect Braided Air Hose',
+      '4 Air Nozzles (Ball needle, tapered & Presta/adapter set)',
+      'USB-A to USB-C Charging Cable',
+      'Nylon Drawstring Storage Bag',
+      'Multilingual User Manual (DE / EN / FR)',
+    ],
+    faqs: [
+      { qDe: 'Welche Fahrzeuge kann der M7 starten?', qEn: 'Which vehicles can the M7 jump-start?', aDe: 'Der M7 liefert 4.000 A Spitzenstrom für 12V-Fahrzeuge bis 8,0 L Benzin oder 5,0 L Diesel (PKW, SUV, Transporter, Motorrad). Für 24V-LKW ist er nicht geeignet; für schwerere 9,0 L / 6,0 L Motoren empfehlen wir den B21AP.', aEn: 'M7 delivers 4,000 A peak current for 12V vehicles up to 8.0L petrol or 5.0L diesel (cars, SUVs, vans, motorcycles). Not for 24V trucks; step up to B21AP for 9.0L petrol / 6.0L diesel rigs.' },
+      { qDe: 'Was bedeuten die Display-Codes E-1, E-2 und E-5?', qEn: 'What do display codes E-1, E-2, and E-5 mean?', aDe: 'E-1 warnt vor Niedrigtemperatur beim Laden/Betrieb, E-2 vor hoher Akkutemperatur beim Pumpen und E-5 aktiviert sich nach 10 Minuten Dauerbetrieb des Kompressors für eine 120-Sekunden-Abkühlpause.', aEn: 'E-1 indicates low-temperature protection, E-2 indicates high battery temperature during inflation, and E-5 triggers automatically after 10 minutes of continuous pumping for a 120-second cool-down.' },
+      { qDe: 'Worin unterscheidet sich der M7 vom B21AP?', qEn: 'How does the M7 compare to the B21AP?', aDe: 'Der M7 ist mit 0,76 kg besonders kompakt für das Handschuhfach (4.000 A, 12.000 mAh, 10,3 BAR). Der B21AP bietet 5.000 A, 20.000 mAh, 11,0 BAR (25-mm-Zylinder), PD 45W sowie einen EVA-Hartschalenkoffer.', aEn: 'M7 is lighter at 0.76 kg for glovebox storage (4,000 A, 12,000 mAh, 10.3 BAR). B21AP steps up to 5,000 A, 20,000 mAh, 11.0 BAR (25 mm cylinder), PD 45W and an EVA hard case.' },
+      { qDe: 'Wie wechsele ich die Druckeinheit auf BAR?', qEn: 'How do I switch the pressure unit to BAR?', aDe: 'Halten Sie die Taste M ca. 3 Sekunden gedrückt, um zwischen PSI, BAR, KPA und kg/cm² umzuschalten.', aEn: 'Long-press the M button for 3 seconds to cycle between PSI, BAR, KPA, and kg/cm².' },
+    ],
+  },
+  u32: {
+    modelCode: 'U32',
+    sku: 'SN-EU-JS-U32',
+    handle: 'suntneew-u32-portable-car-jump-starter-10-000mah',
+    modelTag: 'U32',
+    eyebrow: 'SUNTNEEW EU / U32',
+    titleDe: 'U32 2.000A 12V-Starthilfe mit 2,4"-Display (10.000 mAh)',
+    titleEn: 'U32 2,000A 12V Jump Starter with 2.4" Display (10,000 mAh)',
+    specLineDe: '2,4"-LCD-Klartextdisplay · PD 18W USB-C Eingang · 5W-LED · 0,48 kg',
+    specLineEn: '2.4" LCD readout · PD 18W USB-C input · 5W LED · 0.48 kg',
+    kpis: [
+      { val: '2.000 A', de: '1.000 A Startstrom', en: '1,000 A Cranking' },
+      { valDe: '6,5L / 3,5L', valEn: '6.5L / 3.5L', de: 'Benzin / Diesel', en: 'Petrol / Diesel' },
+      { val: '2,4" LCD', de: '30+ Starts / Ladung', en: '30+ Starts / Charge' },
+      { val: '0,48 kg', de: '10.000 mAh · PD 18W', en: '10,000 mAh · PD 18W' },
+    ],
+    subtitleDe: '2.000 A Spitzenstrom für Motoren bis 6,5 L Benzin & 3,5 L Diesel · Großes 2,4-Zoll-LCD-Display · 10.000 mAh (37 Wh) mit PD 18W USB-C Schnellladung & 2× USB-A Ausgang · 5W Notlicht · nur 0,48 kg.',
+    subtitleEn: '2,000 A peak current for engines up to 6.5L petrol & 3.5L diesel · Large 2.4-inch LCD screen · 10,000 mAh (37 Wh) with PD 18W USB-C input & dual USB-A output · 5W LED · only 0.48 kg.',
+    priceEur: 77.99,
+    compareAtEur: 109.99,
+    variantLabelDe: 'EU-Edition · 10.000 mAh (2,4"-Display + Tasche)',
+    variantLabelEn: 'EU Edition · 10,000 mAh (2.4" Display + Pouch)',
+    variants: null,
+    ratingText: '5,0 / 5 (EU)',
+    ctaDe: 'In den Warenkorb',
+    ctaEn: 'Add to cart',
+    limits: { gasL: 6.5, dieselL: 3.5 },
+    hasCompressor: false,
+    manualUrl: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-user-manual-en-fr-de.pdf?v=1796096317',
+    extraDocs: [
+      { labelDe: 'Handbuch EN (PDF) ↗', labelEn: 'Manual EN (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-user-manual-en.pdf?v=1796096328' },
+      { labelDe: 'FCC SDoC (PDF) ↗', labelEn: 'FCC SDoC (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-fcc-sdoc-public.pdf?v=1796096308' },
+    ],
+    studio3d: null,
+    heroVideo: {
+      url: 'https://cdn.shopify.com/videos/c/vp/3314835de5a647f19f0bfaacd00e44e4/3314835de5a647f19f0bfaacd00e44e4.HD-1080p-3.3Mbps-95039375.mp4',
+      poster: 'suntneew-u32-2026-pdp-demo-poster.webp',
+      captionDe: 'Offizielles Produktvideo — SuntNeew U32 10.000 mAh, Smart-Klemmen & 2,4"-Display.',
+      captionEn: 'Official Product Video — SuntNeew U32 10,000 mAh power, smart clamp steps & 2.4" display.',
+    },
+    videos: [
+      {
+        tagDe: 'Offizielle Demo',
+        tagEn: 'Official Demo',
+        duration: 'HD 1080p',
+        titleDe: 'U32 im Überblick: 10.000 mAh, 2,4"-LCD & Klemmen-Setup',
+        titleEn: 'U32 Overview: 10,000 mAh power, 2.4" LCD & clamp setup',
+        bodyDe: 'Komplett-Überblick über Ladeanschlüsse, 2,4-Zoll-Display, 5W-LED und schrittweise 12V-Starthilfe.',
+        bodyEn: 'Full walkthrough of charging ports, 2.4-inch screen readout, 5W emergency light, and 12V start sequence.',
+        url: 'https://cdn.shopify.com/videos/c/vp/3314835de5a647f19f0bfaacd00e44e4/3314835de5a647f19f0bfaacd00e44e4.HD-1080p-3.3Mbps-95039375.mp4',
+        poster: 'suntneew-u32-2026-pdp-demo-poster.webp',
+        portrait: false,
+      },
+      {
+        tagDe: 'Praxistest Parkplatz',
+        tagEn: 'Parking Rescue',
+        duration: '0:50',
+        titleDe: 'Echter Kaltstart auf dem Parkplatz: Cockpit-Perspektive mit dem U32',
+        titleEn: 'Parking-lot dead battery test: inside-car perspective with U32',
+        bodyDe: 'Direkte Fahrer-Perspektive beim Starten einer entladenen 12V-Limousinenbatterie ohne fremde Starthilfe.',
+        bodyEn: 'Watch a driver recover a drained 12V sedan battery on the spot without waiting for roadside assistance.',
+        url: 'https://cdn.shopify.com/videos/c/vp/b791cf60756e460f8e7d24603c01ab98/b791cf60756e460f8e7d24603c01ab98.HD-1080p-2.5Mbps-102646528.mp4',
+        poster: 'sn-pdp-u32-vid01-poster.webp',
+        portrait: true,
+      },
+    ],
+    chipsDe: ['2.000 A · 1.000 A Start', '6,5 L Benzin · 3,5 L Diesel', '2,4"-LCD-Display', 'PD 18W USB-C In · 2× USB-A', '5W LED (3 Modi)', '0,48 kg · 150 × 75 × 25 mm'],
+    chipsEn: ['2,000 A · 1,000 A Crank', '6.5L Petrol · 3.5L Diesel', '2.4" LCD Display', 'PD 18W USB-C In · Dual USB-A', '5W LED (3 Modes)', '0.48 kg · 150 × 75 × 25 mm'],
+    gallery: [
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-us-js-u32-2000-20261118.jpg?v=1796109260',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-us-js-u32-2000-20261118.jpg?v=1796109260',
+        badgeDe: 'U32 · 2.000 A + 2,4" LCD',
+        badgeEn: 'U32 · 2,000 A + 2.4" LCD',
+        altDe: 'SuntNeew U32 10.000 mAh Starthilfe mit 10AWG Smart-Klemmen und Zubehör',
+        altEn: 'SuntNeew U32 10000mAh portable car jump starter and accessories',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '2.000 A · 6,5 L BENZIN / 3,5 L DIESEL', en: '2,000 A · 6.5L PETROL / 3.5L DIESEL' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-02-starting_207f65d2-7862-40be-a8d3-2f6844488fe7.jpg?v=1796109260',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-02-starting_207f65d2-7862-40be-a8d3-2f6844488fe7.jpg?v=1796109260',
+        badgeDe: '30+ STARTS / LADUNG',
+        badgeEn: '30+ STARTS / CHARGE',
+        altDe: 'SuntNeew U32 Startleistung und Motorkompatibilität bis 6,5 L Benzin',
+        altEn: 'SuntNeew U32 start performance and engine compatibility',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '1.000 A STARTSTROM · 30+ STARTS', en: '1,000 A CRANKING · 30+ STARTS' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-03-safeguards_f5a04247-a727-46eb-89e2-2d457378b8e2.jpg?v=1796109260',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-03-safeguards_f5a04247-a727-46eb-89e2-2d457378b8e2.jpg?v=1796109260',
+        badgeDe: '10AWG EC5 · 6 SCHUTZFUNKTIONEN',
+        badgeEn: '10AWG EC5 · 6 SAFEGUARDS',
+        altDe: 'SuntNeew U32 10AWG Smart-Klemmen mit sechs sichtbaren Schutzfunktionen',
+        altEn: 'SuntNeew U32 10AWG intelligent jumper clamps and six safeguards',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'VERPOLUNGS- & FUNKENSCHUTZ', en: 'VISIBLE 6-WAY PROTECTION' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-04-power_878b3066-b5f2-4c6c-8cb2-384348e8ea94.jpg?v=1796109260',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-04-power_878b3066-b5f2-4c6c-8cb2-384348e8ea94.jpg?v=1796109260',
+        badgeDe: '2× USB-A + 5W LED',
+        badgeEn: 'DUAL USB-A + 5W LED',
+        altDe: 'SuntNeew U32 USB-Ausgänge und 5W Notlicht mit 3 Modi',
+        altEn: 'SuntNeew U32 USB device power and 5W emergency light',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'PD 18W EINGANG · 5V/2,4A OUT', en: 'PD 18W IN · 5V/2.4A OUT' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-05-display_fe263a80-0b8f-4be7-80b6-be740be650f0.jpg?v=1796109260',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-05-display_fe263a80-0b8f-4be7-80b6-be740be650f0.jpg?v=1796109260',
+        badgeDe: '2,4"-LCD-DISPLAY',
+        badgeEn: '2.4" LCD DISPLAY',
+        altDe: 'Großes 2,4-Zoll-LCD-Display des SuntNeew U32',
+        altEn: 'SuntNeew U32 2.4-inch LCD display',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'KLARE STATUS- & LADESTANDSANZEIGE', en: 'CLEAR CHARGE & STATUS READOUT' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-06-compact_7288a7bf-6e53-4545-8e5a-caad32023e7a.jpg?v=1796109260',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-06-compact_7288a7bf-6e53-4545-8e5a-caad32023e7a.jpg?v=1796109260',
+        badgeDe: '150 × 75 × 25 MM · 0,48 KG',
+        badgeEn: '150 × 75 × 25 MM · 0.48 KG',
+        altDe: 'Kompakte Abmessungen und Gewicht des SuntNeew U32',
+        altEn: 'Compact SuntNeew U32 jump starter with size and weight',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'NUR 25 MM FLACH · 0,48 KG', en: 'SLIM 25 MM · 0.48 KG' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-07-in-box.jpg?v=1796109260',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-2026-gallery-07-in-box.jpg?v=1796109260',
+        badgeDe: 'LIEFERUMFANG',
+        badgeEn: 'IN THE BOX',
+        altDe: 'SuntNeew U32 Komplettset mit Smart-Klemmen, USB-C Kabel und Tasche',
+        altEn: 'SuntNeew U32 jump starter package contents',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'INKL. TASCHE & EC5-KLEMMEN', en: 'CARRY POUCH & EC5 CLAMPS' }],
+      },
+    ],
+    bento: {
+      introEyebrowDe: 'U32 / ALLTAGSTAUGLICH & KLAR', introEyebrowEn: 'U32 / EVERYDAY LCD BOOSTER',
+      introTitleDe: 'Funktionen im Überblick', introTitleEn: 'Core Capabilities',
+      introLeadDe: 'Großes 2,4"-Display, 2.000 A Spitzenstrom für Motoren bis 6,5 L Benzin & 3,5 L Diesel, PD 18W USB-C Ladung und 5W LED im schlanken 0,48-kg-Format.',
+      introLeadEn: 'Large 2.4" LCD readout, 2,000 A peak current up to 6.5L petrol & 3.5L diesel, PD 18W USB-C recharge and 5W LED in a slim 0.48 kg body.',
+      heroImg: 'suntneew-u32-2026-pdp-01-overview.webp',
+      heroPillDe: '2.000 A · 2,4"-LCD · NUR 0,48 KG', heroPillEn: '2,000 A · 2.4" LCD · ONLY 0.48 KG',
+      heroEyebrowDe: '01 / ABLEGEN, ABLESEN, STARTEN', heroEyebrowEn: '01 / CLEAR READOUT IN ANY SITUATION',
+      heroTitleDe: 'Großes 2,4-Zoll-Display für sichere Starts ohne Rätselraten.', heroTitleEn: 'A larger 2.4-inch display for moments your car won’t start.',
+      heroBodyDe: '10.000 mAh (37 Wh) liefern 1.000 A Startstrom (2.000 A Spitze) für über 30 Starts pro Ladung — schnell nachgeladen per PD 18W USB-C.',
+      heroBodyEn: '10,000 mAh (37 Wh) delivers 1,000 A cranking (2,000 A peak) for 30+ starts per charge and recharges quickly via PD 18W USB-C.',
+      heroStats: [
+        { val: '2.000 A', de: '1.000 A Startstrom', en: '1,000 A Cranking' },
+        { val: '30+ Starts', de: '10.000 mAh / 37 Wh', en: '10,000 mAh / 37 Wh' },
+        { val: '0,48 kg', de: '150 × 75 × 25 mm', en: '150 × 75 × 25 mm' },
+      ],
+      cards: [
+        { kickDe: '6,5 L BENZIN · 3,5 L DIESEL', kickEn: '6.5L PETROL · 3.5L DIESEL', titleDe: 'Ausgelegt für Pkw, Kombi & SUV', titleEn: 'Built for everyday 12V cars & SUVs', bodyDe: 'Startet 12V-Benziner bis 6,5 L und Diesel bis 3,5 L — inkl. 10AWG EC5 Smart-Klemmen.', bodyEn: 'Starts 12V petrol engines up to 6.5L and diesel up to 3.5L using 10AWG EC5 smart clamps.', img: 'suntneew-u32-2026-pdp-03-starting.webp', pillDe: '12V PKW & SUV · 30+ STARTS', pillEn: '12V CARS & SUVS · 30+ STARTS' },
+        { kickDe: '−20 °C BIS +60 °C BETRIEB', kickEn: '−20 °C TO +60 °C RATED', titleDe: 'Zuverlässig bei Frost & Sommerhitze', titleEn: 'Ready for cold mornings & hot roads', bodyDe: 'Temperaturfestes ABS+PC-Gehäuse für den Einsatz im Handschuhfach rund ums Jahr (nicht wasserdicht).', bodyEn: 'Temperature-rated ABS+PC body built for year-round cabin storage (keep dry; not waterproof).', img: 'suntneew-u32-2026-pdp-05-temperature.webp', pillDe: '−20 °C ~ +60 °C · ABS+PC', pillEn: '−20 °C TO +60 °C · ABS+PC' },
+        { kickDe: '5W LED · 2× USB-A (5V/2,4A)', kickEn: '5W LED · DUAL USB-A (5V/2.4A)', titleDe: '5W Notbeleuchtung & Dual-USB-Strom', titleEn: '5W emergency LED & dual USB ports', bodyDe: 'Helle 5W-LED (Dauerlicht, Blinken, SOS) plus zwei USB-A Ports (5V/2,4A gesamt) für Smartphone & Navi.', bodyEn: 'Bright 5W LED (Steady, Flashing, SOS) plus two USB-A outputs (5V/2.4A combined) for phones and accessories.', img: 'suntneew-u32-2026-pdp-09-led.webp', pillDe: 'PD 18W EINGANG · 3–5 STD.', pillEn: 'PD 18W INPUT · 3–5 H CHARGE' },
+      ],
+      darkTitleDe: '6 sichtbare Klemmen-Schutzmechanismen im EC5-Modul.', darkTitleEn: 'Six Visible Safeguards Built into the 10AWG EC5 Clamp.',
+      darkBodyDe: 'Klare optische Klemmenanzeige vor dem Starten: schützt vor Verpolung, Kurzschluss, Überstrom, Rückladung und Überlast bei einfacher Plug-and-Start-Handhabung.',
+      darkBodyEn: 'Clear status indicators on the EC5 clamp block protect against reverse polarity, short circuit, overcurrent, backcharge and overload before you turn the key.',
+      darkSpecs: [
+        { val: '−20 °C ~ +60 °C', de: 'Betrieb · 30+ Starts', en: 'Operating · 30+ Starts' },
+        { val: 'VAT SPEED SL', de: 'EU-REP · CE · FCC', en: 'EU-REP · CE · FCC' },
+        { val: '0,48 kg', de: '150 × 75 × 25 mm', en: '150 × 75 × 25 mm' },
+        { val: 'Meerbusch (DE)', de: '2 + 2–5 Werktage · 0 € Zoll', en: '2 + 2–5 Bus. Days · 0 Customs' },
+      ],
+      boxTitleDe: 'Kompaktes Komplettset mit Tragetasche', boxTitleEn: 'Complete Kit with Carrying Pouch',
+      boxBodyDe: 'U32 Hauptgerät, EC5 Smart-Klemmen, USB-C Ladekabel, Werkzeug-/Tragetasche, Handbuch & Farbkarton.',
+      boxBodyEn: 'U32 main unit, smart EC5 clamp, USB-C charging cable, carrying pouch, manual & color box.',
+      boxImg: 'suntneew-u32-2026-gallery-07-in-box.webp',
+    },
+    prep: {
+      introDe: 'Laden Sie den U32 per PD 18W USB-C vollständig auf und prüfen Sie die Klemmenanzeige auf dem 2,4"-Display.',
+      introEn: 'Charge U32 via PD 18W USB-C once and familiarize yourself with the 2.4" LCD and EC5 clamp indicators.',
+      steps: [
+        { tDe: 'In 3–5 Std. per PD 18W laden', tEn: 'Recharge via PD 18W (3–5 h)', dDe: 'Per USB-C (5V/2A oder 9V/2A) vollladen und alle 3 Monate prüfen.', dEn: 'Charge via USB-C (5V/2A or 9V/2A) and top up every 3 months.' },
+        { tDe: '12V-Fahrzeug prüfen', tEn: 'Verify 12V vehicle', dDe: 'Bis 6,5 L Benzin & 3,5 L Diesel (ausschließlich 12V-Systeme).', dEn: 'Up to 6.5L petrol & 3.5L diesel (12V systems only).' },
+        { tDe: 'EC5-Klemmen ansetzen', tEn: 'Attach EC5 clamps', dDe: 'Stecker fest einstecken, Rot an (+), Schwarz an (−) verbinden.', dEn: 'Seat EC5 plug firmly; clip red to (+) and black to (−).' },
+        { tDe: 'Anzeige prüfen & starten', tEn: 'Check indicator & crank', dDe: 'Grüne Klemmen-LED abwarten, starten und innerhalb von 30 s trennen.', dEn: 'Wait for solid green clamp indicator, start engine, then disconnect.' },
+      ],
+    },
+    specs: [
+      { kDe: 'Modell / SKU', kEn: 'Model / SKU', vDe: 'SuntNeew U32 (SN-EU-JS-U32)', vEn: 'SuntNeew U32 (SN-EU-JS-U32)' },
+      { kDe: 'Spitzenstrom / Startstrom', kEn: 'Peak / Starting Current', vDe: '2.000 A / 1.000 A (12 V)', vEn: '2,000 A / 1,000 A (12V)' },
+      { kDe: 'Freigegebene 12V-Motoren', kEn: 'Engine Limits (12V)', vDe: 'Bis 6,5 L Benzin · bis 3,5 L Diesel · 30+ Starts (1,6 L bei 23 °C)', vEn: 'Up to 6.5L petrol · up to 3.5L diesel · 30+ starts (1.6L at 23 °C)' },
+      { kDe: 'Akku & Energie', kEn: 'Battery Rating', vDe: '10.000 mAh · 37 Wh', vEn: '10,000 mAh · 37 Wh' },
+      { kDe: 'USB-C Eingang & USB-A', kEn: 'USB-C Input & USB-A', vDe: 'Type-C In 5V/2A, 9V/2A (PD 18W, 3–5 h) · 2× USB-A Out (5V/2,4A gesamt)', vEn: 'Type-C In 5V/2A, 9V/2A (PD 18W, 3–5 h) · Dual USB-A Out (5V/2.4A total)' },
+      { kDe: 'Display & Notlicht', kEn: 'Display & Light', vDe: '2,4"-LCD-Display · 5W LED (Dauerlicht / Blinken / SOS)', vEn: '2.4" LCD screen · 5W LED (Steady / Flashing / SOS)' },
+      { kDe: 'Smart-Klemmen (EC5)', kEn: 'Smart Clamps (EC5)', vDe: 'EC5 · 10AWG-Kabel · 6 sichtbare Schutzfunktionen', vEn: 'EC5 · 10AWG cable · six visible safeguards' },
+      { kDe: 'Gehäuse, Maße & Gewicht', kEn: 'Housing, Size & Weight', vDe: 'ABS + PC (nicht wasserdicht) · 150 × 75 × 25 mm · 0,48 kg', vEn: 'ABS + PC (not waterproof) · 150 × 75 × 25 mm · 0.48 kg' },
+      { kDe: 'Temperatur & EU-REP', kEn: 'Temp & EU Compliance', vDe: '−20 °C ~ +60 °C · VAT SPEED SL (Madrid, ES) · CE / FCC', vEn: '−20 °C to +60 °C · VAT SPEED SL (Madrid, ES) · CE / FCC' },
+    ],
+    boxItemsDe: [
+      'SuntNeew U32 12V-Starthilfe mit 2,4"-Display (0,48 kg)',
+      '10AWG EC5 Smart-Starthilfeklemmen',
+      'USB-C Ladekabel',
+      'Praktische Tragetasche / Pouch',
+      'Bedienungsanleitung (DE / EN / FR)',
+      'Stabiler Farbkarton',
+    ],
+    boxItemsEn: [
+      'SuntNeew U32 12V Jump Starter with 2.4" Display (0.48 kg)',
+      '10AWG EC5 Smart Jumper Clamps',
+      'USB-C Charging Cable',
+      'Tool Bag / Carrying Pouch',
+      'Multilingual User Manual (DE / EN / FR)',
+      'Retail Color Box',
+    ],
+    faqs: [
+      { qDe: 'Welche Fahrzeuge unterstützt der U32?', qEn: 'Which vehicles is U32 designed to support?', aDe: 'Der U32 startet 12V-Fahrzeuge bis 6,5 L Benzin oder 3,5 L Diesel (Pkw, SUV, Kombi, Motorrad) und schafft über 30 Starts pro Ladung (getestet am 1,6-L-Testfahrzeug bei 23 °C).', aEn: 'U32 supports 12V vehicles up to 6.5L petrol or 3.5L diesel and delivers 30+ starts per charge (tested on a 1.6L vehicle at 23 °C).' },
+      { qDe: 'Was können der USB-C Eingang und die USB-A Ausgänge?', qEn: 'What can the Type-C and USB-A ports do?', aDe: 'Der USB-C Eingang unterstützt PD 18W (5V/2A, 9V/2A) für eine vollständige Aufladung in 3–5 Stunden. Zwei USB-A Ports liefern zusammen bis zu 5V/2,4A für Smartphones und Zubehör.', aEn: 'The USB-C input accepts PD 18W (5V/2A, 9V/2A) for a full 3–5 hour recharge, while two USB-A outputs supply up to 5V/2.4A combined.' },
+      { qDe: 'Ist der U32 wasserdicht?', qEn: 'Can I use U32 in rain or rinse it clean?', aDe: 'Nein, das ABS+PC-Gehäuse ist nicht wasserdicht. Nutzen Sie ihn bei trockenem Motorraum und lagern Sie ihn geschützt vor Feuchtigkeit.', aEn: 'No — U32 is not waterproof. Keep ports dry during wet weather and never submerge or rinse the unit.' },
+      { qDe: 'Wie schütze ich den Akku bei längerer Lagerung?', qEn: 'How should I store U32 between uses?', aDe: 'Lagern Sie den U32 im Bereich −20 °C bis +60 °C (optimal trocken bei Raumtemperatur) und laden Sie ihn etwa alle 3 Monate nach.', aEn: 'Keep U32 dry within −20 °C to +60 °C and top up via USB-C roughly every 3 months.' },
+    ],
+  },
+  oj02: {
+    modelCode: 'OJ02',
+    sku: 'SN-EU-JS-OJ02',
+    handle: 'suntneew-oj02-obd2-jump-starter',
+    modelTag: 'OJ02',
+    eyebrow: 'SUNTNEEW EU / OJ02',
+    titleDe: 'OJ02 1.500A 12V-Starthilfe mit OBD2-Diagnosegerät',
+    titleEn: 'OJ02 1,500A 12V Jump Starter with Integrated OBD2 Scanner',
+    specLineDe: '9 OBD2-Diagnosefunktionen · 9 Protokolle · 12 Sprachen · 36W USB-A · 0,45 kg',
+    specLineEn: '9 OBD2 diagnostic functions · 9 protocols · 12 languages · 36W USB-A · 0.45 kg',
+    kpis: [
+      { val: '1.500 A', de: '700 A Startstrom', en: '700 A Cranking' },
+      { valDe: '6,0L / 3,0L', valEn: '6.0L / 3.0L', de: 'Benzin / Diesel', en: 'Petrol / Diesel' },
+      { val: '9 OBD2', de: 'Fehlercodes & Live', en: 'Codes & Live Data' },
+      { val: '0,45 kg', de: '8.000 mAh · 36W Out', en: '8,000 mAh · 36W Out' },
+    ],
+    subtitleDe: '1.500 A Spitzenstrom für Motoren bis 6,0 L Benzin & 3,0 L Diesel · Integrierter OBD2-Scanner (9 Diagnosefunktionen, 9 Protokolle, 12 Menüsprachen inkl. Deutsch) · 36W USB-A Schnellladen · 1%-Display · 0,45 kg.',
+    subtitleEn: '1,500 A peak current for engines up to 6.0L petrol & 3.0L diesel · Built-in OBD2 scanner (9 diagnostic functions, 9 vehicle protocols, 12 languages) · 36W USB-A fast output · 1% battery display · 0.45 kg.',
+    priceEur: 100.99,
+    compareAtEur: 139.99,
+    variantLabelDe: 'EU-Edition · 8.000 mAh + OBD2-Diagnosekabel',
+    variantLabelEn: 'EU Edition · 8,000 mAh + OBD2 Diagnostic Cable',
+    variants: null,
+    ratingText: '5,0 / 5 (EU)',
+    ctaDe: 'In den Warenkorb',
+    ctaEn: 'Add to cart',
+    limits: { gasL: 6.0, dieselL: 3.0 },
+    hasCompressor: false,
+    manualUrl: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-user-manual-en-fr-de.pdf?v=1796096104',
+    extraDocs: [
+      { labelDe: 'CE-EMC Zertifikat ↗', labelEn: 'CE-EMC Certificate ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-ce-emc-certificate.pdf?v=1796096038' },
+      { labelDe: 'RoHS Zertifikat ↗', labelEn: 'RoHS Certificate ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-rohs-certificate.pdf?v=1796096057' },
+      { labelDe: 'UN38.3 / UL 2743 ↗', labelEn: 'UN38.3 / UL 2743 ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-un38-3-summary.pdf?v=1796096092' },
+    ],
+    studio3d: null,
+    heroVideo: null,
+    videos: [],
+    chipsDe: ['1.500 A · 700 A Start', '9 OBD2-Funktionen', '9 Protokolle · 12 Sprachen', '36 W USB-A Schnellladen', '1 %-Ladeanzeige', '0,45 kg · 50 cm EC5'],
+    chipsEn: ['1,500 A · 700 A Crank', '9 OBD2 Functions', '9 Protocols · 12 Languages', '36W USB-A Fast Out', '1% Precision Display', '0.45 kg · 50 cm EC5'],
+    gallery: [
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-01-main_2fed4de5-2545-4989-abcd-3ec75b6a719d.jpg?v=1796109265',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-01-main_2fed4de5-2545-4989-abcd-3ec75b6a719d.jpg?v=1796109265',
+        badgeDe: 'OJ02 · 1.500 A + OBD2',
+        badgeEn: 'OJ02 · 1,500 A + OBD2',
+        altDe: 'SuntNeew OJ02 1.500A Starthilfe mit OBD2-Diagnose und Zubehör',
+        altEn: 'SuntNeew OJ02 1500A jump starter with OBD2 diagnostics and accessories',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '2-IN-1 STARTHILFE & OBD2-SCANNER', en: '2-IN-1 BOOSTER & OBD2 SCANNER' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-02-obd.jpg?v=1796109265',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-02-obd.jpg?v=1796109265',
+        badgeDe: '9 OBD2-FUNKTIONEN',
+        badgeEn: '9 OBD2 FUNCTIONS',
+        altDe: 'SuntNeew OJ02 Fahrzeugdiagnose über OBD2-Anschluss',
+        altEn: 'SuntNeew OJ02 OBD2 vehicle diagnostics',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'FEHLERCODES LESEN & LÖSCHEN', en: 'READ & CLEAR FAULT CODES' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-03-starting.jpg?v=1796109265',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-03-starting.jpg?v=1796109265',
+        badgeDe: '6,0 L BENZIN · 3,0 L DIESEL',
+        badgeEn: '6.0L PETROL · 3.0L DIESEL',
+        altDe: 'OJ02 mit 50 cm EC5-Klemmen an einer 12V-Autobatterie',
+        altEn: 'OJ02 jump starter connected to a compatible 12V vehicle battery',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '1.500 A SPITZE · 50 CM KLEMMEN', en: '1,500 A PEAK · 50 CM CLAMPS' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-05-display.jpg?v=1796109265',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-05-display.jpg?v=1796109265',
+        badgeDe: '1 %-ANZEIGE · 36 W USB-A',
+        badgeEn: '1% READOUT · 36W USB-A',
+        altDe: 'OJ02 Akkuanzeige in 1-%-Schritten und Ein-/Ausgangsindikatoren',
+        altEn: 'OJ02 battery percentage and input, output, low-battery and warning indicators',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'PRÄZISE 1-%-ANZEIGE', en: '1% BATTERY PRECISION' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-06-led.jpg?v=1796109265',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-06-led.jpg?v=1796109265',
+        badgeDe: '3 LED-MODI',
+        badgeEn: '3 LED MODES',
+        altDe: 'OJ02 LED-Notbeleuchtung mit Dauerlicht, Warnblinken und SOS',
+        altEn: 'OJ02 LED emergency light modes',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'DAUERLICHT · WARNBLINKEN · SOS', en: 'STEADY · FLASH · SOS' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-07-accessories.jpg?v=1796109265',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-07-accessories.jpg?v=1796109265',
+        badgeDe: 'LIEFERUMFANG · OBD2-KABEL',
+        badgeEn: 'IN THE BOX · OBD2 CABLE',
+        altDe: 'OJ02 Lieferumfang mit EC5-Klemmen, OBD2-Kabel, USB-Kabel und Tasche',
+        altEn: 'OJ02 included clamps, OBD2 cable, USB cable, carry bag and guide',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'INKL. OBD2-KABEL & TASCHE', en: 'OBD2 CABLE & POUCH INCLUDED' }],
+      },
+    ],
+    bento: {
+      introEyebrowDe: 'OJ02 / STARTHILFE + OBD2-DIAGNOSE', introEyebrowEn: 'OJ02 / JUMP START + OBD2 SCANNER',
+      introTitleDe: 'Funktionen im Überblick', introTitleEn: 'Core Capabilities',
+      introLeadDe: 'Verbindet eine 1.500 A 12V-Starthilfe (bis 6,0 L Benzin / 3,0 L Diesel) mit einem vollwertigen OBD2-Scanner für 9 Protokolle und 12 Sprachen — bei nur 0,45 kg.',
+      introLeadEn: 'Combines a 1,500 A 12V jump starter (up to 6.0L petrol / 3.0L diesel) with a full OBD2 diagnostic reader across 9 protocols and 12 languages at just 0.45 kg.',
+      heroImg: 'suntneew-oj02-feature-obd-desktop.webp',
+      heroPillDe: '1.500 A · 9 OBD2-FUNKTIONEN · 0,45 KG', heroPillEn: '1,500 A · 9 OBD2 FUNCTIONS · 0.45 KG',
+      heroEyebrowDe: '01 / DIAGNOSE VOR DEM WERKSTATTBESUCH', heroEyebrowEn: '01 / DIAGNOSE BEFORE YOU DRIVE',
+      heroTitleDe: 'Erst Fehlercode auslesen, direkt starten — in einem 0,45-kg-Gerät.', heroTitleEn: 'Read the vehicle before deciding what it needs.',
+      heroBodyDe: 'Über das mitgelieferte OBD2-Kabel prüfen Sie Motorkontrollleuchten, Freeze-Frame-Daten und I/M-Bereitschaft über 9 Standardprotokolle in 12 Sprachen.',
+      heroBodyEn: 'Plug in the included OBD2 cable to read and clear DTC fault codes, inspect freeze-frame data and verify I/M readiness across 9 vehicle protocols in 12 languages.',
+      heroStats: [
+        { val: '9 OBD2', de: '9 Protokolle · 12 Sprachen', en: '9 Protocols · 12 Languages' },
+        { val: '1.500 A', de: '700 A Startstrom', en: '700 A Cranking' },
+        { val: '36 W', de: 'USB-A Schnellladen', en: 'USB-A Fast Output' },
+      ],
+      cards: [
+        { kickDe: '50 CM EC5 · 10AWG KABEL', kickEn: '50 CM EC5 · 10AWG CABLE', titleDe: 'Lange 50-cm-Klemmen für tiefe Motorräume', titleEn: '50 cm smart clamps for easy battery reach', bodyDe: 'Extra lange 50-cm-10AWG-Klemmen erreichen schwer zugängliche 12V-Pole zuverlässig bei −20 °C bis +60 °C.', bodyEn: 'Extended 50 cm 10AWG EC5 clamps reach recessed 12V battery posts cleanly from −20 °C to +60 °C.', img: 'suntneew-oj02-feature-clamp.webp', pillDe: '50 CM · −20 °C ~ +60 °C', pillEn: '50 CM · −20 °C TO +60 °C' },
+        { kickDe: '1 %-SCHRITTE · 36 W OUT', kickEn: '1% PRECISION · 36W OUT', titleDe: 'Präzise 1-%-Anzeige & 36 W USB-A Port', titleEn: '1% battery precision & 36W USB-A fast charge', bodyDe: '8.000 mAh (29,6 Wh) mit 5V/3A, 9V/3A und 12V/3A (36 W max.) Ausgang sowie exakter 1-%-Ladestandsanzeige.', bodyEn: '8,000 mAh (29.6 Wh) with 5V/3A, 9V/3A & 12V/3A (36W max) output and exact 1% state-of-charge steps.', img: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-05-display.jpg?v=1796109265', pillDe: '36 W MAX · 1 %-ANZEIGE', pillEn: '36W MAX · 1% DISPLAY' },
+        { kickDe: '3 MODI NOTLICHT', kickEn: '3-MODE EMERGENCY LIGHT', titleDe: 'Dauerlicht, Warnblinken & SOS integriert', titleEn: 'Steady, warning flash & SOS lighting', bodyDe: 'Ausleuchtung des Motorraums oder Absicherung am Straßenrand mit drei schaltbaren LED-Modi.', bodyEn: 'Illuminate dark engine bays or signal roadside stops with Steady, Strobe and SOS LED modes.', img: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-gallery-06-led.jpg?v=1796109265', pillDe: 'LED-NOTLICHT · 0,45 KG', pillEn: 'EMERGENCY LED · 0.45 KG' },
+      ],
+      darkTitleDe: 'CE-EMC, RoHS, UL 2743, FCC & UN38.3 vollständig dokumentiert.', darkTitleEn: 'Full EU & Safety Compliance: CE-EMC, RoHS, UL 2743 & UN38.3.',
+      darkBodyDe: 'Der OJ02 kombiniert verpolungssichere 50-cm-EC5-Schutzklemmen mit umfassenden EU-Prüfberichten (CE-EMC EN 55032, RoHS, UL 2743, UN38.3) direkt ab Lager Meerbusch.',
+      darkBodyEn: 'OJ02 pairs spark-proof 50 cm EC5 smart clamps with complete EU compliance dossiers (CE-EMC, RoHS, UL 2743, UN38.3) ready for immediate EU dispatch.',
+      darkSpecs: [
+        { val: '9 Protokolle', de: '12 Sprachen inkl. DE', en: '12 Languages incl. DE/EN' },
+        { val: 'VAT SPEED SL', de: 'EU-REP · CE-EMC · RoHS', en: 'EU-REP · CE-EMC · RoHS' },
+        { val: '0,45 kg', de: '160 × 90 × 40 mm · 50 cm', en: '160 × 90 × 40 mm · 50 cm' },
+        { val: 'Meerbusch (DE)', de: '2 + 2–5 Werktage · 0 € Zoll', en: '2 + 2–5 Bus. Days · 0 Customs' },
+      ],
+      boxTitleDe: 'Inklusive OBD2-Kabel, 50-cm-Klemmen & Tasche', boxTitleEn: 'Includes OBD2 Cable, 50 cm Clamps & Pouch',
+      boxBodyDe: 'OJ02 Hauptgerät, 50 cm EC5 Smart-Klemmen, OBD2-Diagnosekabel, USB-Ladekabel, Aufbewahrungstasche & Handbuch.',
+      boxBodyEn: 'OJ02 main unit, 50 cm EC5 smart clamps, OBD2 diagnostic cable, USB charging cable, carrying pouch & manual.',
+      boxImg: 'sn-pdp-20261105-oj02-kit-1280.webp',
+    },
+    prep: {
+      introDe: 'Laden Sie den OJ02 per USB-C (5V/2A) voll auf und legen Sie 50-cm-Klemmen sowie OBD2-Kabel griffbereit ins Handschuhfach.',
+      introEn: 'Charge OJ02 via 5V/2A USB-C once and pack both the 50 cm clamps and OBD2 cable in its carry pouch.',
+      steps: [
+        { tDe: 'Per USB-C aufladen', tEn: 'Charge via USB-C', dDe: 'Auf 100 % in der 1-%-Anzeige laden und alle 3 Monate prüfen.', dEn: 'Top up to 100% on the 1% display and check quarterly.' },
+        { tDe: '12V-Kompatibilität prüfen', tEn: 'Check 12V vehicle', dDe: 'Für 12V-Fahrzeuge bis 6,0 L Benzin & 3,0 L Diesel (nicht 24V).', dEn: 'For 12V vehicles up to 6.0L petrol & 3.0L diesel (never 24V).' },
+        { tDe: 'OBD2-Buchse verbinden', tEn: 'Connect OBD2 port', dDe: 'Für Fehlercodes OBD2-Kabel bei eingeschalteter Zündung anstecken.', dEn: 'Plug OBD2 cable under the dash with ignition ON to scan codes.' },
+        { tDe: '50 cm EC5 anklemmen', tEn: 'Attach 50 cm EC5', dDe: 'Rot (+) und Schwarz (−) sauber verbinden, starten und abnehmen.', dEn: 'Clip red (+) and black (−), start engine, then disconnect.' },
+      ],
+    },
+    specs: [
+      { kDe: 'Modell / SKU', kEn: 'Model / SKU', vDe: 'SuntNeew OJ02 (SN-EU-JS-OJ02)', vEn: 'SuntNeew OJ02 (SN-EU-JS-OJ02)' },
+      { kDe: 'Spitzenstrom / Startstrom', kEn: 'Peak / Starting Current', vDe: '1.500 A / 700 A (12 V)', vEn: '1,500 A / 700 A (12V)' },
+      { kDe: 'Freigegebene 12V-Motoren', kEn: 'Engine Limits (12V)', vDe: 'Bis 6,0 L Benzin · bis 3,0 L Diesel (nicht für 24V)', vEn: 'Up to 6.0L petrol · up to 3.0L diesel (12V only)' },
+      { kDe: 'OBD2-Diagnose', kEn: 'OBD2 Diagnostics', vDe: '9 Diagnosefunktionen · 9 Fahrzeugprotokolle · 12 Sprachen', vEn: '9 diagnostic functions · 9 major protocols · 12 languages' },
+      { kDe: 'Akku & Ladeanzeige', kEn: 'Battery & Display', vDe: '8.000 mAh · 29,6 Wh · Anzeige in 1-%-Schritten', vEn: '8,000 mAh · 29.6 Wh · 1% percentage steps' },
+      { kDe: 'USB-Ports', kEn: 'USB Input & Output', vDe: 'USB-C In 5V/2A · USB-A Out 5V/3A, 9V/3A, 12V/3A (36 W max.)', vEn: 'USB-C In 5V/2A · USB-A Out 5V/3A, 9V/3A, 12V/3A (36W max)' },
+      { kDe: 'Smart-Klemmen & LED', kEn: 'Smart Clamps & LED', vDe: 'EC5 10AWG · 50 cm Länge · LED Dauerlicht / Warnblinken / SOS', vEn: 'EC5 10AWG · 50 cm span · Steady / Warning Flash / SOS LED' },
+      { kDe: 'Maße & Gewicht', kEn: 'Size & Weight', vDe: '160 × 90 × 40 mm · 0,45 kg (Karton 195 × 130 × 100 mm, 1,1 kg)', vEn: '160 × 90 × 40 mm · 0.45 kg (Retail box 195 × 130 × 100 mm, 1.1 kg)' },
+      { kDe: 'Temperatur & Zertifikate', kEn: 'Temp & Compliance', vDe: 'Betrieb −20 °C ~ +60 °C · Lagerung −20 °C ~ +35 °C · CE-EMC, RoHS, UL 2743, UN38.3', vEn: 'Operating −20 °C to +60 °C · Storage −20 °C to +35 °C · CE-EMC, RoHS, UL 2743, UN38.3' },
+    ],
+    boxItemsDe: [
+      'SuntNeew OJ02 12V-Starthilfe & OBD2-Scanner (0,45 kg)',
+      '50 cm 10AWG EC5 Smart-Starthilfeklemmen',
+      'OBD2-Diagnose-Anschlusskabel',
+      'USB-Ladekabel',
+      'Aufbewahrungstasche (Pouch)',
+      'Bedienungsanleitung (DE / EN / FR)',
+      'Verkaufskarton',
+    ],
+    boxItemsEn: [
+      'SuntNeew OJ02 12V Jump Starter & OBD2 Scanner (0.45 kg)',
+      '50 cm 10AWG EC5 Smart Jumper Clamps',
+      'OBD2 Diagnostic Connection Cable',
+      'USB Charging Cable',
+      'Carrying Pouch',
+      'Multilingual User Manual (DE / EN / FR)',
+      'Retail Box',
+    ],
+    faqs: [
+      { qDe: 'Welche Fahrzeuge unterstützt der OJ02?', qEn: 'Which vehicles is OJ02 designed to support?', aDe: 'Der OJ02 startet 12V-Fahrzeuge bis 6,0 L Benzin oder 3,0 L Diesel (700 A Start / 1.500 A Spitze) und ist über OBD2 mit 9 Standardprotokollen kompatibel.', aEn: 'OJ02 jump-starts 12V vehicles up to 6.0L petrol or 3.0L diesel (700 A cranking / 1,500 A peak) and reads OBD2 data across 9 standard protocols.' },
+      { qDe: 'Was kann die integrierte OBD2-Funktion?', qEn: 'What can the OBD2 function do?', aDe: 'Sie deckt 9 Diagnosefunktionen (u. a. Fehlercodes lesen/löschen, Live-Sensordaten, Freeze-Frame, I/M-Bereitschaft, Fahrzeuginfos) über 9 Protokolle in 12 Sprachen ab.', aEn: 'It supports 9 diagnostic functions (reading/clearing trouble codes, live data, freeze frame, I/M readiness, vehicle info) across 9 protocols in 12 languages.' },
+      { qDe: 'Kann der OJ02 Smartphones schnell laden?', qEn: 'Can OJ02 charge a phone or small device?', aDe: 'Ja, der USB-A Ausgang liefert 5V/3A, 9V/3A bzw. 12V/3A bis zu 36 W Maximalleistung.', aEn: 'Yes — its USB-A output supports 5V/3A, 9V/3A and 12V/3A up to 36W max.' },
+      { qDe: 'Wie lang sind die Starthilfekabel?', qEn: 'How long are the jumper clamps?', aDe: 'Die 10AWG EC5 Smart-Klemmen besitzen ein 50 cm langes Kabel, sodass auch tiefer sitzende Batteriepole bequem erreicht werden.', aEn: 'The 10AWG EC5 smart clamp assembly has a 50 cm reach for comfortable connection to recessed 12V terminals.' },
+    ],
+  },
+  kb700: {
+    modelCode: 'KP700',
+    sku: 'SN-EU-JS-KP700',
+    handle: 'suntneew-kb700-fan-jump-starter-7-200mah',
+    modelTag: 'KP700',
+    eyebrow: 'SUNTNEEW EU / KP700',
+    titleDe: 'KP700 1.000A 12V-Starthilfe & 105.000 RPM Akku-Gebläse',
+    titleEn: 'KP700 1,000A 12V Jump Starter & 105,000 RPM Air Duster',
+    specLineDe: '3-Stufen-Gebläse (360 W / 550 g Winddruck) · 7.200 mAh / 26,64 Wh · EVA-Koffer (0,465 kg)',
+    specLineEn: '3-speed air duster (360 W / 550 g pressure) · 7,200 mAh / 26.64 Wh · EVA case (0.465 kg)',
+    kpis: [
+      { val: '1.000 A', de: '500 A Startstrom', en: '500 A Cranking' },
+      { valDe: '6,0L / 3,0L', valEn: '6.0L / 3.0L', de: 'Benzin / Diesel', en: 'Petrol / Diesel' },
+      { val: '105.000 RPM', de: '360 W · 3 Stufen', en: '360 W · 3 Speeds' },
+      { val: '0,465 kg', de: '7.200 mAh · EVA-Koffer', en: '7,200 mAh · EVA Case' },
+    ],
+    subtitleDe: 'Ein Werkzeug für jede Woche & den Notfall: 3-stufiges kabelloses Turbogebläse bis 105.000 RPM (550 g Winddruck) für Auto, Laub, Schnee & Lüftungsdüsen — kombiniert mit 1.000 A 12V-Starthilfe (bis 6,0 L Benzin / 3,0 L Diesel) im EVA-Koffer.',
+    subtitleEn: 'Weekly utility meets 12V backup: 3-speed cordless electric air duster up to 105,000 RPM (550 g wind pressure) for cabin vents, snow, leaves & tech — paired with a 1,000 A 12V jump starter (up to 6.0L petrol / 3.0L diesel) in an EVA hard case.',
+    priceEur: 111.99,
+    compareAtEur: 159.99,
+    variantLabelDe: 'EU-Edition · 7.200 mAh (Gebläse + Starthilfe + EVA-Koffer)',
+    variantLabelEn: 'EU Edition · 7,200 mAh (Blower + Jump Starter + EVA Case)',
+    variants: null,
+    ratingText: '5,0 / 5 (EU)',
+    ctaDe: 'In den Warenkorb',
+    ctaEn: 'Add to cart',
+    limits: { gasL: 6.0, dieselL: 3.0 },
+    hasCompressor: false,
+    manualUrl: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-user-manual-en-fr-de.pdf?v=1796095994',
+    extraDocs: [
+      { labelDe: 'Handbuch EN (PDF) ↗', labelEn: 'Manual EN (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-user-manual-en.pdf?v=1796096003' },
+    ],
+    studio3d: null,
+    heroVideo: {
+      url: 'https://cdn.shopify.com/videos/c/vp/f0c49e51b2654ce88a7e04b68d567eea/f0c49e51b2654ce88a7e04b68d567eea.HD-1080p-2.5Mbps-102646525.mp4',
+      poster: 'sn-pdp-kp700-vid01-poster.webp',
+      captionDe: 'Praxis-Video (0:37) — KP700 Lieferumfang, Smart-Klemmen & Gebläsedüse im Test.',
+      captionEn: 'Hands-On Video (0:37) — KP700 smart clamps, blower nozzle & EVA case walkthrough.',
+    },
+    videos: [
+      {
+        tagDe: 'Lieferumfang & Düse',
+        tagEn: 'Kit & Blower Test',
+        duration: '0:37',
+        titleDe: 'Im KP700 Koffer: Smart-Klemmen, Gebläseaufsatz & Größenvergleich',
+        titleEn: 'Inside the KP700 case: smart clamps, blower tip & real size check',
+        bodyDe: 'Alle mitgelieferten Komponenten im direkten Überblick: EC5 Smart-Klemmen, USB-C Kabel, Düse und EVA-Koffer.',
+        bodyEn: 'Every included part laid out cleanly—smart jumper clamps, USB charge cable, nozzle and EVA case.',
+        url: 'https://cdn.shopify.com/videos/c/vp/f0c49e51b2654ce88a7e04b68d567eea/f0c49e51b2654ce88a7e04b68d567eea.HD-1080p-2.5Mbps-102646525.mp4',
+        poster: 'sn-pdp-kp700-vid01-poster.webp',
+        portrait: true,
+      },
+      {
+        tagDe: 'Pickup-Praxistest',
+        tagEn: 'Truck-Bed Demo',
+        duration: '1:16',
+        titleDe: 'Praxistest am Pickup: 3-Stufen-Gebläse & 12V-Startbereitschaft',
+        titleEn: 'Full truck-bed walkthrough: 3-speed blower + jump power in the field',
+        bodyDe: 'Ungekürzter Praxistest der drei Gebläsestufen, Luftdüse, Bedienelemente und Starthilfefunktion im Außeneinsatz.',
+        bodyEn: 'Hands-on driveway test covering all 3 blower speeds, nozzle attachment, controls and emergency jump readiness.',
+        url: 'https://cdn.shopify.com/videos/c/vp/044dc16a3bf746b4aa45ed3337d6bfac/044dc16a3bf746b4aa45ed3337d6bfac.HD-720p-1.6Mbps-102646527.mp4',
+        poster: 'sn-pdp-kp700-vid02-poster.webp',
+        portrait: true,
+      },
+    ],
+    chipsDe: ['1.000 A · 500 A Start', '105.000 RPM (360 W)', '3 Stufen · 550 g Winddruck', '6,0 L Benzin · 3,0 L Diesel', '2W LED + USB-A 5V/2A', '0,465 kg · EVA-Koffer'],
+    chipsEn: ['1,000 A · 500 A Crank', '105,000 RPM (360 W)', '3 Speeds · 550 g Force', '6.0L Petrol · 3.0L Diesel', '2W LED + USB-A 5V/2A', '0.465 kg · EVA Case'],
+    gallery: [
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-us-js-kp700-2000-20261118.jpg?v=1796109267',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-us-js-kp700-2000-20261118.jpg?v=1796109267',
+        badgeDe: 'KP700 · STARTHILFE + GEBLÄSE',
+        badgeEn: 'KP700 · JUMP + AIR DUSTER',
+        altDe: 'SuntNeew KP700 Akku-Gebläse und 12V-Starthilfe mit Zubehör',
+        altEn: 'SuntNeew KP700 fan jump starter and accessories',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '1.000 A + 105.000 RPM GEBLÄSE', en: '1,000 A + 105,000 RPM DUSTER' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-02-starting.jpg?v=1796109267',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-02-starting.jpg?v=1796109267',
+        badgeDe: '12V-STARTHILFE · BIS 25×',
+        badgeEn: '12V START · UP TO 25×',
+        altDe: 'KP700 12V-Starthilfe für Benzin- und Dieselfahrzeuge',
+        altEn: 'KP700 12V jump starter for gas and diesel vehicles',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '6,0 L BENZIN · 3,0 L DIESEL', en: '6.0L PETROL · 3.0L DIESEL' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-03-clamps.jpg?v=1796109267',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-03-clamps.jpg?v=1796109267',
+        badgeDe: '50 CM EC5 SMART-KLEMMEN',
+        badgeEn: '50 CM EC5 SMART CLAMPS',
+        altDe: 'KP700 intelligente Starthilfeklemmen mit Schutzanzeige',
+        altEn: 'KP700 smart jumper clamps with protection indicator',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '10AWG · 50 CM · VERPOLSCHUTZ', en: '10AWG · 50 CM · SPARK-PROOF' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-04-wind.jpg?v=1796109268',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-04-wind.jpg?v=1796109268',
+        badgeDe: '3 STUFEN · 105.000 RPM',
+        badgeEn: '3 SPEEDS · 105,000 RPM',
+        altDe: 'KP700 dreistufiges Turbogebläse bis 105.000 RPM',
+        altEn: 'KP700 three-speed 105000 RPM air duster',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: '360 W MOTOR · 550 G WINDDRUCK', en: '360 W MOTOR · 550 G PRESSURE' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-05-led.jpg?v=1796109267',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-05-led.jpg?v=1796109267',
+        badgeDe: '2W LED · 3 MODI',
+        badgeEn: '2W LED · 3 MODES',
+        altDe: 'KP700 2W Notbeleuchtung mit Dauerlicht, Blinken und SOS',
+        altEn: 'KP700 2W emergency LED light modes',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'DAUERLICHT · BLINKEN · SOS', en: 'STEADY · FLASH · SOS' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-06-charging.jpg?v=1796109267',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-06-charging.jpg?v=1796109267',
+        badgeDe: 'USB-C IN · USB-A 5V/2A OUT',
+        badgeEn: 'USB-C IN · USB-A 5V/2A OUT',
+        altDe: 'KP700 USB-Anschlüsse zum Laden von Mobilgeräten',
+        altEn: 'KP700 USB device charging port',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'POWERBANK-FUNKTION 7.200 MAH', en: '7,200 MAH POWER BANK' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-07-scenarios.jpg?v=1796109267',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-07-scenarios.jpg?v=1796109267',
+        badgeDe: 'AUTO · HAUSHALT · CAMPING',
+        badgeEn: 'CAR · HOME · CAMP',
+        altDe: 'KP700 Reinigung für Lüftungsschlitze, Laub, Schnee und Camping',
+        altEn: 'KP700 air duster for vehicle and household cleaning',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'STAUB · SCHNEE · LÜFTUNGSDÜSEN', en: 'DUST · LIGHT SNOW · VENTS' }],
+      },
+      {
+        src: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-08-in-the-box.jpg?v=1796109267',
+        thumb: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-2026-gallery-08-in-the-box.jpg?v=1796109267',
+        badgeDe: 'LIEFERUMFANG · EVA-KOFFER',
+        badgeEn: 'IN THE BOX · EVA CASE',
+        altDe: 'KP700 Komplettset mit EVA-Koffer, Klemmen, USB-C Kabel und Luftdüse',
+        altEn: 'KP700 complete kit with case, clamp, cable and nozzle',
+        overlays: [{ type: 'badge', cls: 'eu-ov-tl', de: 'EVA-KOFFER & DÜSE INKLUSIVE', en: 'EVA CASE & NOZZLE INCLUDED' }],
+      },
+    ],
+    bento: {
+      introEyebrowDe: 'KP700 / GEBLÄSE + 12V-STARTHILFE', introEyebrowEn: 'KP700 / AIR DUSTER + JUMP STARTER',
+      introTitleDe: 'Funktionen im Überblick', introTitleEn: 'Core Capabilities',
+      introLeadDe: 'Das einzige 2-in-1-Gerät im Auto, das Sie jede Woche nutzen — 360 W / 105.000 RPM Turbogebläse plus 1.000 A 12V-Notfallstarthilfe im 0,465-kg-Format mit EVA-Koffer.',
+      introLeadEn: 'A weekly utility tool you don’t leave forgotten in the boot — 360 W / 105,000 RPM electric air duster paired with a 1,000 A 12V jump starter in a 0.465 kg EVA kit.',
+      heroImg: 'suntneew-kb700-2026-pdp-01-overview.webp',
+      heroPillDe: '105.000 RPM · 1.000 A · 0,465 KG', heroPillEn: '105,000 RPM · 1,000 A · 0.465 KG',
+      heroEyebrowDe: '01 / ALLTAGSGEBLÄSE & NOTFALLRESERVE', heroEyebrowEn: '01 / WEEKLY BLOWER, EMERGENCY BACKUP',
+      heroTitleDe: 'Innenraum, Schnee & Tastaturen freipusten — im Notfall sicher starten.', heroTitleEn: 'Blast cabin dust, light snow & tech — jump-start when needed.',
+      heroBodyDe: '7.200 mAh (26,64 Wh) versorgen sowohl das dreistufige 360-W-Gebläse (550 g Winddruck) als auch bis zu 25 Fahrzeugstarts mit 500 A Start- / 1.000 A Spitzenstrom.',
+      heroBodyEn: '7,200 mAh (26.64 Wh) powers both a 3-speed 360 W blower (550 g wind force) and up to 25 emergency starts at 500 A cranking / 1,000 A peak.',
+      heroStats: [
+        { val: '105.000 RPM', de: '360 W · 550 g Druck', en: '360 W · 550 g Force' },
+        { val: '1.000 A', de: 'Bis 25 Starts / Ladung', en: 'Up to 25 Starts' },
+        { val: '0,465 kg', de: '203 × 85 × 36 mm', en: '203 × 85 × 36 mm' },
+      ],
+      cards: [
+        { kickDe: '30K / 70K / 100K RPM · MAX 105K', kickEn: '30K / 70K / 100K RPM · MAX 105K', titleDe: '3 Gebläsestufen für jede Aufgabe', titleEn: 'Three airflow speeds for every job', bodyDe: 'Sanfter Luftstrom für Elektronik & Lüftungsgitter bis 105.000 RPM (±10 %) für Laub, Kofferraum und leichten Pulverschnee.', bodyEn: 'Dial from gentle dusting on electronics and cabin vents up to 105,000 RPM (±10%) for leaves, trunk mats and fresh snow.', img: 'suntneew-kb700-2026-pdp-04-wind.webp', pillDe: '3 STUFEN · 550 G WINDDRUCK', pillEn: '3 SPEEDS · 550 G FORCE' },
+        { kickDe: 'AUTO · CAMPING · HAUSHALT', kickEn: 'VEHICLE · CAMP · HOME', titleDe: 'Laub, Schnee & Staub in Sekunden weg', titleEn: 'Clear vents, leaves & light snow fast', bodyDe: 'Mit der passgenauen Luftdüse erreichen Sie schmale Spalten, Sitzschienen und Felgen vor der Abfahrt.', bodyEn: 'Snap on the included air nozzle to clear narrow seat tracks, mirrors, wheel spokes and grill ash in seconds.', img: 'suntneew-kb700-2026-pdp-05-vehicle-cleaning.webp', pillDe: 'INCL. DÜSENAUFSATZ', pillEn: 'NOZZLE INCLUDED' },
+        { kickDe: 'USB-C 5V/2A · USB-A 5V/2A · 2W LED', kickEn: 'USB-C 5V/2A · USB-A 5V/2A · 2W LED', titleDe: 'Powerbank & 3-Modi-LED griffbereit', titleEn: 'Phone charging & 3-mode LED ready', bodyDe: 'Lädt in ca. 4 Std. per USB-C, versorgt Handys über USB-A (5V/2A) und leuchtet mit 2W LED (Dauer/Blink/SOS).', bodyEn: 'Recharges in ~4 h via USB-C, tops up phones via 5V/2A USB-A and lights work bays with a 3-mode 2W LED.', img: 'suntneew-kb700-2026-pdp-10-charging.webp', pillDe: 'CA. 4 STD. LADEZEIT', pillEn: '~4 H RECHARGE' },
+      ],
+      darkTitleDe: '50 cm 10AWG EC5 Smart-Klemmen & ABS+PC Sicherheitsgehäuse.', darkTitleEn: '50 cm 10AWG EC5 Smart Clamps & UL-2743-Class Safeguards.',
+      darkBodyDe: 'Die langen 50-cm-Klemmen schützen vor Verpolung und Kurzschluss; halten Sie die Lüftungsschlitze beim Gebläsebetrieb frei und lassen Sie das Gerät nach Dauerlast kurz abkühlen.',
+      darkBodyEn: '50 cm 10AWG EC5 smart clamps guard against reverse polarity and shorts; keep blower intakes unobstructed and allow brief cooling after extended high-speed runs.',
+      darkSpecs: [
+        { val: '−20 °C ~ +60 °C', de: 'Betrieb · 0~45 °C Laden', en: 'Discharge · 0~45 °C Charge' },
+        { val: 'VAT SPEED SL', de: 'EU-REP · UL 2743 · UN38.3', en: 'EU-REP · UL 2743 · UN38.3' },
+        { val: '0,465 kg', de: '203 × 85 × 36 mm · EVA', en: '203 × 85 × 36 mm · EVA' },
+        { val: 'Meerbusch (DE)', de: '2 + 2–5 Werktage · 0 € Zoll', en: '2 + 2–5 Bus. Days · 0 Customs' },
+      ],
+      boxTitleDe: 'Alles geordnet im EVA-Hartschalenkoffer', boxTitleEn: 'Organized in the EVA Hard Case',
+      boxBodyDe: 'KP700 Gerät, 50 cm EC5 Smart-Klemmen, Luftdüse, USB-C Ladekabel, EVA-Koffer & Handbuch.',
+      boxBodyEn: 'KP700 unit, 50 cm EC5 smart clamps, air nozzle, USB-C cable, EVA storage case & manual.',
+      boxImg: 'suntneew-kb700-2026-gallery-08-in-the-box.webp',
+    },
+    prep: {
+      introDe: 'Laden Sie den KP700 per USB-C (5V/2A) auf, verstauen Sie Düse und EC5-Klemmen im EVA-Koffer und prüfen Sie die Einlassöffnungen vor jedem Gebläseeinsatz.',
+      introEn: 'Charge KP700 via 5V/2A USB-C, keep nozzle and EC5 clamps in the EVA case, and verify vents are clear before high-speed blowing.',
+      steps: [
+        { tDe: 'In ca. 4 Std. aufladen', tEn: 'Charge via USB-C (~4 h)', dDe: 'Mit 5V/2A Netzteil bei 0–45 °C Umgebungstemperatur laden.', dEn: 'Recharge with 5V/2A adapter between 0 °C and 45 °C.' },
+        { tDe: '12V-Batterie prüfen', tEn: 'Check 12V vehicle', dDe: 'Für 12V-Fahrzeuge bis 6,0 L Benzin & 3,0 L Diesel (nicht 24V).', dEn: 'Suitable for 12V petrol up to 6.0L & diesel up to 3.0L (never 24V).' },
+        { tDe: '50 cm EC5 anklemmen', tEn: 'Attach 50 cm EC5', dDe: 'Rot an (+), Schwarz an (−) anlegen, Schutzanzeige prüfen & starten.', dEn: 'Clip red to (+) and black to (−), verify green light, then crank.' },
+        { tDe: 'Düse aufsetzen & ausblasen', tEn: 'Snap nozzle to blow', dDe: 'Düse aufstecken, 1 von 3 Stufen wählen und Lufteinlass frei halten.', dEn: 'Attach nozzle, pick 1 of 3 speeds, and keep intake vents clear.' },
+      ],
+    },
+    specs: [
+      { kDe: 'Modell / SKU', kEn: 'Model / SKU', vDe: 'SuntNeew KP700 (KB-700 / SN-EU-JS-KP700)', vEn: 'SuntNeew KP700 (KB-700 / SN-EU-JS-KP700)' },
+      { kDe: 'Spitzenstrom / Startstrom', kEn: 'Peak / Starting Current', vDe: '1.000 A / 500 A (12 V · bis 25 Starts)', vEn: '1,000 A / 500 A (12V · up to 25 starts)' },
+      { kDe: 'Freigegebene 12V-Motoren', kEn: 'Engine Limits (12V)', vDe: 'Bis 6,0 L Benzin · bis 3,0 L Diesel (nicht für 24V)', vEn: 'Up to 6.0L petrol · up to 3.0L diesel (12V only)' },
+      { kDe: 'Turbogebläse & Winddruck', kEn: 'Air Duster & Wind Force', vDe: 'Max. 105.000 RPM (±10 %) · 360 W · 550 g Winddruck · 30k / 70k / 100k RPM', vEn: 'Max 105,000 RPM (±10%) · 360 W · 550 g wind pressure · 30k / 70k / 100k RPM' },
+      { kDe: 'Akku & Energie', kEn: 'Battery Rating', vDe: '7.200 mAh · 26,64 Wh', vEn: '7,200 mAh · 26.64 Wh' },
+      { kDe: 'USB-Ports & Ladezeit', kEn: 'USB & Recharge', vDe: 'USB-C In 5V/2A (~4 h) · USB-A Out 5V/2A', vEn: 'USB-C In 5V/2A (~4 h) · USB-A Out 5V/2A' },
+      { kDe: 'Smart-Klemmen & LED', kEn: 'Smart Clamps & LED', vDe: 'EC5 10AWG (50 cm) · 2W LED (Dauerlicht / Blinken / SOS)', vEn: 'EC5 10AWG (50 cm) · 2W LED (Steady / Flashing / SOS)' },
+      { kDe: 'Gehäuse, Maße & Gewicht', kEn: 'Housing, Size & Weight', vDe: 'ABS + PC · 203 × 85 × 36 mm · 0,465 kg · inkl. EVA-Koffer', vEn: 'ABS + PC · 203 × 85 × 36 mm · 0.465 kg · EVA case included' },
+      { kDe: 'Temperatur & EU-REP', kEn: 'Temp & EU Compliance', vDe: 'Entladung −20 °C ~ +60 °C · Ladung 0 °C ~ +45 °C · VAT SPEED SL (Madrid, ES)', vEn: 'Discharge −20 °C to +60 °C · Charge 0 °C to +45 °C · VAT SPEED SL (Madrid, ES)' },
+    ],
+    boxItemsDe: [
+      'SuntNeew KP700 12V-Starthilfe & Akku-Gebläse (0,465 kg)',
+      '50 cm 10AWG EC5 Smart-Starthilfeklemmen',
+      'USB-A auf USB-C Ladekabel',
+      'Gebläse-Aufsatzdüse',
+      'EVA-Hartschalenkoffer',
+      'Bedienungsanleitung (DE / EN / FR)',
+      'Farbkarton',
+    ],
+    boxItemsEn: [
+      'SuntNeew KP700 Fan Portable Car Jump Starter (0.465 kg)',
+      '50 cm 10AWG EC5 Smart Jumper Clamps',
+      'USB-A to USB-C Charging Cable',
+      'Air Blower Nozzle',
+      'EVA Storage Case',
+      'Multilingual User Manual (DE / EN / FR)',
+      'Color Box',
+    ],
+    faqs: [
+      { qDe: 'Welche Fahrzeuge kann der KP700 starten?', qEn: 'Which vehicles can KP700 support?', aDe: 'Der KP700 bietet 500 A Start- und 1.000 A Spitzenstrom für 12V-Fahrzeuge bis 6,0 L Benzin oder 3,0 L Diesel (bis zu 25 Starts pro voller Ladung).', aEn: 'KP700 delivers 500 A cranking and 1,000 A peak current for 12V vehicles up to 6.0L petrol or 3.0L diesel (up to 25 starts per full charge).' },
+      { qDe: 'Welche drei Gebläsestufen gibt es?', qEn: 'What are the three air-duster speeds?', aDe: 'Drei Leistungsstufen mit 30.000, 70.000 und 100.000 RPM (Spitze bis 105.000 RPM ±10 %, 360 W Motor, bis zu 550 g Winddruck).', aEn: 'Three selectable speeds at 30,000, 70,000, and 100,000 RPM (up to 105,000 RPM ±10% peak, 360 W motor, 550 g wind pressure).' },
+      { qDe: 'Kann ich ein Smartphone mit dem KP700 laden?', qEn: 'Can I charge a phone with KP700?', aDe: 'Ja, der integrierte USB-A Ausgang liefert 5V/2A für Smartphones, Kopfhörer oder Navigationsgeräte.', aEn: 'Yes — its USB-A output delivers 5V/2A to top up phones and small accessories.' },
+      { qDe: 'Darf der KP700 im Regen oder unter Wasser gereinigt werden?', qEn: 'Can I use KP700 in rain or rinse it clean?', aDe: 'Nein, das Gebläse- und Akkugehäuse ist nicht wasserdicht. Schützen Sie Anschlüsse und Lufteinlass vor Feuchtigkeit und lassen Sie das Gerät nach langer Volllast kurz abkühlen.', aEn: 'No — keep KP700 dry, never rinse or submerge it, keep intake vents clear and allow brief cooling after extended high-speed blowing.' },
+    ],
+  },
 };
 
 /**
@@ -1038,6 +1841,10 @@ window.SN_EU_MODELS = {
     }
 
     // Gallery Slides + Thumbs + Dots
+    const photosModeBtn = root.querySelector('[data-gallery-mode="photos"]');
+    if (photosModeBtn) {
+      photosModeBtn.textContent = `${isEn ? 'Photos' : 'Fotos'} (${model.gallery.length})`;
+    }
     const track = root.querySelector('#pair-gallery');
     const thumbBar = root.querySelector('.gallery-thumbnails');
     const dotsBar = root.querySelector('#gallery-dots');
@@ -1160,6 +1967,65 @@ window.SN_EU_MODELS = {
         </div>`;
     }
 
+    // Hands-On Videos Showcase (e.g. U32, KP700)
+    const videoWrap = root.querySelector('#showcase-videos');
+    if (videoWrap) {
+      if (Array.isArray(model.videos) && model.videos.length) {
+        videoWrap.hidden = false;
+        videoWrap.innerHTML = `
+          <div class="eu-video-head">
+            <p class="eyebrow">${isEn ? 'HANDS-ON VIDEOS' : 'PRAXIS-VIDEOS'}</p>
+            <h2>${isEn ? 'See it in real-world action.' : 'Im echten Einsatz erleben.'}</h2>
+          </div>
+          <div class="eu-video-grid">
+            ${model.videos.map((v, idx) => {
+              const posterUrl = resolveAsset(v.poster);
+              const tag = isEn ? v.tagEn : v.tagDe;
+              const title = isEn ? v.titleEn : v.titleDe;
+              const body = isEn ? v.bodyEn : v.bodyDe;
+              return `
+                <article class="eu-video-card${v.portrait ? ' is-portrait' : ''}" data-video-idx="${idx}">
+                  <div class="eu-video-card__media">
+                    <button type="button" class="eu-video-trigger" data-video-play="${idx}" aria-label="${title}">
+                      <img src="${imgW(posterUrl, 800)}"${imgSrcset(posterUrl, [480, 800])} sizes="(max-width: 767px) 100vw, 50vw" alt="${title}" loading="lazy" decoding="async" draggable="false">
+                      <span class="eu-video-tag">${tag}</span>
+                      ${v.duration ? `<span class="eu-video-dur">${v.duration}</span>` : ''}
+                      <span class="eu-video-play-btn" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                      </span>
+                    </button>
+                  </div>
+                  <div class="eu-video-card__body">
+                    <h3>${title}</h3>
+                    <p>${body}</p>
+                  </div>
+                </article>`;
+            }).join('')}
+          </div>`;
+
+        videoWrap.querySelectorAll('[data-video-play]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-video-play'));
+            const item = model.videos[idx];
+            const mediaBox = btn.closest('.eu-video-card__media');
+            if (!item || !mediaBox) return;
+            root.querySelectorAll('video').forEach((other) => { if (!other.paused) other.pause(); });
+            const posterUrl = resolveAsset(item.poster);
+            mediaBox.innerHTML = `<video class="eu-video-el" controls autoplay playsinline preload="auto"${posterUrl ? ` poster="${posterUrl}"` : ''}><source src="${item.url}" type="video/mp4"></video>`;
+            const vidEl = mediaBox.querySelector('video');
+            if (vidEl && 'IntersectionObserver' in window) {
+              new IntersectionObserver((entries) => {
+                if (entries[0] && !entries[0].isIntersecting && !vidEl.paused) vidEl.pause();
+              }, { threshold: 0.15 }).observe(mediaBox);
+            }
+          });
+        });
+      } else {
+        videoWrap.hidden = true;
+        videoWrap.innerHTML = '';
+      }
+    }
+
     const prepIntro = root.querySelector('#before-use .section-intro');
     if (prepIntro) prepIntro.textContent = isEn ? model.prep.introEn : model.prep.introDe;
     const prepGrid = root.querySelector('#before-use .preparation-grid');
@@ -1207,7 +2073,7 @@ window.SN_EU_MODELS = {
     }
 
     // Highlight active comparison column
-    const cmpOrder = ['c2', 'b21ap', 'm7', 'a3', 'a20', 'u23'];
+    const cmpOrder = ['b21ap', 'c2', 'm7', 'a3', 'u32', 'a20', 'u23', 'oj02', 'kb700'];
     const targetCol = cmpOrder.indexOf(key) + 1;
     const cmpTable = root.querySelector('#compare .eu-compare-table');
     if (cmpTable && targetCol > 0) {
@@ -1324,13 +2190,17 @@ window.SN_EU_MODELS = {
       return dracoPromise;
     }
 
-    // 3D Mode Toggle
+    // 3D & Video Mode Toggle
     const gPair = root.querySelector('.gallery-pair');
     const panel3d = root.querySelector('#eu-hero-3d-panel');
     const host3d = root.querySelector('#eu-hero-360-host');
+    const panelVideo = root.querySelector('#eu-hero-video-panel');
+    const hostVideo = root.querySelector('#eu-hero-video-host');
+    const capVideo = root.querySelector('#eu-hero-video-caption');
     const gHelp = root.querySelector('#gallery-help-caption');
     const modeBtns = root.querySelectorAll('[data-gallery-mode]');
     const warmJump3D = () => {
+      if (!model.studio3d) return;
       if (cfg.orbit3dUrl) loadOrbit3DScript(cfg.orbit3dUrl).catch(() => {});
       if (cfg.dracoJsUrl && (cfg.dracoWasmUrl || cfg.dracoWasmTxtUrl)) {
         resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl, cfg.dracoWasmUrl).catch(() => {});
@@ -1342,21 +2212,48 @@ window.SN_EU_MODELS = {
     });
     modeBtns.forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const is3d = btn.dataset.galleryMode === '3d';
+        const mode = btn.dataset.galleryMode || 'photos';
+        const is3d = mode === '3d';
+        const isVideo = mode === 'video';
         modeBtns.forEach((b) => {
           const on = b === btn;
           b.classList.toggle('active', on);
           b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
-        if (gPair) gPair.hidden = is3d;
-        if (gHelp) gHelp.hidden = is3d;
+        if (gPair) gPair.hidden = is3d || isVideo;
+        if (gHelp) gHelp.hidden = is3d || isVideo;
         if (panel3d) panel3d.hidden = !is3d;
+        if (panelVideo) panelVideo.hidden = !isVideo;
         if (is3d && studio3d) {
           studio3d.resume?.();
         } else if (!is3d) {
           studio3d?.pause?.();
         }
-        if (is3d && !studio3d && host3d) {
+        if (!isVideo && hostVideo) {
+          const existingVid = hostVideo.querySelector('video');
+          if (existingVid && !existingVid.paused) existingVid.pause();
+        }
+        if (isVideo && model.heroVideo && hostVideo) {
+          root.querySelectorAll('video').forEach((other) => {
+            if (!hostVideo.contains(other) && !other.paused) other.pause();
+          });
+          let vidEl = hostVideo.querySelector('video');
+          if (!vidEl) {
+            const hv = model.heroVideo;
+            const posterUrl = resolveAsset(hv.poster);
+            hostVideo.innerHTML = `<video class="eu-hero-video-el" controls playsinline preload="metadata"${posterUrl ? ` poster="${posterUrl}"` : ''}><source src="${hv.url}" type="video/mp4"></video>`;
+            vidEl = hostVideo.querySelector('video');
+            if (capVideo) capVideo.textContent = isEn ? hv.captionEn : hv.captionDe;
+            if (vidEl && 'IntersectionObserver' in window) {
+              new IntersectionObserver((entries) => {
+                if (entries[0] && !entries[0].isIntersecting && !vidEl.paused) vidEl.pause();
+              }, { threshold: 0.15 }).observe(panelVideo || hostVideo);
+            }
+          }
+          const playPromise = vidEl?.play?.();
+          if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+        }
+        if (is3d && model.studio3d && !studio3d && host3d) {
           const token = ++hero3dToken;
           host3d.innerHTML = `<div style="display:grid;place-items:center;height:100%;min-height:320px;color:#52525b;font-size:13px;font-weight:500">${isEn ? 'Loading interactive 3D view\u2026' : 'Interaktive 3D-Ansicht wird geladen\u2026'}</div>`;
           try {

@@ -51,12 +51,12 @@ const stats = [];
   stats.push(minifyWrite('suntneew-rv-eu-runtime.min.js', runtime));
 }
 
-// 2. Jump EU PDP (C2 | A3 | A20 | U23)
+// 2. Jump EU PDP (C2 | A3 | A20 | U23 | M7 | U32 | OJ02 | KB700)
 {
   const src = fs.readFileSync(path.join(SRC_DIR, 'suntneew-jump-eu-data.js'), 'utf8');
   const { end, objCode } = extractSlice(src, 'window.SN_EU_MODELS = {', '\n/**\n * Shopify Live EU Jump');
   const models = evalObjectLiteral(objCode);
-  for (const key of ['c2', 'a3', 'a20', 'u23']) {
+  for (const key of ['c2', 'a3', 'a20', 'u23', 'm7', 'u32', 'oj02', 'kb700']) {
     if (!models[key]) throw new Error(`Missing Jump model ${key}`);
     const code = `window.SN_EU_MODELS=Object.assign(window.SN_EU_MODELS||{},${JSON.stringify({ [key]: models[key] })});`;
     stats.push(minifyWrite(`sn-jump-model-${key}.min.js`, code));

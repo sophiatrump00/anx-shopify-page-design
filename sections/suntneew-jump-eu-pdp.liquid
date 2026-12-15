@@ -8,6 +8,22 @@
   endif
   assign live_price = cur_var.price | money
   assign upper_code = m_code | upcase
+  assign display_code = upper_code
+  if m_code == 'kb700'
+    assign display_code = 'KP700'
+  endif
+  assign p_prefix = ''
+  if is_de
+    assign p_prefix = '/de'
+  endif
+  assign has_3d = false
+  if m_code == 'c2' or m_code == 'a3' or m_code == 'a20' or m_code == 'u23'
+    assign has_3d = true
+  endif
+  assign has_hero_video = false
+  if m_code == 'u32' or m_code == 'kb700'
+    assign has_hero_video = true
+  endif
 -%}
 
 {{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
@@ -30,10 +46,17 @@
       "cartAddUrl": {{ routes.cart_add_url | json }},
       "selectedVariantId": {{ cur_var.id | json }},
       "glbUrl": {{ section.settings.glb_url | json }},
+      {%- if has_3d -%}
       "orbit3dUrl": {{ 'suntneew-jump-3d-orbit.js' | asset_url | json }},
       "dracoJsUrl": {{ 'draco_wasm_wrapper.js' | asset_url | json }},
       "dracoWasmUrl": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-draco-decoder.wasm?v=1797298743",
       "dracoWasmTxtUrl": {{ 'draco_decoder_wasm.txt' | asset_url | json }},
+      {%- else -%}
+      "orbit3dUrl": "",
+      "dracoJsUrl": "",
+      "dracoWasmUrl": "",
+      "dracoWasmTxtUrl": "",
+      {%- endif -%}
       "variants": [
         {%- for v in product.variants -%}
           {
@@ -94,6 +117,28 @@
             "sn-jump-u23-bento-01-temp-allseason.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-bento-01-temp-allseason.webp?v=1797298981",
             "sn-jump-u23-bento-02-outdoor-charging.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-bento-02-outdoor-charging.webp?v=1797298987",
             "sn-jump-u23-bento-03-clamps-shield.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-bento-03-clamps-shield.webp?v=1797298987"
+          {%- when 'm7' -%}
+            "sn-jump-m7-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-01-hero.jpg?v=1796109263"
+          {%- when 'u32' -%}
+            "suntneew-u32-2026-pdp-demo-poster.webp": {{ 'suntneew-u32-2026-pdp-demo-poster.webp' | asset_url | json }},
+            "sn-pdp-u32-vid01-poster.webp": {{ 'sn-pdp-u32-vid01-poster.webp' | asset_url | json }},
+            "suntneew-u32-2026-pdp-01-overview.webp": {{ 'suntneew-u32-2026-pdp-01-overview.webp' | asset_url | json }},
+            "suntneew-u32-2026-pdp-03-starting.webp": {{ 'suntneew-u32-2026-pdp-03-starting.webp' | asset_url | json }},
+            "suntneew-u32-2026-pdp-05-temperature.webp": {{ 'suntneew-u32-2026-pdp-05-temperature.webp' | asset_url | json }},
+            "suntneew-u32-2026-pdp-09-led.webp": {{ 'suntneew-u32-2026-pdp-09-led.webp' | asset_url | json }},
+            "suntneew-u32-2026-gallery-07-in-box.webp": {{ 'suntneew-u32-2026-gallery-07-in-box.webp' | asset_url | json }}
+          {%- when 'oj02' -%}
+            "suntneew-oj02-feature-obd-desktop.webp": {{ 'suntneew-oj02-feature-obd-desktop.webp' | asset_url | json }},
+            "suntneew-oj02-feature-clamp.webp": {{ 'suntneew-oj02-feature-clamp.webp' | asset_url | json }},
+            "sn-pdp-20261105-oj02-kit-1280.webp": {{ 'sn-pdp-20261105-oj02-kit-1280.webp' | asset_url | json }}
+          {%- when 'kb700' -%}
+            "sn-pdp-kp700-vid01-poster.webp": {{ 'sn-pdp-kp700-vid01-poster.webp' | asset_url | json }},
+            "sn-pdp-kp700-vid02-poster.webp": {{ 'sn-pdp-kp700-vid02-poster.webp' | asset_url | json }},
+            "suntneew-kb700-2026-pdp-01-overview.webp": {{ 'suntneew-kb700-2026-pdp-01-overview.webp' | asset_url | json }},
+            "suntneew-kb700-2026-pdp-04-wind.webp": {{ 'suntneew-kb700-2026-pdp-04-wind.webp' | asset_url | json }},
+            "suntneew-kb700-2026-pdp-05-vehicle-cleaning.webp": {{ 'suntneew-kb700-2026-pdp-05-vehicle-cleaning.webp' | asset_url | json }},
+            "suntneew-kb700-2026-pdp-10-charging.webp": {{ 'suntneew-kb700-2026-pdp-10-charging.webp' | asset_url | json }},
+            "suntneew-kb700-2026-gallery-08-in-the-box.webp": {{ 'suntneew-kb700-2026-gallery-08-in-the-box.webp' | asset_url | json }}
           {%- else -%}
             "sn-jump-c2-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-c2-exterior-v2.glb?v=1797298719",
             "sn-jump-c2-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-3d-poster.webp?v=1797298969",
@@ -125,10 +170,20 @@
 
       <section class="product-hero" id="gallery">
         <div class="product-gallery">
+          {%- if has_3d or has_hero_video -%}
           <div class="eu-gallery-mode-bar" role="tablist" aria-label="{% if is_de %}Produktansicht wählen{% else %}Select view{% endif %}">
             <button type="button" class="eu-gmode-btn active" role="tab" aria-selected="true" data-gallery-mode="photos">{% if is_de %}Fotos (7){% else %}Photos (7){% endif %}</button>
+            {%- if has_3d -%}
             <button type="button" class="eu-gmode-btn" role="tab" aria-selected="false" data-gallery-mode="3d">{% if is_de %}3D Ansicht{% else %}3D View{% endif %}</button>
+            {%- endif -%}
+            {%- if has_hero_video -%}
+            <button type="button" class="eu-gmode-btn" role="tab" aria-selected="false" data-gallery-mode="video">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+              <span>{% if m_code == 'kb700' %}{% if is_de %}Praxis-Video (0:37){% else %}Hands-On Video (0:37){% endif %}{% else %}{% if is_de %}Produktvideo{% else %}Product Video{% endif %}{% endif %}</span>
+            </button>
+            {%- endif -%}
           </div>
+          {%- endif -%}
 
           <div class="feature-pair gallery-pair" data-carousel="gallery">
             <div class="pair-track" id="pair-gallery" tabindex="0" role="region" aria-label="{{ product.title }}"></div>
@@ -138,9 +193,17 @@
             <div class="eu-gallery-dots" id="gallery-dots" aria-hidden="true"></div>
           </div>
 
+          {%- if has_3d -%}
           <div class="eu-hero-3d-panel" id="eu-hero-3d-panel" hidden>
             <div id="eu-hero-360-host"></div>
           </div>
+          {%- endif -%}
+          {%- if has_hero_video -%}
+          <div class="eu-hero-video-panel" id="eu-hero-video-panel" hidden>
+            <div class="eu-hero-video-stage" id="eu-hero-video-host"></div>
+            <p class="eu-hero-video-caption" id="eu-hero-video-caption"></p>
+          </div>
+          {%- endif -%}
           <p class="gallery-help" id="gallery-help-caption">{% if is_de %}Wischen zum Entdecken · Tippen zum Vergrößern.{% else %}Swipe to explore · Tap to zoom.{% endif %}</p>
 
           <div class="gallery-assurances-slot" id="gallery-assurances-slot">
@@ -195,7 +258,7 @@
         </div>
 
         <div class="product-summary" id="sales-summary">
-          <p class="eyebrow">SUNTNEEW EU / {{ upper_code }}</p>
+          <p class="eyebrow">SUNTNEEW EU / {{ display_code }}</p>
           <h1>{{ product.title }}</h1>
           <p class="product-spec-line"></p>
 
@@ -216,7 +279,7 @@
 
           <div class="eu-fit-check" id="eu-fit-check">
             <div class="eu-fit-check__head">
-              <span class="eu-fit-check__title">{% if is_de %}Passt der {{ upper_code }} zu meinem Fahrzeug?{% else %}Does {{ upper_code }} fit my vehicle?{% endif %}</span>
+              <span class="eu-fit-check__title">{% if is_de %}Passt der {{ display_code }} zu meinem Fahrzeug?{% else %}Does {{ display_code }} fit my vehicle?{% endif %}</span>
               <span class="eu-fit-check__sub">{% if is_de %}12V-Kompatibilität prüfen{% else %}12V compatibility check{% endif %}</span>
             </div>
             <div class="eu-fit-pills" role="group" aria-label="{% if is_de %}Fahrzeugtyp wählen{% else %}Select vehicle type{% endif %}">
@@ -264,6 +327,7 @@
       <div class="pdp-tab-panels">
         <div class="pdp-tab-panel" data-tab-panel="features">
           <section class="eu-bento-showcase" id="showcase-bento" aria-label="Highlights"></section>
+          <section class="pdp-section eu-video-showcase" id="showcase-videos" aria-label="{% if is_de %}Praxis-Videos{% else %}Hands-On Videos{% endif %}" hidden></section>
           <section class="pdp-section preparation" id="before-use">
             <p class="eyebrow">{% if is_de %}VOR DER ERSTEN FAHRT{% else %}BEFORE YOUR DRIVE{% endif %}</p>
             <h2>{% if is_de %}Bereit, bevor Sie es brauchen.{% else %}Ready before you need it.{% endif %}</h2>
@@ -273,27 +337,30 @@
           <section class="eu-compare-section" id="compare">
             <div class="eu-compare-head">
               <p class="eyebrow">{% if is_de %}MODELLVERGLEICH{% else %}LINEUP COMPARISON{% endif %}</p>
-              <h2>{% if is_de %}Alle 6 SuntNeew 12V-Modelle im EU-Vergleich{% else %}All 6 SuntNeew 12V Models Side by Side{% endif %}</h2>
+              <h2>{% if is_de %}Alle 9 SuntNeew 12V-Modelle im EU-Vergleich{% else %}All 9 SuntNeew 12V Models Side by Side{% endif %}</h2>
             </div>
             <div class="eu-compare-scroll">
               <table class="eu-compare-table">
                 <thead>
                   <tr>
                     <th scope="col">{% if is_de %}Kriterium{% else %}Specification{% endif %}</th>
-                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">C2</span></th>
-                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">B21AP</span></th>
-                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">M7</span></th>
-                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">A3</span></th>
-                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">A20</span></th>
-                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><span class="eu-compare-name">U23</span></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-b21ap-5000a-jump-starter-air-compressor">B21AP</a></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-c2-jump-starter-air-compressor">C2</a></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-m7-4000a-jump-starter-air-compressor">M7</a></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-a3-jump-starter-16000mah">A3</a></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-u32-portable-car-jump-starter-10-000mah">U32</a></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-a20-jump-starter-8000mah">A20</a></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-u23-portable-car-jump-starter-8-000mah">U23</a></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-oj02-obd2-jump-starter">OJ02</a></th>
+                    <th scope="col"><span class="eu-compare-badge" hidden>{% if is_de %}Aktuell{% else %}Current{% endif %}</span><a class="eu-compare-name" href="{{ p_prefix }}/products/suntneew-kb700-fan-jump-starter-7-200mah">KP700</a></th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">{% if is_de %}Spitzenstrom{% else %}Peak Current{% endif %}</th><td>4.000 A</td><td>5.000 A</td><td>4.000 A</td><td>4.000 A</td><td>1.500 A</td><td>1.500 A</td></tr>
-                  <tr><th scope="row">{% if is_de %}Max. Hubraum{% else %}Engine Limit{% endif %}</th><td>8,0 L B / 5,0 L D</td><td>9,0 L B / 6,0 L D</td><td>8,0 L B / 5,0 L D</td><td>8,0 L B / 5,5 L D</td><td>6,0 L B / 3,0 L D</td><td>6,0 L B / 3,0 L D</td></tr>
-                  <tr><th scope="row">{% if is_de %}Kompressor{% else %}Compressor{% endif %}</th><td>10,3 BAR</td><td>11,0 BAR</td><td>10,3 BAR</td><td>—</td><td>—</td><td>—</td></tr>
-                  <tr><th scope="row">{% if is_de %}Akku &amp; USB{% else %}Battery &amp; USB{% endif %}</th><td>12.000 mAh</td><td>20.000 mAh · PD 45W</td><td>12.000 mAh</td><td>16.000 mAh · PD 60W</td><td>8.000 mAh · Dual USB-A</td><td>8.000 mAh · 5V/2,4A</td></tr>
-                  <tr><th scope="row">{% if is_de %}Gewicht{% else %}Weight{% endif %}</th><td>0,84 kg</td><td>1,20 kg</td><td>0,76 kg</td><td>0,77 kg</td><td>0,42 kg</td><td>0,35 kg</td></tr>
+                  <tr><th scope="row">{% if is_de %}Spitzenstrom{% else %}Peak Current{% endif %}</th><td>5.000 A</td><td>4.000 A</td><td>4.000 A</td><td>4.000 A</td><td>2.000 A</td><td>1.500 A</td><td>1.500 A</td><td>1.500 A</td><td>1.000 A</td></tr>
+                  <tr><th scope="row">{% if is_de %}Max. Hubraum{% else %}Engine Limit{% endif %}</th><td>9,0 L B / 6,0 L D</td><td>8,0 L B / 5,0 L D</td><td>8,0 L B / 5,0 L D</td><td>8,0 L B / 5,5 L D</td><td>6,5 L B / 3,5 L D</td><td>6,0 L B / 3,0 L D</td><td>6,0 L B / 3,0 L D</td><td>6,0 L B / 3,0 L D</td><td>6,0 L B / 3,0 L D</td></tr>
+                  <tr><th scope="row">{% if is_de %}Kompressor / Extra{% else %}Compressor / Extra{% endif %}</th><td>11,0 BAR</td><td>10,3 BAR</td><td>10,3 BAR</td><td>PD 60W</td><td>{% if is_de %}2,4" LCD + 5W LED{% else %}2.4" LCD + 5W LED{% endif %}</td><td>{% if is_de %}Kompakt{% else %}Compact{% endif %}</td><td>{% if is_de %}Ultraleicht{% else %}Ultralight{% endif %}</td><td>{% if is_de %}OBD2-Diagnose{% else %}OBD2 Scanner{% endif %}</td><td>{% if is_de %}105.000 RPM Gebläse{% else %}105,000 RPM Blower{% endif %}</td></tr>
+                  <tr><th scope="row">{% if is_de %}Akku &amp; USB{% else %}Battery &amp; USB{% endif %}</th><td>20.000 mAh · PD 45W</td><td>12.000 mAh</td><td>12.000 mAh</td><td>16.000 mAh · PD 60W</td><td>10.000 mAh · PD 18W In</td><td>8.000 mAh · Dual USB-A</td><td>8.000 mAh · 5V/2,4A</td><td>8.000 mAh · 36W USB-A</td><td>7.200 mAh · 5V/2A</td></tr>
+                  <tr><th scope="row">{% if is_de %}Gewicht{% else %}Weight{% endif %}</th><td>1,20 kg</td><td>0,84 kg</td><td>0,76 kg</td><td>0,77 kg</td><td>0,48 kg</td><td>0,42 kg</td><td>0,35 kg</td><td>0,45 kg</td><td>0,465 kg</td></tr>
                 </tbody>
               </table>
             </div>
@@ -320,8 +387,8 @@
               <ol class="package-list"></ol>
               <div class="sn-box-diagram-wrap" style="margin-top:24px;">
                 <div class="image-module">
-                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="" data-zoom-title="SuntNeew {{ upper_code }}">
-                    <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-07-inbox-flatlay.webp?v=1797298981&width=800" width="1200" height="1200" loading="lazy" alt="SuntNeew {{ upper_code }}" decoding="async">
+                  <button class="image-button" type="button" data-zoom-trigger data-zoom-src="" data-zoom-title="SuntNeew {{ display_code }}">
+                    <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-07-inbox-flatlay.webp?v=1797298981&width=800" width="1200" height="1200" loading="lazy" alt="SuntNeew {{ display_code }}" decoding="async">
                   </button>
                 </div>
               </div>
@@ -333,7 +400,7 @@
           <section class="pdp-section detail-grid manuals-section" id="manuals">
             <div class="detail-head">
               <p class="eyebrow">{% if is_de %}HANDBÜCHER &amp; COMPLIANCE{% else %}MANUALS &amp; COMPLIANCE{% endif %}</p>
-              <h2>SuntNeew {{ upper_code }} — PDF</h2>
+              <h2>SuntNeew {{ display_code }} — PDF</h2>
             </div>
             <div class="detail-body">
               <div class="sn-manual-cards">
@@ -341,7 +408,7 @@
                   <div class="sn-manual-card__doc" aria-hidden="true"><span>PDF · DE/EN/FR</span></div>
                   <div class="sn-manual-card__body">
                     <span class="sn-manual-card__tag">EU-CDN</span>
-                    <h3 class="sn-manual-card__title">SuntNeew {{ upper_code }} — {% if is_de %}Bedienungsanleitung{% else %}User Manual{% endif %} (DE / EN / FR)</h3>
+                    <h3 class="sn-manual-card__title">SuntNeew {{ display_code }} — {% if is_de %}Bedienungsanleitung{% else %}User Manual{% endif %} (DE / EN / FR)</h3>
                     <div class="sn-manual-card__actions">
                       <a class="sn-btn sn-btn--primary" href="#manuals" target="_blank" rel="noopener" data-sn-manual-link>{% if is_de %}PDF öffnen / laden ↗{% else %}Open / Download PDF ↗{% endif %}</a>
                     </div>
@@ -374,7 +441,7 @@
       <aside class="sticky-buy" id="sticky-buy" aria-label="{% if is_de %}Schnellkauf{% else %}Quick Buy{% endif %}" hidden>
         <div class="sticky-buy__inner">
           <div>
-            <strong>SuntNeew {{ upper_code }}</strong>
+            <strong>SuntNeew {{ display_code }}</strong>
             <strong id="sticky-price-display" style="margin-left:10px">{{ live_price }}</strong>
           </div>
           <button id="sticky-purchase-button" class="purchase-button sticky-atc-button" type="button"{% unless cur_var.available %} disabled{% endunless %}>
@@ -387,7 +454,7 @@
 
   <dialog id="sn-jump-image-dialog" aria-labelledby="sn-jump-dialog-title">
     <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e2e8f0">
-      <h2 id="sn-jump-dialog-title" style="margin:0;font-size:15px">SuntNeew {{ upper_code }}</h2>
+      <h2 id="sn-jump-dialog-title" style="margin:0;font-size:15px">SuntNeew {{ display_code }}</h2>
       <button type="button" id="sn-jump-dialog-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:6px 14px;font-weight:600;cursor:pointer">✕</button>
     </div>
     <div style="padding:16px;text-align:center">
@@ -400,6 +467,10 @@
   {%- when 'a3' -%}<script defer src="{{ 'sn-jump-model-a3.min.js' | asset_url }}"></script>
   {%- when 'a20' -%}<script defer src="{{ 'sn-jump-model-a20.min.js' | asset_url }}"></script>
   {%- when 'u23' -%}<script defer src="{{ 'sn-jump-model-u23.min.js' | asset_url }}"></script>
+  {%- when 'm7' -%}<script defer src="{{ 'sn-jump-model-m7.min.js' | asset_url }}"></script>
+  {%- when 'u32' -%}<script defer src="{{ 'sn-jump-model-u32.min.js' | asset_url }}"></script>
+  {%- when 'oj02' -%}<script defer src="{{ 'sn-jump-model-oj02.min.js' | asset_url }}"></script>
+  {%- when 'kb700' -%}<script defer src="{{ 'sn-jump-model-kb700.min.js' | asset_url }}"></script>
   {%- else -%}<script defer src="{{ 'sn-jump-model-c2.min.js' | asset_url }}"></script>
 {%- endcase -%}
 <script defer src="{{ 'suntneew-jump-eu-runtime.min.js' | asset_url }}"></script>
@@ -419,7 +490,11 @@
         { "value": "c2", "label": "C2 (4.000A + 10,3 BAR)" },
         { "value": "a3", "label": "A3 (4.000A + PD 60W)" },
         { "value": "a20", "label": "A20 (1.500A Compact)" },
-        { "value": "u23", "label": "U23 (1.500A Ultralight)" }
+        { "value": "u23", "label": "U23 (1.500A Ultralight)" },
+        { "value": "m7", "label": "M7 (4.000A + 10,3 BAR)" },
+        { "value": "u32", "label": "U32 (2.000A + 2,4\" LCD)" },
+        { "value": "oj02", "label": "OJ02 (1.500A + OBD2)" },
+        { "value": "kb700", "label": "KP700 (1.000A + Blower)" }
       ]
     },
     {
