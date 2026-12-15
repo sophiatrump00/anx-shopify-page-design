@@ -347,9 +347,9 @@
           {
             "type": "bl",
             "titleDe": "ALLES FÜR DEN DIREKTEN EINBAU",
-            "subDe": "G31 Batterie, 2× M8 Edelstahlschrauben & Unterlegscheiben, Polschutzkappen und Handbuch DE/EN/FR.",
+            "subDe": "G31 Batterie, 2× M8 Polschrauben mit integrierter Unterlegscheibe, Polschutzkappen und Handbuch DE/EN/FR.",
             "titleEn": "EVERYTHING INCLUDED OUT OF THE BOX",
-            "subEn": "G31 unit, M8 bolts & washers, positive/negative terminal covers, and trilingual EU manual."
+            "subEn": "G31 unit, 2× M8 terminal screws with integrated washer, positive/negative terminal covers, and trilingual EU manual."
           }
         ]
       }
@@ -477,8 +477,8 @@
       ],
       "boxTitleDe": "Lieferumfang G31 (ab Lager Pfungstadt)",
       "boxTitleEn": "G31 Box Contents (Ships from Pfungstadt, DE)",
-      "boxBodyDe": "1× SuntNeew G31 LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen (Rot/Schwarz), Handbuch DE/EN/FR.",
-      "boxBodyEn": "1× SuntNeew G31 LiFePO4 battery, 2× M8 terminal bolts & washers, 2× insulating terminal caps (red/black), DE/EN/FR user manual."
+      "boxBodyDe": "1× SuntNeew G31 LiFePO4 Batterie, 2× M8 Polschrauben mit integrierter Unterlegscheibe, 2× Isolierkappen (Rot/Schwarz), Handbuch DE/EN/FR.",
+      "boxBodyEn": "1× SuntNeew G31 LiFePO4 battery, 2× M8 terminal screws with integrated washer, 2× insulating terminal caps (red/black), DE/EN/FR user manual."
     },
     "prep": {
       "introDe": "Drei kurze Prüfungen vor dem Einbau sichern volle Lebensdauer und störungsfreien Betrieb.",
@@ -580,13 +580,13 @@
     ],
     "boxItemsDe": [
       "1× SuntNeew 12V 100Ah LiFePO4 Batterie Group 31 (je nach gewähltem 1×/2×/4× Set)",
-      "2× M8 Polschrauben + 2× Unterlegscheiben pro Batterie",
+      "2× M8 Polschrauben mit integrierter Unterlegscheibe pro Batterie",
       "2× Farbige Pol-Isolierkappen (Plus/Minus) pro Batterie",
       "1× Gedrucktes Handbuch (DE / EN / FR) + CE & IP65 Dokumentenzugang"
     ],
     "boxItemsEn": [
       "1× SuntNeew 12V 100Ah LiFePO4 Battery Group 31 (per selected 1× / 2× / 4× pack)",
-      "2× M8 terminal bolts + 2× washers per unit",
+      "2× M8 terminal screws with integrated washer per unit",
       "2× Insulated terminal caps (red/black) per unit",
       "1× Printed Trilingual Manual (DE / EN / FR)"
     ],
@@ -909,9 +909,9 @@
           {
             "type": "bl",
             "titleDe": "SOFORT ANSCHLUSSFERTIG",
-            "subDe": "Inkl. 2× M8 Polschrauben, Unterlegscheiben, Isolierkappen und Handbuch DE/EN/FR.",
+            "subDe": "Inkl. 2× M8 Polschrauben mit integrierter Unterlegscheibe, Isolierkappen und Handbuch DE/EN/FR.",
             "titleEn": "READY FOR DROP-IN INSTALLATION",
-            "subEn": "Includes M8 bolts, washers, insulated covers, and DE/EN/FR manual."
+            "subEn": "Includes 2× M8 terminal screws with integrated washer, insulated covers, and DE/EN/FR manual."
           }
         ]
       }
@@ -1039,8 +1039,8 @@
       ],
       "boxTitleDe": "Lieferumfang G24 (ab Lager Pfungstadt)",
       "boxTitleEn": "G24 Box Contents (Ships from Pfungstadt, DE)",
-      "boxBodyDe": "1× SuntNeew G24 LiFePO4 Batterie, 2× M8 Schrauben & Unterlegscheiben, 2× Polschutzkappen, Handbuch DE/EN/FR.",
-      "boxBodyEn": "1× SuntNeew G24 LiFePO4 battery, 2× M8 terminal bolts & washers, 2× terminal protective caps, DE/EN/FR user manual."
+      "boxBodyDe": "1× SuntNeew G24 LiFePO4 Batterie, 2× M8 Polschrauben mit integrierter Unterlegscheibe, 2× Polschutzkappen, Handbuch DE/EN/FR.",
+      "boxBodyEn": "1× SuntNeew G24 LiFePO4 battery, 2× M8 terminal screws with integrated washer, 2× terminal protective caps, DE/EN/FR user manual."
     },
     "prep": {
       "introDe": "Prüfen Sie Einbaumaße und Ladeprofil vor dem Anschluss.",
@@ -1130,13 +1130,13 @@
     ],
     "boxItemsDe": [
       "1× SuntNeew 12V 100Ah LiFePO4 Batterie Group 24 (Kompakt)",
-      "2× M8 Polschrauben + 2× Unterlegscheiben",
+      "2× M8 Polschrauben mit integrierter Unterlegscheibe",
       "2× Isolier-Polschutzkappen",
       "1× Handbuch (DE / EN / FR)"
     ],
     "boxItemsEn": [
       "1× SuntNeew 12V 100Ah LiFePO4 Battery Group 24",
-      "2× M8 bolts + 2× washers",
+      "2× M8 terminal screws with integrated washer",
       "2× Terminal insulating caps",
       "1× Trilingual EU User Manual (DE / EN / FR)"
     ],
@@ -1452,9 +1452,9 @@
           {
             "type": "bl",
             "titleDe": "BEREIT FÜR DIE SCHNELLE UMRÜSTUNG",
-            "subDe": "Inkl. 2× M8 Polschrauben, Unterlegscheiben, Isolierkappen und Handbuch DE/EN/FR.",
+            "subDe": "Inkl. 2× M8 Polschrauben mit integrierter Unterlegscheibe, Isolierkappen und Handbuch DE/EN/FR.",
             "titleEn": "COMPLETE HARDWARE OUT OF THE BOX",
-            "subEn": "Ships with M8 bolts, washers, insulating caps, and trilingual DE/EN/FR manual."
+            "subEn": "Ships with 2× M8 terminal screws with integrated washer, insulating caps, and trilingual DE/EN/FR manual."
           }
         ]
       }
@@ -1582,8 +1582,8 @@
       ],
       "boxTitleDe": "Lieferumfang 230Ah (ab Lager Pfungstadt)",
       "boxTitleEn": "230Ah Box Contents (Ships from Pfungstadt, DE)",
-      "boxBodyDe": "1× SuntNeew 230Ah LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen, Handbuch DE/EN/FR.",
-      "boxBodyEn": "1× SuntNeew 230Ah LiFePO4 battery, 2× M8 terminal bolts & washers, 2× insulating caps, DE/EN/FR user manual."
+      "boxBodyDe": "1× SuntNeew 230Ah LiFePO4 Batterie, 2× M8 Polschrauben mit integrierter Unterlegscheibe, 2× Isolierkappen, Handbuch DE/EN/FR.",
+      "boxBodyEn": "1× SuntNeew 230Ah LiFePO4 battery, 2× M8 terminal screws with integrated washer, 2× insulating caps, DE/EN/FR user manual."
     },
     "prep": {
       "introDe": "Bei 200 A Dauerleistung entscheiden Kabelquerschnitt und Absicherung über Sicherheit und Spannungsfall.",
@@ -1661,13 +1661,13 @@
     ],
     "boxItemsDe": [
       "1× SuntNeew 12V 230Ah LiFePO4 Batterie (200A Smart BMS)",
-      "2× M8 Polschrauben + 2× Unterlegscheiben",
+      "2× M8 Polschrauben mit integrierter Unterlegscheibe",
       "2× Pol-Isolierkappen",
       "1× Handbuch (DE / EN / FR)"
     ],
     "boxItemsEn": [
       "1× SuntNeew 12V 230Ah LiFePO4 Battery (200A Smart BMS)",
-      "2× M8 bolts + 2× washers",
+      "2× M8 terminal screws with integrated washer",
       "2× Terminal insulating caps",
       "1× Trilingual EU User Manual (DE / EN / FR)"
     ],
@@ -1977,9 +1977,9 @@
           {
             "type": "bl",
             "titleDe": "4,02 KWH PAKETVERSANDFERTIG",
-            "subDe": "Inkl. M8 Polschrauben, Unterlegscheiben, Isolierkappen und Handbuch DE/EN/FR.",
+            "subDe": "Inkl. 2× M8 Polschrauben mit integrierter Unterlegscheibe, Isolierkappen und Handbuch DE/EN/FR.",
             "titleEn": "INCLUDES MOUNTING HARDWARE",
-            "subEn": "Supplied with M8 bolts, washers, insulated covers, and trilingual manual."
+            "subEn": "Supplied with 2× M8 terminal screws with integrated washer, insulated covers, and trilingual manual."
           }
         ]
       }
@@ -2107,8 +2107,8 @@
       ],
       "boxTitleDe": "Lieferumfang 314Ah (ab Lager Pfungstadt)",
       "boxTitleEn": "314Ah Box Contents (Ships from Pfungstadt, DE)",
-      "boxBodyDe": "1× SuntNeew 314Ah LiFePO4 Batterie, 2× M8 Polschrauben & Unterlegscheiben, 2× Isolierkappen, Handbuch DE/EN/FR.",
-      "boxBodyEn": "1× SuntNeew 314Ah LiFePO4 battery, 2× M8 terminal bolts & washers, 2× insulating caps, DE/EN/FR user manual."
+      "boxBodyDe": "1× SuntNeew 314Ah LiFePO4 Batterie, 2× M8 Polschrauben mit integrierter Unterlegscheibe, 2× Isolierkappen, Handbuch DE/EN/FR.",
+      "boxBodyEn": "1× SuntNeew 314Ah LiFePO4 battery, 2× M8 terminal screws with integrated washer, 2× insulating caps, DE/EN/FR user manual."
     },
     "prep": {
       "introDe": "Bei 26,0 kg Gewicht und 4 kWh Energieinhalt zahlt sich sorgfältige Planung vor dem Einbau besonders aus.",
@@ -2180,13 +2180,13 @@
     ],
     "boxItemsDe": [
       "1× SuntNeew 12V 314Ah LiFePO4 Batterie (4.019,2 Wh)",
-      "2× M8 Polschrauben + 2× Unterlegscheiben",
+      "2× M8 Polschrauben mit integrierter Unterlegscheibe",
       "2× Pol-Isolierkappen",
       "1× Handbuch (DE / EN / FR)"
     ],
     "boxItemsEn": [
       "1× SuntNeew 12V 314Ah LiFePO4 Battery (4,019.2Wh)",
-      "2× M8 bolts + 2× washers",
+      "2× M8 terminal screws with integrated washer",
       "2× Terminal insulating caps",
       "1× Trilingual EU User Manual (DE / EN / FR)"
     ],
