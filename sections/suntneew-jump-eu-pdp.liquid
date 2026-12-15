@@ -21,6 +21,10 @@
     assign has_3d = true
   endif
   assign has_hero_video = false
+  assign has_videos = false
+  if m_code == 'a20' or m_code == 'u32' or m_code == 'kb700'
+    assign has_videos = true
+  endif
 -%}
 
 {{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
@@ -99,7 +103,17 @@
             "sn-jump-a20-editorial-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-editorial-hero-16x9.webp?v=1797298938",
             "sn-jump-a20-bento-01-temp-allseason.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-bento-01-temp-allseason.webp?v=1797298938",
             "sn-jump-a20-bento-02-scenarios.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-bento-02-scenarios.webp?v=1797298938",
-            "sn-jump-a20-bento-03-clamps-outdoor.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-bento-03-clamps-outdoor.webp?v=1797298938"
+            "sn-jump-a20-bento-03-clamps-outdoor.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-bento-03-clamps-outdoor.webp?v=1797298938",
+            "sn-pdp-a20-official-poster.webp": {{ 'sn-pdp-a20-official-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-canyonlive-poster.webp": {{ 'sn-pdp-a20-canyonlive-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-01-start-poster.webp": {{ 'sn-pdp-a20-01-start-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-02-tractor-poster.webp": {{ 'sn-pdp-a20-02-tractor-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-07-bulky-poster.webp": {{ 'sn-pdp-a20-07-bulky-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-06-bottle-poster.webp": {{ 'sn-pdp-a20-06-bottle-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-03-utv-poster.webp": {{ 'sn-pdp-a20-03-utv-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-04-teen-poster.webp": {{ 'sn-pdp-a20-04-teen-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-05-gift-poster.webp": {{ 'sn-pdp-a20-05-gift-poster.webp' | asset_url | json }},
+            "sn-pdp-a20-08-quicklook-poster.webp": {{ 'sn-pdp-a20-08-quicklook-poster.webp' | asset_url | json }}
           {%- when 'u23' -%}
             "sn-jump-u23-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u23-exterior.glb?v=1796894644",
             "sn-jump-u23-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-3d-poster.webp?v=1797298981",
@@ -323,6 +337,7 @@
 
       <nav class="product-nav content" role="tablist" aria-label="{% if is_de %}Produktbereiche{% else %}Product sections{% endif %}">
         <a class="active" href="#features" role="tab" aria-selected="true" data-pdp-tab="features">{% if is_de %}Funktionen{% else %}Features{% endif %}</a>
+        <a href="#videos" role="tab" aria-selected="false" data-pdp-tab="videos"{% unless has_videos %} hidden{% endunless %}>Videos <span class="nav-badge" data-sn-video-count></span></a>
         <a href="#specs" role="tab" aria-selected="false" data-pdp-tab="specs">{% if is_de %}Technische Daten{% else %}Specifications{% endif %}</a>
         <a href="#box" role="tab" aria-selected="false" data-pdp-tab="box">{% if is_de %}Lieferumfang{% else %}In the Box{% endif %}</a>
         <a href="#manuals" role="tab" aria-selected="false" data-pdp-tab="manuals">{% if is_de %}Handbuch{% else %}Manual{% endif %} <span class="nav-badge">PDF</span></a>
@@ -332,7 +347,6 @@
       <div class="pdp-tab-panels">
         <div class="pdp-tab-panel" data-tab-panel="features">
           <section class="eu-bento-showcase" id="showcase-bento" aria-label="Highlights"></section>
-          <section class="pdp-section eu-video-showcase" id="showcase-videos" aria-label="{% if is_de %}Praxis-Videos{% else %}Hands-On Videos{% endif %}" hidden></section>
           <section class="pdp-section preparation" id="before-use">
             <p class="eyebrow">{% if is_de %}VOR DER ERSTEN FAHRT{% else %}BEFORE YOUR DRIVE{% endif %}</p>
             <h2>{% if is_de %}Bereit, bevor Sie es brauchen.{% else %}Ready before you need it.{% endif %}</h2>
@@ -370,6 +384,10 @@
               </table>
             </div>
           </section>
+        </div>
+
+        <div class="pdp-tab-panel" data-tab-panel="videos" hidden>
+          <section class="pdp-section eu-video-hub" id="showcase-videos" aria-label="{% if is_de %}Produkt- &amp; Praxisvideos{% else %}Product &amp; Field Videos{% endif %}"></section>
         </div>
 
         <div class="pdp-tab-panel" data-tab-panel="specs" hidden>
@@ -464,6 +482,29 @@
     </div>
     <div style="padding:16px;text-align:center">
       <img id="sn-jump-dialog-img" src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-01-main.webp?v=1797298975&width=160" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;" decoding="async">
+    </div>
+  </dialog>
+
+  <dialog id="sn-jump-video-dialog" class="eu-video-dialog" aria-labelledby="sn-jump-video-dialog-title">
+    <div class="eu-video-dialog__shell">
+      <div class="eu-video-dialog__head">
+        <div class="eu-video-dialog__meta">
+          <span class="eu-video-dialog__tag" id="sn-jump-video-dialog-tag"></span>
+          <h2 class="eu-video-dialog__title" id="sn-jump-video-dialog-title">SuntNeew {{ display_code }}</h2>
+        </div>
+        <div class="eu-video-dialog__actions">
+          <span class="eu-video-dialog__counter" id="sn-jump-video-dialog-counter"></span>
+          <button type="button" class="eu-video-dialog__close" id="sn-jump-video-dialog-close" aria-label="{% if is_de %}Schließen{% else %}Close{% endif %}">✕</button>
+        </div>
+      </div>
+      <div class="eu-video-dialog__stage" id="sn-jump-video-dialog-stage"></div>
+      <div class="eu-video-dialog__foot">
+        <p class="eu-video-dialog__desc" id="sn-jump-video-dialog-desc"></p>
+        <div class="eu-video-dialog__nav">
+          <button type="button" class="eu-video-dialog__nav-btn" id="sn-jump-video-prev" aria-label="{% if is_de %}Vorheriges Video{% else %}Previous video{% endif %}">← {% if is_de %}Zurück{% else %}Prev{% endif %}</button>
+          <button type="button" class="eu-video-dialog__nav-btn" id="sn-jump-video-next" aria-label="{% if is_de %}Nächstes Video{% else %}Next video{% endif %}">{% if is_de %}Weiter{% else %}Next{% endif %} →</button>
+        </div>
+      </div>
     </div>
   </dialog>
 </div>

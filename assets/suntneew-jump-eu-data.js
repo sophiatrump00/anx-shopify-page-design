@@ -634,6 +634,138 @@ window.SN_EU_MODELS = {
       { qDe: 'Wie unterscheidet sich der A20 vom kleineren U23?', qEn: 'How does A20 compare to the U23?', aDe: 'Beide liefern 1.500 A Spitzenstrom (6,0 L B / 3,0 L D). Der A20 bietet zwei USB-A Ausgänge, schnellere 18W USB-C Aufladung (1,5–3 Std.) und eine griffige Gummi-Schutzhülle; der U23 ist mit 0,35 kg noch kompakter und bietet 150 lm LED.', aEn: 'Both peak at 1,500 A (6.0L petrol / 3.0L diesel). A20 adds dual USB-A outputs, 18W faster recharging (1.5–3 h) and side grip panels; U23 is ultra-light at 0.35 kg with a 150 lm flashlight.' },
       { qDe: 'Wird der A20 im EVA-Koffer oder Farbkarton geliefert?', qEn: 'Does A20 ship in an EVA case or color box?', aDe: 'Der A20 wird komplett mit Smart-Klemmen, USB-C Kabel und DE/EN/FR Anleitung im kompakten Farbkarton geliefert.', aEn: 'A20 ships with smart clamps, USB-C cable and manual inside a compact retail color box.' },
     ],
+    videos: [
+      {
+        category: 'official',
+        portrait: false,
+        tagDe: 'Produktfilm',
+        tagEn: 'Official Film',
+        duration: '0:48',
+        titleDe: 'A20 Produktfilm: 1.500 A Starthilfe, Smart-Klemmen & Dual-USB',
+        titleEn: 'A20 Official Film: 1,500 A Jump-Start, Smart Clamps & Dual USB',
+        bodyDe: 'Kompakter Überblick über 12V-Startvorgang, 10AWG EC5 Sicherheitsschutz und 18W USB-C Aufladung.',
+        bodyEn: 'Complete overview of 12V jump-starting, 10AWG EC5 clamp protection, and 18W USB-C recharging.',
+        url: 'https://cdn.shopify.com/videos/c/vp/53579f1de6f94a3f8bb06f5942a8ea97/53579f1de6f94a3f8bb06f5942a8ea97.HD-1080p-2.5Mbps-92442395.mp4',
+        poster: 'sn-pdp-a20-official-poster.webp',
+      },
+      {
+        category: 'official',
+        portrait: false,
+        tagDe: 'Praxis-Walkthrough',
+        tagEn: 'Hands-On Demo',
+        duration: '3:19',
+        titleDe: 'Ausführlicher Praxis-Check im Motorraum (3:19)',
+        titleEn: 'Full Engine-Bay Clamp Check & Feature Walkthrough (3:19)',
+        bodyDe: 'Echter Hands-on-Rundgang zu Anschlüssen, LED-Modi, Klemmen-Handhabung und kompakten Maßen.',
+        bodyEn: 'Real engine-bay walkthrough covering port layout, LED modes, clamp safety, and compact handling.',
+        url: 'https://cdn.shopify.com/videos/c/vp/4d77dbb31d6744ceafaaae99b19b60e8/4d77dbb31d6744ceafaaae99b19b60e8.HD-720p-1.6Mbps-102565754.mp4',
+        poster: 'sn-pdp-a20-canyonlive-poster.webp',
+      },
+      {
+        category: 'tests',
+        portrait: true,
+        tagDe: 'Traktor-Test',
+        tagEn: 'Tractor Start',
+        duration: '1:16',
+        titleDe: 'Ungeschnittener Kaltstart am leeren Traktor',
+        titleEn: 'Dead Farm Tractor Cold-Crank Start',
+        bodyDe: 'Direkter 12V-Startversuch an einem entladenen Traktor im Praxiseinsatz, komplett ungeschnitten.',
+        bodyEn: 'Heavy-duty 12V cold crank on a dead farm tractor, completely unedited.',
+        url: 'https://cdn.shopify.com/videos/c/vp/237aaa203faf4c91b82e2b4c24b17b57/237aaa203faf4c91b82e2b4c24b17b57.HD-1080p-2.5Mbps-102565746.mp4',
+        poster: 'sn-pdp-a20-02-tractor-poster.webp',
+      },
+      {
+        category: 'tests',
+        portrait: true,
+        tagDe: '12V PKW-Start',
+        tagEn: '12V Car Start',
+        duration: '0:12',
+        titleDe: 'Sofortstart bei leerer Autobatterie',
+        titleEn: 'Instant Dead-Battery Car Start',
+        bodyDe: 'Smart-Klemmen unter der Motorhaube anschließen und den PKW in Sekunden wieder starten.',
+        bodyEn: 'Clamp on under the hood and crank a dead 12V car battery in seconds.',
+        url: 'https://cdn.shopify.com/videos/c/vp/f6670ef3c7bc4e61b9f1469a3033fd8e/f6670ef3c7bc4e61b9f1469a3033fd8e.HD-1080p-2.5Mbps-102565745.mp4',
+        poster: 'sn-pdp-a20-01-start-poster.webp',
+      },
+      {
+        category: 'tests',
+        portrait: true,
+        tagDe: 'Größenvergleich',
+        tagEn: 'Size Check',
+        duration: '0:43',
+        titleDe: 'Schluss mit schweren Starterboxen',
+        titleEn: 'Ditch the Bulky Jump Box',
+        bodyDe: 'Direkter Vergleich: wie der 0,42 kg leichte A20 klobige Alt-Starterboxen ersetzt.',
+        bodyEn: 'Side-by-side look at how the 0.42 kg A20 replaces bulky legacy jump boxes.',
+        url: 'https://cdn.shopify.com/videos/c/vp/40eacf088ba74a24947285c06209310d/40eacf088ba74a24947285c06209310d.HD-1080p-2.5Mbps-102565752.mp4',
+        poster: 'sn-pdp-a20-07-bulky-poster.webp',
+      },
+      {
+        category: 'tests',
+        portrait: true,
+        tagDe: 'Handschuhfach',
+        tagEn: 'Glovebox Fit',
+        duration: '0:45',
+        titleDe: 'Format einer kleinen Trinkflasche',
+        titleEn: 'Water-Bottle Footprint',
+        bodyDe: 'Nur 0,42 kg (180 × 90 × 48 mm) — passt sauber ins Handschuhfach oder die Mittelkonsole.',
+        bodyEn: 'Only 0.42 kg (180 × 90 × 48 mm) — fits beside a water bottle in your glovebox.',
+        url: 'https://cdn.shopify.com/videos/c/vp/2ad330fe87b847378b9257b77d297794/2ad330fe87b847378b9257b77d297794.HD-1080p-3.3Mbps-102565751.mp4',
+        poster: 'sn-pdp-a20-06-bottle-poster.webp',
+      },
+      {
+        category: 'reviews',
+        portrait: true,
+        tagDe: 'Offroad & UTV',
+        tagEn: 'UTV & Off-Road',
+        duration: '0:27',
+        titleDe: '„Fährt jedes Wochenende in meiner UTV-Box mit“',
+        titleEn: '“Rides in my UTV cargo box every weekend”',
+        bodyDe: 'Kompakte 12V-Reserve direkt neben dem Werkzeug auf Wochenend- und Trail-Touren.',
+        bodyEn: 'Trail-ready compact backup that stashes cleanly alongside tools on weekend UTV rides.',
+        url: 'https://cdn.shopify.com/videos/c/vp/ae5b860154ff4feb9e1a63a696c5d60c/ae5b860154ff4feb9e1a63a696c5d60c.HD-1080p-3.3Mbps-102565747.mp4',
+        poster: 'sn-pdp-a20-03-utv-poster.webp',
+      },
+      {
+        category: 'reviews',
+        portrait: true,
+        tagDe: 'Fahranfänger',
+        tagEn: 'New Driver',
+        duration: '0:49',
+        titleDe: '„Sicheres Gefühl für Fahranfänger“',
+        titleEn: '“Peace of mind for a new driver”',
+        bodyDe: 'Verpolungssichere Smart-Klemmen und klare Status-LEDs für einfache Bedienung im Notfall.',
+        bodyEn: 'Simple smart clamps and clear status lights designed for stress-free roadside use.',
+        url: 'https://cdn.shopify.com/videos/c/vp/fe096609e391400180995967bf61200f/fe096609e391400180995967bf61200f.HD-1080p-2.5Mbps-102565748.mp4',
+        poster: 'sn-pdp-a20-04-teen-poster.webp',
+      },
+      {
+        category: 'reviews',
+        portrait: true,
+        tagDe: 'Alltag & Geschenk',
+        tagEn: 'Everyday Backup',
+        duration: '0:13',
+        titleDe: '„Praktisches Notfall-Backup für jedes Auto“',
+        titleEn: '“Practical backup for every glovebox”',
+        bodyDe: 'Kompakte 12V-Absicherung für Pendler, Familienfahrzeuge und als nützliches Geschenk.',
+        bodyEn: 'Compact roadside backup for daily commuting, family cars, and practical gifting.',
+        url: 'https://cdn.shopify.com/videos/c/vp/9311b1eca2dc4d4d8aa9fcf25a787603/9311b1eca2dc4d4d8aa9fcf25a787603.HD-1080p-2.5Mbps-102565750.mp4',
+        poster: 'sn-pdp-a20-05-gift-poster.webp',
+      },
+      {
+        category: 'reviews',
+        portrait: true,
+        tagDe: 'Kurz-Check',
+        tagEn: 'Quick Look',
+        duration: '0:13',
+        titleDe: '1.500 A Power im kompakten Gehäuse im Detail',
+        titleEn: '1,500 A Compact Chassis, Clamps & Ports Up Close',
+        bodyDe: 'Nahaufnahme von Ladestandsanzeige, 10AWG Smart-Klemmen und Dual-USB-A Ausgängen.',
+        bodyEn: 'Close-up look at the charge display, 10AWG smart clamps, and dual USB-A ports.',
+        url: 'https://cdn.shopify.com/videos/c/vp/2e0667b5ff974c9db2e027bf47922b39/2e0667b5ff974c9db2e027bf47922b39.HD-1080p-3.3Mbps-102565753.mp4',
+        poster: 'sn-pdp-a20-08-quicklook-poster.webp',
+      },
+    ],
   },
 
   u23: {
@@ -1987,64 +2119,226 @@ window.SN_EU_MODELS = {
         </div>`;
     }
 
-    // Hands-On Videos Showcase (e.g. U32, KP700)
+    // Option C Video Hub (Dedicated Videos Tab: Landscape Hero + 9:16 Shorts Rail + Lightbox)
+    const videos = Array.isArray(model.videos) ? model.videos : [];
+    const videoTabLink = root.querySelector('[data-pdp-tab="videos"]');
+    const videoCountEl = root.querySelector('[data-sn-video-count]');
     const videoWrap = root.querySelector('#showcase-videos');
-    if (videoWrap) {
-      if (Array.isArray(model.videos) && model.videos.length) {
-        videoWrap.hidden = false;
-        videoWrap.innerHTML = `
-          <div class="eu-video-head">
-            <p class="eyebrow">${isEn ? 'HANDS-ON VIDEOS' : 'PRAXIS-VIDEOS'}</p>
-            <h2>${isEn ? 'See it in real-world action.' : 'Im echten Einsatz erleben.'}</h2>
-          </div>
-          <div class="eu-video-grid">
-            ${model.videos.map((v, idx) => {
-              const posterUrl = resolveAsset(v.poster);
-              const tag = isEn ? v.tagEn : v.tagDe;
-              const title = isEn ? v.titleEn : v.titleDe;
-              const body = isEn ? v.bodyEn : v.bodyDe;
-              return `
-                <article class="eu-video-card${v.portrait ? ' is-portrait' : ''}" data-video-idx="${idx}">
-                  <div class="eu-video-card__media">
-                    <button type="button" class="eu-video-trigger" data-video-play="${idx}" aria-label="${title}">
-                      <img src="${imgW(posterUrl, 800)}"${imgSrcset(posterUrl, [480, 800])} sizes="(max-width: 767px) 100vw, 50vw" alt="${title}" loading="lazy" decoding="async" draggable="false">
-                      <span class="eu-video-tag">${tag}</span>
-                      ${v.duration ? `<span class="eu-video-dur">${v.duration}</span>` : ''}
-                      <span class="eu-video-play-btn" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
-                      </span>
-                    </button>
-                  </div>
-                  <div class="eu-video-card__body">
-                    <h3>${title}</h3>
-                    <p>${body}</p>
-                  </div>
-                </article>`;
-            }).join('')}
-          </div>`;
+    const videoDlg = document.getElementById('sn-jump-video-dialog');
+    const videoDlgShell = videoDlg?.querySelector('.eu-video-dialog__shell');
+    const videoDlgStage = document.getElementById('sn-jump-video-dialog-stage');
+    const videoDlgTag = document.getElementById('sn-jump-video-dialog-tag');
+    const videoDlgTitle = document.getElementById('sn-jump-video-dialog-title');
+    const videoDlgDesc = document.getElementById('sn-jump-video-dialog-desc');
+    const videoDlgCounter = document.getElementById('sn-jump-video-dialog-counter');
+    const videoDlgPrev = document.getElementById('sn-jump-video-prev');
+    const videoDlgNext = document.getElementById('sn-jump-video-next');
 
-        videoWrap.querySelectorAll('[data-video-play]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-video-play'));
-            const item = model.videos[idx];
-            const mediaBox = btn.closest('.eu-video-card__media');
-            if (!item || !mediaBox) return;
-            root.querySelectorAll('video').forEach((other) => { if (!other.paused) other.pause(); });
-            const posterUrl = resolveAsset(item.poster);
-            mediaBox.innerHTML = `<video class="eu-video-el" controls autoplay playsinline preload="auto"${posterUrl ? ` poster="${posterUrl}"` : ''}><source src="${item.url}" type="video/mp4"></video>`;
-            const vidEl = mediaBox.querySelector('video');
-            if (vidEl && 'IntersectionObserver' in window) {
-              new IntersectionObserver((entries) => {
-                if (entries[0] && !entries[0].isIntersecting && !vidEl.paused) vidEl.pause();
-              }, { threshold: 0.15 }).observe(mediaBox);
-            }
-          });
-        });
-      } else {
-        videoWrap.hidden = true;
-        videoWrap.innerHTML = '';
+    let activeFilter = 'all';
+    let currentFiltered = videos;
+    let activeDialogIdx = 0;
+
+    if (videoTabLink) videoTabLink.hidden = !videos.length;
+    if (videoCountEl) videoCountEl.textContent = videos.length ? String(videos.length) : '';
+
+    function closeVideoDialog() {
+      if (videoDlg?.open && typeof videoDlg.close === 'function') videoDlg.close();
+      if (videoDlgStage) {
+        const playing = videoDlgStage.querySelector('video');
+        if (playing && !playing.paused) playing.pause();
+        videoDlgStage.innerHTML = '';
       }
     }
+
+    function renderDialogVideo(idx) {
+      if (!currentFiltered.length || !videoDlg || !videoDlgStage) return;
+      activeDialogIdx = ((idx % currentFiltered.length) + currentFiltered.length) % currentFiltered.length;
+      const item = currentFiltered[activeDialogIdx];
+      const tag = isEn ? item.tagEn : item.tagDe;
+      const title = isEn ? item.titleEn : item.titleDe;
+      const body = isEn ? item.bodyEn : item.bodyDe;
+      const posterUrl = resolveAsset(item.poster);
+
+      if (videoDlgShell) videoDlgShell.classList.toggle('is-portrait', Boolean(item.portrait));
+      if (videoDlgTag) videoDlgTag.textContent = item.duration ? `${tag} · ${item.duration}` : tag;
+      if (videoDlgTitle) videoDlgTitle.textContent = title;
+      if (videoDlgDesc) videoDlgDesc.textContent = body;
+      if (videoDlgCounter) videoDlgCounter.textContent = `${activeDialogIdx + 1} / ${currentFiltered.length}`;
+      const multi = currentFiltered.length > 1;
+      if (videoDlgPrev) videoDlgPrev.hidden = !multi;
+      if (videoDlgNext) videoDlgNext.hidden = !multi;
+
+      root.querySelectorAll('video').forEach((other) => { if (!other.paused) other.pause(); });
+      videoDlgStage.innerHTML = `<video class="eu-video-dialog__player" controls autoplay playsinline preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture${posterUrl ? ` poster="${posterUrl}"` : ''}><source src="${item.url}" type="video/mp4"></video>`;
+    }
+
+    function openVideoDialog(idx) {
+      if (!videoDlg) return;
+      renderDialogVideo(idx);
+      if (!videoDlg.open && typeof videoDlg.showModal === 'function') videoDlg.showModal();
+    }
+
+    document.getElementById('sn-jump-video-dialog-close')?.addEventListener('click', closeVideoDialog);
+    videoDlgPrev?.addEventListener('click', () => renderDialogVideo(activeDialogIdx - 1));
+    videoDlgNext?.addEventListener('click', () => renderDialogVideo(activeDialogIdx + 1));
+    videoDlg?.addEventListener('click', (e) => { if (e.target === videoDlg) closeVideoDialog(); });
+    videoDlg?.addEventListener('close', () => {
+      if (videoDlgStage) {
+        const playing = videoDlgStage.querySelector('video');
+        if (playing && !playing.paused) playing.pause();
+        videoDlgStage.innerHTML = '';
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!videoDlg?.open || currentFiltered.length <= 1) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); renderDialogVideo(activeDialogIdx - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); renderDialogVideo(activeDialogIdx + 1); }
+    });
+
+    function renderVideoCard(v, filteredIdx, layout) {
+      const posterUrl = resolveAsset(v.poster);
+      const tag = isEn ? v.tagEn : v.tagDe;
+      const title = isEn ? v.titleEn : v.titleDe;
+      const body = isEn ? v.bodyEn : v.bodyDe;
+      const isSingleHero = layout === 'single';
+      const isShort = layout === 'short';
+      const sizes = isShort
+        ? '(max-width: 639px) 66vw, (max-width: 959px) 33vw, 280px'
+        : isSingleHero
+          ? '(max-width: 959px) 100vw, 760px'
+          : '(max-width: 767px) 100vw, 560px';
+
+      if (isSingleHero) {
+        return `
+          <article class="eu-vh-card eu-vh-card--hero" data-video-idx="${filteredIdx}">
+            <div class="eu-vh-card__media eu-vh-card__media--landscape">
+              <button type="button" class="eu-vh-trigger" data-video-open="${filteredIdx}" aria-label="${title}">
+                <img src="${imgW(posterUrl, 1080)}"${imgSrcset(posterUrl, [640, 1080])} sizes="${sizes}" alt="${title}" loading="lazy" decoding="async" draggable="false">
+                <span class="eu-vh-tag">${tag}</span>
+                ${v.duration ? `<span class="eu-vh-dur">${v.duration}</span>` : ''}
+                <span class="eu-vh-play" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="eu-vh-card__body eu-vh-card__body--hero">
+              <span class="eu-vh-hero-kicker">${tag}${v.duration ? ` · ${v.duration}` : ''}</span>
+              <h3>${title}</h3>
+              <p>${body}</p>
+              <button type="button" class="eu-vh-watch-btn" data-video-open="${filteredIdx}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                <span>${isEn ? 'Watch video' : 'Video abspielen'}</span>
+              </button>
+            </div>
+          </article>`;
+      }
+
+      return `
+        <article class="eu-vh-card ${isShort ? 'eu-vh-card--short' : 'eu-vh-card--landscape'}" data-video-idx="${filteredIdx}">
+          <div class="eu-vh-card__media ${isShort ? 'eu-vh-card__media--portrait' : 'eu-vh-card__media--landscape'}">
+            <button type="button" class="eu-vh-trigger" data-video-open="${filteredIdx}" aria-label="${title}">
+              <img src="${imgW(posterUrl, 800)}"${imgSrcset(posterUrl, [480, 800])} sizes="${sizes}" alt="${title}" loading="lazy" decoding="async" draggable="false">
+              <span class="eu-vh-tag">${tag}</span>
+              ${v.duration ? `<span class="eu-vh-dur">${v.duration}</span>` : ''}
+              <span class="eu-vh-play" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="eu-vh-card__body">
+            <h3>${title}</h3>
+            <p>${body}</p>
+          </div>
+        </article>`;
+    }
+
+    function renderVideoHub() {
+      if (!videoWrap) return;
+      if (!videos.length) {
+        videoWrap.hidden = true;
+        videoWrap.innerHTML = '';
+        return;
+      }
+      videoWrap.hidden = false;
+
+      const catDefs = [
+        { id: 'official', de: 'Produktfilm & Demo', en: 'Official & Demo' },
+        { id: 'tests', de: 'Praxistests', en: 'Field Tests' },
+        { id: 'reviews', de: 'Echte Einsätze', en: 'Owner Clips' },
+      ];
+      const availableCats = catDefs.filter((c) => videos.some((v) => v.category === c.id));
+      const showFilters = videos.length >= 4 && availableCats.length >= 2;
+      if (!showFilters || (activeFilter !== 'all' && !availableCats.some((c) => c.id === activeFilter))) {
+        activeFilter = 'all';
+      }
+
+      currentFiltered = activeFilter === 'all'
+        ? videos
+        : videos.filter((v) => v.category === activeFilter);
+
+      const indexed = currentFiltered.map((v, idx) => ({ v, idx }));
+      const landscape = indexed.filter((entry) => !entry.v.portrait);
+      const portrait = indexed.filter((entry) => entry.v.portrait);
+      const bothTiers = landscape.length > 0 && portrait.length > 0;
+
+      const filterHtml = showFilters ? `
+        <div class="eu-vh-filters" role="group" aria-label="${isEn ? 'Filter videos by topic' : 'Videos nach Thema filtern'}">
+          <button type="button" class="eu-vh-filter${activeFilter === 'all' ? ' is-active' : ''}" data-video-filter="all" aria-pressed="${activeFilter === 'all'}">${isEn ? 'All' : 'Alle'} (${videos.length})</button>
+          ${availableCats.map((c) => {
+            const cnt = videos.filter((v) => v.category === c.id).length;
+            const on = activeFilter === c.id;
+            return `<button type="button" class="eu-vh-filter${on ? ' is-active' : ''}" data-video-filter="${c.id}" aria-pressed="${on}">${isEn ? c.en : c.de} (${cnt})</button>`;
+          }).join('')}
+        </div>` : '';
+
+      const landscapeHtml = landscape.length ? `
+        <div class="eu-vh-group">
+          ${bothTiers ? `
+            <div class="eu-vh-group__head">
+              <span class="eu-vh-group__label">${isEn ? 'OFFICIAL FILMS & WALKTHROUGHS' : 'OFFIZIELLE VIDEOS & DEMOS'}</span>
+            </div>` : ''}
+          <div class="eu-vh-landscape${landscape.length === 1 ? ' is-single' : ''}">
+            ${landscape.map((entry) => renderVideoCard(entry.v, entry.idx, landscape.length === 1 ? 'single' : 'landscape')).join('')}
+          </div>
+        </div>` : '';
+
+      const portraitHtml = portrait.length ? `
+        <div class="eu-vh-group">
+          <div class="eu-vh-group__head">
+            <span class="eu-vh-group__label">${isEn ? 'REAL-WORLD CLIPS & SHORTS' : 'PRAXISTESTS & KURZVIDEOS'}</span>
+            <span class="eu-vh-swipe-hint">${isEn ? 'Swipe →' : 'Wischen →'}</span>
+          </div>
+          <div class="eu-vh-shorts" data-count="${portrait.length}">
+            ${portrait.map((entry) => renderVideoCard(entry.v, entry.idx, 'short')).join('')}
+          </div>
+        </div>` : '';
+
+      videoWrap.innerHTML = `
+        <div class="eu-vh-head">
+          <div>
+            <p class="eyebrow">${isEn ? 'VIDEO LIBRARY' : 'VIDEOTHEK'}</p>
+            <h2>${isEn ? `See ${model.modelCode} in real-world action.` : `${model.modelCode} im echten Einsatz.`}</h2>
+          </div>
+          ${filterHtml}
+        </div>
+        ${landscapeHtml}
+        ${portraitHtml}`;
+
+      videoWrap.querySelectorAll('[data-video-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-video-filter') || 'all';
+          renderVideoHub();
+        });
+      });
+      videoWrap.querySelectorAll('[data-video-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-video-open'));
+          openVideoDialog(idx);
+        });
+      });
+    }
+
+    renderVideoHub();
 
     const prepIntro = root.querySelector('#before-use .section-intro');
     if (prepIntro) prepIntro.textContent = isEn ? model.prep.introEn : model.prep.introDe;
@@ -2318,10 +2612,15 @@ window.SN_EU_MODELS = {
     });
     document.getElementById('sn-jump-dialog-close')?.addEventListener('click', () => dlg?.close());
 
-    // 6-Tab switching
+    // Tab switching
     const tabLinks = root.querySelectorAll('[data-pdp-tab]');
     const tabPanels = root.querySelectorAll('[data-tab-panel]');
     function switchTab(id) {
+      if (id === 'videos' && !videos.length) return;
+      if (id !== 'videos') {
+        closeVideoDialog();
+        videoWrap?.querySelectorAll('video').forEach((v) => { if (!v.paused) v.pause(); });
+      }
       tabLinks.forEach((a) => {
         const on = a.dataset.pdpTab === id;
         a.classList.toggle('active', on);
@@ -2339,6 +2638,7 @@ window.SN_EU_MODELS = {
     function syncTabFromHash() {
       const h = (window.location.hash || '').toLowerCase();
       const map = {
+        '#videos': 'videos',
         '#specs': 'specs',
         '#box': 'box',
         '#manuals': 'manuals',
@@ -2347,6 +2647,7 @@ window.SN_EU_MODELS = {
       };
       const targetTab = map[h];
       if (!targetTab) return;
+      if (targetTab === 'videos' && !videos.length) return;
       switchTab(targetTab);
       root.querySelector('.product-nav')?.scrollIntoView({ behavior: 'smooth' });
     }
