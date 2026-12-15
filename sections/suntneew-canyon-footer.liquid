@@ -70,6 +70,7 @@
         <a href="{{ p_prefix }}/pages/impressum">{% if is_de %}Impressum (§ 5 DDG){% else %}Legal Notice (Impressum){% endif %}</a>
         <a href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}WEEE / BattG / LUCID{% else %}WEEE / BattG / LUCID{% endif %}</a>
         <a href="{{ p_prefix }}/pages/privacy-policy">{% if is_de %}Datenschutz (DSGVO){% else %}Privacy Policy (GDPR){% endif %}</a>
+        <a href="{{ p_prefix }}/pages/intellectual-property-rights">{% if is_de %}Geistiges Eigentum (IP){% else %}Intellectual Property Rights{% endif %}</a>
         <a href="{{ p_prefix }}/pages/about-us">{% if is_de %}Über SuntNeew{% else %}About SuntNeew{% endif %}</a>
         <a href="{{ p_prefix }}/pages/for-business">{% if is_de %}B2B &amp; Fachhandel{% else %}Business &amp; Wholesale{% endif %}</a>
         <a href="{{ p_prefix }}/pages/contact-us">{% if is_de %}Kontakt{% else %}Contact Us{% endif %}</a>
@@ -87,7 +88,7 @@
     </div>
 
     <div class="cn-footer__bottom">
-      <span>Shanghai Shunxiangze Clean Energy Technology Co., Ltd. · VAT DE466377542 · WEEE DE 57172382 · BattG DE 25482550 · LUCID DE4103453826098 · EU-REP: VAT SPEED SL (Madrid, ES)</span>
+      <span>© {{ 'now' | date: '%Y' }} SuntNeew Europe</span>
       <a class="cn-pill-chip" href="{% if cur_iso == 'de' %}/{% else %}/de{% endif %}">
         {% if cur_iso == 'de' %}DE | DE · € EUR{% else %}DE | EN · € EUR{% endif %}
       </a>
