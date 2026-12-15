@@ -32,9 +32,20 @@
 
 /* Preserve position:sticky descendants while preventing horizontal scroll */
 .sn-a20-pdp,
-.sn-a20-pdp .preview-frame,
-.sn-a20-pdp .page {
+.sn-a20-pdp .preview-frame {
   overflow-x: clip;
+}
+.sn-a20-pdp .page {
+  display: block;
+  max-width: none;
+  width: 100%;
+  gap: 0;
+  margin: 0;
+  overflow-x: clip;
+}
+.sn-b21ap-eu-pdp .product-hero {
+  width: 100%;
+  max-width: 1280px;
 }
 
 /* Breadcrumb & Tightened Hero Geometry (P0.2) */
@@ -73,7 +84,8 @@
     top: calc(62px + 14px);
   }
   .sn-a20-pdp .product-gallery .gallery-pair {
-    max-width: min(100%, max(320px, calc(100dvh - 305px)));
+    width: 100%;
+    max-width: 100%;
   }
   .sn-a20-pdp .gallery-assurances-slot {
     margin-top: 12px;
@@ -957,8 +969,6 @@
   max-width: 1192px;
   margin: 0 auto 56px;
   padding: 0 44px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
 }
 
 .eu-compare-head {

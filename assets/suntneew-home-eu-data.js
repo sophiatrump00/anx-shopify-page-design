@@ -1096,7 +1096,7 @@
             <button type="button" class="image-button" data-zoom-src="${imgW(url, 1600)}" data-zoom-title="${alt}">
               <span class="eu-media-badge">${badge}</span>
               ${pins}
-              <img src="${imgW(url, 640)}"${imgSrcset(url, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 620px" alt="${alt}" width="1200" height="1200" ${idx === 0 ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} />
+              <img src="${imgW(url, 800)}"${imgSrcset(url, [480, 800, 1200])} sizes="(max-width: 960px) 100vw, 55vw" alt="${alt}" width="1200" height="1200" ${idx === 0 ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} />
               ${ovHtml}
               <span class="zoom-label">${isDe ? 'Vergrößern' : 'Zoom'}</span>
             </button>
@@ -1145,7 +1145,7 @@
         <article class="eu-bento-hero">
           <div class="eu-bento-hero__media">
             <span class="eu-media-badge">${isDe ? b.heroPillDe : b.heroPillEn}</span>
-            <img src="${imgW(heroUrl, 800)}"${imgSrcset(heroUrl, [480, 800, 1280])} sizes="(max-width: 767px) 94vw, 1140px" alt="${isDe ? b.heroTitleDe : b.heroTitleEn}" width="1600" height="900" loading="lazy" decoding="async" />
+            <img src="${imgW(heroUrl, 1080)}"${imgSrcset(heroUrl, [640, 1080, 1600])} sizes="(max-width: 960px) 100vw, 1140px" alt="${isDe ? b.heroTitleDe : b.heroTitleEn}" width="1600" height="900" loading="lazy" decoding="async" />
           </div>
           <div class="eu-bento-hero__body">
             <p class="eyebrow">${isDe ? b.heroEyebrowDe : b.heroEyebrowEn}</p>
@@ -1168,7 +1168,7 @@
               </div>
               <div class="eu-bento-card__media eu-bento-card__media--scene">
                 <span class="eu-media-badge">${isDe ? c.pillDe : c.pillEn}</span>
-                <img src="${imgW(cUrl, 640)}"${imgSrcset(cUrl, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 480px" alt="${isDe ? c.titleDe : c.titleEn}" width="1200" height="750" loading="lazy" decoding="async" />
+                <img src="${imgW(cUrl, 800)}"${imgSrcset(cUrl, [480, 800, 1200])} sizes="(max-width: 767px) 100vw, 50vw" alt="${isDe ? c.titleDe : c.titleEn}" width="1200" height="750" loading="lazy" decoding="async" />
               </div>
             </article>
           `;
@@ -1277,7 +1277,7 @@
       portsMount.innerHTML = `
         <div class="sn-home-ports-grid">
           <div class="sn-home-ports-stage">
-            <img src="${imgW(portUrl, 640)}"${imgSrcset(portUrl, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 680px" alt="${m.code} ports blueprint" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="${imgW(portUrl, 800)}"${imgSrcset(portUrl, [480, 800, 1200])} sizes="(max-width: 960px) 100vw, 55vw" alt="${m.code} ports blueprint" width="1200" height="1200" loading="lazy" decoding="async" />
             ${m.hotspots.map((h, i) => `
               <button type="button" class="sn-home-hotspot${i === activePortIdx ? ' is-active' : ''}" style="left:${h.x}%;top:${h.y}%;" data-port-idx="${i}" aria-label="${isDe ? h.titleDe : h.titleEn}">${h.id}</button>
             `).join('')}

@@ -28,8 +28,47 @@
     const backLabel = document.getElementById('drawer-back-label');
     if (!backdrop || !openBtn) return;
 
+    const rail = backdrop.querySelector('.cn-left-rail');
     const railViews = [...backdrop.querySelectorAll('[data-rail-view]')];
     const VIEW_TITLES = { shop: 'Shop', downloads: 'Downloads', guides: 'Guides' };
+    const prefetchedUrls = new Set();
+
+    const clearPendingNavState = () => {
+      rail?.classList.remove('is-loading');
+      backdrop.querySelectorAll('a.is-navigating').forEach((el) => el.classList.remove('is-navigating'));
+    };
+
+    const prefetchUrl = (rawHref) => {
+      if (!rawHref || navigator.connection?.saveData) return;
+      if (prefetchedUrls.size >= 16) return;
+      try {
+        const url = new URL(rawHref, window.location.origin);
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+        const key = url.pathname + url.search;
+        if (prefetchedUrls.has(key)) return;
+        prefetchedUrls.add(key);
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.as = 'document';
+        link.href = key;
+        document.head.appendChild(link);
+      } catch (_) {}
+    };
+
+    const prefetchViewLinks = (viewName) => {
+      const targetView = railViews.find((v) => v.dataset.railView === viewName);
+      if (!targetView) return;
+      const links = targetView.querySelectorAll('a[href]');
+      let queued = 0;
+      links.forEach((a) => {
+        if (queued >= 4) return;
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+        prefetchUrl(a.href);
+        queued += 1;
+      });
+    };
 
     const setView = (view = 'root') => {
       const next = VIEW_TITLES[view] ? view : 'root';
@@ -40,25 +79,58 @@
         if (backLabel) backLabel.textContent = VIEW_TITLES[next];
         if (backBtn) backBtn.hidden = false;
       }
+      if (!backdrop.hidden) {
+        setTimeout(() => prefetchViewLinks(next), 0);
+      }
     };
 
     const openNav = (view = 'root') => {
       closeLocale();
+      clearPendingNavState();
       setView(view);
       backdrop.hidden = false;
       openBtn.setAttribute('aria-expanded', 'true');
+      window.dispatchEvent(new CustomEvent('suntneew:drawer', { detail: { open: true, view } }));
+      setTimeout(() => prefetchViewLinks(VIEW_TITLES[view] ? view : 'root'), 0);
     };
 
     const closeNav = () => {
+      clearPendingNavState();
       backdrop.hidden = true;
       openBtn.setAttribute('aria-expanded', 'false');
       setView('root');
+      window.dispatchEvent(new CustomEvent('suntneew:drawer', { detail: { open: false } }));
     };
+
+    const onHoverPrefetch = (e) => {
+      const link = e.target?.closest?.('a[href]');
+      if (!link || link.hasAttribute('download')) return;
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      prefetchUrl(link.href);
+    };
+    backdrop.addEventListener('pointerenter', onHoverPrefetch, true);
+    backdrop.addEventListener('touchstart', onHoverPrefetch, { passive: true, capture: true });
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) { closeNav(); return; }
+      const link = e.target?.closest?.('a[href]');
+      if (!link || link.hasAttribute('download') || link.target === '_blank') return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      try {
+        const url = new URL(link.href, window.location.origin);
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+        rail?.classList.add('is-loading');
+        link.classList.add('is-navigating');
+      } catch (_) {}
+    });
+    window.addEventListener('pageshow', clearPendingNavState);
 
     openBtn.addEventListener('click', () => openNav('root'));
     backBtn?.addEventListener('click', () => setView('root'));
     closeBtn?.addEventListener('click', closeNav);
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeNav(); });
 
     document.querySelectorAll('[data-drawer-open]').forEach((btn) => {
       btn.addEventListener('click', () => openNav(btn.dataset.drawerOpen));

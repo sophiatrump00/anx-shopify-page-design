@@ -289,16 +289,11 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
 
   let viewW = 1, viewH = 1;
   const syncSize = (entryRect) => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = entryRect || canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    let w = Math.max(1, Math.round(rect.width * dpr));
-    let h = Math.max(1, Math.round(rect.height * dpr));
-    if (w > 1600) {
-      const s = 1600 / w;
-      w = 1600;
-      h = Math.max(1, Math.round(h * s));
-    }
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -393,9 +388,10 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
   let inViewport = true;
   let tabActive = !document.hidden;
   let scrolling = false;
+  let drawerOpen = false;
   let scrollResumeTimer = 0;
 
-  const isLoopActive = () => visible && inViewport && tabActive && !scrolling;
+  const isLoopActive = () => visible && inViewport && tabActive && !scrolling && !drawerOpen;
 
   const startLoop = () => {
     if (rafId || !isLoopActive()) return;
@@ -485,6 +481,18 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
   };
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  const onDrawer = (e) => {
+    drawerOpen = Boolean(e.detail?.open);
+    if (isLoopActive()) {
+      lastDrawTs = performance.now();
+      drawFrame();
+      startLoop();
+    } else {
+      stopLoop();
+    }
+  };
+  window.addEventListener('suntneew:drawer', onDrawer);
+
   drawFrame();
   onReady?.();
   startLoop();
@@ -533,6 +541,7 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
       window.clearTimeout(scrollResumeTimer);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('suntneew:drawer', onDrawer);
       document.removeEventListener('visibilitychange', onVisChange);
       sizeRo?.disconnect();
       visIo?.disconnect();

@@ -1060,7 +1060,7 @@ window.SN_EU_MODELS = {
           <article class="feature-card" id="feature-gallery-0${idx + 1}">
             <div class="image-module">
               <button class="image-button" type="button" data-zoom-trigger data-zoom-src="${imgW(src, 1600)}" data-zoom-title="${model.modelCode} — ${isEn ? g.badgeEn : g.badgeDe}">
-                <img src="${imgW(src, 640)}"${imgSrcset(src, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 620px" width="1200" height="1200" alt="${isEn ? g.altEn : g.altDe}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
+                <img src="${imgW(src, 800)}"${imgSrcset(src, [480, 800, 1200])} sizes="(max-width: 960px) 100vw, 55vw" width="1200" height="1200" alt="${isEn ? g.altEn : g.altDe}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
                 ${badges}${cards}${pins}
                 <span class="zoom-label" aria-hidden="true">${isEn ? 'Zoom +' : 'Zoom +'}</span>
               </button>
@@ -1091,7 +1091,7 @@ window.SN_EU_MODELS = {
         <article class="eu-bento-hero">
           <div class="eu-bento-hero__media">
             <button type="button" data-zoom-trigger data-zoom-src="${imgW(heroImgUrl, 1600)}" data-zoom-title="${model.modelCode}">
-              <img src="${imgW(heroImgUrl, 800)}"${imgSrcset(heroImgUrl, [480, 800, 1280])} sizes="(max-width: 767px) 94vw, 1140px" width="1600" height="900" alt="SuntNeew ${model.modelCode}" loading="lazy" decoding="async" draggable="false">
+              <img src="${imgW(heroImgUrl, 1080)}"${imgSrcset(heroImgUrl, [640, 1080, 1600])} sizes="(max-width: 960px) 100vw, 1140px" width="1600" height="900" alt="SuntNeew ${model.modelCode}" loading="lazy" decoding="async" draggable="false">
               <span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? b.heroPillEn : b.heroPillDe}</span></span>
               <span class="eu-showcase-zoom-hint">Zoom +</span>
             </button>
@@ -1119,7 +1119,7 @@ window.SN_EU_MODELS = {
                 </div>
                 <div class="eu-bento-card__media eu-bento-card__media--scene">
                   <button type="button" data-zoom-trigger data-zoom-src="${imgW(cUrl, 1600)}" data-zoom-title="${model.modelCode} — ${isEn ? c.titleEn : c.titleDe}">
-                    <img src="${imgW(cUrl, 640)}"${imgSrcset(cUrl, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 420px" width="1200" height="800" alt="${isEn ? c.titleEn : c.titleDe}" loading="lazy" decoding="async" draggable="false">
+                    <img src="${imgW(cUrl, 800)}"${imgSrcset(cUrl, [480, 800, 1200])} sizes="(max-width: 767px) 100vw, 50vw" width="1200" height="800" alt="${isEn ? c.titleEn : c.titleDe}" loading="lazy" decoding="async" draggable="false">
                     <span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? c.pillEn : c.pillDe}</span></span>
                   </button>
                 </div>
@@ -1145,7 +1145,7 @@ window.SN_EU_MODELS = {
             </div>
             <div class="eu-bento-card__media">
               <button type="button" data-zoom-trigger data-zoom-src="${imgW(boxImgUrl, 1600)}" data-zoom-title="${model.modelCode} — ${isEn ? 'In the Box' : 'Lieferumfang'}">
-                <img src="${imgW(boxImgUrl, 640)}"${imgSrcset(boxImgUrl, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 520px" width="1200" height="1200" alt="SuntNeew ${model.modelCode}" loading="lazy" decoding="async" draggable="false">
+                <img src="${imgW(boxImgUrl, 800)}"${imgSrcset(boxImgUrl, [480, 800, 1200])} sizes="(max-width: 767px) 100vw, 50vw" width="1200" height="1200" alt="SuntNeew ${model.modelCode}" loading="lazy" decoding="async" draggable="false">
               </button>
             </div>
           </article>
