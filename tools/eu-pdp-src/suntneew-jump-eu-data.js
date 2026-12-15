@@ -878,7 +878,12 @@ window.SN_EU_MODELS = {
     extraDocs: [
       { labelDe: 'Handbuch EN (PDF) ↗', labelEn: 'Manual EN (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-m7-user-manual-en.pdf?v=1796096029' },
     ],
-    studio3d: null,
+    studio3d: {
+      glbUrl: 'assets/3d/m7-exterior.glb',
+      posterUrl: 'assets/3d/m7-3d-poster.webp',
+      dracoPath: 'assets/3d/vendor/draco/',
+      dims: { h: '220 mm', w: '95 mm', d: '45 mm', weightDe: '0,76 kg', weightEn: '0.76 kg' },
+    },
     heroVideo: null,
     videos: [],
     chipsDe: ['4.000 A Starthilfe', '10,3 BAR (150 PSI) Pumpe', '8,0 L Benzin · 5,0 L Diesel', '12.000 mAh · 44,4 Wh', '84 lm LED (3 Modi)', 'Nur 0,76 kg · UL94-V0'],
@@ -1068,13 +1073,13 @@ window.SN_EU_MODELS = {
       { labelDe: 'Handbuch EN (PDF) ↗', labelEn: 'Manual EN (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-user-manual-en.pdf?v=1796096328' },
       { labelDe: 'FCC SDoC (PDF) ↗', labelEn: 'FCC SDoC (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-fcc-sdoc-public.pdf?v=1796096308' },
     ],
-    studio3d: null,
-    heroVideo: {
-      url: 'https://cdn.shopify.com/videos/c/vp/3314835de5a647f19f0bfaacd00e44e4/3314835de5a647f19f0bfaacd00e44e4.HD-1080p-3.3Mbps-95039375.mp4',
-      poster: 'suntneew-u32-2026-pdp-demo-poster.webp',
-      captionDe: 'Offizielles Produktvideo — SuntNeew U32 10.000 mAh, Smart-Klemmen & 2,4"-Display.',
-      captionEn: 'Official Product Video — SuntNeew U32 10,000 mAh power, smart clamp steps & 2.4" display.',
+    studio3d: {
+      glbUrl: 'assets/3d/u32-exterior.glb',
+      posterUrl: 'assets/3d/u32-3d-poster.webp',
+      dracoPath: 'assets/3d/vendor/draco/',
+      dims: { h: '150 mm', w: '75 mm', d: '25 mm', weightDe: '0,48 kg', weightEn: '0.48 kg' },
     },
+    heroVideo: null,
     videos: [
       {
         tagDe: 'Offizielle Demo',
@@ -1286,7 +1291,12 @@ window.SN_EU_MODELS = {
       { labelDe: 'RoHS Zertifikat ↗', labelEn: 'RoHS Certificate ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-rohs-certificate.pdf?v=1796096057' },
       { labelDe: 'UN38.3 / UL 2743 ↗', labelEn: 'UN38.3 / UL 2743 ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-un38-3-summary.pdf?v=1796096092' },
     ],
-    studio3d: null,
+    studio3d: {
+      glbUrl: 'assets/3d/oj02-exterior.glb',
+      posterUrl: 'assets/3d/oj02-3d-poster.webp',
+      dracoPath: 'assets/3d/vendor/draco/',
+      dims: { h: '160 mm', w: '90 mm', d: '40 mm', weightDe: '0,45 kg', weightEn: '0.45 kg' },
+    },
     heroVideo: null,
     videos: [],
     chipsDe: ['1.500 A · 700 A Start', '9 OBD2-Funktionen', '9 Protokolle · 12 Sprachen', '36 W USB-A Schnellladen', '1 %-Ladeanzeige', '0,45 kg · 50 cm EC5'],
@@ -1473,13 +1483,13 @@ window.SN_EU_MODELS = {
     extraDocs: [
       { labelDe: 'Handbuch EN (PDF) ↗', labelEn: 'Manual EN (PDF) ↗', url: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-user-manual-en.pdf?v=1796096003' },
     ],
-    studio3d: null,
-    heroVideo: {
-      url: 'https://cdn.shopify.com/videos/c/vp/f0c49e51b2654ce88a7e04b68d567eea/f0c49e51b2654ce88a7e04b68d567eea.HD-1080p-2.5Mbps-102646525.mp4',
-      poster: 'sn-pdp-kp700-vid01-poster.webp',
-      captionDe: 'Praxis-Video (0:37) — KP700 Lieferumfang, Smart-Klemmen & Gebläsedüse im Test.',
-      captionEn: 'Hands-On Video (0:37) — KP700 smart clamps, blower nozzle & EVA case walkthrough.',
+    studio3d: {
+      glbUrl: 'assets/3d/kb700-exterior.glb',
+      posterUrl: 'assets/3d/kb700-3d-poster.webp',
+      dracoPath: 'assets/3d/vendor/draco/',
+      dims: { h: '203 mm', w: '85 mm', d: '36 mm', weightDe: '0,465 kg', weightEn: '0.465 kg' },
     },
+    heroVideo: null,
     videos: [
       {
         tagDe: 'Lieferumfang & Düse',

@@ -17,13 +17,10 @@
     assign p_prefix = '/de'
   endif
   assign has_3d = false
-  if m_code == 'c2' or m_code == 'a3' or m_code == 'a20' or m_code == 'u23'
+  if m_code == 'c2' or m_code == 'a3' or m_code == 'a20' or m_code == 'u23' or m_code == 'm7' or m_code == 'u32' or m_code == 'oj02' or m_code == 'kb700'
     assign has_3d = true
   endif
   assign has_hero_video = false
-  if m_code == 'u32' or m_code == 'kb700'
-    assign has_hero_video = true
-  endif
 -%}
 
 {{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
@@ -118,8 +115,12 @@
             "sn-jump-u23-bento-02-outdoor-charging.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-bento-02-outdoor-charging.webp?v=1797298987",
             "sn-jump-u23-bento-03-clamps-shield.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-bento-03-clamps-shield.webp?v=1797298987"
           {%- when 'm7' -%}
+            "sn-jump-m7-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-m7-exterior.glb?v=1797318636",
+            "sn-jump-m7-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-m7-3d-poster.webp?v=1797318639",
             "sn-jump-m7-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/m7-gal-01-hero.jpg?v=1796109263"
           {%- when 'u32' -%}
+            "sn-jump-u32-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u32-exterior.glb?v=1797318644",
+            "sn-jump-u32-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u32-3d-poster.webp?v=1797318648",
             "suntneew-u32-2026-pdp-demo-poster.webp": {{ 'suntneew-u32-2026-pdp-demo-poster.webp' | asset_url | json }},
             "sn-pdp-u32-vid01-poster.webp": {{ 'sn-pdp-u32-vid01-poster.webp' | asset_url | json }},
             "suntneew-u32-2026-pdp-01-overview.webp": {{ 'suntneew-u32-2026-pdp-01-overview.webp' | asset_url | json }},
@@ -128,10 +129,14 @@
             "suntneew-u32-2026-pdp-09-led.webp": {{ 'suntneew-u32-2026-pdp-09-led.webp' | asset_url | json }},
             "suntneew-u32-2026-gallery-07-in-box.webp": {{ 'suntneew-u32-2026-gallery-07-in-box.webp' | asset_url | json }}
           {%- when 'oj02' -%}
+            "sn-jump-oj02-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-oj02-exterior.glb?v=1797318653",
+            "sn-jump-oj02-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-oj02-3d-poster.webp?v=1797318656",
             "suntneew-oj02-feature-obd-desktop.webp": {{ 'suntneew-oj02-feature-obd-desktop.webp' | asset_url | json }},
             "suntneew-oj02-feature-clamp.webp": {{ 'suntneew-oj02-feature-clamp.webp' | asset_url | json }},
             "sn-pdp-20261105-oj02-kit-1280.webp": {{ 'sn-pdp-20261105-oj02-kit-1280.webp' | asset_url | json }}
           {%- when 'kb700' -%}
+            "sn-jump-kb700-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-kb700-exterior.glb?v=1797318661",
+            "sn-jump-kb700-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-kb700-3d-poster.webp?v=1797318665",
             "sn-pdp-kp700-vid01-poster.webp": {{ 'sn-pdp-kp700-vid01-poster.webp' | asset_url | json }},
             "sn-pdp-kp700-vid02-poster.webp": {{ 'sn-pdp-kp700-vid02-poster.webp' | asset_url | json }},
             "suntneew-kb700-2026-pdp-01-overview.webp": {{ 'suntneew-kb700-2026-pdp-01-overview.webp' | asset_url | json }},
