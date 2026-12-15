@@ -33,6 +33,7 @@
       "engineUrl": {{ 'suntneew-battery-3d.min.js' | asset_url | json }},
       "orbit3dUrl": {{ 'suntneew-rv-3d-orbit.js' | asset_url | json }},
       "dracoJsUrl": {{ 'draco_wasm_wrapper.js' | asset_url | json }},
+      "dracoWasmUrl": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-draco-decoder.wasm?v=1797298743",
       "dracoWasmTxtUrl": {{ 'draco_decoder_wasm.txt' | asset_url | json }},
       "variants": [
         {%- for v in product.variants -%}
@@ -48,105 +49,105 @@
       {%- case m_code -%}
         {%- when 'g24' -%}
           "glbUrl": {% if section.settings.glb_url != blank %}{{ section.settings.glb_url | json }}{% else %}{{ "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g24-exterior.glb?v=1796970609" | json }}{% endif %},
-          "labelUrl": {{ 'suntneew-g24-front-label.webp' | asset_url | json }},
+          "labelUrl": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-g24-front-label.webp?v=1797299100",
           "chunks": [
-            {{ 'suntneew-100ah-m00.txt' | asset_url | json }},
-            {{ 'suntneew-100ah-m01.txt' | asset_url | json }},
-            {{ 'suntneew-100ah-m02.txt' | asset_url | json }},
-            {{ 'suntneew-100ah-m03.txt' | asset_url | json }}
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-100ah-m00.bin?v=1797298750",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-100ah-m01.bin?v=1797298756",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-100ah-m02.bin?v=1797298761",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-100ah-m03.bin?v=1797298767"
           ],
           "assets": {
-            "sn-rv-g24-bento-01-compact-bay.webp": {{ 'sn-rv-g24-bento-01-compact-bay.webp' | asset_url | json }},
-            "sn-rv-g24-bento-hero-16x9.webp": {{ 'sn-rv-g24-bento-hero-16x9.webp' | asset_url | json }},
-            "sn-rv-g24-bento-v3-4p4s-bank.webp": {{ 'sn-rv-g24-bento-v3-4p4s-bank.webp' | asset_url | json }},
-            "sn-rv-g24-bento-v3-bluetooth-app.webp": {{ 'sn-rv-g24-bento-v3-bluetooth-app.webp' | asset_url | json }},
-            "sn-rv-g24-bento-v3-bms-vibration.webp": {{ 'sn-rv-g24-bento-v3-bms-vibration.webp' | asset_url | json }},
-            "sn-rv-g24-bento-v3-lift-9kg.webp": {{ 'sn-rv-g24-bento-v3-lift-9kg.webp' | asset_url | json }},
-            "sn-rv-g24-bento-v3-size-topdown.webp": {{ 'sn-rv-g24-bento-v3-size-topdown.webp' | asset_url | json }},
-            "sn-rv-g24-gallery-01-main.webp": {{ 'sn-rv-g24-gallery-01-main.webp' | asset_url | json }},
-            "sn-rv-g24-gallery-03-bay-install.webp": {{ 'sn-rv-g24-gallery-03-bay-install.webp' | asset_url | json }},
-            "sn-rv-g24-gallery-05-terminals.webp": {{ 'sn-rv-g24-gallery-05-terminals.webp' | asset_url | json }},
-            "sn-rv-g24-gallery-06-dimensions.webp": {{ 'sn-rv-g24-gallery-06-dimensions.webp' | asset_url | json }},
-            "sn-rv-g24-gallery-07-inbox.webp": {{ 'sn-rv-g24-gallery-07-inbox.webp' | asset_url | json }},
-            "sn-rv-g24-gallery-sp-fit.webp": {{ 'sn-rv-g24-gallery-sp-fit.webp' | asset_url | json }},
-            "sn-rv-g24-gallery-sp-weight.webp": {{ 'sn-rv-g24-gallery-sp-weight.webp' | asset_url | json }}
+            "sn-rv-g24-bento-01-compact-bay.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-bento-01-compact-bay.webp?v=1797299030",
+            "sn-rv-g24-bento-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-bento-hero-16x9.webp?v=1797299031",
+            "sn-rv-g24-bento-v3-4p4s-bank.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-bento-v3-4p4s-bank_c41b9196-00b2-4555-8c19-17173cf9428b.webp?v=1797299037",
+            "sn-rv-g24-bento-v3-bluetooth-app.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-bento-v3-bluetooth-app_4ad5fe13-0a3f-40ac-91d0-fa5832d6aed6.webp?v=1797299036",
+            "sn-rv-g24-bento-v3-bms-vibration.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-bento-v3-bms-vibration_5eb926ea-a5a8-449d-b4d3-5a48bd0ecd23.webp?v=1797299036",
+            "sn-rv-g24-bento-v3-lift-9kg.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-bento-v3-lift-9kg.webp?v=1797299036",
+            "sn-rv-g24-bento-v3-size-topdown.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-bento-v3-size-topdown.webp?v=1797299036",
+            "sn-rv-g24-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-gallery-01-main.webp?v=1797299042",
+            "sn-rv-g24-gallery-03-bay-install.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-gallery-03-bay-install.webp?v=1797299042",
+            "sn-rv-g24-gallery-05-terminals.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-gallery-05-terminals.webp?v=1797299042",
+            "sn-rv-g24-gallery-06-dimensions.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-gallery-06-dimensions.webp?v=1797299042",
+            "sn-rv-g24-gallery-07-inbox.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-gallery-07-inbox.webp?v=1797299042",
+            "sn-rv-g24-gallery-sp-fit.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-gallery-sp-fit_4cb72907-60a0-40db-bbc8-8b95b8deb108.webp?v=1797299048",
+            "sn-rv-g24-gallery-sp-weight.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-gallery-sp-weight.webp?v=1797299048"
           }
         {%- when '230ah' -%}
           "glbUrl": {% if section.settings.glb_url != blank %}{{ section.settings.glb_url | json }}{% else %}{{ "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-230ah-exterior.glb?v=1796970819" | json }}{% endif %},
-          "labelUrl": {{ 'suntneew-230ah-front-label.webp' | asset_url | json }},
+          "labelUrl": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-front-label.webp?v=1797299066",
           "chunks": [
-            {{ 'suntneew-230ah-m00.txt' | asset_url | json }},
-            {{ 'suntneew-230ah-m01.txt' | asset_url | json }},
-            {{ 'suntneew-230ah-m02.txt' | asset_url | json }},
-            {{ 'suntneew-230ah-m03.txt' | asset_url | json }}
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-m00.bin?v=1797298774",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-m01.bin?v=1797298779",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-m02.bin?v=1797298785",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-m03.bin?v=1797298791"
           ],
           "assets": {
-            "sn-rv-230ah-bento-02-evening-load.webp": {{ 'sn-rv-230ah-bento-02-evening-load.webp' | asset_url | json }},
-            "sn-rv-230ah-bento-03-parallel-bay.webp": {{ 'sn-rv-230ah-bento-03-parallel-bay.webp' | asset_url | json }},
-            "sn-rv-230ah-bento-hero-16x9.webp": {{ 'sn-rv-230ah-bento-hero-16x9.webp' | asset_url | json }},
-            "sn-rv-230ah-bento-v3-induction-coffee.webp": {{ 'sn-rv-230ah-bento-v3-induction-coffee.webp' | asset_url | json }},
-            "sn-rv-230ah-bento-v3-solar-fastcharge.webp": {{ 'sn-rv-230ah-bento-v3-solar-fastcharge.webp' | asset_url | json }},
-            "sn-rv-230ah-bento-v3-swap-lightweight.webp": {{ 'sn-rv-230ah-bento-v3-swap-lightweight.webp' | asset_url | json }},
-            "sn-rv-230ah-gallery-01-main.webp": {{ 'sn-rv-230ah-gallery-01-main.webp' | asset_url | json }},
-            "sn-rv-230ah-gallery-03-bluetooth.webp": {{ 'sn-rv-230ah-gallery-03-bluetooth.webp' | asset_url | json }},
-            "sn-rv-230ah-gallery-04-winter-bay.webp": {{ 'sn-rv-230ah-gallery-04-winter-bay.webp' | asset_url | json }},
-            "sn-rv-230ah-gallery-06-dimensions.webp": {{ 'sn-rv-230ah-gallery-06-dimensions.webp' | asset_url | json }},
-            "sn-rv-230ah-gallery-07-inbox.webp": {{ 'sn-rv-230ah-gallery-07-inbox.webp' | asset_url | json }},
-            "sn-rv-230ah-gallery-sp-charging.webp": {{ 'sn-rv-230ah-gallery-sp-charging.webp' | asset_url | json }},
-            "sn-rv-230ah-gallery-sp-cutaway.webp": {{ 'sn-rv-230ah-gallery-sp-cutaway.webp' | asset_url | json }},
-            "sn-rv-230ah-gallery-sp-weight.webp": {{ 'sn-rv-230ah-gallery-sp-weight.webp' | asset_url | json }}
+            "sn-rv-230ah-bento-02-evening-load.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-bento-02-evening-load.webp?v=1797299000",
+            "sn-rv-230ah-bento-03-parallel-bay.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-bento-03-parallel-bay_fe31d4ad-77ca-457e-bfd7-7c2d73866c2f.webp?v=1797299000",
+            "sn-rv-230ah-bento-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-bento-hero-16x9.webp?v=1797299000",
+            "sn-rv-230ah-bento-v3-induction-coffee.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-bento-v3-induction-coffee.webp?v=1797299000",
+            "sn-rv-230ah-bento-v3-solar-fastcharge.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-bento-v3-solar-fastcharge.webp?v=1797299000",
+            "sn-rv-230ah-bento-v3-swap-lightweight.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-bento-v3-swap-lightweight.webp?v=1797299006",
+            "sn-rv-230ah-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-01-main.webp?v=1797299006",
+            "sn-rv-230ah-gallery-03-bluetooth.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-03-bluetooth_c60bc791-9647-40b8-be36-57934e95a945.webp?v=1797299006",
+            "sn-rv-230ah-gallery-04-winter-bay.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-04-winter-bay.webp?v=1797299006",
+            "sn-rv-230ah-gallery-06-dimensions.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-06-dimensions.webp?v=1797299006",
+            "sn-rv-230ah-gallery-07-inbox.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-07-inbox.webp?v=1797299012",
+            "sn-rv-230ah-gallery-sp-charging.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-sp-charging_7529cfe7-c71e-43b6-8a38-02bba97b178f.webp?v=1797299012",
+            "sn-rv-230ah-gallery-sp-cutaway.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-sp-cutaway_01ba00ef-f958-454b-b935-3140c7f298a4.webp?v=1797299012",
+            "sn-rv-230ah-gallery-sp-weight.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-sp-weight.webp?v=1797299012"
           }
         {%- when '314ah' -%}
           "glbUrl": {% if section.settings.glb_url != blank %}{{ section.settings.glb_url | json }}{% else %}{{ "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-314ah-exterior.glb?v=1796970834" | json }}{% endif %},
-          "labelUrl": {{ 'suntneew-314ah-front-label.webp' | asset_url | json }},
+          "labelUrl": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-314ah-front-label.webp?v=1797299066",
           "chunks": [
-            {{ 'suntneew-230ah-m00.txt' | asset_url | json }},
-            {{ 'suntneew-230ah-m01.txt' | asset_url | json }},
-            {{ 'suntneew-230ah-m02.txt' | asset_url | json }},
-            {{ 'suntneew-230ah-m03.txt' | asset_url | json }}
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-m00.bin?v=1797298774",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-m01.bin?v=1797298779",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-m02.bin?v=1797298785",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-230ah-m03.bin?v=1797298791"
           ],
           "assets": {
-            "sn-rv-314ah-bento-02-pro-install.webp": {{ 'sn-rv-314ah-bento-02-pro-install.webp' | asset_url | json }},
-            "sn-rv-314ah-bento-03-docs-bench.webp": {{ 'sn-rv-314ah-bento-03-docs-bench.webp' | asset_url | json }},
-            "sn-rv-314ah-bento-hero-16x9.webp": {{ 'sn-rv-314ah-bento-hero-16x9.webp' | asset_url | json }},
-            "sn-rv-314ah-bento-v3-cutaway-density.webp": {{ 'sn-rv-314ah-bento-v3-cutaway-density.webp' | asset_url | json }},
-            "sn-rv-314ah-bento-v3-morning-autarky.webp": {{ 'sn-rv-314ah-bento-v3-morning-autarky.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-01-main.webp": {{ 'sn-rv-314ah-gallery-01-main.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-02-low-solar.webp": {{ 'sn-rv-314ah-gallery-02-low-solar.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-03-bluetooth.webp": {{ 'sn-rv-314ah-gallery-03-bluetooth.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-04-remote-work.webp": {{ 'sn-rv-314ah-gallery-04-remote-work.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-06-dimensions.webp": {{ 'sn-rv-314ah-gallery-06-dimensions.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-07-inbox.webp": {{ 'sn-rv-314ah-gallery-07-inbox.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-sp-4p4s.webp": {{ 'sn-rv-314ah-gallery-sp-4p4s.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-sp-same-size.webp": {{ 'sn-rv-314ah-gallery-sp-same-size.webp' | asset_url | json }},
-            "sn-rv-314ah-gallery-sp-winter.webp": {{ 'sn-rv-314ah-gallery-sp-winter.webp' | asset_url | json }}
+            "sn-rv-314ah-bento-02-pro-install.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-bento-02-pro-install.webp?v=1797299012",
+            "sn-rv-314ah-bento-03-docs-bench.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-bento-03-docs-bench.webp?v=1797299018",
+            "sn-rv-314ah-bento-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-bento-hero-16x9_9f6ba247-ce16-4018-845b-a02fa0a67bb1.webp?v=1797299018",
+            "sn-rv-314ah-bento-v3-cutaway-density.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-bento-v3-cutaway-density_f4d45f35-ee67-4c6c-9ef1-a08ae7158db7.webp?v=1797299018",
+            "sn-rv-314ah-bento-v3-morning-autarky.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-bento-v3-morning-autarky.webp?v=1797299018",
+            "sn-rv-314ah-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-01-main.webp?v=1797299018",
+            "sn-rv-314ah-gallery-02-low-solar.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-02-low-solar.webp?v=1797299024",
+            "sn-rv-314ah-gallery-03-bluetooth.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-03-bluetooth.webp?v=1797299024",
+            "sn-rv-314ah-gallery-04-remote-work.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-04-remote-work.webp?v=1797299024",
+            "sn-rv-314ah-gallery-06-dimensions.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-06-dimensions.webp?v=1797299024",
+            "sn-rv-314ah-gallery-07-inbox.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-07-inbox.webp?v=1797299024",
+            "sn-rv-314ah-gallery-sp-4p4s.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-sp-4p4s_6a203ec9-9360-4263-bd6d-f75693f13f51.webp?v=1797299031",
+            "sn-rv-314ah-gallery-sp-same-size.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-sp-same-size.webp?v=1797299030",
+            "sn-rv-314ah-gallery-sp-winter.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-sp-winter.webp?v=1797299030"
           }
         {%- else -%}
           "glbUrl": {% if section.settings.glb_url != blank %}{{ section.settings.glb_url | json }}{% else %}{{ "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-rv-g31-exterior.glb?v=1796970585" | json }}{% endif %},
-          "labelUrl": {{ 'suntneew-g31-front-label.webp' | asset_url | json }},
+          "labelUrl": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-g31-front-label.webp?v=1797299100",
           "chunks": [
-            {{ 'suntneew-100ah-m00.txt' | asset_url | json }},
-            {{ 'suntneew-100ah-m01.txt' | asset_url | json }},
-            {{ 'suntneew-100ah-m02.txt' | asset_url | json }},
-            {{ 'suntneew-100ah-m03.txt' | asset_url | json }}
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-100ah-m00.bin?v=1797298750",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-100ah-m01.bin?v=1797298756",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-100ah-m02.bin?v=1797298761",
+            "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-100ah-m03.bin?v=1797298767"
           ],
           "assets": {
-            "sn-rv-g31-bento-01-bluetooth.webp": {{ 'sn-rv-g31-bento-01-bluetooth.webp' | asset_url | json }},
-            "sn-rv-g31-bento-02-lightweight.webp": {{ 'sn-rv-g31-bento-02-lightweight.webp' | asset_url | json }},
-            "sn-rv-g31-bento-03-install.webp": {{ 'sn-rv-g31-bento-03-install.webp' | asset_url | json }},
-            "sn-rv-g31-bento-hero-16x9.webp": {{ 'sn-rv-g31-bento-hero-16x9.webp' | asset_url | json }},
-            "sn-rv-g31-bento-v3-4p4s-solar.webp": {{ 'sn-rv-g31-bento-v3-4p4s-solar.webp' | asset_url | json }},
-            "sn-rv-g31-bento-v3-cells-0c.webp": {{ 'sn-rv-g31-bento-v3-cells-0c.webp' | asset_url | json }},
-            "sn-rv-g31-bento-v3-marine-ip65.webp": {{ 'sn-rv-g31-bento-v3-marine-ip65.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-01-2pk.webp": {{ 'sn-rv-g31-gallery-01-2pk.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-01-4pk.webp": {{ 'sn-rv-g31-gallery-01-4pk.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-01-main.webp": {{ 'sn-rv-g31-gallery-01-main.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-06-dimensions.webp": {{ 'sn-rv-g31-gallery-06-dimensions.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-07-inbox.webp": {{ 'sn-rv-g31-gallery-07-inbox.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-sp-charging.webp": {{ 'sn-rv-g31-gallery-sp-charging.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-sp-cutaway.webp": {{ 'sn-rv-g31-gallery-sp-cutaway.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-sp-ip65.webp": {{ 'sn-rv-g31-gallery-sp-ip65.webp' | asset_url | json }},
-            "sn-rv-g31-gallery-sp-weight.webp": {{ 'sn-rv-g31-gallery-sp-weight.webp' | asset_url | json }}
+            "sn-rv-g31-bento-01-bluetooth.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-bento-01-bluetooth_f2427de8-0fdc-4aba-ba99-83e9a591208a.webp?v=1797299048",
+            "sn-rv-g31-bento-02-lightweight.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-bento-02-lightweight.webp?v=1797299048",
+            "sn-rv-g31-bento-03-install.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-bento-03-install.webp?v=1797299048",
+            "sn-rv-g31-bento-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-bento-hero-16x9.webp?v=1797299054",
+            "sn-rv-g31-bento-v3-4p4s-solar.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-bento-v3-4p4s-solar_9389943f-1fa7-43cc-a4ca-e245c87a2a35.webp?v=1797299054",
+            "sn-rv-g31-bento-v3-cells-0c.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-bento-v3-cells-0c.webp?v=1797299054",
+            "sn-rv-g31-bento-v3-marine-ip65.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-bento-v3-marine-ip65.webp?v=1797299054",
+            "sn-rv-g31-gallery-01-2pk.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-01-2pk.webp?v=1797299054",
+            "sn-rv-g31-gallery-01-4pk.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-01-4pk.webp?v=1797299060",
+            "sn-rv-g31-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-01-main.webp?v=1797299060",
+            "sn-rv-g31-gallery-06-dimensions.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-06-dimensions.webp?v=1797299060",
+            "sn-rv-g31-gallery-07-inbox.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-07-inbox.webp?v=1797299060",
+            "sn-rv-g31-gallery-sp-charging.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-sp-charging_ec3fd70b-141e-4003-af50-4505b13ba56f.webp?v=1797299060",
+            "sn-rv-g31-gallery-sp-cutaway.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-sp-cutaway_896efb9a-5584-4cfc-abbc-7257773c1f8d.webp?v=1797299067",
+            "sn-rv-g31-gallery-sp-ip65.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-sp-ip65.webp?v=1797299066",
+            "sn-rv-g31-gallery-sp-weight.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-sp-weight.webp?v=1797299066"
           }
       {%- endcase -%}
     }
@@ -392,7 +393,7 @@
               <div class="sn-box-diagram-wrap" style="margin-top:24px;">
                 <div class="image-module">
                   <button class="image-button" type="button" data-zoom-trigger data-zoom-src="" data-zoom-title="SuntNeew {{ upper_code }}" id="box-zoom-btn">
-                    <img id="box-tab-img" src="{{ 'sn-rv-g31-gallery-07-inbox.webp' | asset_url }}" width="1200" height="1200" loading="lazy" alt="SuntNeew {{ upper_code }}">
+                    <img id="box-tab-img" src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-07-inbox.webp?v=1797299060&width=800" width="1200" height="1200" loading="lazy" alt="SuntNeew {{ upper_code }}" decoding="async">
                   </button>
                 </div>
               </div>
@@ -460,12 +461,18 @@
       <button type="button" id="sn-rv-dialog-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:6px 14px;font-weight:600;cursor:pointer">✕</button>
     </div>
     <div style="padding:16px;text-align:center">
-      <img id="sn-rv-dialog-img" src="{{ 'sn-rv-g31-gallery-01-main.webp' | asset_url }}" width="1200" height="1200" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;">
+      <img id="sn-rv-dialog-img" src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-01-main.webp?v=1797299060&width=160" width="1200" height="1200" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;" decoding="async">
     </div>
   </dialog>
 </div>
 
-<script defer src="{{ 'suntneew-rv-eu-data.js' | asset_url }}"></script>
+{%- case m_code -%}
+  {%- when 'g24' -%}<script defer src="{{ 'sn-rv-model-g24.min.js' | asset_url }}"></script>
+  {%- when '230ah' -%}<script defer src="{{ 'sn-rv-model-230ah.min.js' | asset_url }}"></script>
+  {%- when '314ah' -%}<script defer src="{{ 'sn-rv-model-314ah.min.js' | asset_url }}"></script>
+  {%- else -%}<script defer src="{{ 'sn-rv-model-g31.min.js' | asset_url }}"></script>
+{%- endcase -%}
+<script defer src="{{ 'suntneew-rv-eu-runtime.min.js' | asset_url }}"></script>
 
 {% schema %}
 {

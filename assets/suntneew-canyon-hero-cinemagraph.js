@@ -376,7 +376,26 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
     drawFrame();
   };
 
+  let inViewport = true;
+  let tabActive = !document.hidden;
+
+  const isLoopActive = () => visible && inViewport && tabActive;
+
+  const startLoop = () => {
+    if (rafId || !isLoopActive()) return;
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(loop);
+  };
+
+  const stopLoop = () => {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  };
+
   const loop = (now) => {
+    rafId = 0;
+    if (!isLoopActive()) return;
     const dt = Math.min(0.1, Math.max(0, (now - lastTs) / 1000));
     lastTs = now;
 
@@ -393,17 +412,45 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
       } else {
         onProgress?.(currIdx, (slideElapsed / CYCLE_SECONDS) * 100);
       }
-      if (visible) drawFrame();
-    } else if (visible && mixAmt < 1.0) {
+      drawFrame();
+    } else if (mixAmt < 1.0) {
       drawFrame();
     }
 
-    rafId = requestAnimationFrame(loop);
+    if (isLoopActive()) {
+      rafId = requestAnimationFrame(loop);
+    }
   };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        inViewport = Boolean(entries[0]?.isIntersecting);
+        if (isLoopActive()) {
+          drawFrame();
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(canvas);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    tabActive = !document.hidden;
+    if (isLoopActive()) {
+      drawFrame();
+      startLoop();
+    } else {
+      stopLoop();
+    }
+  });
 
   drawFrame();
   onReady?.();
-  rafId = requestAnimationFrame(loop);
+  startLoop();
 
   return {
     setSlide,
@@ -411,13 +458,17 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
       paused = !!flag;
       lastTs = performance.now();
       drawFrame();
+      if (isLoopActive()) startLoop();
     },
     setVisible(flag) {
       visible = !!flag;
       canvas.hidden = !visible;
-      if (visible) {
+      if (isLoopActive()) {
         lastTs = performance.now();
         drawFrame();
+        startLoop();
+      } else {
+        stopLoop();
       }
     },
     setTime(sec) {

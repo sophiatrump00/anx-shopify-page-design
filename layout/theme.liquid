@@ -34,35 +34,41 @@
     {%- comment -%}Few prefetch to increase performance on commonly used third-parties{%- endcomment -%}
     <link rel="preconnect" href="https://cdn.shopify.com">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- unless settings.heading_font.system? -%}
-      {{ settings.heading_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
-    {%- endunless -%}
-
-    {%- unless settings.text_font.system? -%}
-      {{ settings.text_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
-    {%- endunless -%}
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'suntneew-dm-sans-latin.woff2' | asset_url }}" crossorigin>
     {%- if request.page_type == 'index' -%}
-      <link rel="preload" as="image" href="{{ 'suntneew-canyon-hero-g31-master.jpg' | asset_url }}" fetchpriority="high">
+      {%- assign hero_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-g31-master.webp?v=1797298903' -%}
+      <link rel="preload" as="image" href="{{ hero_preload_url }}&width=1280" imagesrcset="{{ hero_preload_url }}&width=768 768w, {{ hero_preload_url }}&width=1280 1280w, {{ hero_preload_url }}&width=1920 1920w" imagesizes="100vw" fetchpriority="high">
     {%- elsif request.page_type == 'product' -%}
+      {%- assign pdp_preload_url = '' -%}
       {%- case template.suffix -%}
         {%- when 'rv-g31' -%}
-          <link rel="preload" as="image" href="{{ 'sn-rv-g31-gallery-01-main.webp' | asset_url }}" fetchpriority="high">
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g31-gallery-01-main.webp?v=1797299060' -%}
         {%- when 'rv-g24' -%}
-          <link rel="preload" as="image" href="{{ 'sn-rv-g24-gallery-01-main.webp' | asset_url }}" fetchpriority="high">
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-g24-gallery-01-main.webp?v=1797299042' -%}
         {%- when 'rv-230ah' -%}
-          <link rel="preload" as="image" href="{{ 'sn-rv-230ah-gallery-01-main.webp' | asset_url }}" fetchpriority="high">
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-230ah-gallery-01-main.webp?v=1797299006' -%}
         {%- when 'rv-314ah' -%}
-          <link rel="preload" as="image" href="{{ 'sn-rv-314ah-gallery-01-main.webp' | asset_url }}" fetchpriority="high">
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-314ah-gallery-01-main.webp?v=1797299018' -%}
         {%- when 'b21ap' -%}
-          <link rel="preload" as="image" href="{{ 'suntneew-b21ap-gallery-01-main.webp' | asset_url }}" fetchpriority="high">
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-gallery-01-main.webp?v=1797299072' -%}
+        {%- when 'c2' -%}
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-01-main.webp?v=1797298975' -%}
+        {%- when 'a3' -%}
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-gallery-01-main.webp?v=1797298957' -%}
+        {%- when 'a20' -%}
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-01-orange.webp?v=1797298944' -%}
+        {%- when 'u23' -%}
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-gallery-01-main.webp?v=1797298987' -%}
         {%- when 'home-wl5a' -%}
-          <link rel="preload" as="image" href="{{ 'sn-home-wl5a-gallery-01-main.webp' | asset_url }}" fetchpriority="high">
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-home-wl5a-gallery-01-main.webp?v=1797298926' -%}
         {%- when 'home-wl10b' -%}
-          <link rel="preload" as="image" href="{{ 'sn-home-wl10b-gallery-01-main.webp' | asset_url }}" fetchpriority="high">
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-home-wl10b-gallery-01-main.webp?v=1797298920' -%}
         {%- when 'home-vh' -%}
-          <link rel="preload" as="image" href="{{ 'sn-home-vh-gallery-01-lineup.webp' | asset_url }}" fetchpriority="high">
+          {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-home-vh-gallery-01-lineup.webp?v=1797298915' -%}
       {%- endcase -%}
+      {%- if pdp_preload_url != blank -%}
+        <link rel="preload" as="image" href="{{ pdp_preload_url }}&width=800" imagesrcset="{{ pdp_preload_url }}&width=480 480w, {{ pdp_preload_url }}&width=800 800w, {{ pdp_preload_url }}&width=1200 1200w" imagesizes="(max-width: 960px) 100vw, 55vw" fetchpriority="high">
+      {%- endif -%}
     {%- endif -%}
 
     {%- render 'social-meta-tags' -%}
@@ -76,7 +82,9 @@
         "imports": {
           "vendor": "{{ 'vendor.min.js' | asset_url }}",
           "theme": "{{ 'theme.js' | asset_url }}",
-          "photoswipe": "{{ 'photoswipe.min.js' | asset_url }}"
+          "photoswipe": "{{ 'photoswipe.min.js' | asset_url }}",
+          "three": "{{ 'suntneew-three-core.js' | asset_url }}",
+          "three-addons": "{{ 'suntneew-three-addons.js' | asset_url }}"
         }
       }
     </script>
@@ -95,11 +103,8 @@
     {{- 'theme-bundle-1.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'theme-bundle-2.css' | asset_url | stylesheet_tag -}}
     {{- 'theme-bundle-3.css' | asset_url | stylesheet_tag -}}
-    {{- 'suntneew-site.css' | asset_url | stylesheet_tag -}}
-    {%- unless request.page_type == 'product' -%}
-      {{- 'suntneew-home.css' | asset_url | stylesheet_tag -}}
-    {%- endunless -%}
-    {{- 'suntneew-promo-bar.css' | asset_url | stylesheet_tag -}}
+    <link rel="stylesheet" href="{{ 'suntneew-promo-bar.css' | asset_url }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ 'suntneew-promo-bar.css' | asset_url }}"></noscript>
     <style>
       @font-face {
         font-family: 'DM Sans';
@@ -154,11 +159,7 @@
     </style>
     {{- 'suntneew-canyon.css' | asset_url | stylesheet_tag: preload: true -}}
     <script src="{{ 'suntneew-promo-bar.js' | asset_url }}" defer></script>
-    <script src="{{ 'suntneew-motion.js' | asset_url }}" defer></script>
     <script src="{{ 'suntneew-canyon-core.js' | asset_url }}" defer></script>
-    {%- if request.page_type == 'index' -%}
-      <script src="{{ 'suntneew-home.js' | asset_url }}" defer></script>
-    {%- endif -%}
 
   {%- if g31_mobile_live -%}
     {{ 'suntneew-g31-mobile.css' | asset_url | stylesheet_tag }}

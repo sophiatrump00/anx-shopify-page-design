@@ -32,6 +32,7 @@
       "glbUrl": {{ section.settings.glb_url | json }},
       "orbit3dUrl": {{ 'suntneew-jump-3d-orbit.js' | asset_url | json }},
       "dracoJsUrl": {{ 'draco_wasm_wrapper.js' | asset_url | json }},
+      "dracoWasmUrl": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-draco-decoder.wasm?v=1797298743",
       "dracoWasmTxtUrl": {{ 'draco_decoder_wasm.txt' | asset_url | json }},
       "variants": [
         {%- for v in product.variants -%}
@@ -49,64 +50,64 @@
       "assets": {
         {%- case m_code -%}
           {%- when 'a3' -%}
-            "sn-jump-a3-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a3-exterior.glb?v=1796894625",
-            "sn-jump-a3-3d-poster.webp": {{ 'sn-jump-a3-3d-poster.webp' | asset_url | json }},
-            "sn-jump-a3-gallery-01-main.webp": {{ 'sn-jump-a3-gallery-01-main.webp' | asset_url | json }},
-            "sn-jump-a3-gallery-02-power-engine.webp": {{ 'sn-jump-a3-gallery-02-power-engine.webp' | asset_url | json }},
-            "sn-jump-a3-gallery-03-clamps-safety.webp": {{ 'sn-jump-a3-gallery-03-clamps-safety.webp' | asset_url | json }},
-            "sn-jump-a3-gallery-04-pd60w-charging.webp": {{ 'sn-jump-a3-gallery-04-pd60w-charging.webp' | asset_url | json }},
-            "sn-jump-a3-gallery-05-led-night.webp": {{ 'sn-jump-a3-gallery-05-led-night.webp' | asset_url | json }},
-            "sn-jump-a3-gallery-06-ports-dimensions.webp": {{ 'sn-jump-a3-gallery-06-ports-dimensions.webp' | asset_url | json }},
-            "sn-jump-a3-gallery-07-inbox-flatlay.webp": {{ 'sn-jump-a3-gallery-07-inbox-flatlay.webp' | asset_url | json }},
-            "sn-jump-a3-editorial-hero-16x9.webp": {{ 'sn-jump-a3-editorial-hero-16x9.webp' | asset_url | json }},
-            "sn-jump-a3-bento-01-temp-allseason.webp": {{ 'sn-jump-a3-bento-01-temp-allseason.webp' | asset_url | json }},
-            "sn-jump-a3-bento-02-pd60w-devices.webp": {{ 'sn-jump-a3-bento-02-pd60w-devices.webp' | asset_url | json }},
-            "sn-jump-a3-bento-03-capacity-cells.webp": {{ 'sn-jump-a3-bento-03-capacity-cells.webp' | asset_url | json }}
+            "sn-jump-a3-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a3-exterior-v2.glb?v=1797298730",
+            "sn-jump-a3-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-3d-poster.webp?v=1797298950",
+            "sn-jump-a3-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-gallery-01-main.webp?v=1797298957",
+            "sn-jump-a3-gallery-02-power-engine.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-gallery-02-power-engine.webp?v=1797298963",
+            "sn-jump-a3-gallery-03-clamps-safety.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-gallery-03-clamps-safety.webp?v=1797298963",
+            "sn-jump-a3-gallery-04-pd60w-charging.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-gallery-04-pd60w-charging.webp?v=1797298963",
+            "sn-jump-a3-gallery-05-led-night.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-gallery-05-led-night.webp?v=1797298963",
+            "sn-jump-a3-gallery-06-ports-dimensions.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-gallery-06-ports-dimensions.webp?v=1797298963",
+            "sn-jump-a3-gallery-07-inbox-flatlay.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-gallery-07-inbox-flatlay.webp?v=1797298969",
+            "sn-jump-a3-editorial-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-editorial-hero-16x9.webp?v=1797298957",
+            "sn-jump-a3-bento-01-temp-allseason.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-bento-01-temp-allseason.webp?v=1797298957",
+            "sn-jump-a3-bento-02-pd60w-devices.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-bento-02-pd60w-devices.webp?v=1797298957",
+            "sn-jump-a3-bento-03-capacity-cells.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a3-bento-03-capacity-cells.webp?v=1797298957"
           {%- when 'a20' -%}
-            "sn-jump-a20-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a20-exterior.glb?v=1796894632",
-            "sn-jump-a20-3d-poster.webp": {{ 'sn-jump-a20-3d-poster.webp' | asset_url | json }},
-            "sn-jump-a20-3d-poster-red.webp": {{ 'sn-jump-a20-3d-poster-red.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-01-orange.webp": {{ 'sn-jump-a20-gallery-01-orange.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-01-red.webp": {{ 'sn-jump-a20-gallery-01-red.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-02-jumpstart.webp": {{ 'sn-jump-a20-gallery-02-jumpstart.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-02-jumpstart-red.webp": {{ 'sn-jump-a20-gallery-02-jumpstart-red.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-03-charging.webp": {{ 'sn-jump-a20-gallery-03-charging.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-04-led-night.webp": {{ 'sn-jump-a20-gallery-04-led-night.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-05-clamps-safety.webp": {{ 'sn-jump-a20-gallery-05-clamps-safety.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-06-ports-dimensions.webp": {{ 'sn-jump-a20-gallery-06-ports-dimensions.webp' | asset_url | json }},
-            "sn-jump-a20-gallery-07-inbox-flatlay.webp": {{ 'sn-jump-a20-gallery-07-inbox-flatlay.webp' | asset_url | json }},
-            "sn-jump-a20-editorial-hero-16x9.webp": {{ 'sn-jump-a20-editorial-hero-16x9.webp' | asset_url | json }},
-            "sn-jump-a20-bento-01-temp-allseason.webp": {{ 'sn-jump-a20-bento-01-temp-allseason.webp' | asset_url | json }},
-            "sn-jump-a20-bento-02-scenarios.webp": {{ 'sn-jump-a20-bento-02-scenarios.webp' | asset_url | json }},
-            "sn-jump-a20-bento-03-clamps-outdoor.webp": {{ 'sn-jump-a20-bento-03-clamps-outdoor.webp' | asset_url | json }}
+            "sn-jump-a20-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-a20-exterior-v2.glb?v=1797298737",
+            "sn-jump-a20-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-3d-poster.webp?v=1797298938",
+            "sn-jump-a20-3d-poster-red.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-3d-poster-red.webp?v=1797298932",
+            "sn-jump-a20-gallery-01-orange.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-01-orange.webp?v=1797298944",
+            "sn-jump-a20-gallery-01-red.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-01-red.webp?v=1797298944",
+            "sn-jump-a20-gallery-02-jumpstart.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-02-jumpstart.webp?v=1797298944",
+            "sn-jump-a20-gallery-02-jumpstart-red.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-02-jumpstart-red.webp?v=1797298944",
+            "sn-jump-a20-gallery-03-charging.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-03-charging.webp?v=1797298944",
+            "sn-jump-a20-gallery-04-led-night.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-04-led-night.webp?v=1797298951",
+            "sn-jump-a20-gallery-05-clamps-safety.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-05-clamps-safety.webp?v=1797298951",
+            "sn-jump-a20-gallery-06-ports-dimensions.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-06-ports-dimensions.webp?v=1797298950",
+            "sn-jump-a20-gallery-07-inbox-flatlay.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-gallery-07-inbox-flatlay.webp?v=1797298951",
+            "sn-jump-a20-editorial-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-editorial-hero-16x9.webp?v=1797298938",
+            "sn-jump-a20-bento-01-temp-allseason.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-bento-01-temp-allseason.webp?v=1797298938",
+            "sn-jump-a20-bento-02-scenarios.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-bento-02-scenarios.webp?v=1797298938",
+            "sn-jump-a20-bento-03-clamps-outdoor.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-a20-bento-03-clamps-outdoor.webp?v=1797298938"
           {%- when 'u23' -%}
             "sn-jump-u23-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-u23-exterior.glb?v=1796894644",
-            "sn-jump-u23-3d-poster.webp": {{ 'sn-jump-u23-3d-poster.webp' | asset_url | json }},
-            "sn-jump-u23-gallery-01-main.webp": {{ 'sn-jump-u23-gallery-01-main.webp' | asset_url | json }},
-            "sn-jump-u23-gallery-02-jumpstart.webp": {{ 'sn-jump-u23-gallery-02-jumpstart.webp' | asset_url | json }},
-            "sn-jump-u23-gallery-03-clamps-safety.webp": {{ 'sn-jump-u23-gallery-03-clamps-safety.webp' | asset_url | json }},
-            "sn-jump-u23-gallery-04-camping-usb.webp": {{ 'sn-jump-u23-gallery-04-camping-usb.webp' | asset_url | json }},
-            "sn-jump-u23-gallery-05-led-night.webp": {{ 'sn-jump-u23-gallery-05-led-night.webp' | asset_url | json }},
-            "sn-jump-u23-gallery-06-ports-dimensions.webp": {{ 'sn-jump-u23-gallery-06-ports-dimensions.webp' | asset_url | json }},
-            "sn-jump-u23-gallery-07-inbox-flatlay.webp": {{ 'sn-jump-u23-gallery-07-inbox-flatlay.webp' | asset_url | json }},
-            "sn-jump-u23-editorial-hero-16x9.webp": {{ 'sn-jump-u23-editorial-hero-16x9.webp' | asset_url | json }},
-            "sn-jump-u23-bento-01-temp-allseason.webp": {{ 'sn-jump-u23-bento-01-temp-allseason.webp' | asset_url | json }},
-            "sn-jump-u23-bento-02-outdoor-charging.webp": {{ 'sn-jump-u23-bento-02-outdoor-charging.webp' | asset_url | json }},
-            "sn-jump-u23-bento-03-clamps-shield.webp": {{ 'sn-jump-u23-bento-03-clamps-shield.webp' | asset_url | json }}
+            "sn-jump-u23-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-3d-poster.webp?v=1797298981",
+            "sn-jump-u23-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-gallery-01-main.webp?v=1797298987",
+            "sn-jump-u23-gallery-02-jumpstart.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-gallery-02-jumpstart.webp?v=1797298987",
+            "sn-jump-u23-gallery-03-clamps-safety.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-gallery-03-clamps-safety.webp?v=1797298992",
+            "sn-jump-u23-gallery-04-camping-usb.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-gallery-04-camping-usb.webp?v=1797298992",
+            "sn-jump-u23-gallery-05-led-night.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-gallery-05-led-night.webp?v=1797298992",
+            "sn-jump-u23-gallery-06-ports-dimensions.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-gallery-06-ports-dimensions.webp?v=1797298992",
+            "sn-jump-u23-gallery-07-inbox-flatlay.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-gallery-07-inbox-flatlay.webp?v=1797298992",
+            "sn-jump-u23-editorial-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-editorial-hero-16x9.webp?v=1797298987",
+            "sn-jump-u23-bento-01-temp-allseason.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-bento-01-temp-allseason.webp?v=1797298981",
+            "sn-jump-u23-bento-02-outdoor-charging.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-bento-02-outdoor-charging.webp?v=1797298987",
+            "sn-jump-u23-bento-03-clamps-shield.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-u23-bento-03-clamps-shield.webp?v=1797298987"
           {%- else -%}
-            "sn-jump-c2-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-c2-exterior.glb?v=1796894618",
-            "sn-jump-c2-3d-poster.webp": {{ 'sn-jump-c2-3d-poster.webp' | asset_url | json }},
-            "sn-jump-c2-gallery-01-main.webp": {{ 'sn-jump-c2-gallery-01-main.webp' | asset_url | json }},
-            "sn-jump-c2-gallery-02-eu-2in1.webp": {{ 'sn-jump-c2-gallery-02-eu-2in1.webp' | asset_url | json }},
-            "sn-jump-c2-gallery-03-eu-jumpstart.webp": {{ 'sn-jump-c2-gallery-03-eu-jumpstart.webp' | asset_url | json }},
-            "sn-jump-c2-gallery-04-eu-compressor.webp": {{ 'sn-jump-c2-gallery-04-eu-compressor.webp' | asset_url | json }},
-            "sn-jump-c2-gallery-05-eu-4scenes.webp": {{ 'sn-jump-c2-gallery-05-eu-4scenes.webp' | asset_url | json }},
-            "sn-jump-c2-gallery-06-ports-dimensions.webp": {{ 'sn-jump-c2-gallery-06-ports-dimensions.webp' | asset_url | json }},
-            "sn-jump-c2-gallery-07-inbox-flatlay.webp": {{ 'sn-jump-c2-gallery-07-inbox-flatlay.webp' | asset_url | json }},
-            "sn-jump-c2-editorial-hero-16x9.webp": {{ 'sn-jump-c2-editorial-hero-16x9.webp' | asset_url | json }},
-            "sn-jump-c2-bento-01-display-handle.webp": {{ 'sn-jump-c2-bento-01-display-handle.webp' | asset_url | json }},
-            "sn-jump-c2-bento-02-led-usb.webp": {{ 'sn-jump-c2-bento-02-led-usb.webp' | asset_url | json }},
-            "sn-jump-c2-bento-03-clamps-nozzles.webp": {{ 'sn-jump-c2-bento-03-clamps-nozzles.webp' | asset_url | json }}
+            "sn-jump-c2-exterior.glb": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-c2-exterior-v2.glb?v=1797298719",
+            "sn-jump-c2-3d-poster.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-3d-poster.webp?v=1797298969",
+            "sn-jump-c2-gallery-01-main.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-01-main.webp?v=1797298975",
+            "sn-jump-c2-gallery-02-eu-2in1.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-02-eu-2in1.webp?v=1797298975",
+            "sn-jump-c2-gallery-03-eu-jumpstart.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-03-eu-jumpstart.webp?v=1797298975",
+            "sn-jump-c2-gallery-04-eu-compressor.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-04-eu-compressor.webp?v=1797298975",
+            "sn-jump-c2-gallery-05-eu-4scenes.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-05-eu-4scenes.webp?v=1797298981",
+            "sn-jump-c2-gallery-06-ports-dimensions.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-06-ports-dimensions.webp?v=1797298981",
+            "sn-jump-c2-gallery-07-inbox-flatlay.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-07-inbox-flatlay.webp?v=1797298981",
+            "sn-jump-c2-editorial-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-editorial-hero-16x9.webp?v=1797298975",
+            "sn-jump-c2-bento-01-display-handle.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-bento-01-display-handle.webp?v=1797298969",
+            "sn-jump-c2-bento-02-led-usb.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-bento-02-led-usb.webp?v=1797298969",
+            "sn-jump-c2-bento-03-clamps-nozzles.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-bento-03-clamps-nozzles.webp?v=1797298969"
         {%- endcase -%}
       }
     }
@@ -320,7 +321,7 @@
               <div class="sn-box-diagram-wrap" style="margin-top:24px;">
                 <div class="image-module">
                   <button class="image-button" type="button" data-zoom-trigger data-zoom-src="" data-zoom-title="SuntNeew {{ upper_code }}">
-                    <img src="{{ 'sn-jump-c2-gallery-07-inbox-flatlay.webp' | asset_url }}" width="1200" height="1200" loading="lazy" alt="SuntNeew {{ upper_code }}">
+                    <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-07-inbox-flatlay.webp?v=1797298981&width=800" width="1200" height="1200" loading="lazy" alt="SuntNeew {{ upper_code }}" decoding="async">
                   </button>
                 </div>
               </div>
@@ -390,12 +391,18 @@
       <button type="button" id="sn-jump-dialog-close" style="border:1px solid #d4d4d8;background:#fff;border-radius:9999px;padding:6px 14px;font-weight:600;cursor:pointer">✕</button>
     </div>
     <div style="padding:16px;text-align:center">
-      <img id="sn-jump-dialog-img" src="{{ 'sn-jump-c2-gallery-01-main.webp' | asset_url }}" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;">
+      <img id="sn-jump-dialog-img" src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-jump-c2-gallery-01-main.webp?v=1797298975&width=160" alt="" style="max-width:100%;max-height:74dvh;object-fit:contain;border-radius:8px;" decoding="async">
     </div>
   </dialog>
 </div>
 
-<script defer src="{{ 'suntneew-jump-eu-data.js' | asset_url }}"></script>
+{%- case m_code -%}
+  {%- when 'a3' -%}<script defer src="{{ 'sn-jump-model-a3.min.js' | asset_url }}"></script>
+  {%- when 'a20' -%}<script defer src="{{ 'sn-jump-model-a20.min.js' | asset_url }}"></script>
+  {%- when 'u23' -%}<script defer src="{{ 'sn-jump-model-u23.min.js' | asset_url }}"></script>
+  {%- else -%}<script defer src="{{ 'sn-jump-model-c2.min.js' | asset_url }}"></script>
+{%- endcase -%}
+<script defer src="{{ 'suntneew-jump-eu-runtime.min.js' | asset_url }}"></script>
 
 {% schema %}
 {

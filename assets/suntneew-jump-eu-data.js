@@ -878,6 +878,14 @@ window.SN_EU_MODELS = {
       const base = relPath.split('/').pop();
       return assets[`sn-jump-${base}`] || assets[base] || relPath;
     }
+    const imgW = (url, w) => {
+      if (!url || !url.includes('cdn.shopify.com/s/files/')) return url;
+      return `${url}${url.includes('?') ? '&' : '?'}width=${w}`;
+    };
+    const imgSrcset = (url, widths) => {
+      if (!url || !url.includes('cdn.shopify.com/s/files/')) return '';
+      return ` srcset="${widths.map((w) => `${imgW(url, w)} ${w}w`).join(', ')}"`;
+    };
 
     // Resolve A20 EU 8000mAh Orange / Red variants cleanly from live Shopify variants
     const rawVariants = Array.isArray(cfg.variants) ? cfg.variants : [];
@@ -977,22 +985,30 @@ window.SN_EU_MODELS = {
             // Swap Slide 01 & 02 & Thumbs + 3D Accent Color
             const g1Url = resolveAsset(pickedMeta.gallery01);
             const s1 = root.querySelector('#feature-gallery-01 img');
-            if (s1 && g1Url) s1.src = g1Url;
+            if (s1 && g1Url) {
+              s1.src = imgW(g1Url, 1200);
+              if (g1Url.includes('cdn.shopify.com/s/files/')) s1.srcset = `${imgW(g1Url, 480)} 480w, ${imgW(g1Url, 800)} 800w, ${imgW(g1Url, 1200)} 1200w`;
+              else s1.removeAttribute('srcset');
+            }
             const s1Btn = root.querySelector('#feature-gallery-01 [data-zoom-src]');
-            if (s1Btn && g1Url) s1Btn.setAttribute('data-zoom-src', g1Url);
+            if (s1Btn && g1Url) s1Btn.setAttribute('data-zoom-src', imgW(g1Url, 1600));
             const th1 = root.querySelectorAll('.gallery-thumbnails button img')[0];
-            if (th1 && g1Url) th1.src = g1Url;
+            if (th1 && g1Url) th1.src = imgW(g1Url, 160);
             const g2Url = pickedMeta.gallery02 ? resolveAsset(pickedMeta.gallery02) : '';
             if (g2Url) {
               const s2 = root.querySelector('#feature-gallery-02 img');
-              if (s2) s2.src = g2Url;
+              if (s2) {
+                s2.src = imgW(g2Url, 1200);
+                if (g2Url.includes('cdn.shopify.com/s/files/')) s2.srcset = `${imgW(g2Url, 480)} 480w, ${imgW(g2Url, 800)} 800w, ${imgW(g2Url, 1200)} 1200w`;
+                else s2.removeAttribute('srcset');
+              }
               const s2Btn = root.querySelector('#feature-gallery-02 [data-zoom-src]');
-              if (s2Btn) s2Btn.setAttribute('data-zoom-src', g2Url);
+              if (s2Btn) s2Btn.setAttribute('data-zoom-src', imgW(g2Url, 1600));
               const th2 = root.querySelectorAll('.gallery-thumbnails button img')[1];
-              if (th2) th2.src = g2Url;
+              if (th2) th2.src = imgW(g2Url, 160);
             }
             const p3d = root.querySelector('#eu-hero-360-host .js-360-poster-preview');
-            if (p3d && pickedMeta.poster3d) p3d.src = resolveAsset(pickedMeta.poster3d);
+            if (p3d && pickedMeta.poster3d) p3d.src = imgW(resolveAsset(pickedMeta.poster3d), 1200);
             if (studio3d?.setAccentColor && pickedMeta.accentHex) studio3d.setAccentColor(pickedMeta.accentHex);
           });
         });
@@ -1043,8 +1059,8 @@ window.SN_EU_MODELS = {
         return `
           <article class="feature-card" id="feature-gallery-0${idx + 1}">
             <div class="image-module">
-              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="${src}" data-zoom-title="${model.modelCode} — ${isEn ? g.badgeEn : g.badgeDe}">
-                <img src="${src}" width="1200" height="1200" alt="${isEn ? g.altEn : g.altDe}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
+              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="${imgW(src, 1600)}" data-zoom-title="${model.modelCode} — ${isEn ? g.badgeEn : g.badgeDe}">
+                <img src="${imgW(src, 1200)}"${imgSrcset(src, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 620px" width="1200" height="1200" alt="${isEn ? g.altEn : g.altDe}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
                 ${badges}${cards}${pins}
                 <span class="zoom-label" aria-hidden="true">${isEn ? 'Zoom +' : 'Zoom +'}</span>
               </button>
@@ -1058,7 +1074,7 @@ window.SN_EU_MODELS = {
           idx === 0 && meta?.gallery01 ? meta.gallery01 :
           (idx === 1 && meta?.gallery02 ? meta.gallery02 : g.thumb)
         );
-        return `<button type="button" data-carousel-tab="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}" aria-label="${isEn ? g.badgeEn : g.badgeDe}"><img src="${src}" alt="" width="88" height="88" loading="lazy"></button>`;
+        return `<button type="button" data-carousel-tab="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}" aria-label="${isEn ? g.badgeEn : g.badgeDe}"><img src="${imgW(src, 160)}" alt="" width="88" height="88" loading="lazy" decoding="async"></button>`;
       }).join('');
     }
     if (dotsBar) {
@@ -1074,8 +1090,8 @@ window.SN_EU_MODELS = {
       bentoWrap.innerHTML = `
         <article class="eu-bento-hero">
           <div class="eu-bento-hero__media">
-            <button type="button" data-zoom-trigger data-zoom-src="${heroImgUrl}" data-zoom-title="${model.modelCode}">
-              <img src="${heroImgUrl}" width="1600" height="900" alt="SuntNeew ${model.modelCode}" loading="lazy" draggable="false">
+            <button type="button" data-zoom-trigger data-zoom-src="${imgW(heroImgUrl, 1600)}" data-zoom-title="${model.modelCode}">
+              <img src="${imgW(heroImgUrl, 1280)}"${imgSrcset(heroImgUrl, [640, 1080, 1600])} sizes="(max-width: 767px) 94vw, 1140px" width="1600" height="900" alt="SuntNeew ${model.modelCode}" loading="lazy" decoding="async" draggable="false">
               <span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? b.heroPillEn : b.heroPillDe}</span></span>
               <span class="eu-showcase-zoom-hint">Zoom +</span>
             </button>
@@ -1102,8 +1118,8 @@ window.SN_EU_MODELS = {
                   <p>${isEn ? c.bodyEn : c.bodyDe}</p>
                 </div>
                 <div class="eu-bento-card__media eu-bento-card__media--scene">
-                  <button type="button" data-zoom-trigger data-zoom-src="${cUrl}" data-zoom-title="${model.modelCode} — ${isEn ? c.titleEn : c.titleDe}">
-                    <img src="${cUrl}" width="1200" height="800" alt="${isEn ? c.titleEn : c.titleDe}" loading="lazy" draggable="false">
+                  <button type="button" data-zoom-trigger data-zoom-src="${imgW(cUrl, 1600)}" data-zoom-title="${model.modelCode} — ${isEn ? c.titleEn : c.titleDe}">
+                    <img src="${imgW(cUrl, 800)}"${imgSrcset(cUrl, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 420px" width="1200" height="800" alt="${isEn ? c.titleEn : c.titleDe}" loading="lazy" decoding="async" draggable="false">
                     <span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? c.pillEn : c.pillDe}</span></span>
                   </button>
                 </div>
@@ -1128,8 +1144,8 @@ window.SN_EU_MODELS = {
               <p>${isEn ? b.boxBodyEn : b.boxBodyDe}</p>
             </div>
             <div class="eu-bento-card__media">
-              <button type="button" data-zoom-trigger data-zoom-src="${boxImgUrl}" data-zoom-title="${model.modelCode} — ${isEn ? 'In the Box' : 'Lieferumfang'}">
-                <img src="${boxImgUrl}" width="1200" height="1200" alt="SuntNeew ${model.modelCode}" loading="lazy" draggable="false">
+              <button type="button" data-zoom-trigger data-zoom-src="${imgW(boxImgUrl, 1600)}" data-zoom-title="${model.modelCode} — ${isEn ? 'In the Box' : 'Lieferumfang'}">
+                <img src="${imgW(boxImgUrl, 800)}"${imgSrcset(boxImgUrl, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 520px" width="1200" height="1200" alt="SuntNeew ${model.modelCode}" loading="lazy" decoding="async" draggable="false">
               </button>
             </div>
           </article>
@@ -1265,22 +1281,19 @@ window.SN_EU_MODELS = {
     function loadOrbit3DScript(url) {
       if (typeof window.initJumpStarter3DViewer === 'function') return Promise.resolve();
       if (!url) return Promise.reject(new Error('Missing 3D orbit script URL'));
-      if (orbitScriptPromise) return orbitScriptPromise;
-      orbitScriptPromise = new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = url;
-        s.async = true;
-        s.onload = () => resolve();
-        s.onerror = () => {
+      if (!orbitScriptPromise) {
+        orbitScriptPromise = import(url).catch((err) => {
           orbitScriptPromise = null;
-          reject(new Error('Failed to load Jump 3D orbit script'));
-        };
-        document.head.appendChild(s);
-      });
+          throw err;
+        });
+      }
       return orbitScriptPromise;
     }
 
-    function resolveSelfHostedDraco(jsUrl, wasmTxtUrl) {
+    function resolveSelfHostedDraco(jsUrl, wasmTxtUrl, wasmUrl) {
+      if (jsUrl && wasmUrl) {
+        return Promise.resolve({ js: new URL(jsUrl, window.location.href).href, wasm: wasmUrl });
+      }
       if (!jsUrl || !wasmTxtUrl) return Promise.resolve('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
       if (dracoPromise) return dracoPromise;
       dracoPromise = (async () => {
@@ -1311,7 +1324,9 @@ window.SN_EU_MODELS = {
     const modeBtns = root.querySelectorAll('[data-gallery-mode]');
     const warmJump3D = () => {
       if (cfg.orbit3dUrl) loadOrbit3DScript(cfg.orbit3dUrl).catch(() => {});
-      if (cfg.dracoJsUrl && cfg.dracoWasmTxtUrl) resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl).catch(() => {});
+      if (cfg.dracoJsUrl && (cfg.dracoWasmUrl || cfg.dracoWasmTxtUrl)) {
+        resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl, cfg.dracoWasmUrl).catch(() => {});
+      }
     };
     root.querySelectorAll('[data-gallery-mode="3d"]').forEach((el) => {
       el.addEventListener('pointerenter', warmJump3D, { once: true });
@@ -1334,12 +1349,12 @@ window.SN_EU_MODELS = {
           try {
             const [, resolvedDraco] = await Promise.all([
               loadOrbit3DScript(cfg.orbit3dUrl),
-              resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl),
+              resolveSelfHostedDraco(cfg.dracoJsUrl, cfg.dracoWasmTxtUrl, cfg.dracoWasmUrl),
             ]);
             if (token !== hero3dToken || panel3d?.hidden || studio3d) return;
             if (typeof window.initJumpStarter3DViewer !== 'function') throw new Error('Jump 3D viewer missing');
             const glbUrl = cfg.glbUrl || resolveAsset(model.studio3d.glbUrl);
-            const posterUrl = resolveAsset(meta?.poster3d || model.studio3d.posterUrl);
+            const posterUrl = imgW(resolveAsset(meta?.poster3d || model.studio3d.posterUrl), 1200);
             host3d.innerHTML = '';
             studio3d = window.initJumpStarter3DViewer({
               mount: host3d,

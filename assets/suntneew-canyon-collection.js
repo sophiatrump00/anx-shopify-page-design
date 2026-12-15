@@ -151,6 +151,8 @@
       const img = stage?.querySelector('[data-a20-img]');
       if (img && btn.dataset.swatchSrc) {
         img.src = btn.dataset.swatchSrc;
+        if (btn.dataset.swatchSrcset) img.srcset = btn.dataset.swatchSrcset;
+        else img.removeAttribute('srcset');
       }
       stage?.querySelectorAll('[data-swatch-src]').forEach((s) => {
         const active = s === btn;

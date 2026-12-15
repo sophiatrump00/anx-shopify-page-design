@@ -920,6 +920,14 @@
     if (assets && assets[name]) return assets[name];
     return `./assets/${name}`;
   }
+  function imgW(url, w) {
+    if (!url || !url.includes('cdn.shopify.com/s/files/')) return url;
+    return `${url}${url.includes('?') ? '&' : '?'}width=${w}`;
+  }
+  function imgSrcset(url, widths) {
+    if (!url || !url.includes('cdn.shopify.com/s/files/')) return '';
+    return ` srcset="${widths.map((w) => `${imgW(url, w)} ${w}w`).join(', ')}"`;
+  }
 
   function initRoot(root) {
     const cfgEl = root.querySelector('[data-sn-home-config]');
@@ -1085,10 +1093,10 @@
           : '';
         return `
           <article class="feature-card${g.cover ? ' is-cover-tile' : ''}" data-slide="${idx}">
-            <button type="button" class="image-button" data-zoom-src="${url}" data-zoom-title="${alt}">
+            <button type="button" class="image-button" data-zoom-src="${imgW(url, 1600)}" data-zoom-title="${alt}">
               <span class="eu-media-badge">${badge}</span>
               ${pins}
-              <img src="${url}" alt="${alt}" width="1200" height="1200" ${idx === 0 ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} />
+              <img src="${imgW(url, 1200)}"${imgSrcset(url, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 620px" alt="${alt}" width="1200" height="1200" ${idx === 0 ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} />
               ${ovHtml}
               <span class="zoom-label">${isDe ? 'Vergrößern' : 'Zoom'}</span>
             </button>
@@ -1098,7 +1106,7 @@
 
       thumbs.innerHTML = m.gallery.map((g, idx) => {
         const url = resolveUrl(config.assets, g.src);
-        return `<button type="button" aria-pressed="${idx === 0 ? 'true' : 'false'}" data-thumb-idx="${idx}" aria-label="${idx + 1}"><img src="${url}" alt="" width="56" height="56" loading="lazy"></button>`;
+        return `<button type="button" aria-pressed="${idx === 0 ? 'true' : 'false'}" data-thumb-idx="${idx}" aria-label="${idx + 1}"><img src="${imgW(url, 160)}" alt="" width="56" height="56" loading="lazy" decoding="async"></button>`;
       }).join('');
 
       dots.innerHTML = m.gallery.map((_, idx) => (
@@ -1137,7 +1145,7 @@
         <article class="eu-bento-hero">
           <div class="eu-bento-hero__media">
             <span class="eu-media-badge">${isDe ? b.heroPillDe : b.heroPillEn}</span>
-            <img src="${heroUrl}" alt="${isDe ? b.heroTitleDe : b.heroTitleEn}" width="1600" height="900" loading="lazy" />
+            <img src="${imgW(heroUrl, 1280)}"${imgSrcset(heroUrl, [640, 1080, 1600])} sizes="(max-width: 767px) 94vw, 1140px" alt="${isDe ? b.heroTitleDe : b.heroTitleEn}" width="1600" height="900" loading="lazy" decoding="async" />
           </div>
           <div class="eu-bento-hero__body">
             <p class="eyebrow">${isDe ? b.heroEyebrowDe : b.heroEyebrowEn}</p>
@@ -1149,7 +1157,9 @@
           </div>
         </article>
         <div class="eu-bento-grid-2">
-          ${b.cards.map((c) => `
+          ${b.cards.map((c) => {
+            const cUrl = resolveUrl(config.assets, c.img);
+            return `
             <article class="eu-bento-card">
               <div class="eu-bento-card__top">
                 <span class="eu-bento-card__kicker">${isDe ? c.kickDe : c.kickEn}</span>
@@ -1158,10 +1168,11 @@
               </div>
               <div class="eu-bento-card__media eu-bento-card__media--scene">
                 <span class="eu-media-badge">${isDe ? c.pillDe : c.pillEn}</span>
-                <img src="${resolveUrl(config.assets, c.img)}" alt="${isDe ? c.titleDe : c.titleEn}" width="1200" height="750" loading="lazy" />
+                <img src="${imgW(cUrl, 800)}"${imgSrcset(cUrl, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 480px" alt="${isDe ? c.titleDe : c.titleEn}" width="1200" height="750" loading="lazy" decoding="async" />
               </div>
             </article>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       `;
 
@@ -1266,7 +1277,7 @@
       portsMount.innerHTML = `
         <div class="sn-home-ports-grid">
           <div class="sn-home-ports-stage">
-            <img src="${portUrl}" alt="${m.code} ports blueprint" width="1200" height="1200" loading="lazy" />
+            <img src="${imgW(portUrl, 800)}"${imgSrcset(portUrl, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 680px" alt="${m.code} ports blueprint" width="1200" height="1200" loading="lazy" decoding="async" />
             ${m.hotspots.map((h, i) => `
               <button type="button" class="sn-home-hotspot${i === activePortIdx ? ' is-active' : ''}" style="left:${h.x}%;top:${h.y}%;" data-port-idx="${i}" aria-label="${isDe ? h.titleDe : h.titleEn}">${h.id}</button>
             `).join('')}
@@ -1391,18 +1402,12 @@
     function loadHomeOrbit3D(url) {
       if (window.SuntNeewHome3D) return Promise.resolve();
       if (!url) return Promise.reject(new Error('Missing Home 3D orbit script URL'));
-      if (orbitScriptPromise) return orbitScriptPromise;
-      orbitScriptPromise = new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = url;
-        s.async = true;
-        s.onload = () => resolve();
-        s.onerror = () => {
+      if (!orbitScriptPromise) {
+        orbitScriptPromise = import(url).catch((err) => {
           orbitScriptPromise = null;
-          reject(new Error('Failed to load Home 3D orbit script'));
-        };
-        document.head.appendChild(s);
-      });
+          throw err;
+        });
+      }
       return orbitScriptPromise;
     }
 
