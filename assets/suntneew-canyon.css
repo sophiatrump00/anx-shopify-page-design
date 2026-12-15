@@ -2045,15 +2045,15 @@ section[id],
 .pdp-stage {
   position: relative;
   background: #efefef;
-  height: clamp(410px, 56vh, 560px);
+  height: clamp(460px, 60vh, 580px);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
 }
 .pdp-stage img {
-  max-width: 82%;
-  max-height: 82%;
+  max-width: 88%;
+  max-height: 88%;
   object-fit: contain;
   mix-blend-mode: multiply;
   display: block;

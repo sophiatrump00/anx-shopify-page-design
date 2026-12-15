@@ -2700,6 +2700,14 @@
               <h3>${isEn ? (b.darkTitleEn || b.darkTitleDe || '') : (b.darkTitleDe || b.darkTitleEn || '')}</h3>
               <p>${isEn ? (b.darkBodyEn || b.darkBodyDe || '') : (b.darkBodyDe || b.darkBodyEn || '')}</p>
             </div>
+            <div class="eu-bento-dark__visual">
+              <img src="${imgW('https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-bms-safety-macro.webp?v=1797305818', 800)}"${imgSrcset('https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-rv-bms-safety-macro.webp?v=1797305818', [480, 800, 1200])} sizes="(max-width: 960px) 100vw, 55vw" width="1200" height="675" alt="SuntNeew ${model.modelCode} Smart BMS & prismatic LiFePO4 architecture" loading="lazy" decoding="async" draggable="false">
+              <div class="eu-bento-dark__chips">
+                <span class="eu-bento-dark__chip">JBD Smart BMS</span>
+                <span class="eu-bento-dark__chip">${isEn ? '0 °C Cold-Charge Cut-Off' : '0 °C Tieftemp.-Schutz'}</span>
+                <span class="eu-bento-dark__chip">CE-EMC · UN38.3</span>
+              </div>
+            </div>
             <div class="eu-bento-dark-specs">
               ${b.darkSpecs.map((d) => `<div class="eu-bento-dark-cell"><strong>${d.val}</strong><span>${isEn ? d.en : d.de}</span></div>`).join('')}
             </div>
