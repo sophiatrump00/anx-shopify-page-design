@@ -39,50 +39,75 @@
         </a>
       </div>
 
-      <div class="cn-footer__col">
-        <h4>{% if is_de %}Produkte{% else %}Products{% endif %}</h4>
-        <a href="{{ p_prefix }}/collections/rv-batteries">{% if is_de %}12,8V LiFePO4 Batterien{% else %}12.8V LiFePO4 Batteries{% endif %}</a>
-        <a href="{{ p_prefix }}/collections/jump-starters">{% if is_de %}12V Starthilfegeräte{% else %}12V Jump Starters{% endif %}</a>
-        <a href="{{ p_prefix }}/collections/home-energy-storage">{% if is_de %}51,2V Heimspeicher{% else %}51.2V Home Storage{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/shop">{% if is_de %}Alle Produkte{% else %}Full Lineup Overview{% endif %}</a>
+      <div class="cn-footer__col" data-footer-acc>
+        <button type="button" class="cn-footer__acc-btn" aria-expanded="false">
+          <span>{% if is_de %}Produkte{% else %}Products{% endif %}</span>
+          <svg class="cn-footer__acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cn-footer__acc-panel">
+          <a href="{{ p_prefix }}/collections/rv-batteries">{% if is_de %}12,8V LiFePO4 Batterien{% else %}12.8V LiFePO4 Batteries{% endif %}</a>
+          <a href="{{ p_prefix }}/collections/jump-starters">{% if is_de %}12V Starthilfegeräte{% else %}12V Jump Starters{% endif %}</a>
+          <a href="{{ p_prefix }}/collections/home-energy-storage">{% if is_de %}51,2V Heimspeicher{% else %}51.2V Home Storage{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/shop">{% if is_de %}Alle Produkte{% else %}Full Lineup Overview{% endif %}</a>
+        </div>
       </div>
 
-      <div class="cn-footer__col">
-        <h4>{% if is_de %}Technik &amp; Hilfe{% else %}Engineering{% endif %}</h4>
-        <a href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery#specs">{% if is_de %}230Ah Technische Daten{% else %}230Ah Specifications{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/power-calculator">{% if is_de %}Leistungsrechner{% else %}Power Planner{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/manuals-certifications">{% if is_de %}Handbücher &amp; PDFs{% else %}Manuals &amp; Docs{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/technology">{% if is_de %}Zertifikate &amp; Konformität{% else %}Compliance &amp; Certs{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/faq">FAQ</a>
-        <a href="{{ p_prefix }}/pages/support">Service Center</a>
+      <div class="cn-footer__col" data-footer-acc>
+        <button type="button" class="cn-footer__acc-btn" aria-expanded="false">
+          <span>{% if is_de %}Technik &amp; Hilfe{% else %}Engineering{% endif %}</span>
+          <svg class="cn-footer__acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cn-footer__acc-panel">
+          <a href="{{ p_prefix }}/products/suntneew-12-8v-230ah-lifepo4-rv-battery#specs">{% if is_de %}230Ah Technische Daten{% else %}230Ah Specifications{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/power-calculator">{% if is_de %}Leistungsrechner{% else %}Power Planner{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/manuals-certifications">{% if is_de %}Handbücher &amp; PDFs{% else %}Manuals &amp; Docs{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/technology">{% if is_de %}Zertifikate &amp; Konformität{% else %}Compliance &amp; Certs{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/faq">FAQ</a>
+          <a href="{{ p_prefix }}/pages/support">Service Center</a>
+        </div>
       </div>
 
-      <div class="cn-footer__col">
-        <h4>{% if is_de %}Versand &amp; Richtlinien{% else %}EU Dispatch &amp; Policies{% endif %}</h4>
-        <a href="{{ p_prefix }}/pages/shipping-policy">{% if is_de %}EU-Versandbedingungen{% else %}EU Shipping Policy{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/return-policy">{% if is_de %}14-Tage-Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/warranty">{% if is_de %}Garantiebedingungen{% else %}Warranty Policy{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/terms-conditions">{% if is_de %}AGB{% else %}Terms &amp; Conditions{% endif %}</a>
+      <div class="cn-footer__col" data-footer-acc>
+        <button type="button" class="cn-footer__acc-btn" aria-expanded="false">
+          <span>{% if is_de %}Versand &amp; Richtlinien{% else %}EU Dispatch &amp; Policies{% endif %}</span>
+          <svg class="cn-footer__acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cn-footer__acc-panel">
+          <a href="{{ p_prefix }}/pages/shipping-policy">{% if is_de %}EU-Versandbedingungen{% else %}EU Shipping Policy{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/return-policy">{% if is_de %}14-Tage-Widerrufsrecht{% else %}14-Day Right of Withdrawal{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/warranty">{% if is_de %}Garantiebedingungen{% else %}Warranty Policy{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/terms-conditions">{% if is_de %}AGB{% else %}Terms &amp; Conditions{% endif %}</a>
+        </div>
       </div>
 
-      <div class="cn-footer__col">
-        <h4>{% if is_de %}Unternehmen &amp; Recht{% else %}Company &amp; Legal{% endif %}</h4>
-        <a href="{{ p_prefix }}/pages/impressum">{% if is_de %}Impressum (§ 5 DDG){% else %}Legal Notice (Impressum){% endif %}</a>
-        <a href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}WEEE / BattG / LUCID{% else %}WEEE / BattG / LUCID{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/privacy-policy">{% if is_de %}Datenschutz (DSGVO){% else %}Privacy Policy (GDPR){% endif %}</a>
-        <a href="{{ p_prefix }}/pages/intellectual-property-rights">{% if is_de %}Geistiges Eigentum (IP){% else %}Intellectual Property Rights{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/about-us">{% if is_de %}Über SuntNeew{% else %}About SuntNeew{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/for-business">{% if is_de %}B2B &amp; Fachhandel{% else %}Business &amp; Wholesale{% endif %}</a>
-        <a href="{{ p_prefix }}/pages/contact-us">{% if is_de %}Kontakt{% else %}Contact Us{% endif %}</a>
+      <div class="cn-footer__col" data-footer-acc>
+        <button type="button" class="cn-footer__acc-btn" aria-expanded="false">
+          <span>{% if is_de %}Unternehmen &amp; Recht{% else %}Company &amp; Legal{% endif %}</span>
+          <svg class="cn-footer__acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cn-footer__acc-panel">
+          <a href="{{ p_prefix }}/pages/impressum">{% if is_de %}Impressum (§ 5 DDG){% else %}Legal Notice (Impressum){% endif %}</a>
+          <a href="{{ p_prefix }}/pages/environmental-compliance">{% if is_de %}WEEE / BattG / LUCID{% else %}WEEE / BattG / LUCID{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/privacy-policy">{% if is_de %}Datenschutz (DSGVO){% else %}Privacy Policy (GDPR){% endif %}</a>
+          <a href="{{ p_prefix }}/pages/intellectual-property-rights">{% if is_de %}Geistiges Eigentum (IP){% else %}Intellectual Property Rights{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/about-us">{% if is_de %}Über SuntNeew{% else %}About SuntNeew{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/for-business">{% if is_de %}B2B &amp; Fachhandel{% else %}Business &amp; Wholesale{% endif %}</a>
+          <a href="{{ p_prefix }}/pages/contact-us">{% if is_de %}Kontakt{% else %}Contact Us{% endif %}</a>
+        </div>
       </div>
 
-      <div class="cn-footer__col">
-        <h4>{% if is_de %}EU-Service &amp; Lager{% else %}Compliance Desk{% endif %}</h4>
-        <span>{% if is_de %}Batterielager: 64319 Pfungstadt{% else %}Battery Hub: 64319 Pfungstadt, DE{% endif %}</span>
-        <span>{% if is_de %}Starthilfelager: 40670 Meerbusch{% else %}Booster Hub: 40670 Meerbusch, DE{% endif %}</span>
-        <span>{% if is_de %}2 Werktage Bearbeitung{% else %}2 Working Days Handling{% endif %}</span>
-        <span>{% if is_de %}Kostenloser Paketversand: DE / AT / NL / BE / FR / IT / ES{% else %}Free Parcel: DE / AT / NL / BE / FR / IT / ES{% endif %}</span>
-        <a href="mailto:info@suntneew.com">info@suntneew.com</a>
+      <div class="cn-footer__col" data-footer-acc>
+        <button type="button" class="cn-footer__acc-btn" aria-expanded="false">
+          <span>{% if is_de %}EU-Service &amp; Lager{% else %}Compliance Desk{% endif %}</span>
+          <svg class="cn-footer__acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cn-footer__acc-panel">
+          <span>{% if is_de %}Batterielager: 64319 Pfungstadt{% else %}Battery Hub: 64319 Pfungstadt, DE{% endif %}</span>
+          <span>{% if is_de %}Starthilfelager: 40670 Meerbusch{% else %}Booster Hub: 40670 Meerbusch, DE{% endif %}</span>
+          <span>{% if is_de %}2 Werktage Bearbeitung{% else %}2 Working Days Handling{% endif %}</span>
+          <span>{% if is_de %}Kostenloser Paketversand: DE / AT / NL / BE / FR / IT / ES{% else %}Free Parcel: DE / AT / NL / BE / FR / IT / ES{% endif %}</span>
+          <a href="mailto:info@suntneew.com">info@suntneew.com</a>
+        </div>
       </div>
     </div>
 
@@ -107,6 +132,21 @@
   .cn-footer__payments li { display: inline-flex; line-height: 0; }
   .cn-footer__pay-icon { width: 38px; height: 24px; border-radius: 3px; display: block; }
 </style>
+
+<script>
+  (() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    document.querySelectorAll('.cn-footer__col[data-footer-acc]').forEach((col) => {
+      const btn = col.querySelector('.cn-footer__acc-btn');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        if (!mq.matches) return;
+        const isOpen = col.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+  })();
+</script>
 
 {% schema %}
 {

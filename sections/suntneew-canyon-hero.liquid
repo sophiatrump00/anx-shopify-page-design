@@ -16,19 +16,22 @@
 
 {%- assign hero_g31_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-g31-master.webp?v=1797298903' -%}
 <section id="top" class="cn-hero">
-  <img
-    id="hero-still"
-    class="cn-hero__media"
-    src="{{ hero_g31_url }}&width=1280"
-    srcset="{{ hero_g31_url }}&width=768 768w, {{ hero_g31_url }}&width=1280 1280w, {{ hero_g31_url }}&width=1920 1920w"
-    sizes="100vw"
-    alt="SuntNeew Group 31 100Ah LiFePO4 installed in European campervan"
-    width="1920"
-    height="1071"
-    loading="eager"
-    decoding="async"
-    fetchpriority="high"
-  />
+  <picture class="cn-hero__picture">
+    <source id="hero-mobile-source" media="(max-width: 767px)" srcset="{{ 'suntneew-canyon-hero-g31-mobile.webp' | asset_url }}">
+    <img
+      id="hero-still"
+      class="cn-hero__media"
+      src="{{ hero_g31_url }}&width=1280"
+      srcset="{{ hero_g31_url }}&width=768 768w, {{ hero_g31_url }}&width=1280 1280w, {{ hero_g31_url }}&width=1920 1920w"
+      sizes="100vw"
+      alt="SuntNeew Group 31 100Ah LiFePO4 installed in European campervan"
+      width="1920"
+      height="1071"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </picture>
   <canvas id="hero-canvas" class="cn-hero__media"></canvas>
   <div class="cn-hero__scrim"></div>
   <div class="cn-hero__inner">
@@ -80,6 +83,7 @@
         href: P + '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31#architecture-3d',
         alt: 'SuntNeew Group 31 100Ah LiFePO4 installed in European campervan',
         photoBase: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-g31-master.webp?v=1797298903',
+        mobileSrc: '{{ "suntneew-canyon-hero-g31-mobile.webp" | asset_url }}',
         maskSrc: '{{ "suntneew-canyon-hero-g31-mask.png" | asset_url }}',
         focus: [0.5, 0.5],
         mistColor: [0.714, 0.780, 0.843],
@@ -96,6 +100,7 @@
         href: P + '/collections/jump-starters',
         alt: 'SuntNeew B21AP 5000A jump starter and tire inflator on European Alpine pass',
         photoBase: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-b21ap-master.webp?v=1797298903',
+        mobileSrc: '{{ "suntneew-canyon-hero-b21ap-mobile.webp" | asset_url }}',
         maskSrc: '{{ "suntneew-canyon-hero-b21ap-mask.png" | asset_url }}',
         focus: [0.5, 0.68],
         mistColor: [0.757, 0.839, 0.918],
@@ -112,6 +117,7 @@
         href: P + '/pages/contact-us?sku=wl5a',
         alt: 'SuntNeew WL5A 5.12 kWh wall-mounted home energy storage in European residence',
         photoBase: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-wl5a-master.webp?v=1797298903',
+        mobileSrc: '{{ "suntneew-canyon-hero-wl5a-mobile.webp" | asset_url }}',
         maskSrc: '{{ "suntneew-canyon-hero-wl5a-mask.png" | asset_url }}',
         focus: [0.5, 0.5],
         mistColor: [0.780, 0.820, 0.790],
@@ -122,6 +128,8 @@
     ];
 
     const stillImg = document.getElementById('hero-still');
+    const mobileSource = document.getElementById('hero-mobile-source');
+    const heroSection = document.getElementById('top');
     const canvas = document.getElementById('hero-canvas');
     const titleEl = document.getElementById('hero-title');
     const subEl = document.getElementById('hero-sub');
@@ -181,11 +189,14 @@
       ctaPrimary.setAttribute('href', m.primaryHref);
       ctaSecondary.textContent = m.secondaryLabel;
       ctaSecondary.setAttribute('href', m.href);
+      if (mobileSource && m.mobileSrc) mobileSource.srcset = m.mobileSrc;
       stillImg.src = stillSrc(m.photoBase, 1280);
       stillImg.srcset = stillSrcset(m.photoBase);
       stillImg.sizes = '100vw';
       stillImg.alt = m.alt;
-      stillImg.style.objectPosition = `${(m.focus[0] * 100).toFixed(0)}% ${(m.focus[1] * 100).toFixed(0)}%`;
+      stillImg.style.objectPosition = window.matchMedia('(max-width: 767px)').matches
+        ? '50% 50%'
+        : `${(m.focus[0] * 100).toFixed(0)}% ${(m.focus[1] * 100).toFixed(0)}%`;
       elapsedMs = 0;
       syncBars(2);
       if (renderer) await renderer.setSlide(active, opts);
@@ -202,6 +213,26 @@
     });
     document.getElementById('hero-prev')?.addEventListener('click', () => setSlide(active - 1));
     document.getElementById('hero-next')?.addEventListener('click', () => setSlide(active + 1));
+
+    if (heroSection) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      heroSection.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      heroSection.addEventListener('touchend', (e) => {
+        if (!touchStartX || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = 0;
+        touchStartY = 0;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          setSlide(dx < 0 ? active + 1 : active - 1);
+        }
+      }, { passive: true });
+    }
 
     syncBars(2);
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;

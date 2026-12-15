@@ -40,7 +40,8 @@
     <link rel="preload" as="font" type="font/woff2" href="{{ 'suntneew-dm-sans-latin.woff2' | asset_url }}" crossorigin>
     {%- if request.page_type == 'index' -%}
       {%- assign hero_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-g31-master.webp?v=1797298903' -%}
-      <link rel="preload" as="image" href="{{ hero_preload_url }}&width=1280" imagesrcset="{{ hero_preload_url }}&width=768 768w, {{ hero_preload_url }}&width=1280 1280w, {{ hero_preload_url }}&width=1920 1920w" imagesizes="100vw" fetchpriority="high">
+      <link rel="preload" as="image" media="(max-width: 767px)" href="{{ 'suntneew-canyon-hero-g31-mobile.webp' | asset_url }}" fetchpriority="high">
+      <link rel="preload" as="image" media="(min-width: 768px)" href="{{ hero_preload_url }}&width=1280" imagesrcset="{{ hero_preload_url }}&width=768 768w, {{ hero_preload_url }}&width=1280 1280w, {{ hero_preload_url }}&width=1920 1920w" imagesizes="100vw" fetchpriority="high">
     {%- elsif request.page_type == 'product' -%}
       {%- assign pdp_preload_url = '' -%}
       {%- case template.suffix -%}

@@ -43,6 +43,9 @@
       <span class="cn-guide-card__link">Read delivery guide →</span>
     </article>
   </div>
+  <div class="cn-carousel-track" data-carousel-track="guides" aria-hidden="true">
+    <span class="cn-carousel-track__thumb"></span>
+  </div>
 </section>
 
 <!-- Guide Reader Modal -->
@@ -64,6 +67,26 @@
 
 <script>
   (() => {
+    const gGrid = document.querySelector('#closing-showcase .cn-guides-grid');
+    const gTrack = document.querySelector('[data-carousel-track="guides"]');
+    const gThumb = gTrack?.querySelector('.cn-carousel-track__thumb');
+    if (gGrid && gTrack && gThumb) {
+      const syncGuidesProgress = () => {
+        const max = Math.max(0, gGrid.scrollWidth - gGrid.clientWidth);
+        if (max <= 2) return;
+        const ratio = Math.min(1, Math.max(0.28, gGrid.clientWidth / gGrid.scrollWidth));
+        const trackW = gTrack.clientWidth;
+        const thumbW = trackW * ratio;
+        const travel = Math.max(0, trackW - thumbW);
+        const pct = gGrid.scrollLeft / max;
+        gThumb.style.width = `${(ratio * 100).toFixed(2)}%`;
+        gThumb.style.transform = `translateX(${(pct * travel).toFixed(1)}px)`;
+      };
+      gGrid.addEventListener('scroll', syncGuidesProgress, { passive: true });
+      window.addEventListener('resize', syncGuidesProgress, { passive: true });
+      syncGuidesProgress();
+    }
+
     const P = '{{ p_prefix }}';
     const guideModal = document.getElementById('guide-modal');
     const closeBtn = document.getElementById('close-guide-modal-btn');

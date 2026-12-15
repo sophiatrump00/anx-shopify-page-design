@@ -81,6 +81,9 @@
       <a class="cn-bs-card__btn" href="{{ url_a20 }}">See more</a>
     </article>
   </div>
+  <div class="cn-carousel-track" data-carousel-track="bestsellers" aria-hidden="true">
+    <span class="cn-carousel-track__thumb"></span>
+  </div>
 </section>
 
 <!-- Screen 3: 2x2 Checkerboard Editorial Bento Grid -->
@@ -127,7 +130,10 @@
 
   <!-- Bottom-Left: 230Ah Off-Grid Fjord Campervan -->
   <div class="cn-bento__tile cn-bento__tile--photo">
-    <img class="cn-bento__bg-img" src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-bento-photo-rv230.webp?v=1797298889&width=1080" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-bento-photo-rv230.webp?v=1797298889&width=640 640w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-bento-photo-rv230.webp?v=1797298889&width=1080 1080w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-bento-photo-rv230.webp?v=1797298889&width=1600 1600w" sizes="(max-width: 767px) 100vw, 50vw" alt="SuntNeew 12.8V 230Ah LiFePO4 inside European campervan overlooking fjord" width="1400" height="787" loading="lazy" decoding="async" />
+    <picture class="cn-bento__picture">
+      <source media="(max-width: 767px)" srcset="{{ 'suntneew-canyon-bento-photo-rv230-square.webp' | asset_url }}">
+      <img class="cn-bento__bg-img" src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-bento-photo-rv230.webp?v=1797298889&width=1080" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-bento-photo-rv230.webp?v=1797298889&width=640 640w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-bento-photo-rv230.webp?v=1797298889&width=1080 1080w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-bento-photo-rv230.webp?v=1797298889&width=1600 1600w" sizes="(max-width: 767px) 100vw, 50vw" alt="SuntNeew 12.8V 230Ah LiFePO4 inside European campervan overlooking fjord" width="1400" height="787" loading="lazy" decoding="async" />
+    </picture>
     <div class="cn-bento__scrim"></div>
     <div class="cn-bento__content">
       <h3 class="cn-bento__title">12.8V · 230Ah Off-Grid</h3>
@@ -166,6 +172,26 @@
 
 <script>
   (() => {
+    const bsGrid = document.querySelector('#categories .cn-bs-grid');
+    const bsTrack = document.querySelector('[data-carousel-track="bestsellers"]');
+    const bsThumb = bsTrack?.querySelector('.cn-carousel-track__thumb');
+    if (bsGrid && bsTrack && bsThumb) {
+      const syncBsProgress = () => {
+        const max = Math.max(0, bsGrid.scrollWidth - bsGrid.clientWidth);
+        if (max <= 2) return;
+        const ratio = Math.min(1, Math.max(0.24, bsGrid.clientWidth / bsGrid.scrollWidth));
+        const trackW = bsTrack.clientWidth;
+        const thumbW = trackW * ratio;
+        const travel = Math.max(0, trackW - thumbW);
+        const pct = bsGrid.scrollLeft / max;
+        bsThumb.style.width = `${(ratio * 100).toFixed(2)}%`;
+        bsThumb.style.transform = `translateX(${(pct * travel).toFixed(1)}px)`;
+      };
+      bsGrid.addEventListener('scroll', syncBsProgress, { passive: true });
+      window.addEventListener('resize', syncBsProgress, { passive: true });
+      syncBsProgress();
+    }
+
     const vid = document.getElementById('bento-tractor-video');
     const muteBtn = document.getElementById('bento-tractor-mute-btn');
     const playBtn = document.getElementById('bento-tractor-play-btn');

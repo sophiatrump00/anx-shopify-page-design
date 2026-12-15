@@ -192,6 +192,39 @@
     });
   };
 
+  /* 2b. Mobile Search Drawer Bar */
+  const closeMobileSearch = () => {
+    const bar = document.getElementById('cn-mobile-search-bar');
+    const toggle = document.getElementById('cn-mobile-search-toggle');
+    if (bar && !bar.hidden) {
+      bar.hidden = true;
+      toggle?.setAttribute('aria-expanded', 'false');
+    }
+  };
+
+  const initMobileSearch = () => {
+    const toggle = document.getElementById('cn-mobile-search-toggle');
+    const bar = document.getElementById('cn-mobile-search-bar');
+    const closeBtn = document.getElementById('cn-mobile-search-close');
+    const input = bar?.querySelector('input[type="search"]');
+    if (!toggle || !bar) return;
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = bar.hidden;
+      closeLocale();
+      bar.hidden = !willOpen;
+      toggle.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen && input) {
+        requestAnimationFrame(() => input.focus());
+      }
+    });
+    closeBtn?.addEventListener('click', closeMobileSearch);
+    window.addEventListener('suntneew:drawer', (e) => {
+      if (e.detail?.open) closeMobileSearch();
+    });
+  };
+
   /* 3. Utility Bar Dispatch Banner Toggle */
   const initUtilBar = () => {
     const btn = document.getElementById('cn-util-toggle');
@@ -315,6 +348,7 @@
       if (e.key === 'Escape') {
         window.__cnCloseNav?.();
         closeLocale();
+        closeMobileSearch();
         if (dr && !dr.hidden) dr.hidden = true;
       }
     });
@@ -324,6 +358,7 @@
   const boot = () => {
     initNavDrawer();
     initLocaleMenu();
+    initMobileSearch();
     initUtilBar();
     initBagDrawer();
   };
