@@ -640,10 +640,10 @@ window.SN_EU_MODELS = {
         portrait: false,
         tagDe: 'Produktfilm',
         tagEn: 'Official Film',
-        kickerDe: '1.500 A · Klemmen · Dual-USB',
-        kickerEn: '1,500 A · Clamps · Dual USB',
+        kickerDe: 'PRODUKTFILM · 1.500 A',
+        kickerEn: 'OFFICIAL FILM · 1,500 A',
         coverTitleDe: 'Komplett-Überblick in 48 Sek.',
-        coverTitleEn: 'Complete A20 Overview in 48s',
+        coverTitleEn: 'Complete Overview in 48s',
         duration: '0:48',
         titleDe: 'A20 Produktfilm: 1.500 A Starthilfe, Smart-Klemmen & Dual-USB',
         titleEn: 'A20 Official Film: 1,500 A Jump-Start, Smart Clamps & Dual USB',
@@ -657,10 +657,10 @@ window.SN_EU_MODELS = {
         portrait: false,
         tagDe: 'Praxis-Walkthrough',
         tagEn: 'Hands-On Demo',
-        kickerDe: '3:19 Praxis-Walkthrough',
-        kickerEn: '3:19 Engine-Bay Walkthrough',
-        coverTitleDe: 'Motorraum-Check & Anschlüsse im Detail',
-        coverTitleEn: 'Live Engine-Bay & Port Walkthrough',
+        kickerDe: 'MOTORRAUM-DEMO · 3:19',
+        kickerEn: 'ENGINE-BAY DEMO · 3:19',
+        coverTitleDe: 'Motorraum-Check & Anschlüsse',
+        coverTitleEn: 'Engine-Bay & Port Walkthrough',
         duration: '3:19',
         titleDe: 'Ausführlicher Praxis-Check im Motorraum (3:19)',
         titleEn: 'Full Engine-Bay Clamp Check & Feature Walkthrough (3:19)',
@@ -674,9 +674,9 @@ window.SN_EU_MODELS = {
         portrait: true,
         tagDe: 'Traktor-Test',
         tagEn: 'Tractor Start',
-        kickerDe: '⚡ Härtetest · Ungeschnitten',
-        kickerEn: '⚡ Heavy-Duty · Unedited',
-        coverTitleDe: 'Leerer Traktor: Kaltstart-Beweis',
+        kickerDe: 'KALTSTART · TRAKTOR',
+        kickerEn: 'COLD CRANK · TRACTOR',
+        coverTitleDe: 'Leerer Traktor: Kaltstart-Test',
         coverTitleEn: 'Dead Tractor Cold-Crank Test',
         duration: '1:16',
         titleDe: 'Ungeschnittener Kaltstart am leeren Traktor',
@@ -691,8 +691,8 @@ window.SN_EU_MODELS = {
         portrait: true,
         tagDe: '12V PKW-Start',
         tagEn: '12V Car Start',
-        kickerDe: '⚡ 12V PKW-Sofortstart',
-        kickerEn: '⚡ 12V Car Instant Start',
+        kickerDe: '12V START · PKW',
+        kickerEn: '12V START · SEDAN',
         coverTitleDe: 'Leere Autobatterie in Sek. starten',
         coverTitleEn: 'Start Dead 12V Car in Seconds',
         duration: '0:12',
@@ -708,8 +708,8 @@ window.SN_EU_MODELS = {
         portrait: true,
         tagDe: 'Größenvergleich',
         tagEn: 'Size Check',
-        kickerDe: '📏 Größenvergleich',
-        kickerEn: '📏 Size Comparison',
+        kickerDe: 'VERGLEICH · 0,42 KG',
+        kickerEn: 'SIZE CHECK · 0.42 KG',
         coverTitleDe: '0,42 kg statt schwerer Starterbox',
         coverTitleEn: '0.42 kg vs. Bulky Jump Box',
         duration: '0:43',
@@ -725,8 +725,8 @@ window.SN_EU_MODELS = {
         portrait: true,
         tagDe: 'Handschuhfach',
         tagEn: 'Glovebox Fit',
-        kickerDe: '🎒 180 × 90 × 48 mm',
-        kickerEn: '🎒 180 × 90 × 48 mm',
+        kickerDe: 'FORMAT · 180 × 90 MM',
+        kickerEn: 'FOOTPRINT · 180 × 90 MM',
         coverTitleDe: 'So klein wie eine 0,5L-Flasche',
         coverTitleEn: 'Water-Bottle Glovebox Fit',
         duration: '0:45',
@@ -742,8 +742,8 @@ window.SN_EU_MODELS = {
         portrait: true,
         tagDe: 'Offroad & UTV',
         tagEn: 'UTV & Off-Road',
-        kickerDe: '🏔 Offroad & Trail',
-        kickerEn: '🏔 Off-Road & Trail',
+        kickerDe: 'OFFROAD · UTV',
+        kickerEn: 'OFF-ROAD · UTV',
         coverTitleDe: 'Passt in jede UTV- & Werkzeugbox',
         coverTitleEn: 'Rides in Any UTV Cargo Box',
         duration: '0:27',
@@ -759,9 +759,9 @@ window.SN_EU_MODELS = {
         portrait: true,
         tagDe: 'Fahranfänger',
         tagEn: 'New Driver',
-        kickerDe: '🛡 10AWG Verpolschutz',
-        kickerEn: '🛡 10AWG Spark-Proof',
-        coverTitleDe: 'Sicher & einfach für Fahranfänger',
+        kickerDe: 'SCHUTZ · 10AWG EC5',
+        kickerEn: 'SAFETY · 10AWG EC5',
+        coverTitleDe: 'Verpolschutz für Fahranfänger',
         coverTitleEn: 'Spark-Proof for New Drivers',
         duration: '0:49',
         titleDe: '„Sicheres Gefühl für Fahranfänger“',
@@ -776,9 +776,9 @@ window.SN_EU_MODELS = {
         portrait: true,
         tagDe: 'Alltag & Geschenk',
         tagEn: 'Everyday Backup',
-        kickerDe: '🚗 Alltag & Pendler',
-        kickerEn: '🚗 Everyday Commute',
-        coverTitleDe: 'Notfall-Backup fürs Handschuhfach',
+        kickerDe: 'ALLTAG · HANDSCHUHFACH',
+        kickerEn: 'EVERYDAY · GLOVEBOX',
+        coverTitleDe: 'Notfall-Backup fürs Familienauto',
         coverTitleEn: 'Everyday Glovebox Backup',
         duration: '0:13',
         titleDe: '„Praktisches Notfall-Backup für jedes Auto“',
@@ -793,8 +793,8 @@ window.SN_EU_MODELS = {
         portrait: true,
         tagDe: 'Kurz-Check',
         tagEn: 'Quick Look',
-        kickerDe: '🔍 Detail-Check',
-        kickerEn: '🔍 Hardware Close-Up',
+        kickerDe: 'DETAIL · DUAL-USB',
+        kickerEn: 'HARDWARE · DUAL USB',
         coverTitleDe: 'Display, Klemmen & Dual-USB nah',
         coverTitleEn: 'Display, Clamps & USB Close-Up',
         duration: '0:13',
@@ -2248,22 +2248,24 @@ window.SN_EU_MODELS = {
           ? '(max-width: 959px) 100vw, 760px'
           : '(max-width: 767px) 100vw, 560px';
 
+      const kicker = (isEn ? v.kickerEn : v.kickerDe) || tag;
+      const coverTitle = (isEn ? v.coverTitleEn : v.coverTitleDe) || title;
+
       if (isSingleHero) {
         return `
           <article class="eu-vh-card eu-vh-card--hero" data-video-idx="${filteredIdx}">
             <div class="eu-vh-card__media eu-vh-card__media--landscape">
               <button type="button" class="eu-vh-trigger" data-video-open="${filteredIdx}" aria-label="${title}">
                 <img src="${imgW(posterUrl, 1080)}"${imgSrcset(posterUrl, [640, 1080])} sizes="${sizes}" alt="${title}" loading="lazy" decoding="async" draggable="false">
-                <span class="eu-vh-tag">${tag}</span>
                 ${v.duration ? `<span class="eu-vh-dur">${v.duration}</span>` : ''}
                 <span class="eu-vh-play" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
                 </span>
               </button>
             </div>
             <div class="eu-vh-card__body eu-vh-card__body--hero">
-              <span class="eu-vh-hero-kicker">${tag}${v.duration ? ` · ${v.duration}` : ''}</span>
-              <h3>${title}</h3>
+              <span class="eu-vh-hero-kicker">${kicker}</span>
+              <h3>${coverTitle}</h3>
               <p>${body}</p>
               <button type="button" class="eu-vh-watch-btn" data-video-open="${filteredIdx}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
@@ -2273,26 +2275,20 @@ window.SN_EU_MODELS = {
           </article>`;
       }
 
-      const kicker = (isEn ? v.kickerEn : v.kickerDe) || tag;
-      const coverTitle = (isEn ? v.coverTitleEn : v.coverTitleDe) || title;
-
       return `
         <article class="eu-vh-card ${isShort ? 'eu-vh-card--short' : 'eu-vh-card--landscape'}" data-video-idx="${filteredIdx}">
           <div class="eu-vh-card__media ${isShort ? 'eu-vh-card__media--portrait' : 'eu-vh-card__media--landscape'}">
             <button type="button" class="eu-vh-trigger" data-video-open="${filteredIdx}" aria-label="${title}">
               <img src="${imgW(posterUrl, 800)}"${imgSrcset(posterUrl, [480, 800])} sizes="${sizes}" alt="${title}" loading="lazy" decoding="async" draggable="false">
-              <span class="eu-vh-tag">${tag}</span>
               ${v.duration ? `<span class="eu-vh-dur">${v.duration}</span>` : ''}
               <span class="eu-vh-play" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
-              </span>
-              <span class="eu-vh-cover-overlay">
-                <span class="eu-vh-cover-kicker">${kicker}</span>
-                <strong class="eu-vh-cover-title">${coverTitle}</strong>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
               </span>
             </button>
           </div>
           <div class="eu-vh-card__body">
+            <span class="eu-vh-meta">${kicker}</span>
+            <h3>${coverTitle}</h3>
             <p>${body}</p>
           </div>
         </article>`;
