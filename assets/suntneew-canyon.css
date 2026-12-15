@@ -524,9 +524,10 @@ section[id],
 .cn-hero__dot-fill {
   display: block;
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: #ffffff;
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  transform: scaleX(0);
 }
 .cn-hero__arrows {
   display: flex;
@@ -769,8 +770,7 @@ section[id],
   z-index: 2;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(15, 17, 20, 0.48);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 17, 20, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
   font-size: 11.5px;
@@ -815,8 +815,7 @@ section[id],
   height: 38px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.55);
-  background: rgba(15, 17, 20, 0.38);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 17, 20, 0.72);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -906,9 +905,7 @@ section[id],
   gap: 4px;
   padding: 3px;
   border-radius: var(--cn-pill);
-  background: rgba(11, 14, 19, 0.54);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(11, 14, 19, 0.80);
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
@@ -962,6 +959,8 @@ section[id],
   max-width: 1460px;
   margin: 0 auto;
   padding: 20px 32px 84px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }
 .cn-guides-head {
   display: flex;
@@ -1012,6 +1011,8 @@ section[id],
   border-top: 1px solid var(--cn-line);
   padding: 40px 0 36px;
   color: var(--cn-ink);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 .cn-footer__news {
   display: flex;
@@ -1084,8 +1085,7 @@ section[id],
   position: sticky;
   top: 62px;
   z-index: 45;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background: #ffffff;
   border-bottom: 1px solid var(--cn-line);
 }
 .col-subnav__inner {

@@ -37,7 +37,7 @@
     <link rel="preload" as="font" type="font/woff2" href="{{ 'suntneew-dm-sans-latin.woff2' | asset_url }}" crossorigin>
     {%- if request.page_type == 'index' -%}
       {%- assign hero_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-g31-master.webp?v=1797298903' -%}
-      <link rel="preload" as="image" href="{{ hero_preload_url }}&width=1280" imagesrcset="{{ hero_preload_url }}&width=768 768w, {{ hero_preload_url }}&width=1280 1280w, {{ hero_preload_url }}&width=1920 1920w" imagesizes="100vw" fetchpriority="high">
+      <link rel="preload" as="image" href="{{ hero_preload_url }}&width=1080" imagesrcset="{{ hero_preload_url }}&width=640 640w, {{ hero_preload_url }}&width=1080 1080w, {{ hero_preload_url }}&width=1600 1600w" imagesizes="100vw" fetchpriority="high">
     {%- elsif request.page_type == 'product' -%}
       {%- assign pdp_preload_url = '' -%}
       {%- case template.suffix -%}
@@ -67,7 +67,7 @@
           {%- assign pdp_preload_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-home-vh-gallery-01-lineup.webp?v=1797298915' -%}
       {%- endcase -%}
       {%- if pdp_preload_url != blank -%}
-        <link rel="preload" as="image" href="{{ pdp_preload_url }}&width=800" imagesrcset="{{ pdp_preload_url }}&width=480 480w, {{ pdp_preload_url }}&width=800 800w, {{ pdp_preload_url }}&width=1200 1200w" imagesizes="(max-width: 960px) 100vw, 55vw" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ pdp_preload_url }}&width=640" imagesrcset="{{ pdp_preload_url }}&width=360 360w, {{ pdp_preload_url }}&width=640 640w, {{ pdp_preload_url }}&width=960 960w" imagesizes="(max-width: 767px) 94vw, 620px" fetchpriority="high">
       {%- endif -%}
     {%- endif -%}
 

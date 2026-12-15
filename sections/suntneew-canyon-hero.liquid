@@ -19,8 +19,8 @@
   <img
     id="hero-still"
     class="cn-hero__media"
-    src="{{ hero_g31_url }}&width=1280"
-    srcset="{{ hero_g31_url }}&width=768 768w, {{ hero_g31_url }}&width=1280 1280w, {{ hero_g31_url }}&width=1920 1920w"
+    src="{{ hero_g31_url }}&width=1080"
+    srcset="{{ hero_g31_url }}&width=640 640w, {{ hero_g31_url }}&width=1080 1080w, {{ hero_g31_url }}&width=1600 1600w"
     sizes="100vw"
     alt="SuntNeew Group 31 100Ah LiFePO4 installed in European campervan"
     width="1920"
@@ -137,7 +137,7 @@
     if (!stillImg || !canvas) return;
 
     const stillSrc = (base, w) => `${base}&width=${w}`;
-    const stillSrcset = (base) => `${base}&width=768 768w, ${base}&width=1280 1280w, ${base}&width=1920 1920w`;
+    const stillSrcset = (base) => `${base}&width=640 640w, ${base}&width=1080 1080w, ${base}&width=1600 1600w`;
 
     let active = 0;
     let paused = false;
@@ -147,9 +147,10 @@
     const SLIDE_MS = 8000;
 
     const syncBars = (pct = 2) => {
+      const s = i => (i === active ? (Math.max(2, pct) / 100).toFixed(4) : '0');
       fills.forEach((f, i) => {
         if (!f) return;
-        f.style.width = i === active ? `${Math.max(2, pct).toFixed(1)}%` : '0%';
+        f.style.transform = `scaleX(${s(i)})`;
       });
     };
 
@@ -180,7 +181,7 @@
       ctaPrimary.setAttribute('href', m.primaryHref);
       ctaSecondary.textContent = m.secondaryLabel;
       ctaSecondary.setAttribute('href', m.href);
-      stillImg.src = stillSrc(m.photoBase, 1280);
+      stillImg.src = stillSrc(m.photoBase, 1080);
       stillImg.srcset = stillSrcset(m.photoBase);
       stillImg.sizes = '100vw';
       stillImg.alt = m.alt;
@@ -215,7 +216,7 @@
       return;
     }
 
-    const webglW = window.devicePixelRatio > 1.25 ? 1920 : 1600;
+    const webglW = window.devicePixelRatio > 1.25 ? 1600 : 1280;
     const webglSlides = SLIDES.map((s) => ({ ...s, photoSrc: stillSrc(s.photoBase, webglW) }));
     import('{{ "suntneew-canyon-hero-cinemagraph.js" | asset_url }}')
       .then(({ createHeroCinemagraph }) => createHeroCinemagraph({

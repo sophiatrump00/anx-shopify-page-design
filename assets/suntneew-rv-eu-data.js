@@ -2553,7 +2553,12 @@
       if (pair) pair.hidden = is3d;
       if (help) help.hidden = is3d;
       if (panel3d) panel3d.hidden = !is3d;
-      if (is3d) mountHeroExterior3D();
+      if (is3d) {
+        if (heroOrbit3d) heroOrbit3d.resume?.();
+        else mountHeroExterior3D();
+      } else {
+        heroOrbit3d?.pause?.();
+      }
     }
 
     function evalFit(fitKey) {
@@ -2613,7 +2618,7 @@
           <article class="feature-card" id="feature-gallery-0${idx + 1}">
             <div class="image-module">
               <button class="image-button" type="button" data-zoom-trigger data-zoom-src="${imgW(src, 1600)}" data-zoom-title="SuntNeew ${model.modelCode} \u2014 ${isEn ? g.badgeEn : g.badgeDe}">
-                <img src="${imgW(src, 1200)}"${imgSrcset(src, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 620px" width="1200" height="1200" alt="${isEn ? g.altEn : g.altDe}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
+                <img src="${imgW(src, 640)}"${imgSrcset(src, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 620px" width="1200" height="1200" alt="${isEn ? g.altEn : g.altDe}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
                 ${badges}${cards}${pins}
                 <span class="zoom-label" aria-hidden="true">Zoom +</span>
               </button>
@@ -2656,7 +2661,7 @@
             </div>
             <div class="eu-bento-card__media eu-bento-card__media--scene">
               <button type="button" data-zoom-trigger data-zoom-src="${imgW(cImg, 1600)}" data-zoom-title="SuntNeew ${model.modelCode} \u2014 ${isEn ? c.titleEn : c.titleDe}">
-                <img src="${imgW(cImg, 800)}"${imgSrcset(cImg, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 420px" width="1200" height="800" alt="${isEn ? c.titleEn : c.titleDe}" loading="lazy" decoding="async" draggable="false">
+                <img src="${imgW(cImg, 640)}"${imgSrcset(cImg, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 420px" width="1200" height="800" alt="${isEn ? c.titleEn : c.titleDe}" loading="lazy" decoding="async" draggable="false">
                 <span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? c.pillEn : c.pillDe}</span></span>
               </button>
             </div>
@@ -2670,7 +2675,7 @@
         <article class="eu-bento-hero">
           <div class="eu-bento-hero__media">
             <button type="button" data-zoom-trigger data-zoom-src="${imgW(heroBentoImg, 1600)}" data-zoom-title="SuntNeew ${model.modelCode}">
-              <img src="${imgW(heroBentoImg, 1280)}"${imgSrcset(heroBentoImg, [640, 1080, 1600])} sizes="(max-width: 767px) 94vw, 1140px" width="1600" height="900" alt="SuntNeew ${model.modelCode}" loading="lazy" decoding="async" draggable="false">
+              <img src="${imgW(heroBentoImg, 800)}"${imgSrcset(heroBentoImg, [480, 800, 1280])} sizes="(max-width: 767px) 94vw, 1140px" width="1600" height="900" alt="SuntNeew ${model.modelCode}" loading="lazy" decoding="async" draggable="false">
               <span class="eu-media-badge"><span class="js-360-pill-dot" aria-hidden="true"></span><span>${isEn ? b.heroPillEn : b.heroPillDe}</span></span>
               <span class="eu-showcase-zoom-hint">Zoom +</span>
             </button>
@@ -2707,7 +2712,7 @@
             </div>
             <div class="eu-bento-card__media">
               <button type="button" data-zoom-trigger data-zoom-src="${imgW(inboxImg, 1600)}" data-zoom-title="SuntNeew ${model.modelCode} \u2014 ${isEn ? 'In the Box' : 'Lieferumfang'}">
-                <img src="${imgW(inboxImg, 800)}"${imgSrcset(inboxImg, [480, 800, 1200])} sizes="(max-width: 767px) 94vw, 520px" width="1200" height="1200" alt="SuntNeew ${model.modelCode} Lieferumfang" loading="lazy" decoding="async" draggable="false">
+                <img src="${imgW(inboxImg, 640)}"${imgSrcset(inboxImg, [360, 640, 960])} sizes="(max-width: 767px) 94vw, 520px" width="1200" height="1200" alt="SuntNeew ${model.modelCode} Lieferumfang" loading="lazy" decoding="async" draggable="false">
               </button>
             </div>
           </article>
@@ -2937,9 +2942,18 @@
     const stickyBar = root.querySelector('#sticky-buy');
     const buyForm = root.querySelector('#buy-form');
     if (stickyBar && buyForm) {
-      const onScroll = () => { stickyBar.hidden = buyForm.getBoundingClientRect().bottom >= 64; };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          const pastTop = !entry.isIntersecting && entry.boundingClientRect.top < 64;
+          stickyBar.hidden = !pastTop;
+        }, { rootMargin: '-64px 0px 0px 0px', threshold: 0 }).observe(buyForm);
+      } else {
+        const onScroll = () => { stickyBar.hidden = buyForm.getBoundingClientRect().bottom >= 64; };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
     }
 
     // On-demand hover/focus warm-up for 3D engines (never downloaded eagerly on page load)

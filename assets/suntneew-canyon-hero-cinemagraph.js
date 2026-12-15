@@ -178,7 +178,6 @@ function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.crossOrigin = 'anonymous';
     img.onload = () => resolve(img);
     img.onerror = () => reject(new Error('Failed to load ' + src));
     img.src = src;
@@ -201,7 +200,7 @@ function createTexture(gl, img, anisoExt) {
 }
 
 export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlideAuto, onReady, onFallback }) {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false, powerPreference: 'default' });
   if (!gl || !slides?.length) {
     onFallback?.('webgl2-unavailable');
     return null;
@@ -289,11 +288,17 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
   const uMix = gl.getUniformLocation(program, 'u_mix');
 
   let viewW = 1, viewH = 1;
-  const syncSize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(1, Math.round(rect.width * dpr));
-    const h = Math.max(1, Math.round(rect.height * dpr));
+  const syncSize = (entryRect) => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    const rect = entryRect || canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    let w = Math.max(1, Math.round(rect.width * dpr));
+    let h = Math.max(1, Math.round(rect.height * dpr));
+    if (w > 1600) {
+      const s = 1600 / w;
+      w = 1600;
+      h = Math.max(1, Math.round(h * s));
+    }
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -303,7 +308,16 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
     gl.viewport(0, 0, w, h);
   };
   syncSize();
-  window.addEventListener('resize', syncSize);
+  const onResize = () => syncSize();
+  window.addEventListener('resize', onResize, { passive: true });
+  let sizeRo = null;
+  if ('ResizeObserver' in window) {
+    sizeRo = new ResizeObserver((entries) => {
+      const r = entries[0]?.contentRect;
+      if (r) syncSize(r);
+    });
+    sizeRo.observe(canvas);
+  }
 
   const CYCLE_SECONDS = 8.0;
   const DISSOLVE_SECONDS = 0.32;
@@ -315,6 +329,7 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
   let simTime = 0.0;
   let slideElapsed = 0.0;
   let lastTs = performance.now();
+  let lastDrawTs = 0;
   let rafId = 0;
 
   const drawFrame = () => {
@@ -323,7 +338,6 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
     const p = gpuSlides[prevIdx] || c;
     if (!c) return;
 
-    syncSize();
     gl.useProgram(program);
     gl.bindVertexArray(vao);
 
@@ -378,8 +392,10 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
 
   let inViewport = true;
   let tabActive = !document.hidden;
+  let scrolling = false;
+  let scrollResumeTimer = 0;
 
-  const isLoopActive = () => visible && inViewport && tabActive;
+  const isLoopActive = () => visible && inViewport && tabActive && !scrolling;
 
   const startLoop = () => {
     if (rafId || !isLoopActive()) return;
@@ -412,8 +428,12 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
       } else {
         onProgress?.(currIdx, (slideElapsed / CYCLE_SECONDS) * 100);
       }
-      drawFrame();
+      if (mixAmt < 1.0 || now - lastDrawTs >= 32) {
+        lastDrawTs = now;
+        drawFrame();
+      }
     } else if (mixAmt < 1.0) {
+      lastDrawTs = now;
       drawFrame();
     }
 
@@ -422,11 +442,13 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
     }
   };
 
+  let visIo = null;
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
+    visIo = new IntersectionObserver(
       (entries) => {
         inViewport = Boolean(entries[0]?.isIntersecting);
         if (isLoopActive()) {
+          lastDrawTs = performance.now();
           drawFrame();
           startLoop();
         } else {
@@ -435,18 +457,33 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
       },
       { threshold: 0.01 }
     );
-    io.observe(canvas);
+    visIo.observe(canvas);
   }
 
-  document.addEventListener('visibilitychange', () => {
+  const onVisChange = () => {
     tabActive = !document.hidden;
     if (isLoopActive()) {
+      lastDrawTs = performance.now();
       drawFrame();
       startLoop();
     } else {
       stopLoop();
     }
-  });
+  };
+  document.addEventListener('visibilitychange', onVisChange);
+
+  const onScroll = () => {
+    if (!scrolling) {
+      scrolling = true;
+      stopLoop();
+    }
+    window.clearTimeout(scrollResumeTimer);
+    scrollResumeTimer = window.setTimeout(() => {
+      scrolling = false;
+      if (isLoopActive()) startLoop();
+    }, 160);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   drawFrame();
   onReady?.();
@@ -493,7 +530,12 @@ export async function createHeroCinemagraph({ canvas, slides, onProgress, onSlid
     },
     destroy() {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', syncSize);
+      window.clearTimeout(scrollResumeTimer);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisChange);
+      sizeRo?.disconnect();
+      visIo?.disconnect();
     }
   };
 }
