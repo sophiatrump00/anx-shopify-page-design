@@ -869,6 +869,9 @@
 .sn-jump-eu-pdp .eu-vh-shorts[data-count="2"] {
   grid-template-columns: repeat(2, minmax(0, 290px));
 }
+.sn-jump-eu-pdp .eu-vh-shorts[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .sn-jump-eu-pdp .eu-vh-card--short .eu-vh-card__body {
   padding: 14px 15px 16px;
 }
@@ -1076,7 +1079,8 @@
   }
   .sn-jump-eu-pdp .eu-vh-shorts,
   .sn-jump-eu-pdp .eu-vh-shorts[data-count="1"],
-  .sn-jump-eu-pdp .eu-vh-shorts[data-count="2"] {
+  .sn-jump-eu-pdp .eu-vh-shorts[data-count="2"],
+  .sn-jump-eu-pdp .eu-vh-shorts[data-count="3"] {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
