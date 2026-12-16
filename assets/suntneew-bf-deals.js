@@ -444,10 +444,13 @@
     });
 
     // Scroll spy for sticky anchor nav
-    const anchorIds = ['featured-deals', 'all-deals', 'bulk-savings', 'coupon-guide'];
+    const anchorIds = ['coupon-vault', 'featured-deals', 'all-deals', 'bulk-savings', 'coupon-guide'].filter((id) =>
+      Boolean(rootEl.querySelector(`#${id}`))
+    );
     window.addEventListener(
       'scroll',
       () => {
+        if (!anchorIds.length) return;
         const y = window.scrollY + 180;
         let current = anchorIds[0];
         for (const id of anchorIds) {

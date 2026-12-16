@@ -12,6 +12,27 @@
     "main_slideshow": {
       "type": "slideshow",
       "blocks": {
+        "holiday_slide": {
+          "type": "image",
+          "settings": {
+            "image_asset": "suntneew-holiday-2026-hero-desktop.webp",
+            "mobile_image_asset": "suntneew-holiday-2026-hero-mobile.webp",
+            "content_max_width": 560,
+            "mobile_text_position": "place-self-start text-start",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
+            "subheading": "HOLIDAY & YEAR-END SALE · ENDS JAN 3",
+            "title": "Group 31 100Ah $189 · A20 $35.99.",
+            "heading_tag": "h1",
+            "button_text": "Shop Holiday Deals",
+            "button_link": "shopify://pages/member-drops",
+            "text_color": "#FFFFFF",
+            "button_background": "#FFFFFF",
+            "button_text_color": "#1B2433",
+            "overlay_color": "#0F1C2E",
+            "overlay_opacity": 32,
+            "background": "#151F2E"
+          }
+        },
         "rv_slide": {
           "type": "image",
           "settings": {
@@ -22,7 +43,7 @@
             "desktop_text_position": "sm:place-self-start sm:text-start",
             "subheading": "RV BATTERIES",
             "title": "12V LiFePO4 RV Power Built for the Road.",
-            "heading_tag": "h1",
+            "heading_tag": "h2",
             "button_text": "Explore RV series",
             "button_link": "shopify://collections/rv-batteries",
             "text_color": "#FFFFFF",
@@ -55,7 +76,7 @@
           }
         }
       },
-      "block_order": ["rv_slide", "jump_slide"],
+      "block_order": ["holiday_slide", "rv_slide", "jump_slide"],
       "settings": {
         "full_width": true,
         "allow_transparent_header": true,

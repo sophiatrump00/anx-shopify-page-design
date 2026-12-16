@@ -40,10 +40,15 @@
   assign v_230ah = p_230ah.selected_or_first_available_variant.id | default: 51847424966951
   assign v_g24 = p_g24.selected_or_first_available_variant.id | default: 51847424934183
   assign v_g31 = p_g31.selected_or_first_available_variant.id | default: 51847422509351
+  assign v_g31_2pk = 52569095766311
+  assign v_g31_4pk = 52569095799079
   for v in p_g31.variants
     if v.title contains '1 unit' and v.available
       assign v_g31 = v.id
-      break
+    elsif v.title contains '2 units' and v.available
+      assign v_g31_2pk = v.id
+    elsif v.title contains '4 units' and v.available
+      assign v_g31_4pk = v.id
     endif
   endfor
   assign v_314ah = p_314ah.selected_or_first_available_variant.id | default: 51847424999719
@@ -51,10 +56,15 @@
   assign v_m7 = p_m7.selected_or_first_available_variant.id | default: 52739174793511
   assign v_b21ap = p_b21ap.selected_or_first_available_variant.id | default: 52692977418535
   assign v_a20 = p_a20.selected_or_first_available_variant.id | default: 51847425032487
+  assign v_a20_2pk = 52569105137959
+  assign v_a20_4pk = 52569105170727
   for v in p_a20.variants
     if v.id == 51847425032487 and v.available
       assign v_a20 = v.id
-      break
+    elsif v.id == 52569105137959 and v.available
+      assign v_a20_2pk = v.id
+    elsif v.id == 52569105170727 and v.available
+      assign v_a20_4pk = v.id
     endif
   endfor
   assign v_kp700 = p_kp700.selected_or_first_available_variant.id | default: 51917631881511
@@ -176,18 +186,23 @@
 <div
   class="sn-bf-page"
   data-sn-bf-root
-  style="--sn-bf-hero-bg: url('{{ 'sn-cw-hero-bg-2026.webp' | asset_url }}'); --sn-bf-vip-bg: url('{{ 'sn-cw-bulk-bg-2026.webp' | asset_url }}');"
+  style="--sn-bf-hero-bg: url('{%- if sn_holiday_active -%}{{ 'suntneew-holiday-2026-hero-desktop.webp' | asset_url }}{%- else -%}{{ 'sn-cw-hero-bg-2026.webp' | asset_url }}{%- endif -%}'); --sn-bf-vip-bg: url('{{ 'sn-cw-bulk-bg-2026.webp' | asset_url }}');"
 >
   <!-- Sticky Light Anchor Nav -->
   <nav class="sn-bf-anchor-bar" aria-label="Direct Deals Sections">
     <div class="sn-bf-anchor-bar__inner">
       <div class="sn-bf-anchor-links">
-        <a href="#featured-deals" class="sn-bf-anchor-link is-active" data-sn-bf-anchor="featured-deals">Featured Deals</a>
+        {%- if sn_holiday_active -%}
+          <a href="#coupon-vault" class="sn-bf-anchor-link is-active" data-sn-bf-anchor="coupon-vault">Holiday Coupons</a>
+          <a href="#featured-deals" class="sn-bf-anchor-link" data-sn-bf-anchor="featured-deals">Featured Deals</a>
+        {%- else -%}
+          <a href="#featured-deals" class="sn-bf-anchor-link is-active" data-sn-bf-anchor="featured-deals">Featured Deals</a>
+        {%- endif -%}
         <a href="#all-deals" class="sn-bf-anchor-link" data-sn-bf-anchor="all-deals">All Deals</a>
         <a href="#bulk-savings" class="sn-bf-anchor-link" data-sn-bf-anchor="bulk-savings">Multi-Pack &amp; Bulk Savings</a>
         <a href="#coupon-guide" class="sn-bf-anchor-link" data-sn-bf-anchor="coupon-guide">Coupon Guide</a>
       </div>
-      <a href="#all-deals" class="sn-bf-btn-primary">Shop Now</a>
+      <a href="{%- if sn_holiday_active -%}#coupon-vault{%- else -%}#all-deals{%- endif -%}" class="sn-bf-btn-primary">Shop Now</a>
     </div>
   </nav>
 
@@ -289,6 +304,231 @@
       </div>
     </div>
   </section>
+
+  {%- if sn_holiday_active -%}
+  <!-- Holiday Red-Gold Multi-Pack Coupon Vault -->
+  <section class="sn-bf-vault" id="coupon-vault">
+    <div class="sn-bf-container">
+      <div class="sn-bf-vault__header">
+        <span class="sn-bf-vault__pill">Holiday Red-Gold Coupon Vault · Buy More, Save More</span>
+        <h2 class="sn-bf-vault__title">Tap Any Pack Card to Copy &amp; Auto-Apply in Cart</h2>
+        <p class="sn-bf-vault__sub">
+          Click <strong>Add to Cart</strong> on any coupon ticket below — Shopify selects the exact multi-pack variant and loads the matching discount automatically at checkout.
+        </p>
+      </div>
+
+      <!-- Row 1: Group 31 100Ah -->
+      <div class="sn-bf-vault__group">
+        <div class="sn-bf-vault__group-head">
+          <div class="sn-bf-vault__group-left">
+            <span class="sn-bf-vault__tag">ROW 1 · #1 RV BREAKTHROUGH</span>
+            <h3 class="sn-bf-vault__group-title">Group 31 100Ah IP65 Bluetooth LiFePO4 — Multi-Pack Coupons</h3>
+          </div>
+          <span class="sn-bf-vault__note">+1-Yr Bonus Warranty (6 Yrs Total) &amp; 30-Day Price Match</span>
+        </div>
+
+        <div class="sn-bf-vault__grid-3">
+          <article class="sn-bf-ticket">
+            <div class="sn-bf-ticket__top">
+              <div>
+                <span class="sn-bf-ticket__badge">1-Pack Starter</span>
+                <div class="sn-bf-ticket__save">SAVE $16</div>
+                <div class="sn-bf-ticket__cap">1,280Wh Single RV Upgrade</div>
+              </div>
+              <div class="sn-bf-ticket__thumb-wrap">
+                <img class="sn-bf-ticket__thumb" src="{{ img_g31 }}" alt="Group 31 100Ah 1-Pack" width="74" height="74" loading="lazy">
+              </div>
+            </div>
+            <div class="sn-bf-ticket__price-box">
+              <div>
+                <div class="sn-bf-ticket__price-lbl">Net Price w/ Code</div>
+                <div class="sn-bf-ticket__net">$189.00<del>$205.00</del></div>
+              </div>
+              <div>
+                <div class="sn-bf-ticket__unit sn-bf-ticket__unit--gold">$189/unit</div>
+                <div class="sn-bf-ticket__subnote">5+1 Yr Warranty</div>
+              </div>
+            </div>
+            <div class="sn-bf-ticket__divider">
+              <div class="sn-bf-ticket__code-row"><span>Promo Code</span><code class="sn-bf-ticket__code">G31SAVE16</code></div>
+              <div class="sn-bf-ticket__btns">
+                <button type="button" class="sn-bf-ticket__btn-copy" data-sn-bf-copy="G31SAVE16">Copy Code</button>
+                <button type="button" class="sn-bf-ticket__btn-atc sn-bf-gold-foil" data-sn-bf-atc="g31" data-qty="1">Add 1-Pack · $189</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sn-bf-ticket sn-bf-ticket--featured">
+            <div class="sn-bf-ticket__top">
+              <div>
+                <span class="sn-bf-ticket__badge sn-bf-gold-foil">★ MOST POPULAR · 2-Pack</span>
+                <div class="sn-bf-ticket__save">SAVE $49</div>
+                <div class="sn-bf-ticket__cap">2,560Wh · Ideal 24V or 200Ah Bank</div>
+              </div>
+              <div class="sn-bf-ticket__thumb-wrap">
+                <img class="sn-bf-ticket__thumb" src="{{ img_g31 }}" alt="Group 31 100Ah 2-Pack" width="74" height="74" loading="lazy">
+                <span class="sn-bf-ticket__qty">×2</span>
+              </div>
+            </div>
+            <div class="sn-bf-ticket__price-box">
+              <div>
+                <div class="sn-bf-ticket__price-lbl">2-Pack Net Total</div>
+                <div class="sn-bf-ticket__net">$349.99<del>$398.99</del></div>
+              </div>
+              <div>
+                <div class="sn-bf-ticket__unit">$175.00/unit</div>
+                <div class="sn-bf-ticket__subnote">Save $14/ea extra</div>
+              </div>
+            </div>
+            <div class="sn-bf-ticket__divider">
+              <div class="sn-bf-ticket__code-row"><span>Promo Code</span><code class="sn-bf-ticket__code">G31SAVE49</code></div>
+              <div class="sn-bf-ticket__btns">
+                <button type="button" class="sn-bf-ticket__btn-copy" data-sn-bf-copy="G31SAVE49">Copy Code</button>
+                <button type="button" class="sn-bf-ticket__btn-atc sn-bf-gold-foil" data-sn-bf-atc="g31_2pk" data-qty="1">Add 2-Pack · $349.99</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sn-bf-ticket">
+            <div class="sn-bf-ticket__top">
+              <div>
+                <span class="sn-bf-ticket__badge sn-bf-gold-foil">★ BEST VALUE · 4-Pack</span>
+                <div class="sn-bf-ticket__save">SAVE $119</div>
+                <div class="sn-bf-ticket__cap">5,120Wh · Full Off-Grid Solar Bank</div>
+              </div>
+              <div class="sn-bf-ticket__thumb-wrap">
+                <img class="sn-bf-ticket__thumb" src="{{ img_g31 }}" alt="Group 31 100Ah 4-Pack" width="74" height="74" loading="lazy">
+                <span class="sn-bf-ticket__qty">×4</span>
+              </div>
+            </div>
+            <div class="sn-bf-ticket__price-box">
+              <div>
+                <div class="sn-bf-ticket__price-lbl">4-Pack Net Total</div>
+                <div class="sn-bf-ticket__net">$679.99<del>$798.99</del></div>
+              </div>
+              <div>
+                <div class="sn-bf-ticket__unit">$170.00/unit</div>
+                <div class="sn-bf-ticket__subnote">Lowest Unit Price</div>
+              </div>
+            </div>
+            <div class="sn-bf-ticket__divider">
+              <div class="sn-bf-ticket__code-row"><span>Promo Code</span><code class="sn-bf-ticket__code">G31SAVE119</code></div>
+              <div class="sn-bf-ticket__btns">
+                <button type="button" class="sn-bf-ticket__btn-copy" data-sn-bf-copy="G31SAVE119">Copy Code</button>
+                <button type="button" class="sn-bf-ticket__btn-atc sn-bf-gold-foil" data-sn-bf-atc="g31_4pk" data-qty="1">Add 4-Pack · $679.99</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Row 2: A20 Jump Starter -->
+      <div class="sn-bf-vault__group">
+        <div class="sn-bf-vault__group-head">
+          <div class="sn-bf-vault__group-left">
+            <span class="sn-bf-vault__tag sn-bf-vault__tag--orange">ROW 2 · WINTER GIFT HIT</span>
+            <h3 class="sn-bf-vault__group-title">A20 8,000mAh Jump Starter — Gift &amp; Family Pack Coupons</h3>
+          </div>
+          <span class="sn-bf-vault__note">Valid through Jan 3, 11:59 PM EST · Orange / Red</span>
+        </div>
+
+        <div class="sn-bf-vault__grid-4">
+          <article class="sn-bf-ticket">
+            <div class="sn-bf-ticket__top">
+              <div>
+                <span class="sn-bf-ticket__badge">1-Pack</span>
+                <div class="sn-bf-ticket__save sn-bf-ticket__save--sm">SAVE $14</div>
+              </div>
+              <div class="sn-bf-ticket__thumb-wrap">
+                <img class="sn-bf-ticket__thumb sn-bf-ticket__thumb--sm" src="{{ img_a20 }}" alt="A20 1-Pack" width="60" height="60" loading="lazy">
+              </div>
+            </div>
+            <div class="sn-bf-ticket__price-box sn-bf-ticket__price-box--stack">
+              <div class="sn-bf-ticket__net sn-bf-ticket__net--sm">$35.99<del>$49.99</del></div>
+              <div class="sn-bf-ticket__subnote">Single Glovebox Unit</div>
+            </div>
+            <div class="sn-bf-ticket__divider">
+              <div class="sn-bf-ticket__code-row"><span>Code</span><code class="sn-bf-ticket__code">XMASA20</code></div>
+              <div class="sn-bf-ticket__btns">
+                <button type="button" class="sn-bf-ticket__btn-copy" data-sn-bf-copy="XMASA20">Copy</button>
+                <button type="button" class="sn-bf-ticket__btn-atc sn-bf-gold-foil" data-sn-bf-atc="a20" data-qty="1">Add · $35.99</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sn-bf-ticket">
+            <div class="sn-bf-ticket__top">
+              <div>
+                <span class="sn-bf-ticket__badge">2-Pack Gift</span>
+                <div class="sn-bf-ticket__save sn-bf-ticket__save--sm">SAVE $22</div>
+              </div>
+              <div class="sn-bf-ticket__thumb-wrap">
+                <img class="sn-bf-ticket__thumb sn-bf-ticket__thumb--sm" src="{{ img_a20 }}" alt="A20 2-Pack" width="60" height="60" loading="lazy">
+                <span class="sn-bf-ticket__qty">×2</span>
+              </div>
+            </div>
+            <div class="sn-bf-ticket__price-box sn-bf-ticket__price-box--stack">
+              <div class="sn-bf-ticket__net sn-bf-ticket__net--sm">$69.98<del>$91.98</del></div>
+              <div class="sn-bf-ticket__unit" style="text-align:left;">$34.99 / unit</div>
+            </div>
+            <div class="sn-bf-ticket__divider">
+              <div class="sn-bf-ticket__code-row"><span>Code</span><code class="sn-bf-ticket__code">XMASA20P2</code></div>
+              <div class="sn-bf-ticket__btns">
+                <button type="button" class="sn-bf-ticket__btn-copy" data-sn-bf-copy="XMASA20P2">Copy</button>
+                <button type="button" class="sn-bf-ticket__btn-atc sn-bf-gold-foil" data-sn-bf-atc="a20_2pk" data-qty="1">Add · $69.98</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sn-bf-ticket sn-bf-ticket--featured">
+            <div class="sn-bf-ticket__top">
+              <div>
+                <span class="sn-bf-ticket__badge sn-bf-gold-foil">★ 4-Pack Family</span>
+                <div class="sn-bf-ticket__save sn-bf-ticket__save--sm">SAVE $42</div>
+              </div>
+              <div class="sn-bf-ticket__thumb-wrap">
+                <img class="sn-bf-ticket__thumb sn-bf-ticket__thumb--sm" src="{{ img_a20 }}" alt="A20 4-Pack" width="60" height="60" loading="lazy">
+                <span class="sn-bf-ticket__qty">×4</span>
+              </div>
+            </div>
+            <div class="sn-bf-ticket__price-box sn-bf-ticket__price-box--stack">
+              <div class="sn-bf-ticket__net sn-bf-ticket__net--sm">$135.96<del>$177.96</del></div>
+              <div class="sn-bf-ticket__unit" style="text-align:left;">$33.99 / unit</div>
+            </div>
+            <div class="sn-bf-ticket__divider">
+              <div class="sn-bf-ticket__code-row"><span>Code</span><code class="sn-bf-ticket__code">XMASA20P4</code></div>
+              <div class="sn-bf-ticket__btns">
+                <button type="button" class="sn-bf-ticket__btn-copy" data-sn-bf-copy="XMASA20P4">Copy</button>
+                <button type="button" class="sn-bf-ticket__btn-atc sn-bf-gold-foil" data-sn-bf-atc="a20_4pk" data-qty="1">Add · $135.96</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sn-bf-ticket">
+            <div class="sn-bf-ticket__top">
+              <div>
+                <span class="sn-bf-ticket__badge sn-bf-gold-foil">★ AUTO 33% OFF</span>
+                <div class="sn-bf-ticket__save sn-bf-ticket__save--sm">33% OFF</div>
+              </div>
+              <div class="sn-bf-ticket__thumb-wrap">
+                <img class="sn-bf-ticket__thumb sn-bf-ticket__thumb--sm" src="{{ img_a20 }}" alt="A20 5+ Units" width="60" height="60" loading="lazy">
+                <span class="sn-bf-ticket__qty">5+</span>
+              </div>
+            </div>
+            <div class="sn-bf-ticket__price-box sn-bf-ticket__price-box--stack">
+              <div class="sn-bf-ticket__net sn-bf-ticket__net--sm">$33.49/ea</div>
+              <div class="sn-bf-ticket__unit" style="text-align:left;">5 Units = $167.45 (was $249.95)</div>
+            </div>
+            <div class="sn-bf-ticket__divider">
+              <div class="sn-bf-ticket__code-row"><span>Auto in Cart</span><span class="sn-bf-ticket__auto-tag">No Code Needed</span></div>
+              <button type="button" class="sn-bf-ticket__btn-atc sn-bf-ticket__btn-atc--full sn-bf-gold-foil" data-sn-bf-atc="a20" data-qty="5">Add 5 Units · $167.45</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
 
   <!-- Section: Featured Deals (4 Flagship Hero Cards) -->
   <section class="sn-bf-section sn-bf-section--canvas" id="featured-deals">
@@ -1169,11 +1409,15 @@
       "230ah": {{ v_230ah | json }},
       "g24": {{ v_g24 | json }},
       "g31": {{ v_g31 | json }},
+      "g31_2pk": {{ v_g31_2pk | json }},
+      "g31_4pk": {{ v_g31_4pk | json }},
       "314ah": {{ v_314ah | json }},
       "a3": {{ v_a3 | json }},
       "m7": {{ v_m7 | json }},
       "b21ap": {{ v_b21ap | json }},
       "a20": {{ v_a20 | json }},
+      "a20_2pk": {{ v_a20_2pk | json }},
+      "a20_4pk": {{ v_a20_4pk | json }},
       "kp700": {{ v_kp700 | json }},
       "u32": {{ v_u32 | json }},
       "u23": {{ v_u23 | json }},
