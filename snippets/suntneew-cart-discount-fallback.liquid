@@ -12,6 +12,11 @@
 
     assign sn_now_ts = 'now' | date: '%s' | plus: 0
     assign sn_cw7_end_ts = '2026-12-07T07:00:00Z' | date: '%s' | plus: 0
+    assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+    assign sn_holiday_active = false
+    if sn_now_ts <= sn_holiday_end_ts
+      assign sn_holiday_active = true
+    endif
 
     if sn_promo_code == 'CW7' and sn_now_ts >= sn_cw7_end_ts
       assign sn_promo_code = 'SN5'
@@ -19,15 +24,27 @@
 
     assign sn_g31_code = ''
     assign sn_a20_code = ''
+    assign sn_holiday_unit_code = ''
     assign sn_has_single_eligible = false
+    assign sn_has_gift_battery = false
+    assign sn_has_kp700 = false
 
     for item in cart.items
       assign sn_item_price = item.original_price | default: item.price | default: 0
       assign sn_variant_lc = item.variant.title | default: '' | downcase
       assign sn_vid_str = item.variant_id | append: ''
+      assign sn_handle = item.product.handle | default: '' | downcase | strip
       assign sn_is_g31 = false
       assign sn_is_a20 = false
-      if item.product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+      assign sn_is_holiday_special = false
+
+      if sn_handle == 'suntneew-12-8v-230ah-lifepo4-rv-battery' or sn_handle == 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+        assign sn_has_gift_battery = true
+      elsif sn_handle == 'suntneew-kb700-fan-jump-starter-7-200mah'
+        assign sn_has_kp700 = true
+      endif
+
+      if sn_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
         assign sn_is_g31 = true
         if sn_vid_str == '52569095799079'
           assign sn_g31_code = 'G31SAVE119'
@@ -36,17 +53,37 @@
         elsif sn_vid_str == '51847422509351' and item.quantity < 5 and sn_g31_code == ''
           assign sn_g31_code = 'G31SAVE16'
         endif
-      elsif item.product.handle == 'suntneew-a20-jump-starter-8000mah'
+      elsif sn_handle == 'suntneew-a20-jump-starter-8000mah'
         assign sn_is_a20 = true
         if sn_vid_str == '52569105170727' or sn_vid_str == '52569105072423' or sn_vid_str == '52569105269031' or sn_vid_str == '52569105367335'
-          assign sn_a20_code = 'A20SAVE26'
+          if sn_holiday_active
+            assign sn_a20_code = 'XMASA20P4'
+          else
+            assign sn_a20_code = 'A20SAVE26'
+          endif
         elsif sn_vid_str == '52569105137959' or sn_vid_str == '52569105039655' or sn_vid_str == '52569105236263' or sn_vid_str == '52569105334567'
-          if sn_a20_code != 'A20SAVE26'
-            assign sn_a20_code = 'A20SAVE14'
+          if sn_a20_code != 'A20SAVE26' and sn_a20_code != 'XMASA20P4'
+            if sn_holiday_active
+              assign sn_a20_code = 'XMASA20P2'
+            else
+              assign sn_a20_code = 'A20SAVE14'
+            endif
           endif
         elsif item.quantity < 5 and sn_a20_code == ''
-          assign sn_a20_code = 'A20SAVE10'
+          if sn_holiday_active
+            assign sn_a20_code = 'XMASA20'
+          else
+            assign sn_a20_code = 'A20SAVE10'
+          endif
         endif
+      elsif sn_holiday_active and sn_handle == 'suntneew-m7-4000a-jump-starter-air-compressor' and item.quantity == 1
+        assign sn_is_holiday_special = true
+        if sn_holiday_unit_code == ''
+          assign sn_holiday_unit_code = 'XMASM7'
+        endif
+      elsif sn_holiday_active and sn_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' and item.quantity == 1
+        assign sn_is_holiday_special = true
+        assign sn_holiday_unit_code = 'RVXMAS20'
       endif
 
       assign sn_is_multipack = false
@@ -54,17 +91,21 @@
         assign sn_is_multipack = true
       endif
 
-      if sn_is_g31 == false and sn_is_a20 == false and item.quantity == 1 and sn_is_multipack == false and sn_item_price >= sn_min_subtotal_cents
+      if sn_is_g31 == false and sn_is_a20 == false and sn_is_holiday_special == false and item.quantity == 1 and sn_is_multipack == false and sn_item_price >= sn_min_subtotal_cents
         assign sn_has_single_eligible = true
       endif
     endfor
 
     assign sn_cart_orig_total = cart.original_total_price | default: cart.total_price | default: 0
 
-    if sn_g31_code != blank
+    if sn_holiday_active and sn_has_gift_battery and sn_has_kp700
+      assign sn_fallback_code = ''
+    elsif sn_g31_code != blank
       assign sn_fallback_code = sn_g31_code
     elsif sn_a20_code != blank
       assign sn_fallback_code = sn_a20_code
+    elsif sn_holiday_unit_code != blank
+      assign sn_fallback_code = sn_holiday_unit_code
     elsif sn_has_single_eligible and sn_cart_orig_total >= sn_min_subtotal_cents and sn_promo_code != blank
       assign sn_fallback_code = sn_promo_code
     endif

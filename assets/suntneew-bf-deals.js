@@ -3,10 +3,17 @@
 
   const SESSION_KEY = 'sn_active_promo_code';
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
+  const IS_HOLIDAY_ACTIVE = Date.now() <= Date.parse('2027-01-04T04:59:59Z');
   const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
   const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
   const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
-  const A20_CODES = new Set(['A20SAVE10', 'A20SAVE14', 'A20SAVE26']);
+  const A20_CODES = new Set(['A20SAVE10', 'A20SAVE14', 'A20SAVE26', 'XMASA20', 'XMASA20P2', 'XMASA20P4']);
+  const HOLIDAY_CODES = new Set(['XMASA20', 'XMASA20P2', 'XMASA20P4', 'XMASM7', 'RVXMAS20']);
+  const M7_HANDLE = 'suntneew-m7-4000a-jump-starter-air-compressor';
+  const G24_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24';
+  const RV230_HANDLE = 'suntneew-12-8v-230ah-lifepo4-rv-battery';
+  const RV314_HANDLE = 'suntneew-12-8v-314ah-lifepo4-rv-battery';
+  const KP700_HANDLE = 'suntneew-kb700-fan-jump-starter-7-200mah';
   const A20_2PK_IDS = new Set(['52569105137959', '52569105039655', '52569105236263', '52569105334567']);
   const A20_4PK_IDS = new Set(['52569105170727', '52569105072423', '52569105269031', '52569105367335']);
 
@@ -27,6 +34,9 @@
     const items = Array.isArray(cart?.items) ? cart.items : [];
     let g31Code = '';
     let a20Code = '';
+    let holidayUnitCode = '';
+    let hasGiftBattery = false;
+    let hasKp700 = false;
     let hasEligibleSingle = false;
 
     for (const item of items) {
@@ -35,6 +45,12 @@
       const vid = String(item?.variant_id || '');
       const title = String(item?.variant_title || '');
       const unitCents = Number(item?.original_price ?? item?.price ?? 0);
+
+      if (h === RV230_HANDLE || h === RV314_HANDLE) {
+        hasGiftBattery = true;
+      } else if (h === KP700_HANDLE) {
+        hasKp700 = true;
+      }
 
       if (h === G31_HANDLE) {
         if (vid === '52569095799079') {
@@ -46,22 +62,32 @@
         }
       } else if (h === A20_HANDLE) {
         if (A20_4PK_IDS.has(vid)) {
-          a20Code = 'A20SAVE26';
-        } else if (A20_2PK_IDS.has(vid) && a20Code !== 'A20SAVE26') {
-          a20Code = 'A20SAVE14';
+          a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20P4' : 'A20SAVE26';
+        } else if (A20_2PK_IDS.has(vid) && a20Code !== 'A20SAVE26' && a20Code !== 'XMASA20P4') {
+          a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20P2' : 'A20SAVE14';
         } else if (!A20_2PK_IDS.has(vid) && !A20_4PK_IDS.has(vid) && q > 0 && q < 5 && !a20Code) {
-          a20Code = 'A20SAVE10';
+          a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20' : 'A20SAVE10';
         }
+      } else if (IS_HOLIDAY_ACTIVE && h === G24_HANDLE && q === 1) {
+        holidayUnitCode = 'RVXMAS20';
+      } else if (IS_HOLIDAY_ACTIVE && h === M7_HANDLE && q === 1 && !holidayUnitCode) {
+        holidayUnitCode = 'XMASM7';
       } else if (q === 1 && !/\b(2|4)\s*units?\b/i.test(title) && unitCents >= promoMinCents) {
         hasEligibleSingle = true;
       }
     }
 
+    if (IS_HOLIDAY_ACTIVE && hasGiftBattery && hasKp700) {
+      return '';
+    }
     if (g31Code) {
       return g31Code;
     }
     if (a20Code) {
       return a20Code;
+    }
+    if (holidayUnitCode) {
+      return holidayUnitCode;
     }
     if (hasEligibleSingle && promoCode && promoPct > 0) {
       return promoCode;
@@ -96,7 +122,7 @@
     const promoCode = String(config.promoCode || 'SN5').trim().toUpperCase();
     const promoPct = Math.max(0, Number(config.promoPercent ?? 5));
     const promoMinCents = Math.max(0, Number(config.promoMinCents ?? 4500));
-    const ALLOWED_CODES = new Set([promoCode, ...G31_CODES, ...A20_CODES]);
+    const ALLOWED_CODES = new Set([promoCode, ...G31_CODES, ...A20_CODES, ...HOLIDAY_CODES]);
     const variants = config.variants || {};
     const prices = config.prices || {};
     let isEnded = false;
@@ -209,9 +235,10 @@
           b.classList.toggle('is-active', b === btn);
         });
 
+        const isHolidayPack = IS_HOLIDAY_ACTIVE && key === 'g24' && qty === 1;
         const totalDisplay = unitPrice * qty;
         const totalCompare = unitCompare * qty;
-        const unitFinal = Math.round(unitPrice * (100 - pct)) / 100;
+        const unitFinal = isHolidayPack ? Math.max(0, unitPrice - 20) : Math.round(unitPrice * (100 - pct)) / 100;
         const totalFinal = unitFinal * qty;
 
         const nowEl = card.querySelector('[data-pack-now]');
@@ -227,12 +254,16 @@
           gmcEl.textContent =
             mode === 'auto'
               ? `List: ${fmt(totalDisplay)} · ${fmt(unitFinal)}/unit (${pct}% OFF auto-applied)`
+              : isHolidayPack
+              ? `List price: ${fmt(totalDisplay)} · -$20.00 w/ RVXMAS20`
               : `List price: ${fmt(totalDisplay)} · ${pct}% OFF w/ ${promoCode}`;
         }
         if (barLabelEl) {
           barLabelEl.innerHTML =
             mode === 'auto'
               ? `Auto Bulk <strong>${pct}% OFF</strong> (${qty}× Pack) → <strong>${fmt(totalFinal)}</strong>`
+              : isHolidayPack
+              ? `Code <strong>RVXMAS20</strong> (-$20.00) → <strong>${fmt(totalFinal)}</strong>`
               : `Code <strong>${promoCode}</strong> (${pct}% OFF) → <strong>${fmt(totalFinal)}</strong>`;
         }
         if (giftEl) {
@@ -329,6 +360,16 @@
           }).catch(() => null);
 
           await Promise.all([cookieReq, updateReq]);
+        } else {
+          try {
+            window.sessionStorage.removeItem(SESSION_KEY);
+          } catch {}
+          await fetch(`${root}cart/update.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ discount: '' }),
+          }).catch(() => null);
         }
 
         document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
@@ -364,6 +405,22 @@
         const qty = Math.max(1, Number(btn.dataset.qty || 1));
         if (!vid) return;
         void addItemsAndOpenCart([{ id: vid, quantity: qty }], btn);
+      });
+    });
+
+    rootEl.querySelectorAll('[data-sn-bf-gift-bundle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.snBfGiftBundle;
+        const batVid = Number(variants[key] || 0);
+        const kpVid = Number(variants.kp700 || 51917631881511);
+        if (!batVid || !kpVid) return;
+        void addItemsAndOpenCart(
+          [
+            { id: batVid, quantity: 1 },
+            { id: kpVid, quantity: 1 },
+          ],
+          btn
+        );
       });
     });
 

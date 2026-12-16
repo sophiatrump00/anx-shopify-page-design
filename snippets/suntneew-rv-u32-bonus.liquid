@@ -1,1 +1,56 @@
-{%- comment -%} Disabled post-BFCM (2026-12-01 15:00 CST): G24U32 & RVU32FREE ended; replaced by SN-VOL-* multi-pack & bulk tiers. {%- endcomment -%}
+{%- liquid
+  assign sn_now_ts = 'now' | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_active = false
+  if sn_now_ts <= sn_holiday_end_ts
+    assign sn_holiday_active = true
+  endif
+-%}
+
+{%- if sn_holiday_active -%}
+  {%- liquid
+    assign rv230_handle = 'suntneew-12-8v-230ah-lifepo4-rv-battery'
+    assign rv314_handle = 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+    assign kp700_handle = 'suntneew-kb700-fan-jump-starter-7-200mah'
+    assign kp700_variant_id = '51917631881511'
+
+    assign has_gift_battery = false
+    assign has_kp700 = false
+
+    for item in cart.items
+      assign h = item.product.handle | default: '' | downcase | strip
+      if h == rv230_handle or h == rv314_handle
+        assign has_gift_battery = true
+      elsif h == kp700_handle
+        assign has_kp700 = true
+      endif
+    endfor
+  -%}
+
+  {%- if has_gift_battery -%}
+    {%- liquid
+      assign kp700_prod = all_products[kp700_handle]
+      assign kp700_img = 'suntneew-shop-white-kb700.jpg' | asset_url
+      if kp700_prod != blank and kp700_prod.featured_image != blank
+        assign kp700_img = kp700_prod.featured_image | image_url: width: 160
+      endif
+    -%}
+    <div class="sn-rv-bonus-card is-free" data-sn-rv-bonus-card>
+      {%- if has_kp700 -%}
+        <div class="sn-rv-bonus-banner is-free">
+          <span>✓ FREE KP700 Fan Jump Starter unlocked (-$79.99 auto-applied at checkout)</span>
+        </div>
+      {%- else -%}
+        <div class="sn-rv-bonus-card__row">
+          <img class="sn-rv-bonus-card__img" src="{{ kp700_img }}" alt="SuntNeew KP700 Fan Jump Starter" width="52" height="52" loading="lazy">
+          <div class="sn-rv-bonus-card__info">
+            <span class="sn-rv-bonus-card__badge is-free">FREE HOLIDAY GIFT UNLOCKED</span>
+            <strong class="sn-rv-bonus-card__title">FREE SuntNeew KP700 Fan Jump Starter</strong>
+            <span class="sn-rv-bonus-card__price"><del>$79.99</del> <strong class="is-free">FREE</strong> · + 1-Yr Bonus Warranty &amp; 30-Day Price Match</span>
+          </div>
+          <button type="button" class="sn-rv-bonus-card__btn is-free" data-sn-kp700-bonus-add="{{ kp700_variant_id }}">Claim Free KP700</button>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

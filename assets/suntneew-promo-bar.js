@@ -3,6 +3,7 @@
 
   const SESSION_KEY = 'sn_active_promo_code';
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
+  const IS_HOLIDAY_ACTIVE = Date.now() <= Date.parse('2027-01-04T04:59:59Z');
   const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
   const G31_VARIANT_COUPONS = {
     '51847422509351': { code: 'G31SAVE16', cents: 1600 },
@@ -11,21 +12,43 @@
   };
   const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
   const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
-  const A20_VARIANT_COUPONS = {
-    '51848503001383': { code: 'A20SAVE10', cents: 1000 },
-    '51847425032487': { code: 'A20SAVE10', cents: 1000 },
-    '51864706285863': { code: 'A20SAVE10', cents: 1000 },
-    '51864706318631': { code: 'A20SAVE10', cents: 1000 },
-    '52569105137959': { code: 'A20SAVE14', cents: 1400 },
-    '52569105039655': { code: 'A20SAVE14', cents: 1400 },
-    '52569105236263': { code: 'A20SAVE14', cents: 1400 },
-    '52569105334567': { code: 'A20SAVE14', cents: 1400 },
-    '52569105170727': { code: 'A20SAVE26', cents: 2600 },
-    '52569105072423': { code: 'A20SAVE26', cents: 2600 },
-    '52569105269031': { code: 'A20SAVE26', cents: 2600 },
-    '52569105367335': { code: 'A20SAVE26', cents: 2600 },
-  };
-  const A20_CODES = new Set(['A20SAVE10', 'A20SAVE14', 'A20SAVE26']);
+  const A20_VARIANT_COUPONS = IS_HOLIDAY_ACTIVE
+    ? {
+        '51848503001383': { code: 'XMASA20', cents: 1400 },
+        '51847425032487': { code: 'XMASA20', cents: 1400 },
+        '51864706285863': { code: 'XMASA20', cents: 1400 },
+        '51864706318631': { code: 'XMASA20', cents: 1400 },
+        '52569105137959': { code: 'XMASA20P2', cents: 2200 },
+        '52569105039655': { code: 'XMASA20P2', cents: 2200 },
+        '52569105236263': { code: 'XMASA20P2', cents: 2200 },
+        '52569105334567': { code: 'XMASA20P2', cents: 2200 },
+        '52569105170727': { code: 'XMASA20P4', cents: 4200 },
+        '52569105072423': { code: 'XMASA20P4', cents: 4200 },
+        '52569105269031': { code: 'XMASA20P4', cents: 4200 },
+        '52569105367335': { code: 'XMASA20P4', cents: 4200 },
+      }
+    : {
+        '51848503001383': { code: 'A20SAVE10', cents: 1000 },
+        '51847425032487': { code: 'A20SAVE10', cents: 1000 },
+        '51864706285863': { code: 'A20SAVE10', cents: 1000 },
+        '51864706318631': { code: 'A20SAVE10', cents: 1000 },
+        '52569105137959': { code: 'A20SAVE14', cents: 1400 },
+        '52569105039655': { code: 'A20SAVE14', cents: 1400 },
+        '52569105236263': { code: 'A20SAVE14', cents: 1400 },
+        '52569105334567': { code: 'A20SAVE14', cents: 1400 },
+        '52569105170727': { code: 'A20SAVE26', cents: 2600 },
+        '52569105072423': { code: 'A20SAVE26', cents: 2600 },
+        '52569105269031': { code: 'A20SAVE26', cents: 2600 },
+        '52569105367335': { code: 'A20SAVE26', cents: 2600 },
+      };
+  const A20_CODES = new Set(['A20SAVE10', 'A20SAVE14', 'A20SAVE26', 'XMASA20', 'XMASA20P2', 'XMASA20P4']);
+  const HOLIDAY_CODES = new Set(['XMASA20', 'XMASA20P2', 'XMASA20P4', 'XMASM7', 'RVXMAS20']);
+  const M7_HANDLE = 'suntneew-m7-4000a-jump-starter-air-compressor';
+  const G24_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24';
+  const RV230_HANDLE = 'suntneew-12-8v-230ah-lifepo4-rv-battery';
+  const RV314_HANDLE = 'suntneew-12-8v-314ah-lifepo4-rv-battery';
+  const KP700_HANDLE = 'suntneew-kb700-fan-jump-starter-7-200mah';
+  const KP700_VARIANT_ID = 51917631881511;
   const A20_2PK_IDS = new Set(['52569105137959', '52569105039655', '52569105236263', '52569105334567']);
   const A20_4PK_IDS = new Set(['52569105170727', '52569105072423', '52569105269031', '52569105367335']);
 
@@ -101,7 +124,7 @@
     const clean = String(code || '').trim().toUpperCase();
     if (!clean) return false;
     const cfg = getConfiguredPromo();
-    return clean === cfg.code || G31_CODES.has(clean) || A20_CODES.has(clean);
+    return clean === cfg.code || G31_CODES.has(clean) || A20_CODES.has(clean) || HOLIDAY_CODES.has(clean);
   }
 
   function parseCodeSet(raw) {
@@ -615,9 +638,18 @@
       const items = Array.isArray(cart.items) ? cart.items : [];
       let g31Code = '';
       let a20Code = '';
+      let holidayUnitCode = '';
+      let hasGiftRvBattery = false;
+      let hasKp700 = false;
       for (const item of items) {
         const h = extractItemHandle(item);
         const vid = String(item?.variant_id || '');
+        const qty = Number(item?.quantity || 0);
+        if (h === RV230_HANDLE || h === RV314_HANDLE) {
+          hasGiftRvBattery = true;
+        } else if (h === KP700_HANDLE) {
+          hasKp700 = true;
+        }
         if (h === G31_HANDLE) {
           if (vid === '52569095799079') {
             g31Code = 'G31SAVE119';
@@ -625,23 +657,46 @@
           }
           if (vid === '52569095766311' && g31Code !== 'G31SAVE119') {
             g31Code = 'G31SAVE49';
-          } else if (vid === '51847422509351' && Number(item?.quantity || 0) < 5 && !g31Code) {
+          } else if (vid === '51847422509351' && qty < 5 && !g31Code) {
             g31Code = 'G31SAVE16';
           }
         } else if (h === A20_HANDLE) {
           if (A20_4PK_IDS.has(vid)) {
-            a20Code = 'A20SAVE26';
-          } else if (A20_2PK_IDS.has(vid) && a20Code !== 'A20SAVE26') {
-            a20Code = 'A20SAVE14';
-          } else if (!A20_2PK_IDS.has(vid) && !A20_4PK_IDS.has(vid) && Number(item?.quantity || 0) < 5 && !a20Code) {
-            a20Code = 'A20SAVE10';
+            a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20P4' : 'A20SAVE26';
+          } else if (A20_2PK_IDS.has(vid) && a20Code !== 'A20SAVE26' && a20Code !== 'XMASA20P4') {
+            a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20P2' : 'A20SAVE14';
+          } else if (!A20_2PK_IDS.has(vid) && !A20_4PK_IDS.has(vid) && qty < 5 && !a20Code) {
+            a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20' : 'A20SAVE10';
           }
+        } else if (IS_HOLIDAY_ACTIVE && h === G24_HANDLE && qty === 1) {
+          holidayUnitCode = 'RVXMAS20';
+        } else if (IS_HOLIDAY_ACTIVE && h === M7_HANDLE && qty === 1 && !holidayUnitCode) {
+          holidayUnitCode = 'XMASM7';
         }
       }
+
+      if (IS_HOLIDAY_ACTIVE && hasGiftRvBattery && hasKp700) {
+        const hasConfiguredApplied = existingCodes.some((d) => {
+          const c = String(d?.code || '').trim().toUpperCase();
+          return Boolean(c && isConfiguredCode(c));
+        });
+        safeSetSession(SESSION_KEY, '');
+        if (hasConfiguredApplied) {
+          await postDiscountToCart('');
+          const drawer = document.getElementById('cart-drawer');
+          if (drawer && (drawer.open || options.refreshDrawer)) {
+            triggerCartDrawerRefresh('');
+          }
+        }
+        lastAutoSyncSignature = `${itemCount}:FREE_KP700`;
+        return;
+      }
+
       const hasSingleEligibleItem = items.some(
         (item) =>
           extractItemHandle(item) !== G31_HANDLE &&
           extractItemHandle(item) !== A20_HANDLE &&
+          !(IS_HOLIDAY_ACTIVE && (extractItemHandle(item) === G24_HANDLE || extractItemHandle(item) === M7_HANDLE) && Number(item?.quantity || 0) === 1) &&
           Number(item?.quantity || 0) === 1 &&
           !/\b(2|4)\s*units?\b/i.test(String(item?.variant_title || '')) &&
           Number(item?.original_price ?? item?.price ?? 0) >= cfg.minCents
@@ -653,6 +708,8 @@
         targetCode = g31Code;
       } else if (a20Code) {
         targetCode = a20Code;
+      } else if (holidayUnitCode) {
+        targetCode = holidayUnitCode;
       } else if (hasSingleEligibleItem && cartTotal >= cfg.minCents) {
         targetCode = cfg.code;
       }
@@ -734,8 +791,73 @@
       event.target && event.target.closest ? event.target.closest('[data-sn-promo-apply]') : null;
     if (target) {
       void applyPromoCode(target);
+      return;
+    }
+
+    const kpBonusBtn =
+      event.target && event.target.closest ? event.target.closest('[data-sn-kp700-bonus-add]') : null;
+    if (kpBonusBtn) {
+      void addKp700HolidayGift(kpBonusBtn, false);
+      return;
+    }
+
+    const kpBundleBtn =
+      event.target && event.target.closest ? event.target.closest('[data-sn-kp700-bundle-add]') : null;
+    if (kpBundleBtn) {
+      void addKp700HolidayGift(kpBundleBtn, true);
     }
   });
+
+  async function addKp700HolidayGift(btn, includeCurrentBattery) {
+    if (!btn || btn.disabled) return;
+    const prevText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Adding...';
+    try {
+      const root = getRoot();
+      const items = [];
+      if (includeCurrentBattery) {
+        const vid = Number(document.getElementById('selected-variant')?.value || btn.dataset.snKp700BundleAdd || 0);
+        if (vid > 0) items.push({ id: vid, quantity: 1 });
+      }
+      const kpVid = Number(btn.dataset.snKp700BonusAdd || KP700_VARIANT_ID);
+      items.push({ id: kpVid, quantity: 1 });
+
+      const addRes = await fetch(`${root}cart/add.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ items }),
+      });
+      if (!addRes.ok) throw new Error(`Add failed (${addRes.status})`);
+      await addRes.json().catch(() => null);
+
+      safeSetSession(SESSION_KEY, '');
+      await postDiscountToCart('');
+
+      if (window.themeVariables?.settings?.pageType === 'cart' && !includeCurrentBattery) {
+        window.location.reload();
+        return;
+      }
+
+      const drawer = document.getElementById('cart-drawer');
+      if (drawer) {
+        if (typeof drawer.show === 'function') drawer.show();
+        else drawer.setAttribute('open', '');
+      }
+      triggerCartDrawerRefresh('');
+      btn.textContent = '✓ Gift Added';
+      window.setTimeout(() => {
+        if (btn.isConnected) {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      }, 1500);
+    } catch {
+      btn.disabled = false;
+      btn.textContent = prevText;
+    }
+  }
 
   function scheduleSync(checkCart = false, force = false) {
     window.setTimeout(() => {

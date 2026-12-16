@@ -12,6 +12,7 @@
   }
   if (!config || !config.handle || !Array.isArray(config.variants) || !config.variants.length) return;
 
+  const IS_HOLIDAY_ACTIVE = Date.now() <= Date.parse('2027-01-04T04:59:59Z');
   const GROUP_DEFS = {
     A: {
       packPct: { 1: 0, 2: 8, 4: 11 },
@@ -31,11 +32,17 @@
     },
     B_A20: {
       packPct: { 1: 0, 2: 8, 4: 11 },
-      bulkTiers: [
-        { min: 20, pct: 30 },
-        { min: 10, pct: 28 },
-        { min: 5, pct: 26 },
-      ],
+      bulkTiers: IS_HOLIDAY_ACTIVE
+        ? [
+            { min: 20, pct: 33 },
+            { min: 10, pct: 33 },
+            { min: 5, pct: 33 },
+          ]
+        : [
+            { min: 20, pct: 30 },
+            { min: 10, pct: 28 },
+            { min: 5, pct: 26 },
+          ],
     },
     C: {
       packPct: { 1: 0, 2: 8, 4: 11 },

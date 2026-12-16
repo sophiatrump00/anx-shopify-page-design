@@ -9,13 +9,29 @@
   assign promo_min_usd = settings.sn_promo_min_subtotal | default: 45 | plus: 0
   assign min_subtotal_cents = promo_min_usd | times: 100
 
+  assign sn_now_ts = 'now' | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_active = false
+  if sn_now_ts <= sn_holiday_end_ts
+    assign sn_holiday_active = true
+  endif
+
   assign is_a20_handle = false
   assign is_g31_handle = false
+  assign is_m7_handle = false
+  assign is_g24_handle = false
+  assign is_gift_rv_handle = false
   if product != blank
     if product.handle == 'suntneew-a20-jump-starter-8000mah'
       assign is_a20_handle = true
     elsif product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
       assign is_g31_handle = true
+    elsif product.handle == 'suntneew-m7-4000a-jump-starter-air-compressor'
+      assign is_m7_handle = true
+    elsif product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24'
+      assign is_g24_handle = true
+    elsif product.handle == 'suntneew-12-8v-230ah-lifepo4-rv-battery' or product.handle == 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+      assign is_gift_rv_handle = true
     endif
   endif
 
@@ -47,20 +63,45 @@
         assign fixed_coupon_label = '$16'
     endcase
   elsif is_a20_handle
-    case pdp_variant_id_str
-      when '52569105170727', '52569105072423', '52569105269031', '52569105367335'
-        assign fixed_coupon_code = 'A20SAVE26'
-        assign fixed_coupon_cents = 2600
-        assign fixed_coupon_label = '$26'
-      when '52569105137959', '52569105039655', '52569105236263', '52569105334567'
-        assign fixed_coupon_code = 'A20SAVE14'
-        assign fixed_coupon_cents = 1400
-        assign fixed_coupon_label = '$14'
-      else
-        assign fixed_coupon_code = 'A20SAVE10'
-        assign fixed_coupon_cents = 1000
-        assign fixed_coupon_label = '$10'
-    endcase
+    if sn_holiday_active
+      case pdp_variant_id_str
+        when '52569105170727', '52569105072423', '52569105269031', '52569105367335'
+          assign fixed_coupon_code = 'XMASA20P4'
+          assign fixed_coupon_cents = 4200
+          assign fixed_coupon_label = '$42'
+        when '52569105137959', '52569105039655', '52569105236263', '52569105334567'
+          assign fixed_coupon_code = 'XMASA20P2'
+          assign fixed_coupon_cents = 2200
+          assign fixed_coupon_label = '$22'
+        else
+          assign fixed_coupon_code = 'XMASA20'
+          assign fixed_coupon_cents = 1400
+          assign fixed_coupon_label = '$14'
+      endcase
+    else
+      case pdp_variant_id_str
+        when '52569105170727', '52569105072423', '52569105269031', '52569105367335'
+          assign fixed_coupon_code = 'A20SAVE26'
+          assign fixed_coupon_cents = 2600
+          assign fixed_coupon_label = '$26'
+        when '52569105137959', '52569105039655', '52569105236263', '52569105334567'
+          assign fixed_coupon_code = 'A20SAVE14'
+          assign fixed_coupon_cents = 1400
+          assign fixed_coupon_label = '$14'
+        else
+          assign fixed_coupon_code = 'A20SAVE10'
+          assign fixed_coupon_cents = 1000
+          assign fixed_coupon_label = '$10'
+      endcase
+    endif
+  elsif sn_holiday_active and is_m7_handle
+    assign fixed_coupon_code = 'XMASM7'
+    assign fixed_coupon_cents = 700
+    assign fixed_coupon_label = '$7'
+  elsif sn_holiday_active and is_g24_handle
+    assign fixed_coupon_code = 'RVXMAS20'
+    assign fixed_coupon_cents = 2000
+    assign fixed_coupon_label = '$20'
   endif
 
   assign use_fixed_coupon = false
@@ -79,19 +120,23 @@
   assign is_applied = false
   assign is_g31_applied = false
   assign is_a20_applied = false
+  assign is_holiday_applied = false
 
   for app in cart.discount_applications
     assign app_code_up = app.title | upcase | strip
     assign wrapped_code = ',' | append: app_code_up | append: ','
-    if app_code_up == promo_code or app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119' or app_code_up == 'A20SAVE10' or app_code_up == 'A20SAVE14' or app_code_up == 'A20SAVE26'
+    if app_code_up == promo_code or app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119' or app_code_up == 'A20SAVE10' or app_code_up == 'A20SAVE14' or app_code_up == 'A20SAVE26' or app_code_up == 'XMASA20' or app_code_up == 'XMASA20P2' or app_code_up == 'XMASA20P4' or app_code_up == 'XMASM7' or app_code_up == 'RVXMAS20'
       if app_code_up == active_pdp_code or promo_context == 'cart'
         assign is_applied = true
       endif
       if app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
         assign is_g31_applied = true
       endif
-      if app_code_up == 'A20SAVE10' or app_code_up == 'A20SAVE14' or app_code_up == 'A20SAVE26'
+      if app_code_up == 'A20SAVE10' or app_code_up == 'A20SAVE14' or app_code_up == 'A20SAVE26' or app_code_up == 'XMASA20' or app_code_up == 'XMASA20P2' or app_code_up == 'XMASA20P4'
         assign is_a20_applied = true
+      endif
+      if app_code_up == 'XMASM7' or app_code_up == 'RVXMAS20'
+        assign is_holiday_applied = true
       endif
       unless applied_codes_csv contains wrapped_code
         assign applied_codes_csv = applied_codes_csv | append: app_code_up | append: ','
@@ -145,6 +190,27 @@
       {% endif %}
       data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
     >
+      {%- if sn_holiday_active and is_gift_rv_handle -%}
+        {%- liquid
+          assign kp700_pdp_prod = all_products['suntneew-kb700-fan-jump-starter-7-200mah']
+          assign kp700_pdp_img = 'suntneew-shop-white-kb700.jpg' | asset_url
+          if kp700_pdp_prod != blank and kp700_pdp_prod.featured_image != blank
+            assign kp700_pdp_img = kp700_pdp_prod.featured_image | image_url: width: 140
+          endif
+        -%}
+        <div class="sn-rv-bonus-card is-free" style="margin-bottom: 10px;">
+          <div class="sn-rv-bonus-card__row">
+            <img class="sn-rv-bonus-card__img" src="{{ kp700_pdp_img }}" alt="Free SuntNeew KP700 Jump Starter" width="48" height="48" loading="lazy">
+            <div class="sn-rv-bonus-card__info">
+              <span class="sn-rv-bonus-card__badge is-free">HOLIDAY GIFT INCLUDED</span>
+              <strong class="sn-rv-bonus-card__title">FREE $79.99 KP700 Fan Jump Starter + 1-Yr Bonus Warranty</strong>
+              <span class="sn-rv-bonus-card__price">Includes 30-Day Price Match · Auto-unlocked in cart</span>
+            </div>
+            <button type="button" class="sn-rv-bonus-card__btn is-free" data-sn-kp700-bundle-add="{{ pdp_variant_id_str }}">Add w/ Free Gift</button>
+          </div>
+        </div>
+      {%- endif -%}
+
       <button
         type="button"
         class="sn-coupon-toggle{% if is_applied %} is-applied{% endif %}"
@@ -202,11 +268,27 @@
       assign a20_cart_code = ''
       assign a20_cart_label = ''
       assign a20_cart_cents = 0
+      assign holiday_cart_code = ''
+      assign holiday_cart_label = ''
+      assign holiday_cart_cents = 0
+      assign holiday_cart_cond = ''
+      assign has_gift_rv_cart = false
+      assign has_kp700_cart = false
+
       for item in cart.items
         assign item_vid_str = item.variant_id | append: ''
+        assign item_handle = item.product.handle | default: '' | downcase | strip
         assign is_g31_item = false
         assign is_a20_item = false
-        if item.product.handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+        assign is_holiday_item = false
+
+        if item_handle == 'suntneew-12-8v-230ah-lifepo4-rv-battery' or item_handle == 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+          assign has_gift_rv_cart = true
+        elsif item_handle == 'suntneew-kb700-fan-jump-starter-7-200mah'
+          assign has_kp700_cart = true
+        endif
+
+        if item_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
           assign is_g31_item = true
           if item_vid_str == '52569095799079'
             assign g31_cart_code = 'G31SAVE119'
@@ -221,25 +303,57 @@
             assign g31_cart_label = '$16 OFF'
             assign g31_cart_cents = 1600
           endif
-        elsif item.product.handle == 'suntneew-a20-jump-starter-8000mah'
+        elsif item_handle == 'suntneew-a20-jump-starter-8000mah'
           assign is_a20_item = true
           if item_vid_str == '52569105170727' or item_vid_str == '52569105072423' or item_vid_str == '52569105269031' or item_vid_str == '52569105367335'
-            assign a20_cart_code = 'A20SAVE26'
-            assign a20_cart_label = '$26 OFF'
-            assign a20_cart_cents = 2600
+            if sn_holiday_active
+              assign a20_cart_code = 'XMASA20P4'
+              assign a20_cart_label = '$42 OFF'
+              assign a20_cart_cents = 4200
+            else
+              assign a20_cart_code = 'A20SAVE26'
+              assign a20_cart_label = '$26 OFF'
+              assign a20_cart_cents = 2600
+            endif
           elsif item_vid_str == '52569105137959' or item_vid_str == '52569105039655' or item_vid_str == '52569105236263' or item_vid_str == '52569105334567'
-            if a20_cart_code != 'A20SAVE26'
-              assign a20_cart_code = 'A20SAVE14'
-              assign a20_cart_label = '$14 OFF'
-              assign a20_cart_cents = 1400
+            if a20_cart_code != 'A20SAVE26' and a20_cart_code != 'XMASA20P4'
+              if sn_holiday_active
+                assign a20_cart_code = 'XMASA20P2'
+                assign a20_cart_label = '$22 OFF'
+                assign a20_cart_cents = 2200
+              else
+                assign a20_cart_code = 'A20SAVE14'
+                assign a20_cart_label = '$14 OFF'
+                assign a20_cart_cents = 1400
+              endif
             endif
           elsif item.quantity < 5 and a20_cart_code == ''
-            assign a20_cart_code = 'A20SAVE10'
-            assign a20_cart_label = '$10 OFF'
-            assign a20_cart_cents = 1000
+            if sn_holiday_active
+              assign a20_cart_code = 'XMASA20'
+              assign a20_cart_label = '$14 OFF'
+              assign a20_cart_cents = 1400
+            else
+              assign a20_cart_code = 'A20SAVE10'
+              assign a20_cart_label = '$10 OFF'
+              assign a20_cart_cents = 1000
+            endif
+          endif
+        elsif sn_holiday_active and item_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' and item.quantity == 1
+          assign is_holiday_item = true
+          assign holiday_cart_code = 'RVXMAS20'
+          assign holiday_cart_label = '$20 OFF'
+          assign holiday_cart_cents = 2000
+          assign holiday_cart_cond = 'G24 Holiday Deal'
+        elsif sn_holiday_active and item_handle == 'suntneew-m7-4000a-jump-starter-air-compressor' and item.quantity == 1
+          assign is_holiday_item = true
+          if holiday_cart_code == ''
+            assign holiday_cart_code = 'XMASM7'
+            assign holiday_cart_label = '$7 OFF'
+            assign holiday_cart_cents = 700
+            assign holiday_cart_cond = 'M7 Holiday Deal'
           endif
         endif
-        if is_g31_item == false and is_a20_item == false and item.quantity == 1
+        if is_g31_item == false and is_a20_item == false and is_holiday_item == false and item.quantity == 1
           assign has_single_unit_item = true
         endif
       endfor
@@ -247,8 +361,26 @@
       if cart.total_price >= min_subtotal_cents and has_single_unit_item
         assign cart_eligible = true
       endif
+      assign free_gift_paired = false
+      if sn_holiday_active and has_gift_rv_cart and has_kp700_cart
+        assign free_gift_paired = true
+      endif
     -%}
-    {%- if is_applied and applied_amount > 0 -%}
+    {%- if free_gift_paired -%}
+      <div
+        class="sn-promo-bar sn-promo-bar--cart sn-promo-bar--cart-clean"
+        data-sn-promo-bar
+        data-sn-context="cart"
+        data-sn-promo-group="coupon"
+        data-sn-promo-code="{{ promo_code | escape }}"
+        data-sn-promo-percent="{{ promo_pct }}"
+        data-sn-promo-min-cents="{{ min_subtotal_cents }}"
+        data-sn-promo-min-usd="{{ promo_min_usd }}"
+        data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
+      >
+        <p class="sn-promo-bar__status" data-sn-promo-status role="status" aria-live="polite" hidden></p>
+      </div>
+    {%- elsif is_applied and applied_amount > 0 -%}
       <div
         class="sn-promo-bar sn-promo-bar--cart sn-promo-bar--cart-clean"
         data-sn-promo-bar
@@ -333,6 +465,37 @@
             <span class="sn-promo-chip__cond">A20 Special</span>
             <span class="sn-promo-chip__cta" data-sn-promo-cta>
               {%- if is_a20_applied -%}✓ Applied{%- else -%}Apply{%- endif -%}
+            </span>
+          </button>
+        </div>
+        <p class="sn-promo-bar__status" data-sn-promo-status role="status" aria-live="polite" hidden></p>
+      </div>
+    {%- elsif holiday_cart_code != blank -%}
+      <div
+        class="sn-promo-bar sn-promo-bar--cart"
+        data-sn-promo-bar
+        data-sn-context="cart"
+        data-sn-promo-group="coupon"
+        data-sn-promo-code="{{ promo_code | escape }}"
+        data-sn-promo-percent="{{ promo_pct }}"
+        data-sn-promo-min-cents="{{ min_subtotal_cents }}"
+        data-sn-promo-min-usd="{{ promo_min_usd }}"
+        data-sn-fixed-code="{{ holiday_cart_code | escape }}"
+        data-sn-fixed-cents="{{ holiday_cart_cents }}"
+        data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
+      >
+        <div class="sn-promo-bar__chips sn-promo-bar__chips--flush">
+          <button
+            type="button"
+            class="sn-promo-chip{% if is_holiday_applied %} is-applied{% endif %}"
+            data-sn-promo-apply="{{ holiday_cart_code | escape }}"
+            aria-pressed="{% if is_holiday_applied %}true{% else %}false{% endif %}"
+          >
+            <strong class="sn-promo-chip__amount">{{ holiday_cart_label }}</strong>
+            <code class="sn-promo-chip__code">{{ holiday_cart_code }}</code>
+            <span class="sn-promo-chip__cond">{{ holiday_cart_cond }}</span>
+            <span class="sn-promo-chip__cta" data-sn-promo-cta>
+              {%- if is_holiday_applied -%}✓ Applied{%- else -%}Apply{%- endif -%}
             </span>
           </button>
         </div>
