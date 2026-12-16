@@ -166,6 +166,7 @@
         <div class="product-summary" id="sales-summary">
           <p class="eyebrow" id="sn-home-eyebrow">SUNTNEEW EU / {{ upper_code }}</p>
           <h1 id="sn-home-title">{{ product.title | escape }}</h1>
+          {% render 'suntneew-eu-judgeme', placement: 'badge', is_de: is_de %}
           <p class="product-spec-line" id="sn-home-spec-line"></p>
 
           <div class="eu-price-block">
@@ -237,6 +238,7 @@
         <a href="#specs" role="tab" aria-selected="false" data-pdp-tab="specs">{% if is_de %}Technische Daten{% else %}Specifications{% endif %}</a>
         <a href="#freight" role="tab" aria-selected="false" data-pdp-tab="freight">{% if is_de %}Montage &amp; Spedition{% else %}Install &amp; Freight{% endif %}</a>
         <a href="#docs" role="tab" aria-selected="false" data-pdp-tab="docs"><span>{% if is_de %}Dokumente &amp; Support{% else %}Docs &amp; Support{% endif %}</span> <span class="nav-badge">EU</span></a>
+        {% render 'suntneew-eu-judgeme', placement: 'tab', is_de: is_de %}
         <a href="#faq" role="tab" aria-selected="false" data-pdp-tab="faq">FAQ</a>
       </nav>
 
@@ -398,6 +400,8 @@
             </div>
           </section>
         </div>
+
+        {% render 'suntneew-eu-judgeme', placement: 'panel', is_de: is_de %}
 
         <div class="pdp-tab-panel" data-tab-panel="faq" hidden>
           <section class="pdp-section sn-faq-section" id="faq">

@@ -244,6 +244,7 @@
         <div class="product-summary" id="sales-summary">
           <p class="eyebrow" id="product-eyebrow">SUNTNEEW EU / {{ upper_code }}{% if m_code == 'g31' %} · {% if is_de %}IP65 ZERTIFIZIERT{% else %}IP65 CERTIFIED{% endif %}{% endif %}</p>
           <h1 id="product-title">{{ product.title }}</h1>
+          {% render 'suntneew-eu-judgeme', placement: 'badge', is_de: is_de %}
           <p class="product-spec-line" id="product-spec-line"></p>
 
           <div class="eu-price-block">
@@ -306,6 +307,7 @@
         <a href="#specs" role="tab" aria-selected="false" data-pdp-tab="specs">{% if is_de %}Technische Daten{% else %}Specifications{% endif %}</a>
         <a href="#box" role="tab" aria-selected="false" data-pdp-tab="box">{% if is_de %}Lieferumfang{% else %}In the Box{% endif %}</a>
         <a href="#manuals" role="tab" aria-selected="false" data-pdp-tab="manuals"><span>{% if is_de %}Handbuch{% else %}Manual{% endif %}</span> <span class="nav-badge">PDF</span></a>
+        {% render 'suntneew-eu-judgeme', placement: 'tab', is_de: is_de %}
         <a href="#faq" role="tab" aria-selected="false" data-pdp-tab="faq">FAQ</a>
       </nav>
 
@@ -429,6 +431,8 @@
             </div>
           </section>
         </div>
+
+        {% render 'suntneew-eu-judgeme', placement: 'panel', is_de: is_de %}
 
         <div class="pdp-tab-panel" data-tab-panel="faq" hidden>
           <section class="pdp-section sn-faq-section" id="faq">

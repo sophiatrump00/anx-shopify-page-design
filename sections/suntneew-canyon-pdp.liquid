@@ -206,6 +206,7 @@
     <div class="pdp-info">
       <span class="pdp-eyebrow">{{ eyebrow_text }}</span>
       <h1 class="pdp-h1">{{ product.title | escape }}</h1>
+      {% render 'suntneew-eu-judgeme', placement: 'badge', is_de: is_de %}
       <p class="pdp-sub">{{ sub_text }}</p>
 
       <div class="pdp-price-row">
@@ -648,6 +649,8 @@
       <details><summary>What warranty covers jump starters in Europe?</summary><p>All SuntNeew 12V jump starters carry a 2-year EU limited warranty plus a 14-day statutory EU return window.</p></details>
     {%- endif -%}
   </div>
+
+  {% render 'suntneew-eu-judgeme', placement: 'panel', is_de: is_de, standalone: true %}
 </section>
 
 <script type="application/json" id="pdp-variants-json">{{ product.variants | json }}</script>

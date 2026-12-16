@@ -2696,3 +2696,111 @@
     font-size: 11.5px;
   }
 }
+
+/* Judge.me EU Integration (Canyon-matched) */
+.sn-eu-jdgm-badge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 10px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+.sn-eu-jdgm-badge-link:hover {
+  opacity: 0.82;
+}
+.sn-eu-jdgm-badge-link[hidden] {
+  display: none !important;
+}
+.sn-eu-jdgm-badge-link .jdgm-prev-badge__text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3f3f46;
+  margin-left: 6px;
+}
+.sn-eu-tab-reviews .nav-star {
+  color: #f46b22;
+}
+.sn-eu-tab-reviews .nav-count {
+  font-size: 12px;
+  opacity: 0.72;
+  font-weight: 600;
+}
+.sn-eu-reviews-section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+}
+.sn-eu-reviews-section--standalone {
+  margin-top: 44px;
+  padding-inline: 0;
+}
+.sn-eu-reviews-head {
+  margin-bottom: 20px;
+}
+.sn-eu-reviews-head .eyebrow {
+  margin-bottom: 6px;
+}
+.sn-eu-reviews-head h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #18181b;
+}
+.sn-eu-jdgm-surface {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+.sn-eu-jdgm-surface .jdgm-rev-widg {
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.sn-eu-review-disclosure {
+  margin-top: 14px;
+  background: #f8f8f7;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #52525b;
+}
+.sn-eu-review-disclosure summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #27272a;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sn-eu-review-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.sn-eu-review-disclosure summary::after {
+  content: '+';
+  font-size: 15px;
+  color: #71717a;
+  margin-left: 12px;
+}
+.sn-eu-review-disclosure[open] summary::after {
+  content: '−';
+}
+.sn-eu-review-disclosure p {
+  margin: 8px 0 0;
+}
+@media (max-width: 639px) {
+  .sn-eu-reviews-section {
+    padding: 28px 16px 40px;
+  }
+  .sn-eu-jdgm-surface {
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+}

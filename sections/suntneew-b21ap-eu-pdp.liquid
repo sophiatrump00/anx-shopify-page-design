@@ -262,6 +262,7 @@
         <div class="product-summary" id="sales-summary">
           <p class="eyebrow" data-i18n="heroEyebrow">B21AP · 12V STARTHILFE &amp; KOMPRESSOR</p>
           <h1 data-i18n="heroTitle">{% if is_de %}SuntNeew B21AP 12V Starthilfegerät 5.000 A mit 11 BAR Kompressor{% else %}SuntNeew B21AP 12V 5,000A Jump Starter with 11 BAR Air Compressor{% endif %}</h1>
+          {% render 'suntneew-eu-judgeme', placement: 'badge', is_de: is_de %}
           <p class="product-spec-line" data-i18n="heroSpecLine">{% if is_de %}Geprüft für −10 °C bis +45 °C · EVA-Hartschalenkoffer (1,2 kg Gerät / 1,95 kg Set){% else %}Rated −10 °C to +45 °C · EVA Hard Case (1.2 kg unit / 1.95 kg kit){% endif %}</p>
 
           <!-- Live Shopify EUR Price Block -->
@@ -377,7 +378,7 @@
         <a id="b21ap-tab-specs" href="#specs" role="tab" aria-selected="false" aria-controls="b21ap-panel-specs" tabindex="-1" data-pdp-tab="specs" data-i18n="tabSpecs">{% if is_de %}Technische Daten{% else %}Technical Specs{% endif %}</a>
         <a id="b21ap-tab-box" href="#box" role="tab" aria-selected="false" aria-controls="b21ap-panel-box" tabindex="-1" data-pdp-tab="box" data-i18n="tabBox">{% if is_de %}Lieferumfang{% else %}In the Box{% endif %}</a>
         <a id="b21ap-tab-manuals" href="#manuals" role="tab" aria-selected="false" aria-controls="b21ap-panel-manuals" tabindex="-1" data-pdp-tab="manuals"><span data-i18n="tabManual">{% if is_de %}Handbuch{% else %}Manual{% endif %}</span> <span class="nav-badge">PDF</span></a>
-        <a id="b21ap-tab-reviews" href="#reviews" role="tab" aria-selected="false" aria-controls="b21ap-panel-reviews" tabindex="-1" data-pdp-tab="reviews"><span class="nav-star" aria-hidden="true">★</span> <span data-i18n="tabReviews">{% if is_de %}Bewertungen{% else %}Reviews{% endif %}</span> <span class="nav-count">(EU)</span></a>
+        {% render 'suntneew-eu-judgeme', placement: 'tab', is_de: is_de, tab_id: 'b21ap-tab-reviews', panel_id: 'b21ap-panel-reviews' %}
         <a id="b21ap-tab-faq" href="#faq" role="tab" aria-selected="false" aria-controls="b21ap-panel-faq" tabindex="-1" data-pdp-tab="faq">FAQ</a>
       </nav>
 
@@ -774,16 +775,7 @@
         </div>
 
         <!-- TAB 5: REVIEWS -->
-        <div class="pdp-tab-panel" id="b21ap-panel-reviews" role="tabpanel" aria-labelledby="b21ap-tab-reviews" data-tab-panel="reviews" hidden>
-          <section class="pdp-section" id="reviews">
-            <div class="eu-reviews-empty">
-              <span class="eu-reviews-empty__badge" data-i18n="revBadge">Judge.me EU · Marktstart Europa</span>
-              <h3 data-i18n="revTitle">Verifizierte EU-Kundenbewertungen</h3>
-              <p data-i18n="revBody">Für den europäischen Shop werden ausschließlich verifizierte EU-Käuferbewertungen angezeigt (US-Bewertungen werden bewusst nicht importiert). Nach Eingang der ersten DE/EU-Bestellungen erscheinen hier verifizierte Rezensionen.</p>
-              <a class="sn-btn sn-btn--secondary" href="{{ p_prefix }}/pages/support" data-i18n="revBtn">Fragen oder Support-Anfrage senden →</a>
-            </div>
-          </section>
-        </div>
+        {% render 'suntneew-eu-judgeme', placement: 'panel', is_de: is_de, tab_id: 'b21ap-tab-reviews', panel_id: 'b21ap-panel-reviews' %}
 
         <!-- TAB 6: FAQ -->
         <div class="pdp-tab-panel" id="b21ap-panel-faq" role="tabpanel" aria-labelledby="b21ap-tab-faq" data-tab-panel="faq" hidden>
