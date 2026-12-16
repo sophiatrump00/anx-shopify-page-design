@@ -190,7 +190,17 @@
       {% endif %}
       data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
     >
-      {%- if sn_holiday_active and is_gift_rv_handle -%}
+      {%- if sn_holiday_active and is_g31_handle -%}
+        <div class="sn-rv-bonus-card is-free" style="margin-bottom: 10px;">
+          <div class="sn-rv-bonus-card__row">
+            <div class="sn-rv-bonus-card__info">
+              <span class="sn-rv-bonus-card__badge is-free">HOLIDAY RV BREAKTHROUGH</span>
+              <strong class="sn-rv-bonus-card__title">Group 31 100Ah IP65 Bluetooth — $189 (1-Pack) · $349.99 (2-Pack) · $679.99 (4-Pack)</strong>
+              <span class="sn-rv-bonus-card__price">Includes 1-Yr Bonus Warranty + 30-Day Price Match · Ends Jan 3 EST</span>
+            </div>
+          </div>
+        </div>
+      {%- elsif sn_holiday_active and is_gift_rv_handle -%}
         {%- liquid
           assign kp700_pdp_prod = all_products['suntneew-kb700-fan-jump-starter-7-200mah']
           assign kp700_pdp_img = 'suntneew-shop-white-kb700.jpg' | asset_url
