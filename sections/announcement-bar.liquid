@@ -1,4 +1,21 @@
-{%- if section.blocks.size > 0 -%}
+{%- liquid
+  assign sn_now_ts = 'now' | date: '%s' | plus: 0
+  assign sn_holiday_start_ts = '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_active = false
+  if sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
+    assign sn_holiday_active = true
+  endif
+  assign sn_only_holiday_bar = false
+  if section.blocks.size == 1 and section.blocks.first.settings.text contains 'Holiday & Year-End Sale'
+    assign sn_only_holiday_bar = true
+  endif
+  assign sn_render_announcement = true
+  if sn_only_holiday_bar and sn_holiday_active == false
+    assign sn_render_announcement = false
+  endif
+-%}
+{%- if sn_render_announcement and section.blocks.size > 0 -%}
   {%- unless request.page_type != 'index' and section.settings.show_on_homepage_only -%}
     {%- comment -%}
       ------------------------------------------------------------------------------------------------------------------------

@@ -241,9 +241,26 @@
 {%- endcomment -%}
 
 {%- assign slideshow_id = 'slideshow-' | append: section.id -%}
+{%- liquid
+  assign sn_now_ts = 'now' | date: '%s' | plus: 0
+  assign sn_holiday_start_ts = '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_active = false
+  if sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
+    assign sn_holiday_active = true
+  endif
+  assign sn_rendered_slides = 0
+  for block in section.blocks
+    if block.settings.image_asset == 'suntneew-holiday-2026-hero-desktop.webp' and sn_holiday_active == false
+      continue
+    endif
+    assign sn_rendered_slides = sn_rendered_slides | plus: 1
+  endfor
+  assign sn_slide_idx = 0
+-%}
 
 <x-slideshow
-  class="slideshow {% unless section.settings.full_width %}slideshow--boxed{% endunless %} {% if section.blocks.size > 1 %}slideshow--multiple-slides{% endif %}"
+  class="slideshow {% unless section.settings.full_width %}slideshow--boxed{% endunless %} {% if sn_rendered_slides > 1 %}slideshow--multiple-slides{% endif %}"
   {% if section.settings.allow_transparent_header %}
     allow-transparent-header
   {% endif %}
@@ -265,7 +282,7 @@
     {% endif %}
     role="region"
   >
-    {%- unless section.blocks.size == 1 or section.settings.controls_type contains 'arrows' -%}
+    {%- unless sn_rendered_slides == 1 or section.settings.controls_type contains 'arrows' -%}
       <custom-cursor class="slideshow__cursor circle-button circle-button--lg circle-button--fill" aria-hidden="true">
         {%- render 'icon' with 'chevron-right' -%}
 
@@ -276,6 +293,14 @@
     {%- endunless -%}
 
     {%- for block in section.blocks -%}
+      {%- if block.settings.image_asset == 'suntneew-holiday-2026-hero-desktop.webp' and sn_holiday_active == false -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign sn_slide_idx = sn_slide_idx | plus: 1 -%}
+      {%- assign is_first_slide = false -%}
+      {%- if sn_slide_idx == 1 -%}
+        {%- assign is_first_slide = true -%}
+      {%- endif -%}
       {%- assign is_poster_slide = false -%}
       {%- if block.settings.subheading == blank and block.settings.title == blank -%}
         {%- assign is_poster_slide = true -%}
@@ -287,8 +312,8 @@
 
           {%- if block.type == 'image' -%}
             {%- if block.settings.image != blank -%}
-              {%- capture loading_strategy -%}{% if forloop.first %}eager{% else %}lazy{% endif %}{%- endcapture -%}
-              {%- capture fetch_priority -%}{% if forloop.first %}high{% else %}low{% endif %}{%- endcapture -%}
+              {%- capture loading_strategy -%}{% if is_first_slide %}eager{% else %}lazy{% endif %}{%- endcapture -%}
+              {%- capture fetch_priority -%}{% if is_first_slide %}high{% else %}low{% endif %}{%- endcapture -%}
 
               <picture>
                 {%- if block.settings.mobile_image != blank -%}
@@ -317,8 +342,8 @@
                   alt="{{ block.settings.title | default: 'SuntNeew Cyber Monday Super Sale' | escape }}"
                   width="1920"
                   height="960"
-                  loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-                  {% if forloop.first %}fetchpriority="high"{% endif %}
+                  loading="{% if is_first_slide %}eager{% else %}lazy{% endif %}"
+                  {% if is_first_slide %}fetchpriority="high"{% endif %}
                 >
               </picture>
             {%- else -%}
@@ -381,12 +406,16 @@
                 {%- endif -%}
 
                 {%- if block.settings.title != blank -%}
-                  {%- if block.settings.heading_tag == 'h1' -%}
-                    <h1 class="{{ block.settings.heading_tag }}" data-sequence="heading">
+                  {%- assign effective_heading_tag = block.settings.heading_tag -%}
+                  {%- if sn_holiday_active == false and is_first_slide and block.settings.heading_tag == 'h2' -%}
+                    {%- assign effective_heading_tag = 'h1' -%}
+                  {%- endif -%}
+                  {%- if effective_heading_tag == 'h1' -%}
+                    <h1 class="{{ effective_heading_tag }}" data-sequence="heading">
                       {%- render 'styled-text', content: block.settings.title, apparition_effect: true -%}
                     </h1>
                   {%- else -%}
-                    <p class="{{ block.settings.heading_tag }}" data-sequence="heading">
+                    <p class="{{ effective_heading_tag }}" data-sequence="heading">
                       {%- render 'styled-text', content: block.settings.title, apparition_effect: true -%}
                     </p>
                   {%- endif -%}
@@ -404,7 +433,7 @@
       {%- if is_poster_slide -%}
         <div
           id="block-{{ block.id }}"
-          class="slideshow__slide slideshow__slide--poster {% if forloop.first %}is-selected{% endif %}"
+          class="slideshow__slide slideshow__slide--poster {% if is_first_slide %}is-selected{% endif %}"
           data-slide-type="{{ block.type }}"
           role="group"
           {{ block.shopify_attributes }}
@@ -415,7 +444,7 @@
         <a
           id="block-{{ block.id }}"
           href="{{ block.settings.button_link }}"
-          class="slideshow__slide {% if forloop.first %}is-selected{% endif %}"
+          class="slideshow__slide {% if is_first_slide %}is-selected{% endif %}"
           data-slide-type="{{ block.type }}"
           role="group"
           {{ block.shopify_attributes }}
@@ -425,7 +454,7 @@
       {%- else -%}
         <div
           id="block-{{ block.id }}"
-          class="slideshow__slide {% if forloop.first %}is-selected{% endif %}"
+          class="slideshow__slide {% if is_first_slide %}is-selected{% endif %}"
           data-slide-type="{{ block.type }}"
           role="group"
           {{ block.shopify_attributes }}
@@ -435,7 +464,7 @@
       {%- endif -%}
     {%- endfor -%}
 
-    {%- if section.blocks.size > 1 and section.settings.controls_type != 'none' -%}
+    {%- if sn_rendered_slides > 1 and section.settings.controls_type != 'none' -%}
       <div class="slideshow__controls">
         {%- case section.settings.controls_type -%}
           {%- when 'filled_arrows', 'outline_arrows' -%}
@@ -461,7 +490,7 @@
 
           {%- when 'numbers' -%}
             <page-dots class="numbered-dots" aria-controls="{{ slideshow_id }}">
-              {%- for i in (1..section.blocks.size) -%}
+              {%- for i in (1..sn_rendered_slides) -%}
                 <button type="button" class="numbered-dots__item" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
                   <svg
                     width="100%"
@@ -481,7 +510,7 @@
 
           {%- when 'dots' -%}
             <page-dots class="stretching-dots" aria-controls="{{ slideshow_id }}">
-              {%- for i in (1..section.blocks.size) -%}
+              {%- for i in (1..sn_rendered_slides) -%}
                 <button type="button" class="tap-area" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
                   <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: forloop.index }}</span>
                 </button>

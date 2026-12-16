@@ -3,7 +3,7 @@
 
   const SESSION_KEY = 'sn_active_promo_code';
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
-  const IS_HOLIDAY_ACTIVE = Date.now() <= Date.parse('2027-01-04T04:59:59Z');
+  const IS_HOLIDAY_ACTIVE = Date.now() >= Date.parse('2026-12-17T05:00:00Z') && Date.now() <= Date.parse('2027-01-04T04:59:59Z');
   const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
   const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
   const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';

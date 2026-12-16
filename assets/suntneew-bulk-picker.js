@@ -12,7 +12,7 @@
   }
   if (!config || !config.handle || !Array.isArray(config.variants) || !config.variants.length) return;
 
-  const IS_HOLIDAY_ACTIVE = Date.now() <= Date.parse('2027-01-04T04:59:59Z');
+  const IS_HOLIDAY_ACTIVE = Date.now() >= Date.parse('2026-12-17T05:00:00Z') && Date.now() <= Date.parse('2027-01-04T04:59:59Z');
   const GROUP_DEFS = {
     A: {
       packPct: { 1: 0, 2: 8, 4: 11 },

@@ -1,4 +1,20 @@
-{%- if section.settings.member_drops_entry and section.settings.member_drops_page != blank -%}
+{%- liquid
+  assign sn_now_ts = 'now' | date: '%s' | plus: 0
+  assign sn_holiday_start_ts = '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_active = false
+  if sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
+    assign sn_holiday_active = true
+  endif
+  assign sn_show_drop_link = false
+  if section.settings.member_drops_entry and section.settings.member_drops_page != blank
+    assign sn_show_drop_link = true
+    if section.settings.member_drops_label == 'Holiday Deals' and sn_holiday_active == false
+      assign sn_show_drop_link = false
+    endif
+  endif
+-%}
+{%- if sn_show_drop_link -%}
   <a class="sn-drop-entry sn-drop-entry--{{ placement }}" href="{{ section.settings.member_drops_page.url }}"{% if request.path == section.settings.member_drops_page.url %} aria-current="page"{% endif %}>
     <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 1 3 14h8l-1 9 11-14h-8z"/></svg>
     <span>{{ section.settings.member_drops_label | default: 'Member Drops' | escape }}</span>

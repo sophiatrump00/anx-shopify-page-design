@@ -12,9 +12,10 @@
 
     assign sn_now_ts = 'now' | date: '%s' | plus: 0
     assign sn_cw7_end_ts = '2026-12-07T07:00:00Z' | date: '%s' | plus: 0
+    assign sn_holiday_start_ts = '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
     assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
     assign sn_holiday_active = false
-    if sn_now_ts <= sn_holiday_end_ts
+    if sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
       assign sn_holiday_active = true
     endif
 
