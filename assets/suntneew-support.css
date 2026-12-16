@@ -1042,12 +1042,27 @@
 }
 
 .sn-resource-directory__availability li {
-  padding: 6px 8px;
+  padding: 0;
   border: 1px solid rgb(23 35 49 / .18);
   border-radius: 4px;
   color: #435365;
   font-size: 10px;
   font-weight: 800;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.sn-resource-directory__availability li a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sn-resource-directory__availability li:hover {
+  border-color: #e95416;
+  background: #fff7ed;
+  color: #c2410c;
 }
 
 .sn-resource-directory__copy .sn-support__text-link {

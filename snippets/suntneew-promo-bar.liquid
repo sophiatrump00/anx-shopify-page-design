@@ -260,10 +260,19 @@
         data-sn-promo-min-usd="{{ promo_min_usd }}"
         data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
       >
-        <div class="sn-promo-bar__head">
+        <div class="sn-promo-bar__head sn-promo-bar__head--applied">
           <span class="sn-promo-bar__applied-banner">
             ✓ {{ applied_titles_joined | default: promo_code | escape }} applied (-{{ applied_amount | money }})
           </span>
+          <span class="sn-promo-bar__applied-note">Auto-applied at checkout</span>
+          {%- assign copy_target_code = applied_titles_joined | default: promo_code | strip -%}
+          {%- if copy_target_code != blank -%}
+            <button
+              type="button"
+              class="sn-promo-bar__copy-btn"
+              data-sn-promo-copy="{{ copy_target_code | escape }}"
+            >Copy code</button>
+          {%- endif -%}
         </div>
         <p class="sn-promo-bar__status" data-sn-promo-status role="status" aria-live="polite" hidden></p>
       </div>

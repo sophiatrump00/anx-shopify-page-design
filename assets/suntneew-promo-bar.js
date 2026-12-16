@@ -527,10 +527,16 @@
     const code = String(btn.dataset.snPromoApply || cfg.fixedCode || cfg.code || '').trim().toUpperCase();
     if (!code) return;
 
+    const alreadyPressed = btn.classList.contains('is-applied') || btn.getAttribute('aria-pressed') === 'true';
     safeSetSession(DISMISSED_KEY, '');
     copyCodeSilently(code);
     safeSetSession(SESSION_KEY, code);
     syncAppliedUI(code);
+
+    if (alreadyPressed) {
+      setStatus(bar, `✓ ${code} is already applied — discount applies automatically at checkout.`);
+      return;
+    }
 
     const cartResult = await postDiscountToCart(code);
     const cartData = cartResult && cartResult.data;
@@ -704,6 +710,23 @@
       event.target && event.target.closest ? event.target.closest('[data-sn-coupon-toggle]') : null;
     if (toggleBtn) {
       void togglePromoCoupon(toggleBtn);
+      return;
+    }
+
+    const copyBtn =
+      event.target && event.target.closest ? event.target.closest('[data-sn-promo-copy]') : null;
+    if (copyBtn) {
+      const code = String(copyBtn.dataset.snPromoCopy || '').trim().toUpperCase();
+      if (code) {
+        copyCodeSilently(code);
+        const bar = copyBtn.closest('[data-sn-promo-bar]');
+        const prevLabel = copyBtn.textContent;
+        copyBtn.textContent = 'Copied ✓';
+        setStatus(bar, `Code ${code} copied — already auto-applied at checkout.`);
+        window.setTimeout(() => {
+          if (copyBtn.isConnected) copyBtn.textContent = prevLabel || 'Copy code';
+        }, 2000);
+      }
       return;
     }
 

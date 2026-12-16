@@ -3,8 +3,28 @@
     <h2 class="h4">{{ '404.general.title' | t }}</h2>
     {%- capture button_content -%}{{ '404.general.continue_shopping' | t }}{%- endcapture -%}
     {%- render 'button', content: button_content, href: routes.all_products_collection_url, size: 'xl' -%}
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;font-size:14px;">
+      <a href="/pages/shop" style="text-decoration:underline;">Shop All Products</a>
+      <a href="/collections/rv-batteries" style="text-decoration:underline;">LiFePO4 Batteries</a>
+      <a href="/collections/jump-starters" style="text-decoration:underline;">Jump Starters</a>
+      <a href="/pages/manuals-certifications" style="text-decoration:underline;">Manuals &amp; Support</a>
+      <a href="/search" style="text-decoration:underline;">Search</a>
+    </div>
   </div>
 </div>
+
+<script>
+  (() => {
+    const match = window.location.pathname.match(/^\/(ja|it|de|es|fr|nl|pt|pt-br|ar|pl|zh)(\/.*)?$/i);
+    if (!match) return;
+    const enPath = (match[2] || '/') + window.location.search;
+    fetch(enPath, { method: 'HEAD', redirect: 'follow' })
+      .then((res) => {
+        if (res.ok) window.location.replace(enPath);
+      })
+      .catch(() => {});
+  })();
+</script>
 
 {% schema %}
 {

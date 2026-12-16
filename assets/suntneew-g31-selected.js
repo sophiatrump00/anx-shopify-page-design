@@ -358,7 +358,7 @@
     if (suppressNextZoomClick) { suppressNextZoomClick = false; return; }
     setZoomExpanded(!$('image-dialog').classList.contains('is-zoomed'));
   });
-  $('image-dialog').querySelector('[data-close]').addEventListener('click', () => $('image-dialog').close());
+  $('image-dialog')?.querySelector('[data-close]')?.addEventListener('click', () => $('image-dialog')?.close());
   $('image-dialog').addEventListener('close', () => {
     $('image-dialog').classList.remove('gallery-lightbox', 'is-zoomed');
     zoomDrag = undefined;
@@ -552,7 +552,7 @@
   moveAssurances();
   assurances.querySelectorAll('details').forEach(details => {
     details.addEventListener('toggle', () => { if (details.open) assurances.querySelectorAll('details[open]').forEach(other => { if (other !== details) other.open = false; }); });
-    details.querySelector('.assurance-close').addEventListener('click', () => { details.open = false; details.querySelector('summary').focus({ preventScroll: true }); });
+    details.querySelector('.assurance-close')?.addEventListener('click', () => { details.open = false; details.querySelector('summary')?.focus({ preventScroll: true }); });
   });
   document.addEventListener('pointerdown', event => { if (frame.clientWidth >= 1000 && !assurances.contains(event.target)) assurances.querySelectorAll('details[open]').forEach(details => { details.open = false; }); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !root.querySelector('dialog[open]')) assurances.querySelectorAll('details[open]').forEach(details => { details.open = false; }); });

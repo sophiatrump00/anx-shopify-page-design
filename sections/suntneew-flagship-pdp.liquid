@@ -76,6 +76,11 @@
     font-weight: 700;
     color: #1f2937;
     margin-right: 2px;
+    text-decoration: none;
+  }
+  .sn-flagship-pdp .sn-compliance-strip__label:hover {
+    color: #de580d;
+    text-decoration: underline;
   }
   .sn-flagship-pdp .sn-compliance-strip__label svg {
     width: 14px;
@@ -1244,10 +1249,10 @@
           {%- if section.settings.compliance_docs != blank -%}
             {%- assign strip_docs = section.settings.compliance_docs | newline_to_br | split: '<br />' -%}
             <div class="sn-compliance-strip" aria-label="Verified product compliance documents">
-              <span class="sn-compliance-strip__label">
+              <a class="sn-compliance-strip__label" href="#manuals" data-doc-jump="manuals">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-2.9 8.2-7 10-4.1-1.8-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
                 Verified Docs:
-              </span>
+              </a>
               {%- assign pill_idx = 0 -%}
               {%- assign seen_pills = ',' -%}
               {%- for raw_doc in strip_docs -%}
@@ -1558,7 +1563,7 @@
                     <div class="sn-vs-layout">
                       <div class="sn-vs-stage-card" data-playing="false">
                         <div class="sn-vs-player-frame">
-                          <img class="sn-vs-poster" src="{{ default_poster }}" alt="{{ default_vid.settings.title | escape }}" width="720" height="1280" decoding="async">
+                          <img class="sn-vs-poster" src="{{ default_poster }}" alt="{{ default_vid.settings.title | escape }}" width="720" height="1280" loading="lazy" decoding="async">
                           <video class="sn-vs-inline-video" playsinline webkit-playsinline preload="none" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture data-sn-custom-video poster="{{ default_poster }}" src="{{ default_vid.settings.video_url | escape }}"></video>
                           <button class="sn-vs-play-overlay" type="button" aria-label="Play featured test video"><span class="sn-vs-play-circle">▶</span></button>
                         </div>
@@ -1580,7 +1585,7 @@
                             {%- assign vb_poster = vb.settings.poster_asset | asset_url -%}
                             <button class="sn-vs-thumb-btn" type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-vs-idx="{{ forloop.index }}" data-vs-video="{{ vb.settings.video_url | escape }}" data-vs-poster="{{ vb_poster }}" data-vs-tag="{{ vb.settings.tag | escape }} · {{ vb.settings.duration | escape }}" data-vs-star="{{ vb.settings.is_featured | default: false }}" data-vs-title="{{ vb.settings.title | escape }}" data-vs-desc="{{ vb.settings.description | escape }}" data-vs-modal-title="{{ vb.settings.modal_title | default: vb.settings.title | escape }}" {{ vb.shopify_attributes }}>
                               <span class="sn-vs-thumb-media">
-                                <img src="{{ vb_poster }}" alt="{{ vb.settings.short_label | escape }} clip thumbnail" width="720" height="1280" decoding="async">
+                                <img src="{{ vb_poster }}" alt="{{ vb.settings.short_label | escape }} clip thumbnail" width="720" height="1280" loading="lazy" decoding="async">
                                 <span class="sn-vs-thumb-dur">{{ vb.settings.duration | escape }}</span>
                               </span>
                               <span class="sn-vs-thumb-copy">
@@ -2268,7 +2273,7 @@
                 <div class="sn-box-diagram-wrap">
                   <div class="image-module">
                     <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ box_img_url }}" data-zoom-title="{{ section.settings.model_code | escape }} — In the Box" aria-label="Enlarge {{ section.settings.model_code | escape }} kit diagram">
-                      <img id="sn-box-diagram" src="{{ box_img_url }}" alt="SuntNeew {{ section.settings.model_code | escape }} kit contents" width="1200" height="800" decoding="async" draggable="false">
+                      <img id="sn-box-diagram" src="{{ box_img_url }}" alt="SuntNeew {{ section.settings.model_code | escape }} kit contents" width="1200" height="800" loading="lazy" decoding="async" draggable="false">
                       <span class="zoom-label" aria-hidden="true"></span>
                     </button>
                   </div>

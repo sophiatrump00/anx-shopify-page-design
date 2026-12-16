@@ -89,9 +89,15 @@
               <h2><a href="{{ resource_url }}">{{ block.settings.title }}</a></h2>
               <p class="sn-resource-directory__description">{{ block.settings.description }}</p>
               <ul class="sn-resource-directory__availability" role="list" aria-label="{{ section.settings.available_resources_label | escape }}">
-                <li>{{ block.settings.online_label }}</li>
-                <li>{{ block.settings.pdf_label }}</li>
-                <li>{{ block.settings.certifications_label }}</li>
+                {%- if block.settings.online_label != blank -%}
+                  <li><a href="{{ resource_url }}#manual">{{ block.settings.online_label }}</a></li>
+                {%- endif -%}
+                {%- if block.settings.pdf_label != blank -%}
+                  <li><a href="{{ resource_url }}#download">{{ block.settings.pdf_label }}</a></li>
+                {%- endif -%}
+                {%- if block.settings.certifications_label != blank -%}
+                  <li><a href="{{ resource_url }}#certifications">{{ block.settings.certifications_label }}</a></li>
+                {%- endif -%}
               </ul>
               <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
                 <a class="sn-support__text-link" href="{{ resource_url }}">{{ block.settings.cta_label }} <span aria-hidden="true">&rarr;</span></a>

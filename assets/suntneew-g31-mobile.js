@@ -47,12 +47,12 @@
     if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.3) setImage(index + (x < 0 ? 1 : -1));
   });
   hero.addEventListener('dragstart', (event) => event.preventDefault());
-  body.querySelector('[data-open-zoom]').addEventListener('click', () => {
+  body.querySelector('[data-open-zoom]')?.addEventListener('click', () => {
     zoomImage.src = hero.src;
     zoomImage.alt = hero.alt;
     zoom.showModal();
   });
-  body.querySelector('[data-close-zoom]').addEventListener('click', () => zoom.close());
+  body.querySelector('[data-close-zoom]')?.addEventListener('click', () => zoom?.close());
   zoom.addEventListener('click', (event) => { if (event.target === zoom) zoom.close(); });
 
   const updateQuantity = (value) => {
@@ -140,9 +140,9 @@
   });
   purchaseButtons.forEach(button => { button.disabled = !available; });
   const menu = body.querySelector('#g31m-menu');
-  body.querySelector('[data-open-menu]').addEventListener('click', () => menu.showModal());
-  body.querySelector('[data-close-menu]').addEventListener('click', () => menu.close());
-  menu.addEventListener('click', event => { if (event.target === menu) menu.close(); });
+  body.querySelector('[data-open-menu]')?.addEventListener('click', () => menu?.showModal());
+  body.querySelector('[data-close-menu]')?.addEventListener('click', () => menu?.close());
+  menu?.addEventListener('click', event => { if (event.target === menu) menu.close(); });
 
   // Keep a single Judge.me instance and return it to its desktop position on resize.
   const phone = window.matchMedia('(max-width: 767px)');
@@ -169,7 +169,7 @@
     if (zoom.open) zoom.close();
     placeReviews();
   });
-  body.querySelector('.show-more').addEventListener('click', (event) => {
+  body.querySelector('.show-more')?.addEventListener('click', (event) => {
     const button = event.currentTarget;
     const expanded = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', String(expanded));

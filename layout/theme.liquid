@@ -41,8 +41,50 @@
     {%- unless settings.text_font.system? -%}
       {{ settings.text_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
     {%- endunless -%}
-    {%- if request.page_type == 'product' and product.featured_media != blank -%}
-      <link rel="preload" as="image" href="{{ product.featured_media | image_url: width: 960 }}" imagesrcset="{{ product.featured_media | image_url: width: 480 }} 480w, {{ product.featured_media | image_url: width: 720 }} 720w, {{ product.featured_media | image_url: width: 960 }} 960w, {{ product.featured_media | image_url: width: 1200 }} 1200w" imagesizes="(max-width: 767px) 92vw, 560px" fetchpriority="high">
+    {%- if request.page_type == 'product' -%}
+      {%- if template.suffix == 'a20-v8' or product.handle == 'suntneew-a20-jump-starter-8000mah' -%}
+        {%- liquid
+          assign a20_preload_variant = product.selected_or_first_available_variant
+          if product.selected_variant == blank
+            for candidate in product.variants
+              if candidate.option1 == '8000mAh' and candidate.option2 == 'Red' and candidate.option3 == '1 unit' and candidate.available
+                assign a20_preload_variant = candidate
+                break
+              endif
+            endfor
+          endif
+          if a20_preload_variant.option3 == 'Any quantity'
+            for candidate in product.variants
+              if candidate.option1 == a20_preload_variant.option1 and candidate.option2 == a20_preload_variant.option2 and candidate.option3 != 'Any quantity'
+                assign a20_preload_variant = candidate
+                break
+              endif
+            endfor
+          endif
+          assign a20_preload_asset = 'sn-a20-v8-orange-gallery-01.webp'
+          if a20_preload_variant.option2 == 'Red'
+            if a20_preload_variant.option3 == '2 units'
+              assign a20_preload_asset = 'sn-a20-v8-red-pack-2.webp'
+            elsif a20_preload_variant.option3 == '4 units'
+              assign a20_preload_asset = 'sn-a20-v8-red-pack-4.webp'
+            else
+              assign a20_preload_asset = 'sn-a20-v8-red-gallery-01.webp'
+            endif
+          else
+            if a20_preload_variant.option3 == '2 units'
+              assign a20_preload_asset = 'sn-a20-v8-orange-pack-2.webp'
+            elsif a20_preload_variant.option3 == '4 units'
+              assign a20_preload_asset = 'sn-a20-v8-orange-pack-4.webp'
+            endif
+          endif
+        -%}
+        <link rel="preload" as="image" href="{{ a20_preload_asset | asset_url }}" fetchpriority="high">
+      {%- elsif product.featured_media != blank -%}
+        <link rel="preload" as="image" href="{{ product.featured_media | image_url: width: 960 }}" imagesrcset="{{ product.featured_media | image_url: width: 480 }} 480w, {{ product.featured_media | image_url: width: 720 }} 720w, {{ product.featured_media | image_url: width: 960 }} 960w, {{ product.featured_media | image_url: width: 1200 }} 1200w" imagesizes="(max-width: 767px) 92vw, 560px" fetchpriority="high">
+      {%- endif -%}
+    {%- elsif request.page_type == 'index' -%}
+      <link rel="preload" as="image" href="{{ 'suntneew-rv-overland-hero-desktop-v2.webp' | asset_url }}" media="(min-width: 700px)" fetchpriority="high">
+      <link rel="preload" as="image" href="{{ 'suntneew-rv-overland-hero-mobile-v1.webp' | asset_url }}" media="(max-width: 699px)" fetchpriority="high">
     {%- endif -%}
 
     {%- render 'social-meta-tags' -%}
