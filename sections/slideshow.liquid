@@ -40,18 +40,82 @@
     }
   {%- endfor -%}
 
-  #shopify-section-{{ section.id }} .content-over-media {
+  #shopify-section-{{ section.id }} .slideshow__slide {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__slide:not(.slideshow__slide--poster) .content-over-media {
     --content-over-media-height: clamp(480px, 125vw, 600px);
   }
 
   @media screen and (min-width: 700px) {
-    #shopify-section-{{ section.id }} .content-over-media {
+    #shopify-section-{{ section.id }} .slideshow__slide:not(.slideshow__slide--poster) .content-over-media {
       --content-over-media-height: clamp(460px, 50vw, 800px);
+    }
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    --content-over-media-height: auto;
+    --content-over-media-gap: 0px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media > picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media > picture > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media {
+      aspect-ratio: 2 / 1;
     }
   }
 
   #shopify-section-{{ section.id }} .slideshow__controls {
     z-index: 4;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow__controls .numbered-dots {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(10, 16, 28, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  }
+
+  @media screen and (max-width: 699px) {
+    #shopify-section-{{ section.id }} .slideshow__controls {
+      bottom: 12px;
+      right: 12px;
+    }
   }
 
   #shopify-section-{{ section.id }} .content-over-media > .slideshow__poster-link,
@@ -68,6 +132,7 @@
   #shopify-section-{{ section.id }} .content-over-media > .slideshow__poster-link {
     z-index: 2;
     display: block;
+    cursor: pointer;
   }
 
   #shopify-section-{{ section.id }} .content-over-media > .slideshow__poster-cta-wrap {
@@ -305,6 +370,19 @@
       {%- if block.settings.subheading == blank and block.settings.title == blank -%}
         {%- assign is_poster_slide = true -%}
       {%- endif -%}
+      {%- liquid
+        if block.settings.title != blank
+          assign sn_slide_alt = block.settings.title
+        elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp'
+          assign sn_slide_alt = 'SuntNeew Merry Christmas Sale — Up to 50% Off LiFePO4 Lithium Batteries & Jump Starters'
+        elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop.webp'
+          assign sn_slide_alt = 'SuntNeew Holiday Special — 12.8V 100Ah Group 31 LiFePO4 Lithium Battery'
+        elsif block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop.webp'
+          assign sn_slide_alt = 'SuntNeew Christmas Sale — A20 1500A 8000mAh Portable Jump Starter'
+        else
+          assign sn_slide_alt = 'SuntNeew Holiday Sale — LiFePO4 Batteries & Jump Starters'
+        endif
+      -%}
       {%- capture slide -%}
         <div class="content-over-media content-over-media--{{ section.settings.image_size }} {% unless section.settings.full_width %}rounded{% endunless %}" style="--content-over-media-content-max-width: {{ block.settings.content_max_width }}px; --content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
           {%- comment -%}---------------- MEDIA ----------------{%- endcomment -%}
@@ -339,7 +417,7 @@
                 {%- endif -%}
                 <img
                   src="{{ block.settings.image_asset | asset_url }}"
-                  alt="{{ block.settings.title | default: 'SuntNeew Cyber Monday Super Sale' | escape }}"
+                  alt="{{ sn_slide_alt | escape }}"
                   width="1920"
                   height="960"
                   loading="{% if is_first_slide %}eager{% else %}lazy{% endif %}"
@@ -375,11 +453,14 @@
 
           {%- comment -%}---------------- CONTENT ----------------{%- endcomment -%}
           {%- if is_poster_slide -%}
+            {%- if is_first_slide -%}
+              <h1 class="sr-only">SuntNeew Holiday Sale — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters</h1>
+            {%- endif -%}
             {%- if block.settings.button_link != blank -%}
               <a
                 class="slideshow__poster-link"
                 href="{{ block.settings.button_link }}"
-                aria-label="{{ block.settings.button_text | default: 'Shop Current Deals' | escape }}"
+                aria-label="{{ block.settings.button_text | default: sn_slide_alt | escape }}"
               ></a>
             {%- endif -%}
 
