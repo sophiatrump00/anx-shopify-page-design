@@ -259,6 +259,7 @@
     count = 1;
     if (selectedVariantInput) selectedVariantInput.value = String(match.id);
     if (match.imageUrl && firstGalleryImg) {
+      firstGalleryImg.removeAttribute('srcset');
       firstGalleryImg.src = match.imageUrl;
       firstGalleryImg.alt = `${modelLabel} — ${match.title}`;
     }

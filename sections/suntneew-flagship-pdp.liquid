@@ -830,6 +830,23 @@
     endfor
   endif
 
+  assign hidden_pack_media_ids = ','
+  if is_multi_variant_pack
+    for v in product.variants
+      assign v_check_units = v.option1 | default: v.title | split: ' ' | first | plus: 0
+      if v_check_units > 1 and v.featured_media and v.featured_media.id != product.featured_media.id
+        assign hidden_pack_media_ids = hidden_pack_media_ids | append: v.featured_media.id | append: ','
+      endif
+    endfor
+  endif
+  assign visible_gallery_count = 0
+  for media in gallery_images
+    assign media_id_token = ',' | append: media.id | append: ','
+    unless hidden_pack_media_ids contains media_id_token
+      assign visible_gallery_count = visible_gallery_count | plus: 1
+    endunless
+  endfor
+
   assign feature_blocks = section.blocks | where: 'type', 'feature_single'
   assign video_blocks = section.blocks | where: 'type', 'video_clip'
   assign faq_blocks = section.blocks | where: 'type', 'faq_item'
@@ -915,7 +932,7 @@
           {%- if has_gallery_video -%}
             <div class="sn-media-tabs-wrap" data-sn-gallery-tabs>
               <div class="sn-media-tabs" role="tablist" aria-label="Product media type">
-                <button type="button" class="sn-media-tab active" data-sn-gallery-mode="images">📷 Images ({{ gallery_images.size | at_least: 1 }})</button>
+                <button type="button" class="sn-media-tab active" data-sn-gallery-mode="images">📷 Images ({{ visible_gallery_count | at_least: 1 }})</button>
                 <button type="button" class="sn-media-tab" data-sn-gallery-mode="videos">▶ Videos (1)</button>
               </div>
             </div>
@@ -935,8 +952,15 @@
                 </a>
               {%- endif -%}
               <div class="pair-track" id="pair-gallery" tabindex="0" role="region" aria-label="{{ section.settings.model_code | escape }} product images">
-                {%- if gallery_images.size > 0 -%}
+                {%- if visible_gallery_count > 0 -%}
+                  {%- assign visible_idx = 0 -%}
                   {%- for media in gallery_images -%}
+                    {%- assign media_id_token = ',' | append: media.id | append: ',' -%}
+                    {%- if hidden_pack_media_ids contains media_id_token -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- assign visible_idx = visible_idx | plus: 1 -%}
+                    {%- assign visible_idx0 = visible_idx | minus: 1 -%}
                     {%- assign slide_label = media.alt | default: product.title -%}
                     {%- assign slide_src = media | image_url: width: 960 -%}
                     {%- assign slide_src_480 = media | image_url: width: 480 -%}
@@ -944,11 +968,11 @@
                     {%- assign slide_src_1200 = media | image_url: width: 1200 -%}
                     {%- assign slide_srcset = slide_src_480 | append: ' 480w, ' | append: slide_src_720 | append: ' 720w, ' | append: slide_src | append: ' 960w, ' | append: slide_src_1200 | append: ' 1200w' -%}
                     {%- assign slide_zoom_src = media | image_url: width: 2000 -%}
-                    <article class="feature-card" id="feature-gallery-{{ forloop.index }}">
-                      <h3 class="card-title"><span class="card-number">{{ forloop.index }}</span>{{ slide_label | escape }}</h3>
+                    <article class="feature-card" id="feature-gallery-{{ visible_idx }}">
+                      <h3 class="card-title"><span class="card-number">{{ visible_idx }}</span>{{ slide_label | escape }}</h3>
                       <div class="image-module">
-                        <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ slide_zoom_src }}" data-zoom-title="{{ slide_label | escape }}" data-zoom-gallery-index="{{ forloop.index0 }}" aria-label="Enlarge image {{ forloop.index }}: {{ slide_label | escape }}">
-                          {%- if forloop.first -%}
+                        <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ slide_zoom_src }}" data-zoom-title="{{ slide_label | escape }}" data-zoom-gallery-index="{{ visible_idx0 }}" aria-label="Enlarge image {{ visible_idx }}: {{ slide_label | escape }}">
+                          {%- if visible_idx == 1 -%}
                             <img src="{{ slide_src }}" srcset="{{ slide_srcset }}" sizes="(max-width: 767px) 92vw, 560px" width="1000" height="1000" alt="{{ media.alt | default: product.title | escape }}" loading="eager" fetchpriority="high" decoding="async" draggable="false">
                           {%- else -%}
                             <img src="{{ slide_src }}" srcset="{{ slide_srcset }}" sizes="(max-width: 767px) 92vw, 560px" width="1000" height="1000" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" decoding="async" draggable="false">
@@ -961,7 +985,7 @@
                 {%- endif -%}
               </div>
 
-              {%- assign slide_count = gallery_images.size | at_least: 1 -%}
+              {%- assign slide_count = visible_gallery_count | at_least: 1 -%}
               <p class="gallery-current">{{ gallery_images.first.alt | default: product.title | escape }}</p>
               <div class="pair-controls">
                 <p class="pair-hint">
@@ -975,11 +999,18 @@
                 </div>
               </div>
 
-              {%- if gallery_images.size > 1 -%}
+              {%- if visible_gallery_count > 1 -%}
                 <div class="pair-tabs gallery-thumbnails" aria-label="Product image thumbnails">
+                  {%- assign thumb_idx = 0 -%}
                   {%- for media in gallery_images -%}
+                    {%- assign media_id_token = ',' | append: media.id | append: ',' -%}
+                    {%- if hidden_pack_media_ids contains media_id_token -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- assign thumb_idx = thumb_idx | plus: 1 -%}
+                    {%- assign thumb_idx0 = thumb_idx | minus: 1 -%}
                     {%- assign slide_label = media.alt | default: product.title -%}
-                    <button type="button" data-carousel-tab="{{ forloop.index0 }}" data-slide-label="{{ slide_label | escape }}" aria-controls="feature-gallery-{{ forloop.index }}" aria-label="Show image {{ forloop.index }}: {{ slide_label | escape }}" title="{{ slide_label | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                    <button type="button" data-carousel-tab="{{ thumb_idx0 }}" data-slide-label="{{ slide_label | escape }}" aria-controls="feature-gallery-{{ thumb_idx }}" aria-label="Show image {{ thumb_idx }}: {{ slide_label | escape }}" title="{{ slide_label | escape }}" aria-pressed="{% if thumb_idx == 1 %}true{% else %}false{% endif %}">
                       <img src="{{ media | image_url: width: 176 }}" alt="" width="88" height="88" loading="lazy" decoding="async" draggable="false">
                     </button>
                   {%- endfor -%}
