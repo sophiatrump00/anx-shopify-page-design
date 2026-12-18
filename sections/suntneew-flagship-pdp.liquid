@@ -7,15 +7,11 @@
 <script src="{{ 'suntneew-progressive-faq.js' | asset_url }}" defer></script>
 <style>
   .sn-flagship-pdp .pair-tabs { flex-wrap: wrap; gap: 6px 20px; }
-  .sn-flagship-pdp .sn-flagship-fit-note {
-    margin: 12px 0 0;
-    padding: 9px 12px;
-    border-radius: 5px;
-    background: #f7f7f7;
-    border: 1px solid #e7e7e7;
-    font-size: 12px;
-    line-height: 1.5;
-    color: #4f4f4f;
+  .sn-flagship-pdp .sn-rv-usage-note {
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #6b7280;
   }
   .sn-flagship-pdp .sn-planner-band {
     margin: 0 auto 40px;
@@ -52,9 +48,6 @@
   .sn-flagship-pdp .sn-breadcrumb-current {
     color: #1f1f1f;
     font-weight: 600;
-  }
-  .sn-flagship-pdp .sn-buynow-trust a {
-    pointer-events: auto;
   }
   .sn-flagship-pdp .sn-compliance-strip {
     display: flex;
@@ -1123,10 +1116,6 @@
 
           {%- render 'suntneew-promo-bar', context: 'pdp' -%}
 
-          {%- if section.settings.fit_note != blank -%}
-            <p class="sn-flagship-fit-note">{{ section.settings.fit_note | escape }}</p>
-          {%- endif -%}
-
           {%- if section.settings.headline_sub != blank -%}
             <p class="product-description">{{ section.settings.headline_sub | escape }}</p>
           {%- endif -%}
@@ -1271,12 +1260,6 @@
             <button type="button" class="buy-now" data-suntneew-buy-now{% unless selected_variant.available %} disabled{% endunless %}>Buy now</button>
             <input type="hidden" name="id" id="selected-variant" value="{{ selected_variant.id }}">
           {% endform %}
-          {%- assign warranty_trust_label = section.settings.assurance_warranty_label | default: '5-Year Warranty' | replace: 'year warranty', 'Year Warranty' | replace: 'Warranty coverage', 'Warranty Coverage' -%}
-          <ul class="sn-buynow-trust" aria-label="Direct checkout guarantees">
-            <li>Free US Shipping (KY/CA · 2–5d)</li>
-            <li>30-Day Returns (RMA)</li>
-            <li><a href="#support" style="color:inherit;text-decoration:none;border-bottom:1px dotted #cbd5e1;">{{ warranty_trust_label | escape }}</a></li>
-          </ul>
           {%- if section.settings.compliance_docs != blank -%}
             {%- assign strip_docs = section.settings.compliance_docs | newline_to_br | split: '<br />' -%}
             <div class="sn-compliance-strip" aria-label="Verified product compliance documents">
@@ -1327,20 +1310,8 @@
 
           <p class="quantity-summary" id="quantity-summary" aria-live="polite" aria-atomic="true">1 unit · {{ unit_price_cents | money }} per unit</p>
           <p class="stock-status" id="stock-status" role="status"{% if selected_variant.available %} hidden{% endif %}>Currently sold out.</p>
-          {%- assign fit_handle_lc = product.handle | default: '' | downcase | strip -%}
-          {%- assign is_g31_g24 = false -%}
-          {%- assign is_m7_b21ap = false -%}
-          {%- if fit_handle_lc == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' or fit_handle_lc == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' -%}
-            {%- assign is_g31_g24 = true -%}
-          {%- elsif fit_handle_lc == 'suntneew-m7-4000a-jump-starter-air-compressor' or fit_handle_lc == 'suntneew-b21ap-5000a-jump-starter-air-compressor' -%}
-            {%- assign is_m7_b21ap = true -%}
-          {%- endif -%}
-          {%- if is_g31_g24 -%}
-            <a class="fit-help" href="#g31-g24-compare">Check full specs &amp; G31 vs G24 fit →</a>
-          {%- elsif is_m7_b21ap -%}
-            <a class="fit-help" href="#m7-b21ap-compare">Check full specs &amp; M7 vs B21AP →</a>
-          {%- else -%}
-            <a class="fit-help" href="#specs">Check full specifications →</a>
+          {%- if product.handle contains 'lifepo4-rv-battery' -%}
+            <p class="sn-rv-usage-note">Deep-cycle house battery only (not for engine starting) · Use a 14.4–14.6V LiFePO4 charger.</p>
           {%- endif -%}
 
           <div class="purchase-trust" aria-label="Payment and purchase support">
@@ -1355,12 +1326,11 @@
             <div class="mobile-assurances-slot" id="mobile-assurances-slot"></div>
           </div>
 
-          <div class="product-links">
-            {%- if section.settings.compliance_docs == blank -%}
+          {%- if section.settings.compliance_docs == blank -%}
+            <div class="product-links">
               <a href="#manuals">{{ section.settings.model_code | escape }} manual ↗</a>
-            {%- endif -%}
-            <a href="{{ support_href }}" target="_blank" rel="noopener">Product support ↗</a>
-          </div>
+            </div>
+          {%- endif -%}
         </div>
       </section>
 

@@ -244,7 +244,6 @@
             <button type="button" class="buy-now"{% unless selected_variant.available %} disabled{% endunless %} data-suntneew-buy-now>Buy now</button>
             <input type="hidden" name="id" id="selected-variant" value="{{ selected_variant.id }}"{% unless selected_variant.available %} disabled{% endunless %}>
           {% endform %}
-          <ul class="sn-buynow-trust" aria-label="Direct checkout guarantees"><li>Free US Shipping (KY/CA · 2–5d)</li><li>30-Day Returns (RMA)</li><li><a href="#support">2-Year Warranty</a></li></ul>
 
           <div class="cart-feedback-bar">
             <p class="cart-feedback" role="status" aria-live="polite" hidden></p>
@@ -256,7 +255,6 @@
 
           <p class="quantity-summary" id="quantity-summary" aria-live="polite" aria-atomic="true">1 unit · {{ unit_price_cents | money }} per unit</p>
           <p class="stock-status" id="stock-status" role="status"{% if selected_variant.available %} hidden{% endif %}>{% unless selected_variant.available %}{{ 'product.general.sold_out_button' | t }}{% endunless %}</p>
-          <a class="fit-help" href="#specs">Check specifications &amp; compatibility →</a>
 
           <div class="purchase-trust" aria-label="Payment and purchase support">
             <p class="payment-title">Accepted at checkout · Free U.S. 48-state shipping</p>
@@ -272,7 +270,6 @@
 
           <div class="product-links">
             <a href="#manuals">B21AP manual ↗</a>
-            <a href="/pages/support-b21ap" target="_blank" rel="noopener">Product support ↗</a>
           </div>
         </div>
       </section>
