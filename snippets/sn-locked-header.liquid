@@ -48,9 +48,6 @@
     {%- if use_asset_logo -%}
       --header-logo-width: {{ 110 }}px;
       --header-logo-height: {{ 110 | divided_by: 5.9 | round }}px;
-    {%- elsif blank != blank -%}
-      --header-logo-width: {{ 110 }}px;
-      --header-logo-height: {{ 110 | divided_by: blank.aspect_ratio | round }}px;
     {%- endif -%}
 
     position: {% if true %}sticky{% else %}relative{% endif %};
@@ -77,9 +74,6 @@
       {%- if use_asset_logo -%}
         --header-logo-width: {{ 165 }}px;
         --header-logo-height: {{ 165 | divided_by: 5.9 | round }}px;
-      {%- elsif blank != blank -%}
-        --header-logo-width: {{ 165 }}px;
-        --header-logo-height: {{ 165 | divided_by: blank.aspect_ratio | round }}px;
       {%- endif -%}
 
       --header-padding-block: {% if true %}var(--spacing-4){% else %}var(--spacing-8-5){% endif %};
@@ -177,21 +171,12 @@
                       assign is_support_menu = true
                       assign header_has_support_menu = true
                     endif
-
-                    for block in empty
-                      assign menu_item_downcase = block.settings.menu_item | strip | downcase
-
-                      if menu_item_downcase == link_title_downcase
-                        assign mega_menu_block = block
-                        break
-                      endif
-                    endfor
                   %}
 
                   {%- unless is_technology_menu or is_product_series_menu -%}
                     <li{% if is_support_menu %} class="header__support-menu"{% elsif is_shop_menu %} class="header__shop-menu"{% endif %}>
                     {%- if is_support_menu -%}
-                      <details is="mega-menu-disclosure" trigger="{{ linklists['suntneew-main-menu-0811']_open_trigger | escape }}">
+                      <details is="mega-menu-disclosure" trigger="hover">
                         <summary class="suntneew-support-menu__trigger text-with-icon gap-2.5 bold link-faded-reverse">
                           {{- link.title -}}
                           {%- render 'icon' with 'chevron-bottom' -%}
@@ -228,7 +213,7 @@
                           menu, and a full drawer for the other one.
                         {%- endcomment -%}
                         {%- unless mega_menu_block.settings.layout == 'drawer' -%}
-                          <details is="mega-menu-disclosure" trigger="{{ linklists['suntneew-main-menu-0811']_open_trigger | escape }}" {{ mega_menu_block.shopify_attributes }}>
+                          <details is="mega-menu-disclosure" trigger="hover" {{ mega_menu_block.shopify_attributes }}>
                             <summary
                               class="text-with-icon gap-2.5 bold link-faded-reverse"
                               {% if rendered_link_url != '#' %}
@@ -252,7 +237,7 @@
                           </navigation-drawer>
                         {%- endunless -%}
                       {%- else -%}
-                        <details class="relative" is="dropdown-disclosure" trigger="{{ linklists['suntneew-main-menu-0811']_open_trigger | escape }}">
+                        <details class="relative" is="dropdown-disclosure" trigger="hover">
                           <summary
                             class="text-with-icon gap-2.5 bold link-faded-reverse"
                             {% if rendered_link_url != '#' %}
@@ -280,7 +265,7 @@
                                       >
                                     </a>
                                   {%- else -%}
-                                    <details class="relative" is="dropdown-disclosure" trigger="{{ linklists['suntneew-main-menu-0811']_open_trigger | escape }}">
+                                    <details class="relative" is="dropdown-disclosure" trigger="hover">
                                       <summary
                                         class="dropdown-menu__item group"
                                         {% if sub_link.url != '#' %}
@@ -327,7 +312,7 @@
 
                 {%- unless header_has_support_menu -%}
                   <li class="header__support-menu">
-                    <details is="mega-menu-disclosure" trigger="{{ linklists['suntneew-main-menu-0811']_open_trigger | escape }}">
+                    <details is="mega-menu-disclosure" trigger="hover">
                       <summary class="suntneew-support-menu__trigger text-with-icon gap-2.5 bold link-faded-reverse">
                         Support
                         {%- render 'icon' with 'chevron-bottom' -%}
@@ -371,16 +356,6 @@
               aria-hidden="true"
             >
           {%- endif -%}
-        {%- elsif blank -%}
-          {%- capture sizes -%}{{ 165 }}px{%- endcapture -%}
-          {%- capture widths -%}{{ 165 | times: 2 | at_most: blank.width }}, {{ 165 | times: 3 | at_most: blank.width }}{%- endcapture -%}
-          <span class="sr-only">SuntNeew</span>
-          {%- assign alt_text = blank.alt | default: 'SuntNeew' -%}
-          {{- blank | image_url: width: blank.width | image_tag: sizes: sizes, alt: alt_text, widths: widths, class: 'header__logo-image' -}}
-
-          {%- if blank -%}
-            {{- blank | image_url: width: blank.width | image_tag: sizes: sizes, widths: widths, class: 'header__logo-image header__logo-image--transparent' -}}
-          {%- endif -%}
         {%- else -%}
           <span class="header__logo-text h4">SuntNeew</span>
         {%- endif -%}
@@ -401,18 +376,6 @@
       {%- endcomment -%}
 
       <div class="header__secondary-nav">
-        {%- if 'logo_left_navigation_center' != 'drawer' and empty.size > 0 -%}
-          <nav class="header__link-list" role="navigation">
-            <ul class="contents">
-              {%- for link in empty -%}
-                <li>
-                  <a href="{{ link.url }}" class="bold link-faded-reverse">{{ link.title }}</a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          </nav>
-        {%- endif -%}
-
         <ul class="header__icon-list">
           {%- if sn_show_member_drops_entry -%}
             <li class="sn-drop-entry-desktop">{% render 'suntneew-drop-header-link', placement: 'desktop' %}</li>
@@ -474,7 +437,7 @@
   --------------------------------------------------------------------------------------------------------------------
 {%- endcomment -%}
 
-{%- assign main_menu = blank | default: linklists['suntneew-main-menu-0811'] -%}
+{%- assign main_menu = linklists['suntneew-main-menu-0811'] -%}
 {%- assign secondary_menu = blank -%}
 
 {%- if main_menu.links.size > 0 or secondary_menu.links.size > 0 -%}
