@@ -242,7 +242,7 @@
                 Oceanpayment exposes these additional brands through its storefront logo script,
                 while Shopify's enabled_payment_types only contains the native payment list.
               {%- endcomment -%}
-              {%- assign footer_payment_types = 'paypal,visa,visa_electron,master,maestro,jcb,american_express,diners_club,discover,unionpay,klarna,afterpay,apple_pay,google_pay' | split: ',' -%}
+              {%- assign footer_payment_types = 'paypal,apple_pay,google_pay,klarna,visa,visa_electron,master,maestro,jcb,american_express,diners_club,discover,unionpay' | split: ',' -%}
             {%- endif -%}
             {%- if footer_payment_types.size > 0 -%}
               <ul class="footer__payment-icons h-stack wrap gap-2">

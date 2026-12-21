@@ -259,11 +259,7 @@
           <div class="purchase-trust" aria-label="Payment and purchase support">
             <p class="payment-title">Accepted at checkout · Free U.S. 48-state shipping</p>
             <ul class="payment-icons" aria-label="Accepted payment methods">
-              {%- for type in shop.enabled_payment_types -%}
-                {%- unless type == 'generic' -%}
-                  <li title="{{ type | replace: '_', ' ' | escape }}">{{ type | payment_type_svg_tag }}</li>
-                {%- endunless -%}
-              {%- endfor -%}
+              {%- render 'suntneew-payment-icons', as_li: true -%}
             </ul>
             <div class="mobile-assurances-slot" id="mobile-assurances-slot"></div>
           </div>

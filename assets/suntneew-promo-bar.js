@@ -252,6 +252,7 @@
     if (finalEl && priceCents > 0) {
       finalEl.textContent = fmtMoney(finalCents);
     }
+    updateKlarnaCallout(finalCents > 0 ? finalCents : priceCents);
 
     const codeDeskEl = btn.querySelector('[data-sn-coupon-code]');
     if (codeDeskEl && code) {
@@ -334,6 +335,21 @@
     infoEl.append(body, badgeEl);
   }
 
+  function updateKlarnaCallout(effectiveCents) {
+    const cents = Math.max(0, Number(effectiveCents || 0));
+    document.querySelectorAll('[data-sn-klarna-bnpl]').forEach((el) => {
+      if (cents < 3500) {
+        el.hidden = true;
+        return;
+      }
+      el.hidden = false;
+      const amtEl = el.querySelector('[data-sn-klarna-installment]');
+      if (amtEl) {
+        amtEl.textContent = fmtMoney(Math.round(cents / 4));
+      }
+    });
+  }
+
   function updatePdpBarDisplay(totalCents, totalUnits = 1, meta = {}) {
     const savedCents = Number(meta?.savedCents || 0);
     const effectiveUnitCents = Number(meta?.effectiveUnitCents || 0);
@@ -367,6 +383,7 @@
               badgeText: '✓ Active',
             });
           }
+          updateKlarnaCallout(activeCents);
           return;
         }
         if (vc) {
@@ -404,6 +421,7 @@
               badgeText: '✓ Active',
             });
           }
+          updateKlarnaCallout(activeCents);
           return;
         }
         if (toggleBtn) {
@@ -442,6 +460,7 @@
             badgeText: '✓ Active',
           });
         }
+        updateKlarnaCallout(activeCents);
         return;
       }
 
@@ -452,6 +471,7 @@
           infoEl.classList.remove('is-volume');
           infoEl.textContent = `Orders $${cfg.minUsd}+ unlock ${cfg.pct}% OFF (${cfg.code}) · Choose 2+ Pack below for instant savings`;
         }
+        updateKlarnaCallout(activeCents);
         return;
       }
 

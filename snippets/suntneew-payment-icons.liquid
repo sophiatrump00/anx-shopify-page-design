@@ -1,0 +1,11 @@
+{%- liquid
+  assign sn_as_li = as_li | default: false
+  assign sn_verified_payment_types = 'apple_pay,google_pay,paypal,klarna,visa,master,american_express,discover,jcb,diners_club,unionpay' | split: ','
+-%}
+{%- for type in sn_verified_payment_types -%}
+  {%- if sn_as_li -%}
+    <li{% if item_class != blank %} class="{{ item_class | escape }}"{% endif %} title="{{ type | replace: '_', ' ' | capitalize | escape }}">{{ type | payment_type_svg_tag }}</li>
+  {%- else -%}
+    {{- type | payment_type_svg_tag -}}
+  {%- endif -%}
+{%- endfor -%}

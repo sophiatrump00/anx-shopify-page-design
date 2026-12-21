@@ -1115,6 +1115,23 @@
           <p class="product-tax">Taxes calculated at checkout.</p>
 
           {%- render 'suntneew-promo-bar', context: 'pdp' -%}
+          {%- liquid
+            assign sn_bnpl_base_cents = unit_price_cents
+            assign sn_bnpl_handle = product.handle | default: '' | downcase | strip
+            if sn_bnpl_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+              if selected_variant.id == 52569095799079
+                assign sn_bnpl_base_cents = unit_price_cents | minus: 11900 | at_least: 0
+              elsif selected_variant.id == 52569095766311
+                assign sn_bnpl_base_cents = unit_price_cents | minus: 4900 | at_least: 0
+              else
+                assign sn_bnpl_base_cents = unit_price_cents | minus: 1600 | at_least: 0
+              endif
+            endif
+            assign sn_bnpl_quarter_cents = sn_bnpl_base_cents | plus: 2 | divided_by: 4
+          -%}
+          <p class="sn-klarna-bnpl" data-sn-klarna-bnpl{% if sn_bnpl_base_cents < 3500 %} hidden{% endif %}>
+            Or 4 interest-free payments as low as <strong data-sn-klarna-installment>{{ sn_bnpl_quarter_cents | money }}</strong> with <span class="sn-klarna-badge" aria-label="Klarna">{{ 'klarna' | payment_type_svg_tag }}</span> at checkout.
+          </p>
 
           {%- if section.settings.headline_sub != blank -%}
             <p class="product-description">{{ section.settings.headline_sub | escape }}</p>
@@ -1196,8 +1213,19 @@
                       <strong class="sn-rv-pack-card__price">{{ v.price | money }}</strong>
                       <span class="sn-rv-pack-card__unit">{{ v_per_unit_cents | money }}/unit</span>
                       {%- if rv_handle_lc == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' -%}
-                        {%- assign v_net_cents = v.price | minus: 1000 | at_least: 0 -%}
-                        <span class="sn-rv-pack-card__bonus is-free">{{ v_net_cents | money }} w/ $10 coupon</span>
+                        {%- liquid
+                          assign g31_off_cents = 1600
+                          assign g31_off_label = '$16'
+                          if v_units == 2
+                            assign g31_off_cents = 4900
+                            assign g31_off_label = '$49'
+                          elsif v_units >= 4
+                            assign g31_off_cents = 11900
+                            assign g31_off_label = '$119'
+                          endif
+                          assign v_net_cents = v.price | minus: g31_off_cents | at_least: 0
+                        -%}
+                        <span class="sn-rv-pack-card__bonus is-free">{{ v_net_cents | money }} w/ {{ g31_off_label }} coupon</span>
                       {%- elsif v_save_cents > 0 -%}
                         <span class="sn-rv-pack-card__bonus is-free">Save {{ v_save_cents | money }}</span>
                       {%- endif -%}
@@ -1317,11 +1345,7 @@
           <div class="purchase-trust" aria-label="Payment and purchase support">
             <p class="payment-title">Accepted at checkout</p>
             <ul class="payment-icons" aria-label="Accepted payment methods">
-              {% for type in shop.enabled_payment_types %}
-                {% unless type == 'generic' %}
-                  <li title="{{ type | replace: '_', ' ' | escape }}">{{ type | payment_type_svg_tag }}</li>
-                {% endunless %}
-              {% endfor %}
+              {%- render 'suntneew-payment-icons', as_li: true -%}
             </ul>
             <div class="mobile-assurances-slot" id="mobile-assurances-slot"></div>
           </div>

@@ -1,18 +1,12 @@
 {%- assign quoted_delivery = section.blocks | where: 'type', 'suntneew_shipping_note' | first -%}
 <div class="suntneew-purchase-panel" aria-label="Payment and purchase support">
-  {%- if shop.enabled_payment_types.size > 0 -%}
-    <div class="suntneew-purchase-panel__payments">
-      <p>{{ 'suntneew_auto.s19ad36cd8256' | t }}</p>
+  <div class="suntneew-purchase-panel__payments">
+    <p>{{ 'suntneew_auto.s19ad36cd8256' | t }}</p>
 
-      <ul role="list" aria-label="Accepted payment methods">
-        {%- for payment_type in shop.enabled_payment_types -%}
-          <li title="{{ payment_type | replace: '_', ' ' | capitalize }}">
-            {{- payment_type | payment_type_svg_tag -}}
-          </li>
-        {%- endfor -%}
-      </ul>
-    </div>
-  {%- endif -%}
+    <ul role="list" aria-label="Accepted payment methods">
+      {%- render 'suntneew-payment-icons', as_li: true -%}
+    </ul>
+  </div>
 
   <div class="suntneew-purchase-panel__assurances">
     <details>

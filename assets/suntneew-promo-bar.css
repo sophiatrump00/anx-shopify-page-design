@@ -681,6 +681,10 @@
   box-shadow: 0 1px 4px rgba(17, 24, 39, 0.08);
 }
 
+.sn-rv-pack-card > * {
+  pointer-events: none;
+}
+
 .sn-rv-pack-card__badge {
   position: absolute;
   top: -8px;
@@ -899,4 +903,44 @@
     width: 100%;
     min-height: 38px;
   }
+}
+
+/* Klarna 4 Interest-Free Payments Callout (PDP Buy Box) */
+.sn-klarna-bnpl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 5px;
+  margin: 7px 0 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #4b5563;
+  cursor: default;
+  user-select: none;
+}
+
+.sn-klarna-bnpl strong {
+  color: #111827;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sn-klarna-badge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.sn-klarna-badge svg {
+  height: 16px;
+  width: auto;
+  display: block;
+}
+
+.sn-flagship-pdp .quantity-summary,
+.sn-a20-pdp .quantity-summary,
+.sn-g31-pdp .quantity-summary {
+  cursor: default;
+  user-select: none;
 }

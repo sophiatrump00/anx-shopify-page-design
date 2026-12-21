@@ -38,6 +38,8 @@ body.sn-has-bulk-picker .quantity-summary {
   padding: 2px 8px;
   border-radius: 999px;
   white-space: nowrap;
+  cursor: default;
+  user-select: none;
 }
 
 .sn-bp-grid {
@@ -80,6 +82,10 @@ body.sn-has-bulk-picker .quantity-summary {
   border-style: solid;
   border-color: #DE580D;
   background: #FFF4ED;
+}
+
+.sn-bp-card > * {
+  pointer-events: none;
 }
 
 .sn-bp-card__badge {

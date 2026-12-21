@@ -571,7 +571,7 @@ FCC Equipment Authorization — Shared RV Design | suntneew-rv-g31-fcc-grant-pub
   {%- assign fp_hero_eyebrow = 'GROUP 31 · 12.8V 100Ah LiFePO4' -%}
   {%- assign fp_spec_line = '1,280Wh · 100A BMS (20+ Protections) · 15,000+ Deep Cycles · 21.1 lb · IP65' -%}
   {%- assign fp_sticky_subtitle = '12.8V 100Ah · Group 31' -%}
-  {%- assign fp_gallery_video_label = 'Official Film' -%}
+  {%- assign fp_gallery_video_label = 'Owner Video' -%}
   {%- assign fp_features_eyebrow = 'GROUP 31 / AT HOME OFF THE GRID' -%}
   {%- assign fp_features_heading = 'Power for wherever you park.' -%}
   {%- assign fp_enable_3d_teardown = true -%}
@@ -600,9 +600,9 @@ FCC Equipment Authorization — Shared RV Design | suntneew-rv-g31-fcc-grant-pub
 8G · 12h 3-Axis Vibration Tested | Braced 4S1P cell stack with corner brackets, straps & EVA cushions verified at 8G across 7–200Hz for 12h (3h per X/Y/Z axis).
 Bluetooth 5.0 & IP65 Housing | Track SOC, voltage, current & temps in the app (FCC ID: 2BQK7-12100BG31); IP65 dust-tight & water-jet protected ABS case (not for immersion).
 21.1 lb Featherweight & 4P4S Expansion | Only 21.1 lb (9.6 kg) in a standard Group 31 tray (13.34 × 7.28 × 8.58 in), scalable up to 4P4S (51.2V 400Ah / 20.48 kWh).{%- endcapture -%}
-  {%- assign fp_gallery_video_url = '' -%}
-  {%- assign fp_gallery_video_poster_asset = '' -%}
-  {%- assign fp_gallery_video_caption = '' -%}
+  {%- assign fp_gallery_video_url = 'https://cdn.shopify.com/videos/c/vp/7cc556a8786746009542be6691fd2cac/7cc556a8786746009542be6691fd2cac.SD-480p-1.5Mbps-105985804.mp4' -%}
+  {%- assign fp_gallery_video_poster_asset = 'sn-g31-owner-video-poster.webp' -%}
+  {%- assign fp_gallery_video_caption = 'Hands-on owner look at the SuntNeew Group 31 12.8V 100Ah LiFePO4 battery.' -%}
   {%- assign fp_features_lead = 'A closer look at the battery behind your next trip.' -%}
   {%- assign fp_planner_heading = 'Compare 100Ah vs 230Ah runtime.' -%}
   {%- assign fp_planner_body = 'Size your RV fridge, inverter, or trolling motor bank in seconds before choosing 1, 2, or 4 units.' -%}
@@ -1918,6 +1918,23 @@ Tool bag / carrying pouch x1{%- endcapture -%}
           <p class="product-tax">Taxes calculated at checkout.</p>
 
           {%- render 'suntneew-promo-bar', context: 'pdp' -%}
+          {%- liquid
+            assign sn_bnpl_base_cents = unit_price_cents
+            assign sn_bnpl_handle = product.handle | default: '' | downcase | strip
+            if sn_bnpl_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+              if selected_variant.id == 52569095799079
+                assign sn_bnpl_base_cents = unit_price_cents | minus: 11900 | at_least: 0
+              elsif selected_variant.id == 52569095766311
+                assign sn_bnpl_base_cents = unit_price_cents | minus: 4900 | at_least: 0
+              else
+                assign sn_bnpl_base_cents = unit_price_cents | minus: 1600 | at_least: 0
+              endif
+            endif
+            assign sn_bnpl_quarter_cents = sn_bnpl_base_cents | plus: 2 | divided_by: 4
+          -%}
+          <p class="sn-klarna-bnpl" data-sn-klarna-bnpl{% if sn_bnpl_base_cents < 3500 %} hidden{% endif %}>
+            Or 4 interest-free payments as low as <strong data-sn-klarna-installment>{{ sn_bnpl_quarter_cents | money }}</strong> with <span class="sn-klarna-badge" aria-label="Klarna">{{ 'klarna' | payment_type_svg_tag }}</span> at checkout.
+          </p>
 
           {%- if fp_headline_sub != blank -%}
             <p class="product-description">{{ fp_headline_sub | escape }}</p>
@@ -1999,8 +2016,19 @@ Tool bag / carrying pouch x1{%- endcapture -%}
                       <strong class="sn-rv-pack-card__price">{{ v.price | money }}</strong>
                       <span class="sn-rv-pack-card__unit">{{ v_per_unit_cents | money }}/unit</span>
                       {%- if rv_handle_lc == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' -%}
-                        {%- assign v_net_cents = v.price | minus: 1000 | at_least: 0 -%}
-                        <span class="sn-rv-pack-card__bonus is-free">{{ v_net_cents | money }} w/ $10 coupon</span>
+                        {%- liquid
+                          assign g31_off_cents = 1600
+                          assign g31_off_label = '$16'
+                          if v_units == 2
+                            assign g31_off_cents = 4900
+                            assign g31_off_label = '$49'
+                          elsif v_units >= 4
+                            assign g31_off_cents = 11900
+                            assign g31_off_label = '$119'
+                          endif
+                          assign v_net_cents = v.price | minus: g31_off_cents | at_least: 0
+                        -%}
+                        <span class="sn-rv-pack-card__bonus is-free">{{ v_net_cents | money }} w/ {{ g31_off_label }} coupon</span>
                       {%- elsif v_save_cents > 0 -%}
                         <span class="sn-rv-pack-card__bonus is-free">Save {{ v_save_cents | money }}</span>
                       {%- endif -%}
@@ -2120,11 +2148,7 @@ Tool bag / carrying pouch x1{%- endcapture -%}
           <div class="purchase-trust" aria-label="Payment and purchase support">
             <p class="payment-title">Accepted at checkout</p>
             <ul class="payment-icons" aria-label="Accepted payment methods">
-              {% for type in shop.enabled_payment_types %}
-                {% unless type == 'generic' %}
-                  <li title="{{ type | replace: '_', ' ' | escape }}">{{ type | payment_type_svg_tag }}</li>
-                {% endunless %}
-              {% endfor %}
+              {%- render 'suntneew-payment-icons', as_li: true -%}
             </ul>
             <div class="mobile-assurances-slot" id="mobile-assurances-slot"></div>
           </div>

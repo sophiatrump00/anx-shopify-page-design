@@ -154,17 +154,13 @@
 
             {%- render 'suntneew-cart-trust' -%}
 
-            {%- if shop.enabled_payment_types.size > 0 -%}
-              <div class="v-stack gap-4">
-                <span class="text-xs text-subdued text-center">{{ 'cart.general.we_accept' | t }}</span>
+            <div class="v-stack gap-4">
+              <span class="text-xs text-subdued text-center">{{ 'cart.general.we_accept' | t }}</span>
 
-                <ul class="h-stack gap-2 wrap justify-center">
-                  {%- for type in shop.enabled_payment_types -%}
-                    <li class="contents">{{ type | payment_type_svg_tag }}</li>
-                  {%- endfor -%}
-                </ul>
-              </div>
-            {%- endif -%}
+              <ul class="h-stack gap-2 wrap justify-center">
+                {%- render 'suntneew-payment-icons', as_li: true, item_class: 'contents' -%}
+              </ul>
+            </div>
           </safe-sticky>
         </div>
       </div>

@@ -76,13 +76,9 @@
       <div class="footer__aside">
         <div class="footer__aside-top">
           {%- render 'social-media', size: 'sm' -%}
-          {%- if shop.enabled_payment_types.size > 0 -%}
-            <div class="footer__payment-icons h-stack wrap gap-2">
-              {%- for type in shop.enabled_payment_types -%}
-                {{- type | payment_type_svg_tag -}}
-              {%- endfor -%}
-            </div>
-          {%- endif -%}
+          <div class="footer__payment-icons h-stack wrap gap-2">
+            {%- render 'suntneew-payment-icons' -%}
+          </div>
         </div>
         <div class="footer__aside-bottom">
           <p class="footer__copyright text-sm text-subdued">&copy; {{ 'now' | date: '%Y' }} SuntNeew. All rights reserved.</p>
