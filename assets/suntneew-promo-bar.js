@@ -437,20 +437,28 @@
         return;
       }
 
+      const hasSingleFixed = Boolean(cfg.fixedCode && cfg.fixedCents > 0);
+      const fixedDlr = hasSingleFixed
+        ? cfg.fixedCents % 100 === 0
+          ? String(cfg.fixedCents / 100)
+          : (cfg.fixedCents / 100).toFixed(2)
+        : '';
+      const couponRefLabel = hasSingleFixed ? `$${fixedDlr} coupon` : `${cfg.pct}% coupon`;
+
       if (totalUnits >= 2) {
         if (toggleBtn) toggleBtn.hidden = true;
         if (infoEl) {
           infoEl.hidden = false;
           infoEl.classList.add('is-volume');
           let lead = 'Volume savings active';
-          let metaText = `Beats ${cfg.pct}% coupon (auto-applied at checkout)`;
+          let metaText = `Beats ${couponRefLabel} (auto-applied at checkout)`;
           if (savedCents > 0 && effectiveUnitCents > 0) {
             if (isVariantPriced) {
               lead = `Multi-pack saves ${fmtMoney(savedCents)} (${fmtMoney(effectiveUnitCents)}/ea)`;
-              metaText = `Beats ${cfg.pct}% coupon`;
+              metaText = `Beats ${couponRefLabel}`;
             } else {
               lead = `${isBulk ? 'Bulk' : 'Volume'} saves ${fmtMoney(savedCents)} (${fmtMoney(effectiveUnitCents)}/ea)`;
-              metaText = `Beats ${cfg.pct}% coupon (auto-applied at checkout)`;
+              metaText = `Beats ${couponRefLabel} (auto-applied at checkout)`;
             }
           }
           renderVolumeInfo(infoEl, {
@@ -464,7 +472,7 @@
         return;
       }
 
-      if (activeCents > 0 && activeCents < cfg.minCents) {
+      if (!hasSingleFixed && activeCents > 0 && activeCents < cfg.minCents) {
         if (toggleBtn) toggleBtn.hidden = true;
         if (infoEl) {
           infoEl.hidden = false;
@@ -477,7 +485,7 @@
 
       if (toggleBtn) {
         toggleBtn.hidden = false;
-        toggleBtn.dataset.snCouponToggle = cfg.code;
+        toggleBtn.dataset.snCouponToggle = hasSingleFixed ? cfg.fixedCode : cfg.code;
       }
       if (infoEl) {
         infoEl.hidden = true;
