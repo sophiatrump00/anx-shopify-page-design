@@ -347,12 +347,13 @@
 
     #shopify-section-sn-home-hero .slideshow--poster-deck {
       background: #F7FAFF;
-      padding: 14px 24px 0;
+      padding: 14px clamp(16px, 2vw, 32px) 0;
     }
 
     #shopify-section-sn-home-hero .slideshow--poster-deck .slideshow__carousel {
       width: 100%;
-      max-width: 1440px;
+      max-width: min(1680px, 100%, max(960px, calc((100vh - 165px) * 2)));
+      max-width: min(1680px, 100%, max(960px, calc((100svh - 165px) * 2)));
       margin-inline: auto;
       border-radius: 14px;
       overflow: hidden;
@@ -366,15 +367,15 @@
     }
 
     #shopify-section-sn-home-hero .slideshow--poster-deck .slideshow__poster-cta {
-      min-height: clamp(40px, 3.2vw, 48px);
-      padding: clamp(8px, 0.7vw, 11px) clamp(20px, 2vw, 30px);
+      min-height: clamp(38px, min(3.1vw, 5.6svh), 50px);
+      padding: clamp(7px, min(0.7vw, 1.3svh), 12px) clamp(18px, min(1.9vw, 3.4svh), 32px);
       gap: 9px;
-      font-size: clamp(14px, 1.25vw, 17px);
+      font-size: clamp(13px, min(1.18vw, 2.15svh), 18px);
     }
 
     #shopify-section-sn-home-hero .slideshow--poster-deck .slideshow__poster-cta-icon {
-      width: clamp(15px, 1.15vw, 17px);
-      height: clamp(15px, 1.15vw, 17px);
+      width: clamp(14px, min(1.1vw, 2svh), 18px);
+      height: clamp(14px, min(1.1vw, 2svh), 18px);
     }
   }
 </style>
