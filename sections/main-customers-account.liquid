@@ -25,20 +25,8 @@
 
         {%- paginate customer.orders by 16 -%}
           <div class="account__block-list">
-            {%- for block in section.blocks -%}
-              {%- case block.type -%}
-                {%- when '@app' -%}
-                  {%- render block -%}
-
-                {%- when 'liquid' -%}
-                  {%- if block.settings.liquid != blank -%}
-                    <div {{ block.shopify_attributes }}>
-                      {{ block.settings.liquid }}
-                    </div>
-                  {%- endif -%}
-
-                {%- when 'orders' -%}
-                  <div class="v-stack gap-5" {{ block.shopify_attributes }}>
+            
+                  <div class="v-stack gap-5" >
                     <div class="order-grid-list">
                       {%- for order in customer.orders -%}
                         <div class="order-grid-item rounded-sm">
@@ -98,8 +86,7 @@
 
                     {%- render 'pagination', paginate: paginate -%}
                   </div>
-              {%- endcase -%}
-            {%- endfor -%}
+              
           </div>
         {%- endpaginate -%}
       </div>
@@ -109,29 +96,9 @@
 
 {% schema %}
 {
-  "name": "Customer account",
+  "name": "Customer account (Locked)",
   "class": "shopify-section--main-customers-account",
   "tag": "section",
-  "blocks": [
-    {
-      "type": "@app"
-    },
-    {
-      "type": "liquid",
-      "name": "Liquid",
-      "settings": [
-        {
-          "type": "liquid",
-          "id": "liquid",
-          "label": "Liquid"
-        }
-      ]
-    },
-    {
-      "type": "orders",
-      "name": "Order list",
-      "limit": 1
-    }
-  ]
+  "settings": []
 }
 {% endschema %}

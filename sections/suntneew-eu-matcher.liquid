@@ -520,31 +520,90 @@
   "class": "sn-eu-matcher-section",
   "max_blocks": 8,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Mono eyebrow", "default": "04 / PRECISION MATCHER" },
-    { "type": "text", "id": "heading", "label": "Headline", "default": "Find the right capacity in 3 seconds." },
-    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Select your application and sizing priority. Oversized residential systems automatically route to pallet freight review rather than standard parcel shipping." },
-    { "type": "text", "id": "step1_label", "label": "Step 1 label", "default": "01 · SELECT APPLICATION" },
-    { "type": "text", "id": "step2_label", "label": "Step 2 label", "default": "02 · SIZING PRIORITY" }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Mono eyebrow",
+      "default": "04 / PRECISION MATCHER"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Find the right capacity in 3 seconds."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Select your application and sizing priority. Oversized residential systems automatically route to pallet freight review rather than standard parcel shipping."
+    },
+    {
+      "type": "text",
+      "id": "step1_label",
+      "label": "Step 1 label",
+      "default": "01 · SELECT APPLICATION"
+    },
+    {
+      "type": "text",
+      "id": "step2_label",
+      "label": "Step 2 label",
+      "default": "02 · SIZING PRIORITY"
+    }
   ],
   "blocks": [
     {
       "type": "recommendation",
       "name": "Matched specification",
       "settings": [
-        { "type": "text", "id": "match_key", "label": "Match key" },
-        { "type": "text", "id": "mono_badge", "label": "Mono header" },
-        { "type": "text", "id": "product_handle", "label": "Product handle" },
-        { "type": "text", "id": "display_title", "label": "Display title" },
-        { "type": "text", "id": "image_asset", "label": "White-bg asset filename" },
-        { "type": "text", "id": "spec_rating", "label": "Rating row" },
-        { "type": "text", "id": "spec_fit", "label": "Fit / Engine row" },
-        { "type": "text", "id": "spec_dispatch", "label": "Dispatch profile row" },
-        { "type": "checkbox", "id": "is_freight", "label": "Oversized freight (>31.5 kg)", "default": false }
+        {
+          "type": "text",
+          "id": "match_key",
+          "label": "Match key"
+        },
+        {
+          "type": "text",
+          "id": "mono_badge",
+          "label": "Mono header"
+        },
+        {
+          "type": "text",
+          "id": "product_handle",
+          "label": "Product handle"
+        },
+        {
+          "type": "text",
+          "id": "display_title",
+          "label": "Display title"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "White-bg asset filename"
+        },
+        {
+          "type": "text",
+          "id": "spec_rating",
+          "label": "Rating row"
+        },
+        {
+          "type": "text",
+          "id": "spec_fit",
+          "label": "Fit / Engine row"
+        },
+        {
+          "type": "text",
+          "id": "spec_dispatch",
+          "label": "Dispatch profile row"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_freight",
+          "label": "Oversized freight (>31.5 kg)",
+          "default": false
+        }
       ]
     }
-  ],
-  "presets": [
-    { "name": "EU Precision Matcher" }
   ]
 }
 {% endschema %}

@@ -24,7 +24,7 @@
       {%- endif -%}
 
       <div class="v-stack gap-1 sm:gap-1.5">
-        {%- if settings.show_vendor -%}
+        {%- if false -%}
           <span class="text-xs text-subdued">{{ product.vendor }}</span>
         {%- endif -%}
 
@@ -54,7 +54,7 @@
       {%- endif -%}
 
       <div class="v-stack justify-items-start gap-2 sm:gap-3">
-        {%- if section.settings.show_article_category and article.tags.size > 0 -%}
+        {%- if article.tags.size > 0 -%}
           <span class="badge badge--primary">{{ article.tags | first }}</span>
         {%- endif -%}
 

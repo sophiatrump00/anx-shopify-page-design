@@ -61,34 +61,135 @@
   "name": "SuntNeew RV hotspots",
   "max_blocks": 4,
   "settings": [
-    {"type":"text","id":"anchor_id","label":"Anchor ID","default":"rv-long-life-power"},
-    {"type":"text","id":"desktop_background_asset","label":"Desktop background asset","default":"suntneew-rv-tech-bg-desktop.webp"},
-    {"type":"text","id":"mobile_background_asset","label":"Mobile background asset","default":"suntneew-rv-tech-bg-mobile.webp"},
-    {"type":"text","id":"product_asset","label":"Product cutout asset","default":"suntneew-rv-g31-cutout.webp"},
-    {"type":"text","id":"product_alt","label":"Product image alt","default":"SuntNeew Group 31 100Ah LiFePO4 RV battery"},
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"LONG-LIFE SMART RV POWER"},
-    {"type":"text","id":"heading","label":"Heading","default":"Power you can see. Protection you can trust."},
-    {"type":"textarea","id":"body","label":"Body","default":"Built for RV living with long cycle life, Bluetooth 5.0 monitoring, built-in BMS protection and low-temperature charge protection."},
-    {"type":"text","id":"stat_1","label":"Stat 1","default":"Up to 15,000 Cycles*"},
-    {"type":"text","id":"stat_2","label":"Stat 2","default":"Bluetooth 5.0 Monitoring"},
-    {"type":"text","id":"stat_3","label":"Stat 3","default":"Low-Temperature Charge Protection"},
-    {"type":"text","id":"stat_4","label":"Stat 4","default":"-4°F to 140°F Discharge"},
-    {"type":"textarea","id":"footnote","label":"Footnote","default":"*Up to 15,000 cycles under laboratory conditions. Actual cycle life varies by model, depth of discharge, charge/discharge rate, temperature and usage."},
-    {"type":"text","id":"button_label","label":"Button label","default":"Explore RV batteries"},
-    {"type":"url","id":"button_link","label":"Button link"}
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "rv-long-life-power"
+    },
+    {
+      "type": "text",
+      "id": "desktop_background_asset",
+      "label": "Desktop background asset",
+      "default": "suntneew-rv-tech-bg-desktop.webp"
+    },
+    {
+      "type": "text",
+      "id": "mobile_background_asset",
+      "label": "Mobile background asset",
+      "default": "suntneew-rv-tech-bg-mobile.webp"
+    },
+    {
+      "type": "text",
+      "id": "product_asset",
+      "label": "Product cutout asset",
+      "default": "suntneew-rv-g31-cutout.webp"
+    },
+    {
+      "type": "text",
+      "id": "product_alt",
+      "label": "Product image alt",
+      "default": "SuntNeew Group 31 100Ah LiFePO4 RV battery"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "LONG-LIFE SMART RV POWER"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Power you can see. Protection you can trust."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Built for RV living with long cycle life, Bluetooth 5.0 monitoring, built-in BMS protection and low-temperature charge protection."
+    },
+    {
+      "type": "text",
+      "id": "stat_1",
+      "label": "Stat 1",
+      "default": "Up to 15,000 Cycles*"
+    },
+    {
+      "type": "text",
+      "id": "stat_2",
+      "label": "Stat 2",
+      "default": "Bluetooth 5.0 Monitoring"
+    },
+    {
+      "type": "text",
+      "id": "stat_3",
+      "label": "Stat 3",
+      "default": "Low-Temperature Charge Protection"
+    },
+    {
+      "type": "text",
+      "id": "stat_4",
+      "label": "Stat 4",
+      "default": "-4°F to 140°F Discharge"
+    },
+    {
+      "type": "textarea",
+      "id": "footnote",
+      "label": "Footnote",
+      "default": "*Up to 15,000 cycles under laboratory conditions. Actual cycle life varies by model, depth of discharge, charge/discharge rate, temperature and usage."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore RV batteries"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
   ],
   "blocks": [
     {
-      "type":"feature",
-      "name":"Hotspot",
-      "settings":[
-        {"type":"range","id":"x_position","label":"Horizontal position","min":5,"max":95,"step":1,"unit":"%","default":50},
-        {"type":"range","id":"y_position","label":"Vertical position","min":5,"max":95,"step":1,"unit":"%","default":50},
-        {"type":"text","id":"title","label":"Title","default":"Long-life LiFePO4 power"},
-        {"type":"richtext","id":"text","label":"Text","default":"<p>Explore a key feature of the RV battery range.</p>"}
+      "type": "feature",
+      "name": "Hotspot",
+      "settings": [
+        {
+          "type": "range",
+          "id": "x_position",
+          "label": "Horizontal position",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y_position",
+          "label": "Vertical position",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Long-life LiFePO4 power"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Explore a key feature of the RV battery range.</p>"
+        }
       ]
     }
-  ],
-  "presets":[{"name":"SuntNeew RV hotspots","blocks":[{"type":"feature"},{"type":"feature"},{"type":"feature"}]}]
+  ]
 }
 {% endschema %}

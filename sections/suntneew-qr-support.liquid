@@ -214,63 +214,378 @@
   "class": "shopify-section--suntneew-qr-support",
   "tag": "section",
   "settings": [
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"PRODUCT SUPPORT"},
-    {"type":"text","id":"product_handle","label":"Product handle","info":"Optional. Used for the product link and featured image."},
-    {"type":"text","id":"product_name","label":"Product name","default":"Your product"},
-    {"type":"text","id":"product_code","label":"Product code or model"},
-    {"type":"image_picker","id":"product_image","label":"Product image"},
-    {"type":"text","id":"image_alt","label":"Product image alt text","default":"Product image"},
-    {"type":"textarea","id":"intro","label":"Introduction","default":"Scan this page for the setup steps, model specifications, approved documents and support options for your product."},
-    {"type":"text","id":"product_link_label","label":"Product link label","default":"View product page"},
-    {"type":"url","id":"setup_video_url","label":"Setup video URL"},
-    {"type":"text","id":"setup_video_label","label":"Setup video label","default":"Watch setup video"},
-    {"type":"text","id":"quick_start_eyebrow","label":"Quick start eyebrow","default":"QUICK START"},
-    {"type":"text","id":"quick_start_heading","label":"Quick start heading","default":"Quick Start"},
-    {"type":"textarea","id":"quick_start_note","label":"Quick start note","default":"Use the model-specific steps below. If your label or setup differs, pause and contact support before installation or use."},
-    {"type":"text","id":"how_to_eyebrow","label":"How-to eyebrow","default":"HOW TO INSTALL / USE"},
-    {"type":"text","id":"how_to_heading","label":"How-to heading","default":"How to Install / How to Use"},
-    {"type":"text","id":"specs_eyebrow","label":"Specifications eyebrow","default":"SPECIFICATIONS & FIT"},
-    {"type":"text","id":"specs_heading","label":"Specifications heading","default":"Specifications & Fit"},
-    {"type":"text","id":"compliance_eyebrow","label":"Compliance eyebrow","default":"SAFETY & COMPLIANCE"},
-    {"type":"text","id":"compliance_heading","label":"Compliance heading","default":"Safety & Compliance"},
-    {"type":"textarea","id":"compliance_note","label":"Compliance note","default":"Only model-matched, approved public copies should be linked here. Expand a card to review its scope before relying on it."},
-    {"type":"text","id":"compliance_hint","label":"Compliance card hint","default":"View scope and document status"},
-    {"type":"text","id":"compliance_pending_label","label":"Compliance pending label","default":"Public copy pending"},
-    {"type":"text","id":"manual_eyebrow","label":"Manuals eyebrow","default":"USER MANUALS"},
-    {"type":"text","id":"manual_heading","label":"Manuals heading","default":"User Manual"},
-    {"type":"text","id":"shipping_eyebrow","label":"Shipping eyebrow","default":"SHIPPING & RETURNS"},
-    {"type":"text","id":"shipping_heading","label":"Shipping heading","default":"Shipping & Returns"},
-    {"type":"text","id":"help_eyebrow","label":"Help eyebrow","default":"NEED HELP?"},
-    {"type":"text","id":"help_heading","label":"Help heading","default":"Need Help?"},
-    {"type":"text","id":"accessories_eyebrow","label":"Accessories eyebrow","default":"RECOMMENDED ACCESSORIES"},
-    {"type":"text","id":"accessories_heading","label":"Accessories heading","default":"Recommended Accessories"},
-    {"type":"text","id":"complete_eyebrow","label":"Complete eyebrow","default":"COMPLETE YOUR SETUP"},
-    {"type":"text","id":"complete_heading","label":"Complete heading","default":"Complete Your Set"},
-    {"type":"text","id":"repeat_eyebrow","label":"Repeat eyebrow","default":"NEED ANOTHER ONE?"},
-    {"type":"text","id":"repeat_heading","label":"Repeat heading","default":"Need Another One?"}
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "PRODUCT SUPPORT"
+    },
+    {
+      "type": "text",
+      "id": "product_handle",
+      "label": "Product handle",
+      "info": "Optional. Used for the product link and featured image."
+    },
+    {
+      "type": "text",
+      "id": "product_name",
+      "label": "Product name",
+      "default": "Your product"
+    },
+    {
+      "type": "text",
+      "id": "product_code",
+      "label": "Product code or model"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Product image alt text",
+      "default": "Product image"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Scan this page for the setup steps, model specifications, approved documents and support options for your product."
+    },
+    {
+      "type": "text",
+      "id": "product_link_label",
+      "label": "Product link label",
+      "default": "View product page"
+    },
+    {
+      "type": "url",
+      "id": "setup_video_url",
+      "label": "Setup video URL"
+    },
+    {
+      "type": "text",
+      "id": "setup_video_label",
+      "label": "Setup video label",
+      "default": "Watch setup video"
+    },
+    {
+      "type": "text",
+      "id": "quick_start_eyebrow",
+      "label": "Quick start eyebrow",
+      "default": "QUICK START"
+    },
+    {
+      "type": "text",
+      "id": "quick_start_heading",
+      "label": "Quick start heading",
+      "default": "Quick Start"
+    },
+    {
+      "type": "textarea",
+      "id": "quick_start_note",
+      "label": "Quick start note",
+      "default": "Use the model-specific steps below. If your label or setup differs, pause and contact support before installation or use."
+    },
+    {
+      "type": "text",
+      "id": "how_to_eyebrow",
+      "label": "How-to eyebrow",
+      "default": "HOW TO INSTALL / USE"
+    },
+    {
+      "type": "text",
+      "id": "how_to_heading",
+      "label": "How-to heading",
+      "default": "How to Install / How to Use"
+    },
+    {
+      "type": "text",
+      "id": "specs_eyebrow",
+      "label": "Specifications eyebrow",
+      "default": "SPECIFICATIONS & FIT"
+    },
+    {
+      "type": "text",
+      "id": "specs_heading",
+      "label": "Specifications heading",
+      "default": "Specifications & Fit"
+    },
+    {
+      "type": "text",
+      "id": "compliance_eyebrow",
+      "label": "Compliance eyebrow",
+      "default": "SAFETY & COMPLIANCE"
+    },
+    {
+      "type": "text",
+      "id": "compliance_heading",
+      "label": "Compliance heading",
+      "default": "Safety & Compliance"
+    },
+    {
+      "type": "textarea",
+      "id": "compliance_note",
+      "label": "Compliance note",
+      "default": "Only model-matched, approved public copies should be linked here. Expand a card to review its scope before relying on it."
+    },
+    {
+      "type": "text",
+      "id": "compliance_hint",
+      "label": "Compliance card hint",
+      "default": "View scope and document status"
+    },
+    {
+      "type": "text",
+      "id": "compliance_pending_label",
+      "label": "Compliance pending label",
+      "default": "Public copy pending"
+    },
+    {
+      "type": "text",
+      "id": "manual_eyebrow",
+      "label": "Manuals eyebrow",
+      "default": "USER MANUALS"
+    },
+    {
+      "type": "text",
+      "id": "manual_heading",
+      "label": "Manuals heading",
+      "default": "User Manual"
+    },
+    {
+      "type": "text",
+      "id": "shipping_eyebrow",
+      "label": "Shipping eyebrow",
+      "default": "SHIPPING & RETURNS"
+    },
+    {
+      "type": "text",
+      "id": "shipping_heading",
+      "label": "Shipping heading",
+      "default": "Shipping & Returns"
+    },
+    {
+      "type": "text",
+      "id": "help_eyebrow",
+      "label": "Help eyebrow",
+      "default": "NEED HELP?"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Help heading",
+      "default": "Need Help?"
+    },
+    {
+      "type": "text",
+      "id": "accessories_eyebrow",
+      "label": "Accessories eyebrow",
+      "default": "RECOMMENDED ACCESSORIES"
+    },
+    {
+      "type": "text",
+      "id": "accessories_heading",
+      "label": "Accessories heading",
+      "default": "Recommended Accessories"
+    },
+    {
+      "type": "text",
+      "id": "complete_eyebrow",
+      "label": "Complete eyebrow",
+      "default": "COMPLETE YOUR SETUP"
+    },
+    {
+      "type": "text",
+      "id": "complete_heading",
+      "label": "Complete heading",
+      "default": "Complete Your Set"
+    },
+    {
+      "type": "text",
+      "id": "repeat_eyebrow",
+      "label": "Repeat eyebrow",
+      "default": "NEED ANOTHER ONE?"
+    },
+    {
+      "type": "text",
+      "id": "repeat_heading",
+      "label": "Repeat heading",
+      "default": "Need Another One?"
+    }
   ],
   "blocks": [
-    {"type":"step","name":"How-to step","settings":[{"type":"text","id":"number","label":"Step number","default":"01"},{"type":"text","id":"title","label":"Title","default":"Confirm the model"},{"type":"textarea","id":"body","label":"Instruction","default":"Check the model label, dimensions and terminal or connection orientation."}]},
-    {"type":"spec","name":"Specification","settings":[{"type":"text","id":"label","label":"Label","default":"Rated voltage"},{"type":"text","id":"value","label":"Value","default":"12.8V"}]},
-    {"type":"compliance","name":"Compliance document","settings":[{"type":"text","id":"standard","label":"Standard badge","default":"FCC"},{"type":"text","id":"title","label":"Document title","default":"FCC / CE-EMC / RoHS"},{"type":"textarea","id":"scope","label":"Scope","default":"Describe the named model, report reference and document purpose."},{"type":"url","id":"link","label":"Approved public copy URL"},{"type":"text","id":"link_label","label":"Link label","default":"View public copy"},{"type":"checkbox","id":"public_copy_ready","label":"Public copy approved","default":false}]},
-    {"type":"resource","name":"Support resource","settings":[{"type":"select","id":"group","label":"Resource group","default":"manual","options":[{"value":"manual","label":"User manual"},{"value":"shipping","label":"Shipping & returns"},{"value":"help","label":"Need help"},{"value":"accessories","label":"Recommended accessories"},{"value":"complete","label":"Complete your set"},{"value":"repeat","label":"Buy again / expand"}]},{"type":"text","id":"title","label":"Title","default":"Download the user manual"},{"type":"textarea","id":"body","label":"Description","default":"Open the model-matched operating guide."},{"type":"url","id":"link","label":"Link"},{"type":"text","id":"link_label","label":"Link label","default":"Open resource"},{"type":"checkbox","id":"external","label":"Open in a new tab","default":true}]},
-    {"type":"troubleshooting","name":"Troubleshooting item","settings":[{"type":"text","id":"issue","label":"Issue","default":"The product does not start"},{"type":"richtext","id":"solution","label":"Solution","default":"<p>Confirm the charge level, connections and model-specific safety sequence before trying again.</p>"}]}
-  ],
-  "max_blocks": 50,
-  "presets": [
     {
-      "name": "SuntNeew QR support",
-      "blocks": [
-        {"type":"step"},
-        {"type":"step","settings":{"number":"02","title":"Connect correctly"}},
-        {"type":"step","settings":{"number":"03","title":"Secure the setup"}},
-        {"type":"step","settings":{"number":"04","title":"Check the limits"}},
-        {"type":"spec"},
-        {"type":"compliance"},
-        {"type":"resource"},
-        {"type":"troubleshooting"}
+      "type": "step",
+      "name": "How-to step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Step number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Confirm the model"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Instruction",
+          "default": "Check the model label, dimensions and terminal or connection orientation."
+        }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "Specification",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Rated voltage"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "12.8V"
+        }
+      ]
+    },
+    {
+      "type": "compliance",
+      "name": "Compliance document",
+      "settings": [
+        {
+          "type": "text",
+          "id": "standard",
+          "label": "Standard badge",
+          "default": "FCC"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Document title",
+          "default": "FCC / CE-EMC / RoHS"
+        },
+        {
+          "type": "textarea",
+          "id": "scope",
+          "label": "Scope",
+          "default": "Describe the named model, report reference and document purpose."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Approved public copy URL"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "View public copy"
+        },
+        {
+          "type": "checkbox",
+          "id": "public_copy_ready",
+          "label": "Public copy approved",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "resource",
+      "name": "Support resource",
+      "settings": [
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Resource group",
+          "default": "manual",
+          "options": [
+            {
+              "value": "manual",
+              "label": "User manual"
+            },
+            {
+              "value": "shipping",
+              "label": "Shipping & returns"
+            },
+            {
+              "value": "help",
+              "label": "Need help"
+            },
+            {
+              "value": "accessories",
+              "label": "Recommended accessories"
+            },
+            {
+              "value": "complete",
+              "label": "Complete your set"
+            },
+            {
+              "value": "repeat",
+              "label": "Buy again / expand"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Download the user manual"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Description",
+          "default": "Open the model-matched operating guide."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Open resource"
+        },
+        {
+          "type": "checkbox",
+          "id": "external",
+          "label": "Open in a new tab",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "troubleshooting",
+      "name": "Troubleshooting item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "issue",
+          "label": "Issue",
+          "default": "The product does not start"
+        },
+        {
+          "type": "richtext",
+          "id": "solution",
+          "label": "Solution",
+          "default": "<p>Confirm the charge level, connections and model-specific safety sequence before trying again.</p>"
+        }
       ]
     }
-  ]
+  ],
+  "max_blocks": 50
 }
 {% endschema %}

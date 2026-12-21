@@ -142,7 +142,7 @@
                   {%- endfor -%}
                 </div>
               {%- elsif filter.presentation == 'swatch' or color_label_list contains downcase_label -%}
-                <div class="h-stack wrap {% if settings.color_swatch_style == 'rectangle' %}gap-4{% else %}gap-2{% endif %}">
+                <div class="h-stack wrap {% if 'round' == 'rectangle' %}gap-4{% else %}gap-2{% endif %}">
                   {%- for filter_value in filter.values -%}
                     {%- render 'option-value', type: 'swatch', filter_value: filter_value, show_tooltip: true, id_prefix: id_prefix -%}
                   {%- endfor -%}

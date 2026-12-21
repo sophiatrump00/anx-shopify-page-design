@@ -83,13 +83,13 @@
     --spacing-96: 24rem; /* 384px */
 
     /* Container */
-    --container-max-width: {{ settings.page_width }}px;
-    --container-narrow-max-width: {{ settings.page_width | minus: 250 }}px;
+    --container-max-width: {{ 1600 }}px;
+    --container-narrow-max-width: {{ 1600 | minus: 250 }}px;
     --container-gutter: var(--spacing-5);
-    --section-outer-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-8){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-10){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-12){% else %}var(--spacing-14){% endif %};
-    --section-inner-max-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-8){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-9){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-10){% else %}var(--spacing-12){% endif %};
+    --section-outer-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-8){% elsif 'medium' == 'small' %}var(--spacing-10){% elsif 'medium' == 'medium' %}var(--spacing-12){% else %}var(--spacing-14){% endif %};
+    --section-inner-max-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-8){% elsif 'medium' == 'small' %}var(--spacing-9){% elsif 'medium' == 'medium' %}var(--spacing-10){% else %}var(--spacing-12){% endif %};
     --section-inner-spacing-inline: var(--container-gutter);
-    --section-stack-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-8){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-8){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-8){% else %}var(--spacing-10){% endif %};
+    --section-stack-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-8){% elsif 'medium' == 'small' %}var(--spacing-8){% elsif 'medium' == 'medium' %}var(--spacing-8){% else %}var(--spacing-10){% endif %};
 
     /* Grid gutter */
     --grid-gutter: var(--spacing-5);
@@ -121,25 +121,25 @@
     --heading-font-family: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
     --heading-font-weight: {{ settings.heading_font.weight }};
     --heading-font-style: {{ settings.heading_font.style }};
-    --heading-text-transform: {{ settings.heading_text_transform }};
-    --heading-letter-spacing: {% if direction == 'rtl' %}0{% else %}{{ settings.heading_letter_spacing | divided_by: 100.0 }}em{% endif %};
+    --heading-text-transform: {{ 'normal' }};
+    --heading-letter-spacing: {% if direction == 'rtl' %}0{% else %}{{ -2 | divided_by: 100.0 }}em{% endif %};
     --text-font-family: {{ settings.text_font.family }}, {{ settings.text_font.fallback_families }};
     --text-font-weight: {{ settings.text_font.weight }};
     --text-font-style: {{ settings.text_font.style }};
-    --text-letter-spacing: {% if direction == 'rtl' %}0{% else %}{{ settings.text_font_letter_spacing | divided_by: 100.0 }}em{% endif %};
+    --text-letter-spacing: {% if direction == 'rtl' %}0{% else %}{{ 0 | divided_by: 100.0 }}em{% endif %};
 
     /* Font sizes */
-    --text-h0: {% if settings.heading_font_size == 'small' %}2.5rem{% elsif settings.heading_font_size == 'medium' %}2.75rem{% else %}3rem{% endif %};
-    --text-h1: {% if settings.heading_font_size == 'small' %}1.75rem{% elsif settings.heading_font_size == 'medium' %}2rem{% else %}2.5rem{% endif %};
-    --text-h2: {% if settings.heading_font_size == 'small' %}1.5rem{% elsif settings.heading_font_size == 'medium' %}1.75rem{% else %}2rem{% endif %};
-    --text-h3: {% if settings.heading_font_size == 'small' %}1.375rem{% elsif settings.heading_font_size == 'medium' %}1.375rem{% else %}1.5rem{% endif %};
-    --text-h4: {% if settings.heading_font_size == 'small' %}1.125rem{% elsif settings.heading_font_size == 'medium' %}1.125rem{% else %}1.375rem{% endif %};
-    --text-h5: {% if settings.heading_font_size == 'small' %}1.125rem{% elsif settings.heading_font_size == 'medium' %}1.125rem{% else %}1.125rem{% endif %};
-    --text-h6: {% if settings.heading_font_size == 'small' %}1rem{% elsif settings.heading_font_size == 'medium' %}1rem{% else %}1rem{% endif %};
-    --text-xs: {{ settings.text_font_size_mobile | minus: 3 | at_least: 10 | divided_by: 16.0 }}rem;
-    --text-sm: {{ settings.text_font_size_mobile | minus: 2 | at_least: 11 | divided_by: 16.0 }}rem;
-    --text-base: {{ settings.text_font_size_mobile | divided_by: 16.0 }}rem;
-    --text-lg: {{ settings.text_font_size_mobile | plus: 4 | divided_by: 16.0 }}rem;
+    --text-h0: {% if 'large' == 'small' %}2.5rem{% elsif 'large' == 'medium' %}2.75rem{% else %}3rem{% endif %};
+    --text-h1: {% if 'large' == 'small' %}1.75rem{% elsif 'large' == 'medium' %}2rem{% else %}2.5rem{% endif %};
+    --text-h2: {% if 'large' == 'small' %}1.5rem{% elsif 'large' == 'medium' %}1.75rem{% else %}2rem{% endif %};
+    --text-h3: {% if 'large' == 'small' %}1.375rem{% elsif 'large' == 'medium' %}1.375rem{% else %}1.5rem{% endif %};
+    --text-h4: {% if 'large' == 'small' %}1.125rem{% elsif 'large' == 'medium' %}1.125rem{% else %}1.375rem{% endif %};
+    --text-h5: {% if 'large' == 'small' %}1.125rem{% elsif 'large' == 'medium' %}1.125rem{% else %}1.125rem{% endif %};
+    --text-h6: {% if 'large' == 'small' %}1rem{% elsif 'large' == 'medium' %}1rem{% else %}1rem{% endif %};
+    --text-xs: {{ 14 | minus: 3 | at_least: 10 | divided_by: 16.0 }}rem;
+    --text-sm: {{ 14 | minus: 2 | at_least: 11 | divided_by: 16.0 }}rem;
+    --text-base: {{ 14 | divided_by: 16.0 }}rem;
+    --text-lg: {{ 14 | plus: 4 | divided_by: 16.0 }}rem;
 
     /**
      * ---------------------------------------------------------------------
@@ -148,12 +148,12 @@
      */
 
     /* Color settings */
-    {%- assign success_background = settings.success_color | color_mix: '#ffffff', 12 -%}
-    {%- assign warning_background = settings.warning_color | color_mix: '#ffffff', 12 -%}
-    {%- assign error_background = settings.error_color | color_mix: '#ffffff', 12 -%}
-    {%- assign product_on_sale_accent_brightness = settings.product_on_sale_accent | color_brightness -%}
-    {%- assign product_sold_out_badge_brightness = settings.product_sold_out_badge_background | color_brightness -%}
-    {%- assign product_primary_badge_brightness = settings.product_primary_badge_background | color_brightness -%}
+    
+    
+    
+    {%- assign product_on_sale_accent_brightness = 95 -%}
+    {%- assign product_sold_out_badge_brightness = 0 -%}
+    {%- assign product_primary_badge_brightness = 107 -%}
 
     --accent: 38 61 99;
     --text-primary: 27 36 51;
@@ -168,18 +168,18 @@
     --button-text-secondary: 27 36 51;
 
     /* Status colors */
-    --success-background: {{ success_background.rgb }};
-    --success-text: {{ settings.success_color.rgb }};
-    --warning-background: {{ warning_background.rgb }};
-    --warning-text: {{ settings.warning_color.rgb }};
-    --error-background: {{ error_background.rgb }};
-    --error-text: {{ settings.error_color.rgb }};
+    --success-background: 224 244 232;
+    --success-text: {{ '0 163 65' }};
+    --warning-background: 255 246 233;
+    --warning-text: {{ '255 183 74' }};
+    --error-background: 254 231 231;
+    --error-text: {{ '248 58 58' }};
 
     /* Product colors */
-    --on-sale-text: {{ settings.product_on_sale_accent.rgb }};
-    --on-sale-badge-background: {{ settings.product_on_sale_accent.rgb }};
+    --on-sale-text: {{ '217 45 32' }};
+    --on-sale-badge-background: {{ '217 45 32' }};
     --on-sale-badge-text: {% if product_on_sale_accent_brightness < 150 %}255 255 255{% else %}0 0 0{% endif %};
-    --sold-out-badge-background: {{ settings.product_sold_out_badge_background.rgb }};
+    --sold-out-badge-background: {{ '0 0 0' }};
     --sold-out-badge-text: {% if product_sold_out_badge_brightness < 150 %}255 255 255{% else %}0 0 0{% endif %};
     --primary-badge-background: 221 235 255;
     --primary-badge-text: {% if product_primary_badge_brightness < 150 %}255 255 255{% else %}0 0 0{% endif %};
@@ -196,21 +196,21 @@
     --footer-text: 27 36 51;
 
     /* Rounded variables (used for border radius) */
-    --rounded-xs: {{ settings.block_border_radius | at_most: 4 | divided_by: 16.0 }}rem;
-    --rounded-sm: {{ settings.block_border_radius | divided_by: 16.0 | divided_by: 4.0 }}rem;
-    --rounded: {{ settings.block_border_radius | divided_by: 16.0 | divided_by: 2.0 }}rem;
-    --rounded-lg: {{ settings.block_border_radius | divided_by: 16.0 }}rem;
+    --rounded-xs: {{ 8 | at_most: 4 | divided_by: 16.0 }}rem;
+    --rounded-sm: {{ 8 | divided_by: 16.0 | divided_by: 4.0 }}rem;
+    --rounded: {{ 8 | divided_by: 16.0 | divided_by: 2.0 }}rem;
+    --rounded-lg: {{ 8 | divided_by: 16.0 }}rem;
     --rounded-full: 9999px;
 
-    --rounded-block: {{ settings.block_border_radius | divided_by: 16.0 }}rem;
-    --rounded-button: {{ settings.button_border_radius | divided_by: 16.0 }}rem;
-    --rounded-input: {{ settings.input_border_radius | divided_by: 16.0 }}rem;
+    --rounded-block: {{ 8 | divided_by: 16.0 }}rem;
+    --rounded-button: {{ 4 | divided_by: 16.0 }}rem;
+    --rounded-input: {{ 4 | divided_by: 16.0 }}rem;
 
     /* Box shadow */
-    --shadow-sm: 0 2px 8px rgb(var(--text-primary) / {{ settings.block_shadow_opacity | divided_by: 100.0 }});
-    --shadow: 0 5px 15px rgb(var(--text-primary) / {{ settings.block_shadow_opacity | divided_by: 100.0 }});
-    --shadow-md: 0 5px 30px rgb(var(--text-primary) / {{ settings.block_shadow_opacity | divided_by: 100.0 }});
-    --shadow-block: {{ settings.block_shadow_horizontal_offset }}px {{ settings.block_shadow_vertical_offset }}px {{ settings.block_shadow_blur }}px rgb(var(--text-primary) / {{ settings.block_shadow_opacity | divided_by: 100.0 }});
+    --shadow-sm: 0 2px 8px rgb(var(--text-primary) / {{ 0 | divided_by: 100.0 }});
+    --shadow: 0 5px 15px rgb(var(--text-primary) / {{ 0 | divided_by: 100.0 }});
+    --shadow-md: 0 5px 30px rgb(var(--text-primary) / {{ 0 | divided_by: 100.0 }});
+    --shadow-block: {{ 0 }}px {{ 18 }}px {{ 50 }}px rgb(var(--text-primary) / {{ 0 | divided_by: 100.0 }});
 
     /**
      * ---------------------------------------------------------------------
@@ -218,7 +218,7 @@
      * ---------------------------------------------------------------------
      */
 
-    --stagger-products-reveal-opacity: {% if settings.stagger_products_apparition %}0{% else %}1{% endif %};
+    --stagger-products-reveal-opacity: {% if true %}0{% else %}1{% endif %};
     --cursor-close-svg-url: url({{ 'cursor-close.svg' | asset_url }});
     --cursor-zoom-in-svg-url: url({{ 'cursor-zoom-in.svg' | asset_url }});
     --cursor-zoom-out-svg-url: url({{ 'cursor-zoom-out.svg' | asset_url }});
@@ -235,25 +235,25 @@
   @media screen and (min-width: 700px) {
     :root {
       /* Typography (font size) */
-      --text-h0: {% if settings.heading_font_size == 'small' %}3.25rem{% elsif settings.heading_font_size == 'medium' %}3.5rem{% else %}4rem{% endif %};
-      --text-h1: {% if settings.heading_font_size == 'small' %}2.25rem{% elsif settings.heading_font_size == 'medium' %}2.5rem{% else %}3rem{% endif %};
-      --text-h2: {% if settings.heading_font_size == 'small' %}1.75rem{% elsif settings.heading_font_size == 'medium' %}2rem{% else %}2.5rem{% endif %};
-      --text-h3: {% if settings.heading_font_size == 'small' %}1.625rem{% elsif settings.heading_font_size == 'medium' %}1.625rem{% else %}2rem{% endif %};
-      --text-h4: {% if settings.heading_font_size == 'small' %}1.25rem{% elsif settings.heading_font_size == 'medium' %}1.375rem{% else %}1.625rem{% endif %};
-      --text-h5: {% if settings.heading_font_size == 'small' %}1.25rem{% elsif settings.heading_font_size == 'medium' %}1.125rem{% else %}1.25rem{% endif %};
-      --text-h6: {% if settings.heading_font_size == 'small' %}1.125rem{% elsif settings.heading_font_size == 'medium' %}1rem{% else %}1.125rem{% endif %};
+      --text-h0: {% if 'large' == 'small' %}3.25rem{% elsif 'large' == 'medium' %}3.5rem{% else %}4rem{% endif %};
+      --text-h1: {% if 'large' == 'small' %}2.25rem{% elsif 'large' == 'medium' %}2.5rem{% else %}3rem{% endif %};
+      --text-h2: {% if 'large' == 'small' %}1.75rem{% elsif 'large' == 'medium' %}2rem{% else %}2.5rem{% endif %};
+      --text-h3: {% if 'large' == 'small' %}1.625rem{% elsif 'large' == 'medium' %}1.625rem{% else %}2rem{% endif %};
+      --text-h4: {% if 'large' == 'small' %}1.25rem{% elsif 'large' == 'medium' %}1.375rem{% else %}1.625rem{% endif %};
+      --text-h5: {% if 'large' == 'small' %}1.25rem{% elsif 'large' == 'medium' %}1.125rem{% else %}1.25rem{% endif %};
+      --text-h6: {% if 'large' == 'small' %}1.125rem{% elsif 'large' == 'medium' %}1rem{% else %}1.125rem{% endif %};
 
-      --text-xs: {{ settings.text_font_size_desktop | minus: 4 | at_least: 11 | divided_by: 16.0 }}rem;
-      --text-sm: {{ settings.text_font_size_desktop | minus: 2 | at_least: 12 | divided_by: 16.0 }}rem;
-      --text-base: {{ settings.text_font_size_desktop | divided_by: 16.0 }}rem;
-      --text-lg: {{ settings.text_font_size_desktop | plus: 4 | divided_by: 16.0 }}rem;
+      --text-xs: {{ 16 | minus: 4 | at_least: 11 | divided_by: 16.0 }}rem;
+      --text-sm: {{ 16 | minus: 2 | at_least: 12 | divided_by: 16.0 }}rem;
+      --text-base: {{ 16 | divided_by: 16.0 }}rem;
+      --text-lg: {{ 16 | plus: 4 | divided_by: 16.0 }}rem;
 
       /* Spacing */
       --container-gutter: 2rem;
-      --section-outer-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-12){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-14){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-16){% else %}var(--spacing-20){% endif %};
-      --section-inner-max-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-10){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-10){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-12){% else %}var(--spacing-14){% endif %};
-      --section-inner-spacing-inline: {% if settings.section_boxed_horizontal_spacing == 'xsmall' %}var(--spacing-10){% elsif settings.section_boxed_horizontal_spacing == 'small' %}var(--spacing-10){% elsif settings.section_boxed_horizontal_spacing == 'medium' %}var(--spacing-12){% else %}var(--spacing-14){% endif %};
-      --section-stack-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-10){% else %}var(--spacing-12){% endif %};
+      --section-outer-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-12){% elsif 'medium' == 'small' %}var(--spacing-14){% elsif 'medium' == 'medium' %}var(--spacing-16){% else %}var(--spacing-20){% endif %};
+      --section-inner-max-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-10){% elsif 'medium' == 'small' %}var(--spacing-10){% elsif 'medium' == 'medium' %}var(--spacing-12){% else %}var(--spacing-14){% endif %};
+      --section-inner-spacing-inline: {% if 'medium' == 'xsmall' %}var(--spacing-10){% elsif 'medium' == 'small' %}var(--spacing-10){% elsif 'medium' == 'medium' %}var(--spacing-12){% else %}var(--spacing-14){% endif %};
+      --section-stack-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-10){% else %}var(--spacing-12){% endif %};
 
       /* Grid gutter */
       --grid-gutter: var(--spacing-6);
@@ -272,10 +272,10 @@
     :root {
       /* Spacing settings */
       --container-gutter: var(--spacing-12);
-      --section-outer-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-14){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-16){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-18){% else %}var(--spacing-20){% endif %};
-      --section-inner-max-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-12){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-14){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-16){% else %}var(--spacing-18){% endif %};
-      --section-inner-spacing-inline: {% if settings.section_boxed_horizontal_spacing == 'xsmall' %}var(--spacing-12){% elsif settings.section_boxed_horizontal_spacing == 'small' %}var(--spacing-14){% elsif settings.section_boxed_horizontal_spacing == 'medium' %}var(--spacing-16){% else %}var(--spacing-18){% endif %};
-      --section-stack-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-10){% else %}var(--spacing-12){% endif %};
+      --section-outer-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-14){% elsif 'medium' == 'small' %}var(--spacing-16){% elsif 'medium' == 'medium' %}var(--spacing-18){% else %}var(--spacing-20){% endif %};
+      --section-inner-max-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-12){% elsif 'medium' == 'small' %}var(--spacing-14){% elsif 'medium' == 'medium' %}var(--spacing-16){% else %}var(--spacing-18){% endif %};
+      --section-inner-spacing-inline: {% if 'medium' == 'xsmall' %}var(--spacing-12){% elsif 'medium' == 'small' %}var(--spacing-14){% elsif 'medium' == 'medium' %}var(--spacing-16){% else %}var(--spacing-18){% endif %};
+      --section-stack-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-10){% else %}var(--spacing-12){% endif %};
     }
   }
 
@@ -283,9 +283,9 @@
     :root {
       /* Spacing settings */
       --container-gutter: var(--spacing-12);
-      --section-outer-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-14){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-16){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-20){% else %}var(--spacing-24){% endif %};
-      --section-inner-max-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-12){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-14){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-16){% else %}var(--spacing-18){% endif %};
-      --section-inner-spacing-inline: {% if settings.section_boxed_horizontal_spacing == 'xsmall' %}var(--spacing-12){% elsif settings.section_boxed_horizontal_spacing == 'small' %}var(--spacing-14){% elsif settings.section_boxed_horizontal_spacing == 'medium' %}var(--spacing-16){% else %}var(--spacing-18){% endif %};
+      --section-outer-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-14){% elsif 'medium' == 'small' %}var(--spacing-16){% elsif 'medium' == 'medium' %}var(--spacing-20){% else %}var(--spacing-24){% endif %};
+      --section-inner-max-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-12){% elsif 'medium' == 'small' %}var(--spacing-14){% elsif 'medium' == 'medium' %}var(--spacing-16){% else %}var(--spacing-18){% endif %};
+      --section-inner-spacing-inline: {% if 'medium' == 'xsmall' %}var(--spacing-12){% elsif 'medium' == 'small' %}var(--spacing-14){% elsif 'medium' == 'medium' %}var(--spacing-16){% else %}var(--spacing-18){% endif %};
       --section-stack-spacing-block: var(--spacing-12);
     }
   }
@@ -293,25 +293,25 @@
   @media screen and (min-width: 1400px) {
     :root {
       /* Typography (font size) */
-      --text-h0: {% if settings.heading_font_size == 'small' %}4rem{% elsif settings.heading_font_size == 'medium' %}4.5rem{% else %}5rem{% endif %};
-      --text-h1: {% if settings.heading_font_size == 'small' %}3rem{% elsif settings.heading_font_size == 'medium' %}3.5rem{% else %}3.75rem{% endif %};
-      --text-h2: {% if settings.heading_font_size == 'small' %}2.5rem{% elsif settings.heading_font_size == 'medium' %}2.75rem{% else %}3rem{% endif %};
-      --text-h3: {% if settings.heading_font_size == 'small' %}1.75rem{% elsif settings.heading_font_size == 'medium' %}2rem{% else %}2.25rem{% endif %};
-      --text-h4: {% if settings.heading_font_size == 'small' %}1.5rem{% elsif settings.heading_font_size == 'medium' %}1.75rem{% else %}2rem{% endif %};
-      --text-h5: {% if settings.heading_font_size == 'small' %}1.25rem{% elsif settings.heading_font_size == 'medium' %}1.375rem{% else %}1.5rem{% endif %};
-      --text-h6: {% if settings.heading_font_size == 'small' %}1.25rem{% elsif settings.heading_font_size == 'medium' %}1.25rem{% else %}1.25rem{% endif %};
+      --text-h0: {% if 'large' == 'small' %}4rem{% elsif 'large' == 'medium' %}4.5rem{% else %}5rem{% endif %};
+      --text-h1: {% if 'large' == 'small' %}3rem{% elsif 'large' == 'medium' %}3.5rem{% else %}3.75rem{% endif %};
+      --text-h2: {% if 'large' == 'small' %}2.5rem{% elsif 'large' == 'medium' %}2.75rem{% else %}3rem{% endif %};
+      --text-h3: {% if 'large' == 'small' %}1.75rem{% elsif 'large' == 'medium' %}2rem{% else %}2.25rem{% endif %};
+      --text-h4: {% if 'large' == 'small' %}1.5rem{% elsif 'large' == 'medium' %}1.75rem{% else %}2rem{% endif %};
+      --text-h5: {% if 'large' == 'small' %}1.25rem{% elsif 'large' == 'medium' %}1.375rem{% else %}1.5rem{% endif %};
+      --text-h6: {% if 'large' == 'small' %}1.25rem{% elsif 'large' == 'medium' %}1.25rem{% else %}1.25rem{% endif %};
 
-      --section-outer-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-16){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-20){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-24){% else %}var(--spacing-28){% endif %};
-      --section-inner-max-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-14){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-16){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-18){% else %}var(--spacing-20){% endif %};
-      --section-inner-spacing-inline: {% if settings.section_boxed_horizontal_spacing == 'xsmall' %}var(--spacing-14){% elsif settings.section_boxed_horizontal_spacing == 'small' %}var(--spacing-16){% elsif settings.section_boxed_horizontal_spacing == 'medium' %}var(--spacing-18){% else %}var(--spacing-20){% endif %};
+      --section-outer-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-16){% elsif 'medium' == 'small' %}var(--spacing-20){% elsif 'medium' == 'medium' %}var(--spacing-24){% else %}var(--spacing-28){% endif %};
+      --section-inner-max-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-14){% elsif 'medium' == 'small' %}var(--spacing-16){% elsif 'medium' == 'medium' %}var(--spacing-18){% else %}var(--spacing-20){% endif %};
+      --section-inner-spacing-inline: {% if 'medium' == 'xsmall' %}var(--spacing-14){% elsif 'medium' == 'small' %}var(--spacing-16){% elsif 'medium' == 'medium' %}var(--spacing-18){% else %}var(--spacing-20){% endif %};
     }
   }
 
   @media screen and (min-width: 1600px) {
     :root {
-      --section-outer-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-16){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-20){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-24){% else %}var(--spacing-32){% endif %};
-      --section-inner-max-spacing-block: {% if settings.section_vertical_spacing == 'xsmall' %}var(--spacing-16){% elsif settings.section_vertical_spacing == 'small' %}var(--spacing-18){% elsif settings.section_vertical_spacing == 'medium' %}var(--spacing-20){% else %}var(--spacing-24){% endif %};
-      --section-inner-spacing-inline: {% if settings.section_boxed_horizontal_spacing == 'xsmall' %}var(--spacing-16){% elsif settings.section_boxed_horizontal_spacing == 'small' %}var(--spacing-18){% elsif settings.section_boxed_horizontal_spacing == 'medium' %}var(--spacing-20){% else %}var(--spacing-24){% endif %};
+      --section-outer-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-16){% elsif 'medium' == 'small' %}var(--spacing-20){% elsif 'medium' == 'medium' %}var(--spacing-24){% else %}var(--spacing-32){% endif %};
+      --section-inner-max-spacing-block: {% if 'medium' == 'xsmall' %}var(--spacing-16){% elsif 'medium' == 'small' %}var(--spacing-18){% elsif 'medium' == 'medium' %}var(--spacing-20){% else %}var(--spacing-24){% endif %};
+      --section-inner-spacing-inline: {% if 'medium' == 'xsmall' %}var(--spacing-16){% elsif 'medium' == 'small' %}var(--spacing-18){% elsif 'medium' == 'medium' %}var(--spacing-20){% else %}var(--spacing-24){% endif %};
     }
   }
 
@@ -324,7 +324,7 @@
    * ---------------------------------------------------------------------
    */
 
-  {%- case settings.button_hover_effect -%}
+  {%- case 'fade' -%}
     {%- when 'fade' -%}
       @media screen and (pointer: fine) {
         .button:not([disabled]):hover, .btn:not([disabled]):hover, .shopify-payment-button__button--unbranded:not([disabled]):hover {
@@ -354,7 +354,7 @@
 
   {%- endcase -%}
 
-  {%- if settings.show_page_transition -%}
+  {%- if false -%}
     @view-transition {
       navigation: auto;
     }

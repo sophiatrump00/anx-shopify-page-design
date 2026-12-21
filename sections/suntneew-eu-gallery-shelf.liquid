@@ -423,21 +423,61 @@
   "class": "sn-eu-gallery-shelf-section",
   "max_blocks": 12,
   "settings": [
-    { "type": "text", "id": "triptych_mono", "label": "Portfolio mono label", "default": "PORTFOLIO · 03 SYSTEMS" },
-    { "type": "text", "id": "triptych_heading", "label": "Portfolio heading", "default": "Three disciplines of stored power." },
-    { "type": "text", "id": "shelf_mono", "label": "Shelf mono label", "default": "CURATED LINEUP · GERMANY STOCK" },
-    { "type": "text", "id": "shelf_heading", "label": "Shelf heading", "default": "Ready to dispatch." }
+    {
+      "type": "text",
+      "id": "triptych_mono",
+      "label": "Portfolio mono label",
+      "default": "PORTFOLIO · 03 SYSTEMS"
+    },
+    {
+      "type": "text",
+      "id": "triptych_heading",
+      "label": "Portfolio heading",
+      "default": "Three disciplines of stored power."
+    },
+    {
+      "type": "text",
+      "id": "shelf_mono",
+      "label": "Shelf mono label",
+      "default": "CURATED LINEUP · GERMANY STOCK"
+    },
+    {
+      "type": "text",
+      "id": "shelf_heading",
+      "label": "Shelf heading",
+      "default": "Ready to dispatch."
+    }
   ],
   "blocks": [
     {
       "type": "discipline",
       "name": "Product line card",
       "settings": [
-        { "type": "text", "id": "image_asset", "label": "Lifestyle image asset" },
-        { "type": "text", "id": "title", "label": "Title" },
-        { "type": "text", "id": "price_note", "label": "Price note" },
-        { "type": "text", "id": "subtitle", "label": "Short subtitle" },
-        { "type": "url", "id": "link", "label": "Collection link" }
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Lifestyle image asset"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "price_note",
+          "label": "Price note"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Short subtitle"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection link"
+        }
       ]
     },
     {
@@ -449,22 +489,49 @@
           "id": "category",
           "label": "Filter tab",
           "options": [
-            { "value": "jump", "label": "Jump Starters" },
-            { "value": "rv", "label": "RV LiFePO4" },
-            { "value": "home", "label": "Home Energy" }
+            {
+              "value": "jump",
+              "label": "Jump Starters"
+            },
+            {
+              "value": "rv",
+              "label": "RV LiFePO4"
+            },
+            {
+              "value": "home",
+              "label": "Home Energy"
+            }
           ],
           "default": "jump"
         },
-        { "type": "text", "id": "product_handle", "label": "Product handle" },
-        { "type": "text", "id": "display_title", "label": "Minimal product title" },
-        { "type": "text", "id": "short_spec", "label": "Single-line core spec" },
-        { "type": "text", "id": "image_asset", "label": "White-bg asset filename" },
-        { "type": "checkbox", "id": "is_freight", "label": "Oversized freight (>31.5 kg)", "default": false }
+        {
+          "type": "text",
+          "id": "product_handle",
+          "label": "Product handle"
+        },
+        {
+          "type": "text",
+          "id": "display_title",
+          "label": "Minimal product title"
+        },
+        {
+          "type": "text",
+          "id": "short_spec",
+          "label": "Single-line core spec"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "White-bg asset filename"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_freight",
+          "label": "Oversized freight (>31.5 kg)",
+          "default": false
+        }
       ]
     }
-  ],
-  "presets": [
-    { "name": "EU Gallery & Shelf" }
   ]
 }
 {% endschema %}

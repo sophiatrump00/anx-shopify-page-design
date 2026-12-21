@@ -1,0 +1,110 @@
+name: Shopify writeback guard (Alert Only)
+
+on:
+  push:
+    branches:
+      - eu-main
+
+permissions:
+  contents: read
+
+jobs:
+  check-writeback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect unauthorized Shopify Theme Editor writebacks
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          node -e '
+          const { execSync } = require("node:child_process");
+          const before = process.env.BEFORE_SHA;
+          const after = process.env.AFTER_SHA;
+          const zero = /^0+$/;
+          const range = !before || zero.test(before) ? `${after}~1..${after}` : `${before}..${after}`;
+          let logOut = "";
+          try {
+            logOut = execSync(`git log --format="%H|%an|%ae|%s" ${range}`).toString().trim();
+          } catch {
+            console.log("Single commit or initial push; skipping range check.");
+            process.exit(0);
+          }
+          if (!logOut) process.exit(0);
+
+          const stripComments = (s) => s.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, "");
+          const readJsonAt = (rev, file) => {
+            try {
+              const raw = execSync(`git show ${rev}:${file}`, { stdio: ["ignore", "pipe", "ignore"] }).toString();
+              return JSON.parse(stripComments(raw));
+            } catch {
+              return null;
+            }
+          };
+
+          const violations = [];
+          for (const line of logOut.split("\n")) {
+            const [sha, author, email, ...msgParts] = line.split("|");
+            const msg = msgParts.join("|");
+            const isShopifyBot = /shopify\[bot\]/i.test(author) || /shopify\[bot\]/i.test(email) || /^Update from Shopify/i.test(msg);
+            if (!isShopifyBot) continue;
+
+            const files = execSync(`git diff-tree --no-commit-id --name-only -r ${sha}`).toString().trim().split("\n").filter(Boolean);
+            for (const file of files) {
+              if (file !== "config/settings_data.json") {
+                violations.push({ sha, msg, file, detail: "Protected file modified by Shopify Theme Editor" });
+                continue;
+              }
+              const prev = readJsonAt(`${sha}^`, file);
+              const next = readJsonAt(sha, file);
+              if (!prev || !next) {
+                violations.push({ sha, msg, file, detail: "Unable to diff config/settings_data.json" });
+                continue;
+              }
+              const prevCopy = JSON.parse(JSON.stringify(prev));
+              const nextCopy = JSON.parse(JSON.stringify(next));
+              if (prevCopy.current) delete prevCopy.current.blocks;
+              if (nextCopy.current) delete nextCopy.current.blocks;
+              if (JSON.stringify(prevCopy) !== JSON.stringify(nextCopy)) {
+                const prevKeys = Object.keys(prevCopy.current || {});
+                const nextKeys = Object.keys(nextCopy.current || {});
+                const changed = [...new Set([...prevKeys, ...nextKeys])].filter(
+                  (k) => JSON.stringify(prevCopy.current?.[k]) !== JSON.stringify(nextCopy.current?.[k])
+                );
+                violations.push({
+                  sha,
+                  msg,
+                  file,
+                  detail: `Non-App-Embed keys changed in settings_data.json: ${changed.join(", ") || "top-level metadata"}`
+                });
+              }
+            }
+          }
+
+          if (violations.length > 0) {
+            const fs = require("node:fs");
+            const summary = [
+              "## ⚠️ Shopify Theme Editor Writeback Detected (Alert Only)",
+              "",
+              "This theme is code-locked. The following commit(s) modified protected files or non-App-Embed settings:",
+              "",
+              ...violations.map((v) => `- \`${v.sha.slice(0, 8)}\` **${v.file}**: ${v.detail} — _${v.msg}_`),
+              "",
+              "To roll back a writeback commit:",
+              "```bash",
+              ...new Set(violations.map((v) => `git revert ${v.sha.slice(0, 8)}`)),
+              "```"
+            ].join("\n");
+            if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
+            for (const v of violations) {
+              console.log(`::error file=${v.file}::${v.detail} (commit ${v.sha.slice(0, 8)})`);
+            }
+            process.exit(1);
+          }
+          console.log("No unauthorized Shopify Theme Editor writebacks detected.");
+          '

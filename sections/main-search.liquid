@@ -27,7 +27,7 @@
 <style>
   {%- assign card_blends = false -%}
 
-  {%- unless settings.background != 'rgba(0,0,0,0)' and settings.product_card_background != 'rgba(0,0,0,0)' and settings.background != settings.product_card_background -%}
+  {%- unless '#F4F4F1' != 'rgba(0,0,0,0)' and '#E7E7E4' != 'rgba(0,0,0,0)' and '#F4F4F1' != '#E7E7E4' -%}
   {%- assign card_blends = true -%}
   {%- endunless -%}
 
@@ -127,8 +127,8 @@
                       content: filter_label,
                       icon: 'filter',
                       style: 'fill',
-                      background: settings.text_color,
-                      text_color: settings.background,
+                      background: '#1a1a1a',
+                      text_color: '#F4F4F1',
                       aria_controls: 'facets-drawer'
                     -%}
                   </facet-floating-filter>

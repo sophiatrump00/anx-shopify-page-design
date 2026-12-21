@@ -29,7 +29,7 @@
   {%- unless section.settings.full_width -%}
     {%- assign section_boxed = true -%}
   {%- endunless -%}
-{%- elsif background != 'rgba(0,0,0,0)' and background != blank and background != settings.background -%}
+{%- elsif background != 'rgba(0,0,0,0)' and background != blank and background != '#F4F4F1' -%}
   {%- assign background_hash = background | md5 | split: '' -%}
 
   {%- unless section.settings.full_width -%}

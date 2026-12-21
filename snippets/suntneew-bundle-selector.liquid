@@ -6,11 +6,18 @@ Renders preset multi-pack quantities that update the product form quantity.
 @param {block} block - Multi-pack block settings.
 {% enddoc %}
 
-{%- if block.settings.enabled and product.available -%}
+{%- liquid
+  assign bs_enabled = enabled | default: block.settings.enabled
+  assign bs_show_savings = show_savings | default: block.settings.show_savings
+  assign bs_discount_percent = discount_percent | default: block.settings.discount_percent | default: 3
+  assign bs_heading = heading | default: block.settings.heading
+  assign bs_body = body | default: block.settings.body
+-%}
+{%- if bs_enabled and product.available -%}
   {%- liquid
     assign selected_variant = product.selected_or_first_available_variant
-    assign savings_enabled = block.settings.show_savings
-    assign discount_step = block.settings.discount_percent | default: 3
+    assign savings_enabled = bs_show_savings
+    assign discount_step = bs_discount_percent
     assign middle_discount = discount_step | times: 2
     assign maximum_discount = discount_step | times: 3
     assign preset_quantities = '1,2,5,10' | split: ','
@@ -44,15 +51,15 @@ Renders preset multi-pack quantities that update the product form quantity.
             {{ 'product.quantity.multi_pack_quantity_eyebrow' | t }}
           {%- endif -%}
         </p>
-        <h3>{{ block.settings.heading }}</h3>
+        <h3>{{ bs_heading }}</h3>
       </div>
       {%- if savings_enabled -%}
         <span class="suntneew-bundle-selector__badge" data-bundle-savings{% unless selected_variant.available %} hidden{% endunless %}>{{ 'product.quantity.save_up_to' | t: percent: maximum_discount }}</span>
       {%- endif -%}
     </div>
 
-    {%- if block.settings.body != blank -%}
-      <p class="suntneew-bundle-selector__body">{{ block.settings.body }}</p>
+    {%- if bs_body != blank -%}
+      <p class="suntneew-bundle-selector__body">{{ bs_body }}</p>
     {%- endif -%}
 
     <div class="suntneew-bundle-selector__options" role="group" aria-label="{{ 'product.quantity.multi_pack_aria' | t | escape }}">

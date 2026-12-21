@@ -5,9 +5,9 @@
 {%- endcomment -%}
 <div class="sm:container">
   <div class="customer-form">
-    {%- if section.settings.image != blank -%}
+    {%- if blank != blank -%}
       {{-
-        section.settings.image
+        blank
         | image_url: width: 1600
         | image_tag: sizes: '50vw', widths: '300,400,500,600,700,800,1000,1200,1400', class: 'customer-form__image rounded'
       -}}
@@ -25,9 +25,9 @@
     <div
       {% render 'surface',
         class: 'customer-form__box',
-        background_gradient: section.settings.background_gradient,
-        background: section.settings.background,
-        text_color: section.settings.text_color,
+        background_gradient: blank,
+        background: blank,
+        text_color: blank,
         background_fallback: 'bg-secondary'
       %}
     >
@@ -41,26 +41,14 @@
         >
           <h1 class="h2">
             {%- assign content = 'customer.login.title' | t -%}
-            {%- render 'styled-text', content: content, gradient: section.settings.heading_gradient -%}
+            {%- render 'styled-text', content: content, gradient: blank -%}
           </h1>
 
           <div class="v-stack gap-6">
-            {%- for block in section.blocks -%}
-              {%- case block.type -%}
-                {%- when '@app' -%}
-                  {%- render block -%}
-
-                {%- when 'liquid' -%}
-                  {%- if block.settings.liquid != blank -%}
-                    <div {{ block.shopify_attributes }}>
-                      {{- block.settings.liquid -}}
-                    </div>
-                  {%- endif -%}
-
-                {%- when 'fields' -%}
-                  <div {{ block.shopify_attributes }}>
+            
+                  <div >
                     {%- form 'customer_login', class: 'form' -%}
-                      <input type="hidden" name="checkout_url" value="{{ block.settings.return_to | default: routes.account_url }}">
+                      <input type="hidden" name="checkout_url" value="{{ routes.account_url }}">
 
                       <div class="fieldset">
                         {%- if form.errors -%}
@@ -85,8 +73,8 @@
                         size: 'xl',
                         stretch: true,
                         secondary: true,
-                        background: section.settings.button_background,
-                        text_color: section.settings.button_text_color
+                        background: blank,
+                        text_color: blank
                       -%}
 
                       <div>
@@ -94,8 +82,7 @@
                       </div>
                     {%- endform -%}
                   </div>
-              {%- endcase -%}
-            {%- endfor -%}
+              
           </div>
         </div>
 
@@ -108,7 +95,7 @@
         >
           <h1 class="h2">
             {%- assign content = 'customer.recover_password.title' | t -%}
-            {%- render 'styled-text', content: content, gradient: section.settings.heading_gradient -%}
+            {%- render 'styled-text', content: content, gradient: blank -%}
           </h1>
 
           {%- form 'recover_customer_password', class: 'form' -%}
@@ -134,8 +121,8 @@
                 size: 'xl',
                 stretch: true,
                 secondary: true,
-                background: section.settings.button_background,
-                text_color: section.settings.button_text_color
+                background: blank,
+                text_color: blank
               -%}
             {%- endunless -%}
 
@@ -151,80 +138,9 @@
 
 {% schema %}
 {
-  "name": "Customer login",
+  "name": "Customer login (Locked)",
   "class": "shopify-section--main-customers-login",
   "tag": "section",
-  "settings": [
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Image",
-      "info": "1400 x 1400px .jpg recommended. Does not show on mobile."
-    },
-    {
-      "type": "header",
-      "content": "Colors",
-      "info": "Gradient replaces solid colors when set."
-    },
-    {
-      "type": "color",
-      "id": "background",
-      "label": "Background"
-    },
-    {
-      "type": "color_background",
-      "id": "background_gradient",
-      "label": "Background gradient"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text"
-    },
-    {
-      "type": "color_background",
-      "id": "heading_gradient",
-      "label": "Heading gradient"
-    },
-    {
-      "type": "color",
-      "id": "button_background",
-      "label": "Button background"
-    },
-    {
-      "type": "color",
-      "id": "button_text_color",
-      "label": "Button text"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "@app"
-    },
-    {
-      "type": "fields",
-      "name": "Fields",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "url",
-          "id": "return_to",
-          "label": "Redirect upon login",
-          "info": "Default to customer account page."
-        }
-      ]
-    },
-    {
-      "type": "liquid",
-      "name": "Liquid",
-      "settings": [
-        {
-          "type": "liquid",
-          "id": "liquid",
-          "label": "Liquid"
-        }
-      ]
-    }
-  ]
+  "settings": []
 }
 {% endschema %}

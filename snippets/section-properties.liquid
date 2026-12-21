@@ -29,7 +29,7 @@
 {%- assign input_background = input_background | default: section.settings.input_background -%}
 {%- assign input_text_color = input_text_color | default: section.settings.input_text_color -%}
 
-{%- if background_gradient == blank and background == blank or background == 'rgba(0,0,0,0)' or background == settings.background -%}
+{%- if background_gradient == blank and background == blank or background == 'rgba(0,0,0,0)' or background == '#F4F4F1' -%}
   {%- comment -%}The section blends, so we have to use vertical margin, and set a container{%- endcomment -%}
   {%- capture class -%}{{ class }} section-blends section-full{%- endcapture -%}
 {%- else -%}

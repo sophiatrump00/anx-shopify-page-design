@@ -2,7 +2,7 @@
   {% if request.design_mode %}
     handle-section-events
   {% endif %}
-  class="search-drawer {% if section.settings.full_width %}search-drawer--full{% endif %} drawer drawer--lg"
+  class="search-drawer drawer drawer--lg"
   id="search-drawer"
 >
   <form action="{{ routes.search_url }}" method="get" class="v-stack gap-5 sm:gap-8" role="search">
@@ -25,25 +25,6 @@
     </div>
 
     <predictive-search class="predictive-search" section-id="{{ section.id }}">
-      {%- if section.settings.search_menu.links.size > 0 -%}
-        <div slot="idle">
-          <div class="v-stack gap-3 sm:gap-4">
-            {%- if section.settings.search_menu_show_title -%}
-              <p class="bold text-subdued">{{ section.settings.search_menu.title }}</p>
-            {%- endif -%}
-
-            <ul class="v-stack gap-2 sm:gap-3" role="list">
-              {%- for link in section.settings.search_menu.links -%}
-                <li>
-                  <a href="{{ link.url }}" class="h5">
-                    <span class="reversed-link hover:show">{{ link.title }}</span>
-                  </a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          </div>
-        </div>
-      {%- endif -%}
 
       <div slot="results">
         {%- if predictive_search.performed -%}
@@ -88,15 +69,6 @@
               {%- if predictive_search.resources.products.size > 0 -%}
                 <div class="predictive-search__tab-item" slot="title">
                   <button type="button" class="h5">{{- 'search.general.products' | t -}}</button>
-
-                  {%- if section.settings.full_width -%}
-                    <button type="submit" class="text-with-icon group">
-                      <span
-                        ><span class="reversed-link">{{ 'search.general.view_all' | t }}</span></span
-                      >
-                      <span class="circle-chevron group-hover:colors">{%- render 'icon' with 'chevron-right-small', direction_aware: true -%}</span>
-                    </button>
-                  {%- endif -%}
                 </div>
 
                 <div class="predictive-search__tab-content v-stack gap-4 sm:gap-6" slot="content">
@@ -200,7 +172,7 @@
       </div>
 
       <div slot="loading">
-        <div class="v-stack gap-5 sm:gap-6 {% if section.settings.full_width %}md:hidden{% endif %}">
+        <div class="v-stack gap-5 sm:gap-6">
           <div class="h-stack gap-4 sm:gap-5">
             {%- for i in (1..3) -%}
               <span class="skeleton skeleton--tab"></span>
@@ -221,28 +193,6 @@
             {%- endfor -%}
           </div>
         </div>
-
-        {%- if section.settings.full_width -%}
-          <div class="predictive-search__skeleton-full-width hidden">
-            {%- for i in (1..3) -%}
-              <div class="v-stack gap-8">
-                <span class="skeleton skeleton--tab"></span>
-
-                {%- for i in (1..4) -%}
-                  <div class="h-stack align-center gap-5 sm:gap-6">
-                    <span class="skeleton skeleton--thumbnail"></span>
-
-                    <div class="v-stack gap-3 w-full">
-                      <span class="skeleton skeleton--text" style="--skeleton-text-width: 20%"></span>
-                      <span class="skeleton skeleton--text" style="--skeleton-text-width: 80%"></span>
-                      <span class="skeleton skeleton--text" style="--skeleton-text-width: 40%"></span>
-                    </div>
-                  </div>
-                {%- endfor -%}
-              </div>
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
       </div>
     </predictive-search>
   </form>
@@ -250,39 +200,7 @@
 
 {% schema %}
 {
-  "name": "Search drawer",
-  "settings": [
-    {
-      "type": "checkbox",
-      "id": "full_width",
-      "label": "Full width",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "show_article_category",
-      "label": "Show blog post category",
-      "info": "Add tag organize blog posts [Learn more](https://help.shopify.com/en/manual/online-store/blogs/writing-blogs#add-tags-to-a-blog-post).",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "Featured links",
-      "info": "Promote collections, products or important pages when search terms is empty."
-    },
-    {
-      "type": "link_list",
-      "id": "search_menu",
-      "label": "Menu",
-      "info": "This menu won't show dropdown items."
-    },
-    {
-      "type": "checkbox",
-      "id": "search_menu_show_title",
-      "label": "Show menu title",
-      "default": true,
-      "visible_if": "{{ section.settings.search_menu != blank }}"
-    }
-  ]
+  "name": "Search drawer (Locked)",
+  "settings": []
 }
 {% endschema %}

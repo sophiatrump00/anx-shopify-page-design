@@ -129,7 +129,7 @@
   {%- when 'hamburger' -%}
     <svg
       role="presentation"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       focusable="false"
       width="{{ width | default: 22 }}"
       height="{{ height | default: 22 }}"
@@ -142,7 +142,7 @@
   {%- when 'account' -%}
     <svg
       role="presentation"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       focusable="false"
       width="{{ width | default: 22 }}"
       height="{{ height | default: 22 }}"
@@ -156,7 +156,7 @@
   {%- when 'search' -%}
     <svg
       role="presentation"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       focusable="false"
       width="{{ width | default: 22 }}"
       height="{{ height | default: 22 }}"
@@ -168,11 +168,11 @@
     </svg>
 
   {%- when 'cart' -%}
-    {%- case settings.cart_icon -%}
+    {%- case 'shopping_basket' -%}
       {%- when 'shopping_basket' -%}
         <svg
           role="presentation"
-          stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+          stroke-width="{{ stroke_width | default: 2 }}"
           focusable="false"
           width="{{ width | default: 22 }}"
           height="{{ height | default: 22 }}"
@@ -185,7 +185,7 @@
       {%- when 'tote_bag' -%}
         <svg
           role="presentation"
-          stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+          stroke-width="{{ stroke_width | default: 2 }}"
           focusable="false"
           width="{{ width | default: 22 }}"
           height="{{ height | default: 22 }}"
@@ -198,7 +198,7 @@
       {%- when 'shopping_cart' -%}
         <svg
           role="presentation"
-          stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+          stroke-width="{{ stroke_width | default: 2 }}"
           focusable="false"
           width="{{ width | default: 22 }}"
           height="{{ height | default: 22 }}"
@@ -211,12 +211,12 @@
     {%- endcase -%}
 
   {%- when 'quick-buy-cart' -%}
-    {%- case settings.cart_icon -%}
+    {%- case 'shopping_basket' -%}
       {%- when 'shopping_basket' -%}
         <svg
           role="presentation"
           fill="none"
-          stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+          stroke-width="{{ stroke_width | default: 2 }}"
           focusable="false"
           width="{{ width | default: 16 }}"
           height="{{ height | default: 14 }}"
@@ -230,7 +230,7 @@
         <svg
           role="presentation"
           fill="none"
-          stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+          stroke-width="{{ stroke_width | default: 2 }}"
           focusable="false"
           width="{{ width | default: 15 }}"
           height="{{ height | default: 14 }}"
@@ -244,7 +244,7 @@
         <svg
           role="presentation"
           fill="none"
-          stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+          stroke-width="{{ stroke_width | default: 2 }}"
           focusable="false"
           width="{{ width | default: 16 }}"
           height="{{ height | default: 15 }}"
@@ -264,7 +264,7 @@
 
   {%- when 'next-button-clipped' -%}
     <svg role="presentation" focusable="false" width="{{ width | default: 56 }}" height="{{ height | default: 56 }}" class="{{ class | strip }}" viewBox="0 0 56 56">
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M28 56C12.536 56 0 43.464 0 28S12.536 0 28 0s28 12.536 28 28-12.536 28-28 28Zm-2.707-31.293L28.586 28l-3.293 3.293 1.414 1.414 4-4 .707-.707-.707-.707-4-4-1.414 1.414Z" fill="{{ settings.background }}"></path>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M28 56C12.536 56 0 43.464 0 28S12.536 0 28 0s28 12.536 28 28-12.536 28-28 28Zm-2.707-31.293L28.586 28l-3.293 3.293 1.414 1.414 4-4 .707-.707-.707-.707-4-4-1.414 1.414Z" fill="{{ '#F4F4F1' }}"></path>
     </svg>
 
   {%- when 'circle-button-right-clipped' -%}
@@ -366,14 +366,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width | at_most: 1.5 }}"
+      stroke-width="{{ stroke_width | default: 2 | at_most: 1.5 }}"
       width="{{ width | default: 16 }}"
       height="{{ height | default: 16 }}"
       class="{{ class | strip }}"
       viewBox="0 0 16 16"
     >
       <path d="M12.233 13.753A7.111 7.111 0 0 1 8 15.143a7.111 7.111 0 0 1-4.233-1.39 4.379 4.379 0 0 1 8.466 0v0Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.05 13.05A7.143 7.143 0 1 1 2.95 2.95a7.143 7.143 0 0 1 10.1 10.102Zm-3.5-5.646A2.19 2.19 0 1 1 6.45 4.306a2.19 2.19 0 0 1 3.098 3.098Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.05 13.05A7.143 7.143 0 1 1 2.95 2.95a7.143 7.143 0 0 1 10.1 10.102Zm-3.5-5.646A2.19 2.19 0 1 1 6.45 4.306a2.19 2.19 0 0 1 3.098 3.098Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'blog-comment' -%}
@@ -381,13 +381,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width | at_most: 1.5 }}"
+      stroke-width="{{ stroke_width | default: 2 | at_most: 1.5 }}"
       width="{{ width | default: 16 }}"
       height="{{ height | default: 16 }}"
       class="{{ class | strip }}"
       viewBox="0 0 16 16"
     >
-      <path d="M4.602 1.881A6.961 6.961 0 1 1 5.6 14.318l-3.806.633a.57.57 0 0 1-.635-.745l.974-2.904a6.961 6.961 0 0 1 2.47-9.42Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.602 1.881A6.961 6.961 0 1 1 5.6 14.318l-3.806.633a.57.57 0 0 1-.635-.745l.974-2.904a6.961 6.961 0 0 1 2.47-9.42Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M5.5 6.286h5.572M5.5 9.714h4.214" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -396,14 +396,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width | at_most: 1.5 }}"
+      stroke-width="{{ stroke_width | default: 2 | at_most: 1.5 }}"
       width="{{ width | default: 16 }}"
       height="{{ height | default: 16 }}"
       class="{{ class | strip }}"
       viewBox="0 0 16 16"
     >
       <path d="M5.372 1v2.877M10.455 1v2.877" stroke="currentColor" stroke-linecap="round"/>
-      <path d="M14.338 7.632H1.497l.179-4.57 6.164-.448 6.497.448v4.57Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M14.338 7.632H1.497l.179-4.57 6.164-.448 6.497.448v4.57Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M1.224 12.073c.183 1.631 1.508 2.925 3.147 3.004a73.18 73.18 0 0 0 3.546.083c1.256 0 2.413-.028 3.546-.083 1.639-.079 2.964-1.374 3.146-3.004.124-1.099.225-2.224.225-3.37 0-1.147-.102-2.273-.225-3.371-.182-1.631-1.507-2.925-3.146-3.004a73.22 73.22 0 0 0-3.546-.083 73.22 73.22 0 0 0-3.546.083c-1.639.079-2.964 1.374-3.147 3.004C1.101 6.43 1 7.556 1 8.703c0 1.146.102 2.272.224 3.37ZM1.331 7.202h13.24" stroke="currentColor" />
     </svg>
 
@@ -420,7 +420,7 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
@@ -435,13 +435,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M21 4.911H9.696A1.714 1.714 0 0 0 7.98 6.626v6.392a1.714 1.714 0 0 0 1.715 1.715H21a1.714 1.714 0 0 0 1.714-1.715V6.624A1.714 1.714 0 0 0 21 4.91v.001Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M21 4.911H9.696A1.714 1.714 0 0 0 7.98 6.626v6.392a1.714 1.714 0 0 0 1.715 1.715H21a1.714 1.714 0 0 0 1.714-1.715V6.624A1.714 1.714 0 0 0 21 4.91v.001Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M22.714 12.375V6.624A1.714 1.714 0 0 0 21 4.91H9.696A1.714 1.714 0 0 0 7.98 6.624v2.109" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="m12.891 1.286 2.457 3.625 2.454-3.625M11.117 17.633l-.206-2.172a3.429 3.429 0 0 0-2.575-3l-1.6-.404a13.713 13.713 0 0 0-4.197-.39l-1.223.076v7.371l5.433 2.532a11.058 11.058 0 0 0 8.834.221l5.54-2.25a1.823 1.823 0 0 0-1.106-3.462l-7.378 1.752-5.852-1.056" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M15.348 4.911v8.695" stroke="currentColor" stroke-linecap="round"/>
@@ -452,14 +452,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M1.911 18.982a3.597 3.597 0 0 0 3.043 3.235c1.495.223 3.034.429 4.608.429 1.574 0 3.115-.206 4.612-.429a3.596 3.596 0 0 0 3.039-3.235c.188-2.211.384-4.505.384-6.855 0-2.853.03-5.623-.09-8.27a1.65 1.65 0 0 0-1.49-1.568 68.031 68.031 0 0 0-12.906 0 1.65 1.65 0 0 0-1.493 1.57c-.122 2.643-.092 5.415-.092 8.268 0 2.348.195 4.642.384 6.857l.001-.002Z" stroke="currentColor" stroke-linejoin="round"/>
-      <path d="M4.952 22.217a3.596 3.596 0 0 1-3.041-3.235c-.189-2.211-.384-4.505-.384-6.855v-1.481c-.005-.724-.005-1.442-.002-2.153a132.287 132.287 0 0 1 16.072 0v2.153l-.004 1.48c0 2.35-.193 4.643-.382 6.858a3.599 3.599 0 0 1-3.041 3.233c-1.495.223-3.034.429-4.61.429-1.572 0-3.113-.206-4.608-.429Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="M4.952 22.217a3.596 3.596 0 0 1-3.041-3.235c-.189-2.211-.384-4.505-.384-6.855v-1.481c-.005-.724-.005-1.442-.002-2.153a132.287 132.287 0 0 1 16.072 0v2.153l-.004 1.48c0 2.35-.193 4.643-.382 6.858a3.599 3.599 0 0 1-3.041 3.233c-1.495.223-3.034.429-4.61.429-1.572 0-3.113-.206-4.608-.429Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
       <path d="M17.585 7.205c1.018.052 2.018.146 2.99.233.819.072 1.491.707 1.61 1.52.145 1.005.29 2.043.29 3.107 0 1.063-.145 2.102-.29 3.105a1.794 1.794 0 0 1-1.612 1.522c-1.039.09-2.109.192-3.202.242" stroke="currentColor" stroke-linejoin="round"/>
       <path d="M6.965 16.958v-5.386M12 16.958V11.57" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -469,7 +469,7 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
@@ -483,14 +483,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M2.22 5.472a.742.742 0 0 0-.33.194.773.773 0 0 0-.175.48c-.47 4.515-.48 7.225 0 11.707a.792.792 0 0 0 .505.737l9.494 3.696.285.079.286-.08 9.494-3.694a.806.806 0 0 0 .505-.737c.5-4.537.506-7.153 0-11.648a.765.765 0 0 0-.175-.542.739.739 0 0 0-.33-.257v.002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22.269 5.997a.771.771 0 0 0-.16-.335.744.744 0 0 0-.33-.257l-9.494-3.629a.706.706 0 0 0-.571 0L6.967 3.623 2.22 5.47a.742.742 0 0 0-.33.192.771.771 0 0 0-.16.336.806.806 0 0 0 .49.592l9.494 3.696h.57l5.216-2.03L21.78 6.59a.794.794 0 0 0 .492-.593h-.002Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M22.269 5.997a.771.771 0 0 0-.16-.335.744.744 0 0 0-.33-.257l-9.494-3.629a.706.706 0 0 0-.571 0L6.967 3.623 2.22 5.47a.742.742 0 0 0-.33.192.771.771 0 0 0-.16.336.806.806 0 0 0 .49.592l9.494 3.696h.57l5.216-2.03L21.78 6.59a.794.794 0 0 0 .492-.593h-.002Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="m17.5 8.255-5.215 2.03h-.571L2.22 6.59a.806.806 0 0 1-.49-.592.771.771 0 0 1 .16-.336.742.742 0 0 1 .33-.192l4.747-1.847M17.5 8.255 21.78 6.59a.794.794 0 0 0 .492-.593h-.002a.771.771 0 0 0-.16-.335.744.744 0 0 0-.33-.257l-9.494-3.629a.706.706 0 0 0-.571 0L6.967 3.623M17.5 8.255 6.967 3.623M12 22.365v-12.08M15.5 17l4-1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -499,14 +499,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M2.571 6.224c-1.184 2.964-1.176 11.157-.967 15.172.047.88.78 1.543 1.661 1.543h10.612a1.64 1.64 0 0 0 1.661-1.543c.21-4.013.218-12.208-.967-15.172a20.82 20.82 0 0 0-4.525-4.272 2.628 2.628 0 0 0-2.95 0 20.82 20.82 0 0 0-4.525 4.272Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15.427 10.939h3.87c1.365 0 2.538.665 2.791 2.005.39 2.058.643 5.544.197 9.995h-8.408a1.64 1.64 0 0 0 1.661-1.543c.134-2.589.187-6.916-.111-10.457Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15.427 10.939h3.87c1.365 0 2.538.665 2.791 2.005.39 2.058.643 5.544.197 9.995h-8.408a1.64 1.64 0 0 0 1.661-1.543c.134-2.589.187-6.916-.111-10.457Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M7.714 13.939h1.714M8.571 22.944v-3.862M7.714 8.796h1.714" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -515,13 +515,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M12 1.514c-7.087 0-9.046 2.563-9.356 7.69-.057.945.72 1.714 1.666 1.714h15.38c.947 0 1.723-.77 1.667-1.714-.309-5.126-2.27-7.69-9.357-7.69ZM4.948 22.486c-1.88 0-2.352-2.09-2.352-3.133v-1.098a1.714 1.714 0 0 1 1.714-1.714h4.555c3.919 0 4.964 2.22 5.486 2.743l3.135-2.743h2.205a1.714 1.714 0 0 1 1.714 1.715v1.097c0 2.508-1.569 3.133-2.352 3.133H4.948Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 1.514c-7.087 0-9.046 2.563-9.356 7.69-.057.945.72 1.714 1.666 1.714h15.38c.947 0 1.723-.77 1.667-1.714-.309-5.126-2.27-7.69-9.357-7.69ZM4.948 22.486c-1.88 0-2.352-2.09-2.352-3.133v-1.098a1.714 1.714 0 0 1 1.714-1.714h4.555c3.919 0 4.964 2.22 5.486 2.743l3.135-2.743h2.205a1.714 1.714 0 0 1 1.714 1.715v1.097c0 2.508-1.569 3.133-2.352 3.133H4.948Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M4.31 10.917h15.38c1.828 0 3.024.651 3.024 2.797 0 2.138-1.177 2.825-3.024 2.825h-2.204l-3.136 2.743a3.78 3.78 0 0 1-.272-.329c-.62-.799-1.872-2.414-5.212-2.414H4.308c-1.845 0-3.022-.685-3.022-2.825 0-2.177 1.183-2.797 3.024-2.797Z" stroke="currentColor" stroke-linejoin="round"/>
     </svg>
 
@@ -530,13 +530,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M8.049 2.393h7.902l1.963 3.554 1.157.098a3.588 3.588 0 0 1 3.23 3.034c.218 1.474.413 2.993.413 4.546 0 1.55-.195 3.069-.413 4.543a3.588 3.588 0 0 1-3.23 3.034c-2.352.203-4.709.405-7.071.405s-4.72-.202-7.072-.405a3.59 3.59 0 0 1-3.23-3.034c-.217-1.474-.412-2.993-.412-4.545 0-1.551.195-3.07.413-4.544a3.588 3.588 0 0 1 3.23-3.034l1.157-.098 1.963-3.554Zm5.427 14.288a3.856 3.856 0 0 1-5.333-3.563 3.857 3.857 0 1 1 5.333 3.563Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M8.049 2.393h7.902l1.963 3.554 1.157.098a3.588 3.588 0 0 1 3.23 3.034c.218 1.474.413 2.993.413 4.546 0 1.55-.195 3.069-.413 4.543a3.588 3.588 0 0 1-3.23 3.034c-2.352.203-4.709.405-7.071.405s-4.72-.202-7.072-.405a3.59 3.59 0 0 1-3.23-3.034c-.217-1.474-.412-2.993-.412-4.545 0-1.551.195-3.07.413-4.544a3.588 3.588 0 0 1 3.23-3.034l1.157-.098 1.963-3.554Zm5.427 14.288a3.856 3.856 0 0 1-5.333-3.563 3.857 3.857 0 1 1 5.333 3.563Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-chat' -%}
@@ -544,14 +544,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M19.292 9.603a6.734 6.734 0 0 0-8.765 1.597 6.805 6.805 0 0 0 .02 8.48 6.73 6.73 0 0 0 7.777 2.058l3.55.594a.644.644 0 0 0 .717-.837l-.9-2.701a6.82 6.82 0 0 0-2.4-9.19h.001Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12.165 1.635A8.978 8.978 0 0 0 5.921 2.78v-.002a9.09 9.09 0 0 0-3.199 12.257l-1.2 3.6a.857.857 0 0 0 .955 1.118l4.733-.794a8.975 8.975 0 0 0 3.277.647 6.807 6.807 0 0 1-1.265-5.673 6.806 6.806 0 0 1 1.305-2.732 6.734 6.734 0 0 1 8.765-1.597h-.002c.083.05.164.102.244.155a9.077 9.077 0 0 0-1.929-4.85 8.978 8.978 0 0 0-5.44-3.273Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12.165 1.635A8.978 8.978 0 0 0 5.921 2.78v-.002a9.09 9.09 0 0 0-3.199 12.257l-1.2 3.6a.857.857 0 0 0 .955 1.118l4.733-.794a8.975 8.975 0 0 0 3.277.647 6.807 6.807 0 0 1-1.265-5.673 6.806 6.806 0 0 1 1.305-2.732 6.734 6.734 0 0 1 8.765-1.597h-.002c.083.05.164.102.244.155a9.077 9.077 0 0 0-1.929-4.85 8.978 8.978 0 0 0-5.44-3.273Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-coffee' -%}
@@ -559,7 +559,7 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
@@ -567,7 +567,7 @@
     >
       <path d="M2 22h20" stroke="currentColor" stroke-linecap="round"/>
       <path d="M15.857 7H5.143C3.959 7 3 7.895 3 9v4c0 3.314 2.878 6 6.429 6h2.142C15.121 19 18 16.314 18 13V9c0-1.105-.96-2-2.143-2Z" stroke="currentColor"/>
-      <path d="M15.857 7H5.143C3.959 7 3 7.895 3 9v4c0 3.314 2.878 6 6.429 6h2.142C15.121 19 18 16.314 18 13V9c0-1.105-.96-2-2.143-2Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M15.857 7H5.143C3.959 7 3 7.895 3 9v4c0 3.314 2.878 6 6.429 6h2.142C15.121 19 18 16.314 18 13V9c0-1.105-.96-2-2.143-2Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M18 15a3 3 0 1 0 0-6M6 2v2M10.5 1v2M15 2v2" stroke="currentColor" stroke-linecap="round"/>
     </svg>
 
@@ -576,13 +576,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M6.903 2.822A10.442 10.442 0 1 1 8.4 21.477l-5.709.95a.857.857 0 0 1-.953-1.118l1.46-4.356A10.442 10.442 0 0 1 6.904 2.822v0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6.903 2.822A10.442 10.442 0 1 1 8.4 21.477l-5.709.95a.857.857 0 0 1-.953-1.118l1.46-4.356A10.442 10.442 0 0 1 6.904 2.822v0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M8.251 9.429h8.357M8.251 14.571h6.32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -591,13 +591,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M16.89 21.975c-1.325.974-3.176.9-4.391-.209a131.923 131.923 0 0 1-9.792-9.94 3.17 3.17 0 0 1-.753-1.5C1.56 8.293.727 3.222 1.976 1.972c1.25-1.25 6.32-.416 8.352-.022.56.111 1.078.371 1.502.752a131.922 131.922 0 0 1 9.94 9.792c1.109 1.214 1.18 3.067.209 4.392-.701.955-1.442 1.914-2.31 2.78-.865.865-1.823 1.607-2.778 2.308ZM9.458 6.523a2.073 2.073 0 1 1-2.93 2.931 2.073 2.073 0 0 1 2.93-2.931Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M16.89 21.975c-1.325.974-3.176.9-4.391-.209a131.923 131.923 0 0 1-9.792-9.94 3.17 3.17 0 0 1-.753-1.5C1.56 8.293.727 3.222 1.976 1.972c1.25-1.25 6.32-.416 8.352-.022.56.111 1.078.371 1.502.752a131.922 131.922 0 0 1 9.94 9.792c1.109 1.214 1.18 3.067.209 4.392-.701.955-1.442 1.914-2.31 2.78-.865.865-1.823 1.607-2.778 2.308ZM9.458 6.523a2.073 2.073 0 1 1-2.93 2.931 2.073 2.073 0 0 1 2.93-2.931Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor"/>
     </svg>
 
   {%- when 'picto-credit-card' -%}
@@ -605,14 +605,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M1.714 16.882c0 1.36 1.063 2.48 2.4 2.71 1.773.307 3.456.714 7.886.714s6.113-.407 7.886-.713c1.337-.232 2.4-1.351 2.4-2.709V6.708c0-1.183-.806-2.203-1.975-2.39A53.325 53.325 0 0 0 12 3.694c-4.43 0-6.114.407-7.887.713-1.337.232-2.4 1.351-2.4 2.709v9.766Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22.286 9.588H1.714V7.02c0-1.305 1.02-2.378 2.306-2.597.235-.04.466-.08.703-.124 1.584-.288 3.351-.605 7.277-.605 3.69 0 6.617.352 8.39.638 1.12.182 1.896 1.162 1.896 2.297v2.959Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22.286 9.588H1.714V7.02c0-1.305 1.02-2.378 2.306-2.597.235-.04.466-.08.703-.124 1.584-.288 3.351-.605 7.277-.605 3.69 0 6.617.352 8.39.638 1.12.182 1.896 1.162 1.896 2.297v2.959Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M14.666 15.804h3.485" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -621,13 +621,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M1.714 14.143c0-3.919 2.613-4.898 3.92-4.898 2.35 0 2.938 1.96 2.938 2.938v3.92c0 2.35-1.96 2.938-2.939 2.938-1.306 0-3.919-.98-3.919-4.898ZM22.286 14.143c0-3.919-2.613-4.898-3.92-4.898-2.35 0-2.937 1.96-2.937 2.938v3.92c0 2.35 1.96 2.938 2.938 2.938 1.306 0 3.919-.98 3.919-4.898Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M1.714 14.143c0-3.919 2.613-4.898 3.92-4.898 2.35 0 2.938 1.96 2.938 2.938v3.92c0 2.35-1.96 2.938-2.939 2.938-1.306 0-3.919-.98-3.919-4.898ZM22.286 14.143c0-3.919-2.613-4.898-3.92-4.898-2.35 0-2.937 1.96-2.937 2.938v3.92c0 2.35 1.96 2.938 2.938 2.938 1.306 0 3.919-.98 3.919-4.898Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M1.714 14.143c0-3.919 2.613-4.898 3.92-4.898 2.35 0 2.938 1.96 2.938 2.938v3.92c0 2.35-1.96 2.938-2.939 2.938-1.306 0-3.919-.98-3.919-4.898ZM22.286 14.143c0-3.919-2.613-4.898-3.92-4.898-2.35 0-2.937 1.96-2.937 2.938v3.92c0 2.35 1.96 2.938 2.938 2.938 1.306 0 3.919-.98 3.919-4.898Z" stroke="currentColor"/>
       <path d="M2.38 11.263C2.524 6.537 4.929 1.286 12 1.286c7.06 0 9.468 5.232 9.617 9.951m.106 5.666s.134 3.079-1.447 4.42c-1.58 1.336-5.57 1.31-5.57 1.31" stroke="currentColor" stroke-linecap="round"/>
     </svg>
@@ -637,13 +637,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M7.163 4.068a2.544 2.544 0 0 0 2.533 2.307h4.608a2.544 2.544 0 0 0 2.533-2.307l.787.1c.333.042.664.084.993.124a1.731 1.731 0 0 1 1.53 1.584c.352 4.914.352 9.846 0 14.759a1.677 1.677 0 0 1-1.533 1.555c-4.538.38-8.69.38-13.227 0a1.676 1.676 0 0 1-1.533-1.555 103.014 103.014 0 0 1 0-14.759 1.731 1.731 0 0 1 1.53-1.584c.328-.04.66-.082.993-.125l.786-.1Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M7.163 4.068a2.544 2.544 0 0 0 2.533 2.307h4.608a2.544 2.544 0 0 0 2.533-2.307l.787.1c.333.042.664.084.993.124a1.731 1.731 0 0 1 1.53 1.584c.352 4.914.352 9.846 0 14.759a1.677 1.677 0 0 1-1.533 1.555c-4.538.38-8.69.38-13.227 0a1.676 1.676 0 0 1-1.533-1.555 103.014 103.014 0 0 1 0-14.759 1.731 1.731 0 0 1 1.53-1.584c.328-.04.66-.082.993-.125l.786-.1Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M7.163 4.068a2.544 2.544 0 0 0 2.533 2.307h4.608a2.544 2.544 0 0 0 2.533-2.307l.787.1c.333.042.664.084.993.124a1.731 1.731 0 0 1 1.53 1.584c.352 4.914.352 9.846 0 14.759a1.677 1.677 0 0 1-1.533 1.555c-4.538.38-8.69.38-13.227 0a1.676 1.676 0 0 1-1.533-1.555 103.014 103.014 0 0 1 0-14.759 1.731 1.731 0 0 1 1.53-1.584c.328-.04.66-.082.993-.125l.786-.1Z" stroke="currentColor"/>
       <path d="M14.304 1.286H9.696A2.544 2.544 0 0 0 7.152 3.83v.001a2.544 2.544 0 0 0 2.544 2.544h4.608a2.544 2.544 0 0 0 2.544-2.544V3.83a2.544 2.544 0 0 0-2.544-2.544Z" stroke="currentColor" stroke-linejoin="round"/>
       <path d="M9 11h6M9 16h4" stroke="currentColor" stroke-linecap="round"/>
@@ -654,14 +654,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M12 22.621c5.866 0 10.621-4.755 10.621-10.621 0-5.866-4.755-10.621-10.621-10.621C6.134 1.379 1.379 6.134 1.379 12c0 5.866 4.755 10.621 10.621 10.621Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M5.055 16.085a2.86 2.86 0 0 0 2.86-2.86v-2.45a2.86 2.86 0 0 1 2.86-2.86 2.86 2.86 0 0 0 2.859-2.86V1.504A10.702 10.702 0 0 0 12 1.379C6.134 1.379 1.379 6.134 1.379 12c0 1.448.29 2.828.814 4.085h2.862ZM22.62 11.836a5.817 5.817 0 0 0-2.646-.653h-3.48a2.86 2.86 0 0 0 0 5.719 2.042 2.042 0 0 1 2.042 2.043v1.421h.008a10.602 10.602 0 0 0 4.077-8.303v-.126l-.001-.1Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.055 16.085a2.86 2.86 0 0 0 2.86-2.86v-2.45a2.86 2.86 0 0 1 2.86-2.86 2.86 2.86 0 0 0 2.859-2.86V1.504A10.702 10.702 0 0 0 12 1.379C6.134 1.379 1.379 6.134 1.379 12c0 1.448.29 2.828.814 4.085h2.862ZM22.62 11.836a5.817 5.817 0 0 0-2.646-.653h-3.48a2.86 2.86 0 0 0 0 5.719 2.042 2.042 0 0 1 2.042 2.043v1.421h.008a10.602 10.602 0 0 0 4.077-8.303v-.126l-.001-.1Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-envelope' -%}
@@ -669,13 +669,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M1.77 18.063a3.586 3.586 0 0 0 3.174 3.11c2.278.24 4.637.49 7.056.49 2.417 0 4.778-.252 7.056-.49a3.584 3.584 0 0 0 3.175-3.11c.243-1.96.483-3.987.483-6.063 0-2.074-.24-4.102-.483-6.063a3.586 3.586 0 0 0-3.175-3.112c-2.278-.236-4.639-.487-7.056-.487s-4.778.252-7.056.49a3.583 3.583 0 0 0-3.175 3.11c-.243 1.96-.483 3.988-.483 6.062 0 2.074.24 4.102.483 6.063Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="M1.77 18.063a3.586 3.586 0 0 0 3.174 3.11c2.278.24 4.637.49 7.056.49 2.417 0 4.778-.252 7.056-.49a3.584 3.584 0 0 0 3.175-3.11c.243-1.96.483-3.987.483-6.063 0-2.074-.24-4.102-.483-6.063a3.586 3.586 0 0 0-3.175-3.112c-2.278-.236-4.639-.487-7.056-.487s-4.778.252-7.056.49a3.583 3.583 0 0 0-3.175 3.11c-.243 1.96-.483 3.988-.483 6.062 0 2.074.24 4.102.483 6.063Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
       <path d="m1.817 5.493 8.06 6.356a3.428 3.428 0 0 0 4.245 0l8.06-6.356" stroke="currentColor" stroke-linejoin="round"/>
     </svg>
 
@@ -684,13 +684,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M21.212 19.001c.206-3.291.266-6.59.18-9.886a3.274 3.274 0 0 0-.629-1.857c-1.508-2.053-2.708-3.33-4.688-4.858a3.22 3.22 0 0 0-1.898-.663A99.44 99.44 0 0 0 12 1.714c-2.326 0-4.204.069-6.144.204a3.297 3.297 0 0 0-3.069 3.08C2.642 7.33 2.57 9.666 2.571 12c0 2.4.074 4.742.216 7.001a3.295 3.295 0 0 0 3.069 3.08c1.94.136 3.818.205 6.144.205s4.203-.069 6.144-.204a3.296 3.296 0 0 0 3.068-3.08Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M21.212 19.001c.206-3.291.266-6.59.18-9.886a3.274 3.274 0 0 0-.629-1.857c-1.508-2.053-2.708-3.33-4.688-4.858a3.22 3.22 0 0 0-1.898-.663A99.44 99.44 0 0 0 12 1.714c-2.326 0-4.204.069-6.144.204a3.297 3.297 0 0 0-3.069 3.08C2.642 7.33 2.57 9.666 2.571 12c0 2.4.074 4.742.216 7.001a3.295 3.295 0 0 0 3.069 3.08c1.94.136 3.818.205 6.144.205s4.203-.069 6.144-.204a3.296 3.296 0 0 0 3.068-3.08Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M21.212 19.001c.206-3.291.266-6.59.18-9.886a3.274 3.274 0 0 0-.629-1.857c-1.508-2.053-2.708-3.33-4.688-4.858a3.22 3.22 0 0 0-1.898-.663A99.44 99.44 0 0 0 12 1.714c-2.326 0-4.204.069-6.144.204a3.297 3.297 0 0 0-3.069 3.08C2.642 7.33 2.57 9.666 2.571 12c0 2.4.074 4.742.216 7.001a3.295 3.295 0 0 0 3.069 3.08c1.94.136 3.818.205 6.144.205s4.203-.069 6.144-.204a3.296 3.296 0 0 0 3.068-3.08Z" stroke="currentColor"/>
       <path d="M9 7h5M9 17h6M9 12h6" stroke="currentColor" stroke-linecap="round" />
     </svg>
@@ -700,13 +700,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M7.045 22.183c1.65.11 3.302.162 4.955.154a70.18 70.18 0 0 0 4.954-.156 4.44 4.44 0 0 0 4.097-4.099c.086-1.066.137-2.151.137-3.262 0-1.11-.051-2.194-.137-3.26a4.44 4.44 0 0 0-4.097-4.1A68.838 68.838 0 0 0 12 7.306c-1.848 0-3.482.051-4.955.157a4.44 4.44 0 0 0-4.097 4.097 40.693 40.693 0 0 0-.137 3.263c0 1.11.052 2.196.137 3.262a4.44 4.44 0 0 0 4.097 4.099ZM2.811 13.152h18.377ZM12 22.339V7.305Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M7.045 22.183c1.65.11 3.302.162 4.955.154a70.18 70.18 0 0 0 4.954-.156 4.44 4.44 0 0 0 4.097-4.099c.086-1.066.137-2.151.137-3.262 0-1.11-.051-2.194-.137-3.26a4.44 4.44 0 0 0-4.097-4.1A68.838 68.838 0 0 0 12 7.306c-1.848 0-3.482.051-4.955.157a4.44 4.44 0 0 0-4.097 4.097 40.693 40.693 0 0 0-.137 3.263c0 1.11.052 2.196.137 3.262a4.44 4.44 0 0 0 4.097 4.099ZM2.811 13.152h18.377ZM12 22.339V7.305Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M12 7.305a68.838 68.838 0 0 1 4.954.156 4.44 4.44 0 0 1 4.097 4.098c.086 1.067.137 2.152.137 3.261 0 1.11-.051 2.196-.137 3.262a4.44 4.44 0 0 1-4.097 4.1 70.18 70.18 0 0 1-4.954.155 68.867 68.867 0 0 1-4.955-.154 4.442 4.442 0 0 1-4.097-4.099 40.624 40.624 0 0 1-.137-3.262c0-1.11.052-2.195.137-3.263a4.44 4.44 0 0 1 4.097-4.097A69.102 69.102 0 0 1 12 7.305Zm0 0v15.034M2.81 13.152h18.377" stroke="currentColor"/>
       <path d="m17.143 7.474 1.025-.497A2.73 2.73 0 0 0 19.4 3.235c-.999-1.872-3.672-1.961-4.793-.158L12 7.274 9.392 3.077C8.272 1.274 5.6 1.363 4.6 3.235A2.73 2.73 0 0 0 5.83 6.977l1.027.497" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -716,13 +716,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M12 22.714a10.714 10.714 0 1 0 0-21.429 10.714 10.714 0 0 0 0 21.43v0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 22.714a10.714 10.714 0 1 0 0-21.429 10.714 10.714 0 0 0 0 21.43v0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M6.56 13.647c.823 2.968 4.122 4.782 7.09 3.957 1.811-.66 3.296-2.143 3.79-3.957M16.368 9.528a.412.412 0 1 1 0-.825M16.368 9.528a.412.412 0 0 0 0-.825M7.632 9.528a.412.412 0 1 1 0-.825M7.632 9.528a.412.412 0 1 0 0-.825" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -731,13 +731,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M5.157 3.74C3.83 4.835 2.009 7.19 1.286 9.43c1.056 2.112 5.208 7.782 9.619 11.88a1.607 1.607 0 0 0 2.19 0c4.411-4.098 8.563-9.768 9.62-11.88-.724-2.24-2.545-4.595-3.872-5.688a1.457 1.457 0 0 0-.934-.312H6.091a1.457 1.457 0 0 0-.934.312v0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.157 3.74C3.83 4.835 2.009 7.19 1.286 9.43c1.056 2.112 5.208 7.782 9.619 11.88a1.607 1.607 0 0 0 2.19 0c4.411-4.098 8.563-9.768 9.62-11.88-.724-2.24-2.545-4.595-3.872-5.688a1.457 1.457 0 0 0-.934-.312H6.091a1.457 1.457 0 0 0-.934.312v0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M1.3 9.429h21.409M6 3.429l6 6 6-6M12 9.429v12.836" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -746,13 +746,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M19.416 7.464c4.108 4.106 3.535 8.784 0 12.319-3.147 3.147-8.643 2.928-13.14-.821C.923 14.502.526 6.232 3.811 1.714 6.276 5 15.311 3.357 19.416 7.464Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.416 7.464c4.108 4.106 3.535 8.784 0 12.319-3.147 3.147-8.643 2.928-13.14-.821C.923 14.502.526 6.232 3.811 1.714 6.276 5 15.311 3.357 19.416 7.464Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M10.382 10.313c5.028 2.532 9.22 5.91 9.22 9.285" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -761,14 +761,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M7.05 19.41H6V9.6h1.05l4.17-7.234a2.16 2.16 0 0 1 4.008 1.376l-.4 2.875h3.412c1.491 0 4.476 1.492 4.476 4.474 0 2.983-3 9.81-6.173 9.81-4.178 0-7.75-.995-9.49-1.492l-.002.002Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M1.286 9.214a2.357 2.357 0 1 1 4.714 0v9.857a2.357 2.357 0 1 1-4.714 0V9.214Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="M1.286 9.214a2.357 2.357 0 1 1 4.714 0v9.857a2.357 2.357 0 1 1-4.714 0V9.214Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-lock' -%}
@@ -776,13 +776,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M3.236 18.182a5.071 5.071 0 0 0 4.831 4.465 114.098 114.098 0 0 0 7.865-.001 5.07 5.07 0 0 0 4.831-4.464 23.03 23.03 0 0 0 .165-2.611c0-.881-.067-1.752-.165-2.61a5.07 5.07 0 0 0-4.83-4.465c-1.311-.046-2.622-.07-3.933-.069a109.9 109.9 0 0 0-3.933.069 5.07 5.07 0 0 0-4.83 4.466 23.158 23.158 0 0 0-.165 2.609c0 .883.067 1.754.164 2.61Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor"/>
+      <path d="M3.236 18.182a5.071 5.071 0 0 0 4.831 4.465 114.098 114.098 0 0 0 7.865-.001 5.07 5.07 0 0 0 4.831-4.464 23.03 23.03 0 0 0 .165-2.611c0-.881-.067-1.752-.165-2.61a5.07 5.07 0 0 0-4.83-4.465c-1.311-.046-2.622-.07-3.933-.069a109.9 109.9 0 0 0-3.933.069 5.07 5.07 0 0 0-4.83 4.466 23.158 23.158 0 0 0-.165 2.609c0 .883.067 1.754.164 2.61Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor"/>
       <path d="M17 8.43V6.285A5 5 0 0 0 7 6.286V8.43" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M12 17.714a2.143 2.143 0 1 0 0-4.286 2.143 2.143 0 0 0 0 4.286Z" stroke="currentColor"/>
     </svg>
@@ -792,13 +792,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M12 5.457C6.823-.895 1.358 3.619 1.286 8.484c0 7.24 8.665 13.185 10.714 13.185 2.049 0 10.714-5.946 10.714-13.187C22.642 3.617 17.177-.895 12 5.457Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 5.457C6.823-.895 1.358 3.619 1.286 8.484c0 7.24 8.665 13.185 10.714 13.185 2.049 0 10.714-5.946 10.714-13.187C22.642 3.617 17.177-.895 12 5.457Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-mailbox' -%}
@@ -806,13 +806,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M9.015 6.435c-7.3 0-7.754 6.432-7.73 10.274a1.734 1.734 0 0 0 1.737 1.713H21a1.714 1.714 0 0 0 1.714-1.715V9.864a3.429 3.429 0 0 0-3.428-3.429H9.015h0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round"/>
+      <path d="M9.015 6.435c-7.3 0-7.754 6.432-7.73 10.274a1.734 1.734 0 0 0 1.737 1.713H21a1.714 1.714 0 0 0 1.714-1.715V9.864a3.429 3.429 0 0 0-3.428-3.429H9.015h0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round"/>
       <path d="M15.864 14.141V3.012a1.714 1.714 0 0 0-1.715-1.714h-2.566M12.44 18.422v4.28" stroke="currentColor" stroke-linecap="round"/>
     </svg>
 
@@ -821,13 +821,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M5.648 17.143V7.714h12.703v9.429c-1.143.857-3.78 2.571-6.351 2.571-2.572 0-5.208-1.714-6.352-2.571Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.648 17.143V7.714h12.703v9.429c-1.143.857-3.78 2.571-6.351 2.571-2.572 0-5.208-1.714-6.352-2.571Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="m18.352 17.143 2.986-2.988c2.49-2.49.523-6.734-2.986-6.44M5.649 17.142l-2.987-2.988c-2.49-2.49-.522-6.732 2.987-6.44v9.428ZM11.143 12h1.714" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -836,13 +836,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M7.243 22.147c-1.642-.129-2.914-1.47-3.055-3.112h-.002c-.195-2.27-.397-4.623-.397-7.035 0-2.393.2-4.727.394-6.982l.005-.053c.14-1.643 1.413-2.982 3.055-3.112a59.415 59.415 0 0 1 9.514 0c1.642.129 2.914 1.47 3.055 3.112.195 2.27.398 4.623.398 7.035s-.203 4.764-.398 7.035c-.14 1.643-1.413 2.983-3.055 3.112-3.24.254-6.274.254-9.514 0Zm1.31-16.97c.065.82.689 1.492 1.508 1.557 1.317.104 2.561.104 3.878 0 .82-.065 1.443-.74 1.508-1.557.083-1.058.19-2.254.294-3.394a58.915 58.915 0 0 0-7.481 0c.104 1.14.21 2.336.293 3.394Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M7.243 22.147c-1.642-.129-2.914-1.47-3.055-3.112h-.002c-.195-2.27-.397-4.623-.397-7.035 0-2.393.2-4.727.394-6.982l.005-.053c.14-1.643 1.413-2.982 3.055-3.112a59.415 59.415 0 0 1 9.514 0c1.642.129 2.914 1.47 3.055 3.112.195 2.27.398 4.623.398 7.035s-.203 4.764-.398 7.035c-.14 1.643-1.413 2.983-3.055 3.112-3.24.254-6.274.254-9.514 0Zm1.31-16.97c.065.82.689 1.492 1.508 1.557 1.317.104 2.561.104 3.878 0 .82-.065 1.443-.74 1.508-1.557.083-1.058.19-2.254.294-3.394a58.915 58.915 0 0 0-7.481 0c.104 1.14.21 2.336.293 3.394Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor"/>
       <path d="M10.062 6.734c-.82-.065-1.444-.737-1.51-1.557a255.856 255.856 0 0 0-.292-3.394 58.914 58.914 0 0 1 7.48 0c-.104 1.14-.21 2.336-.292 3.394-.065.818-.69 1.492-1.509 1.557a24.005 24.005 0 0 1-3.877 0Z" stroke="currentColor"/>
     </svg>
 
@@ -851,13 +851,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M2.139 17.035c.193.872.977 1.465 1.87 1.465H19.99c.893 0 1.677-.593 1.87-1.465.286-1.296.639-3.254.639-5.035 0-1.781-.353-3.739-.639-5.035-.193-.872-.977-1.465-1.87-1.465H4.01c-.893 0-1.677.593-1.87 1.465C1.853 8.26 1.5 10.219 1.5 12c0 1.781.353 3.739.639 5.035ZM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M2.139 17.035c.193.872.977 1.465 1.87 1.465H19.99c.893 0 1.677-.593 1.87-1.465.286-1.296.639-3.254.639-5.035 0-1.781-.353-3.739-.639-5.035-.193-.872-.977-1.465-1.87-1.465H4.01c-.893 0-1.677.593-1.87 1.465C1.853 8.26 1.5 10.219 1.5 12c0 1.781.353 3.739.639 5.035ZM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path clip-rule="evenodd" d="M2.139 17.035c.193.872.977 1.465 1.87 1.465H19.99c.893 0 1.677-.593 1.87-1.465.286-1.296.639-3.254.639-5.035 0-1.781-.353-3.739-.639-5.035-.193-.872-.977-1.465-1.87-1.465H4.01c-.893 0-1.677.593-1.87 1.465C1.853 8.26 1.5 10.219 1.5 12c0 1.781.353 3.739.639 5.035ZM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor"/>
       <path d="M5.5 9h1M17.5 15h1" stroke="currentColor" stroke-linecap="round"/>
     </svg>
@@ -867,14 +867,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <circle cx="4.5" cy="19.5" r="3.5" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
-      <circle cx="19.5" cy="17.5" r="3.5" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <circle cx="4.5" cy="19.5" r="3.5" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
+      <circle cx="19.5" cy="17.5" r="3.5" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <circle cx="4.5" cy="19.5" r="3.5" stroke="currentColor"/>
       <circle cx="19.5" cy="17.5" r="3.5" stroke="currentColor"/>
       <path d="m8 10 15-3M8 19V6.46a3 3 0 0 1 2.412-2.942l9-1.8A3 3 0 0 1 23 4.659V18" stroke="currentColor"/>
@@ -885,13 +885,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M21.919 14.589a1.38 1.38 0 0 0 .492-.432c.883-1.26-2.716-4.315-2.971-6.151-.69-4.967-4.59-6.72-8.932-6.72-5.85 0-9.222 3-9.222 9 0 4.104 1.071 5.479 2.367 7.575.711 1.149 1.012 2.493 1.008 3.844-.002.76-.003 1.522-.003 2.283h10.316V21c.095-.765.777-1.277 1.546-1.277h.846a2.572 2.572 0 0 0 2.571-2.572v-2.374l1.346-.034c.22 0 .439-.052.634-.154h.002Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M21.919 14.589a1.38 1.38 0 0 0 .492-.432c.883-1.26-2.716-4.315-2.971-6.151-.69-4.967-4.59-6.72-8.932-6.72-5.85 0-9.222 3-9.222 9 0 4.104 1.071 5.479 2.367 7.575.711 1.149 1.012 2.493 1.008 3.844-.002.76-.003 1.522-.003 2.283h10.316V21c.095-.765.777-1.277 1.546-1.277h.846a2.572 2.572 0 0 0 2.571-2.572v-2.374l1.346-.034c.22 0 .439-.052.634-.154h.002Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M4.658 22.714v-.997c.005-1.358-.295-2.709-1.012-3.864-1.29-2.092-2.36-3.47-2.36-7.567 0-3.808 1.357-6.408 3.847-7.8M11.146 8.578V1.286M11.146 15.429c2.195 0 3.429-1.235 3.429-3.429s-1.234-3.429-3.429-3.429c-2.194 0-3.428 1.235-3.428 3.429s1.234 3.429 3.428 3.429v0Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M12 15.369c1.714 1.714 5.143 3.488 9.429 3.488" stroke="currentColor" stroke-linecap="round"/>
       <path d="m19.937 14.777 1.346-.034a1.378 1.378 0 0 0 1.128-.586c.883-1.26-2.716-4.315-2.971-6.151-.403-2.89-1.891-4.692-3.922-5.695M14.974 22.714v-.857" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
@@ -902,13 +902,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M12 22.714c6.857 0 10.714-3.857 10.714-10.714S18.857 1.286 12 1.286 1.286 5.143 1.286 12 5.143 22.714 12 22.714Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 22.714c6.857 0 10.714-3.857 10.714-10.714S18.857 1.286 12 1.286 1.286 5.143 1.286 12 5.143 22.714 12 22.714Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="m7.714 16.286 8.571-8.572" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M8.571 9.429a.857.857 0 1 0 0-1.715.857.857 0 0 0 0 1.715v0ZM15.428 16.286a.857.857 0 1 0 0-1.715.857.857 0 0 0 0 1.715Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -918,13 +918,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M7.102 7.137a2.628 2.628 0 0 0-3.895.421c-.14.192-.312.415-.531.691a4.843 4.843 0 0 0 .007 6.028c1.039 1.287 2.127 2.586 3.343 3.804 1.217 1.217 2.516 2.305 3.805 3.342 1.742 1.406 4.276 1.406 6.026.009.31-.249.554-.432.76-.583 1.237-.903 1.448-2.599.445-3.758a44.912 44.912 0 0 0-1.42-1.542c-.657-.695-1.789-.772-2.512-.144-.125.11-.287.257-.511.464-2-1.188-3.214-2.417-4.382-4.382.213-.226.36-.39.472-.517a1.827 1.827 0 0 0-.148-2.503c-.48-.448-.963-.897-1.459-1.33Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="M7.102 7.137a2.628 2.628 0 0 0-3.895.421c-.14.192-.312.415-.531.691a4.843 4.843 0 0 0 .007 6.028c1.039 1.287 2.127 2.586 3.343 3.804 1.217 1.217 2.516 2.305 3.805 3.342 1.742 1.406 4.276 1.406 6.026.009.31-.249.554-.432.76-.583 1.237-.903 1.448-2.599.445-3.758a44.912 44.912 0 0 0-1.42-1.542c-.657-.695-1.789-.772-2.512-.144-.125.11-.287.257-.511.464-2-1.188-3.214-2.417-4.382-4.382.213-.226.36-.39.472-.517a1.827 1.827 0 0 0-.148-2.503c-.48-.448-.963-.897-1.459-1.33Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
       <path d="M17.297 10.644a4.354 4.354 0 0 0-1.508-2.517 4.354 4.354 0 0 0-2.875-.994M22.59 9.77a9.824 9.824 0 0 0-3.405-5.678 9.828 9.828 0 0 0-6.494-2.246" stroke="currentColor" stroke-linecap="round"/>
     </svg>
 
@@ -933,13 +933,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M20.223 9.51c0 5.526-5.047 10.497-7.233 12.392a1.5 1.5 0 0 1-1.98 0C8.823 20.007 3.776 15.035 3.776 9.51a8.224 8.224 0 0 1 16.447 0Zm-4.855-.484a3.368 3.368 0 1 1-6.736 0 3.368 3.368 0 0 1 6.736 0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M20.223 9.51c0 5.526-5.047 10.497-7.233 12.392a1.5 1.5 0 0 1-1.98 0C8.823 20.007 3.776 15.035 3.776 9.51a8.224 8.224 0 0 1 16.447 0Zm-4.855-.484a3.368 3.368 0 1 1-6.736 0 3.368 3.368 0 0 1 6.736 0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-plane' -%}
@@ -947,13 +947,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M16.752 2.823c1.35-1.395 3.549-1.77 4.922-.397 1.375 1.371.998 3.57-.391 4.928-.789.773-1.648 1.595-2.534 2.431a105.028 105.028 0 0 1 3.175 5.606c.578 1.094.429 2.511-.34 3.437-.879 1.06-2.288 1.143-3.226.175a142.461 142.461 0 0 1-3.985-4.272 4.785 4.785 0 0 1-.403-.523 569.42 569.42 0 0 1-3.725 3.36c.176 1.089.319 2.208.42 3.077a1.792 1.792 0 0 1-1.38 1.944 1.791 1.791 0 0 1-2.104-1.12 66.947 66.947 0 0 1-1.12-3.308 66.89 66.89 0 0 1-3.308-1.12 1.79 1.79 0 0 1-1.12-2.104 1.791 1.791 0 0 1 1.947-1.379c.862.101 1.973.242 3.056.417.94-1.077 2.136-2.44 3.446-3.909a142.79 142.79 0 0 1-4.886-3.504c-1.08-.805-1.176-2.215-.236-3.22.82-.88 2.208-1.208 3.365-.772 1.642.617 4.057 1.563 6.241 2.563.751-.808 1.488-1.586 2.186-2.31Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="M16.752 2.823c1.35-1.395 3.549-1.77 4.922-.397 1.375 1.371.998 3.57-.391 4.928-.789.773-1.648 1.595-2.534 2.431a105.028 105.028 0 0 1 3.175 5.606c.578 1.094.429 2.511-.34 3.437-.879 1.06-2.288 1.143-3.226.175a142.461 142.461 0 0 1-3.985-4.272 4.785 4.785 0 0 1-.403-.523 569.42 569.42 0 0 1-3.725 3.36c.176 1.089.319 2.208.42 3.077a1.792 1.792 0 0 1-1.38 1.944 1.791 1.791 0 0 1-2.104-1.12 66.947 66.947 0 0 1-1.12-3.308 66.89 66.89 0 0 1-3.308-1.12 1.79 1.79 0 0 1-1.12-2.104 1.791 1.791 0 0 1 1.947-1.379c.862.101 1.973.242 3.056.417.94-1.077 2.136-2.44 3.446-3.909a142.79 142.79 0 0 1-4.886-3.504c-1.08-.805-1.176-2.215-.236-3.22.82-.88 2.208-1.208 3.365-.772 1.642.617 4.057 1.563 6.241 2.563.751-.808 1.488-1.586 2.186-2.31Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-printer' -%}
@@ -961,14 +961,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M4.5 18.643H3a1.715 1.715 0 0 1-1.714-1.714V13.5c0-2.571.857-5.143 4.285-5.143h12.857c3.43 0 4.286 2.572 4.286 5.143v3.429A1.714 1.714 0 0 1 21 18.643h-1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M5.143 3.214v5.143h13.714V3.214A1.714 1.714 0 0 0 17.143 1.5H6.857a1.714 1.714 0 0 0-1.714 1.714v0ZM18 16.5c1.004.64 1.467 2.496 1.635 4.287.088.943-.689 1.713-1.635 1.713H6c-.946 0-1.725-.77-1.636-1.713.168-1.791.631-3.648 1.636-4.287h12Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.143 3.214v5.143h13.714V3.214A1.714 1.714 0 0 0 17.143 1.5H6.857a1.714 1.714 0 0 0-1.714 1.714v0ZM18 16.5c1.004.64 1.467 2.496 1.635 4.287.088.943-.689 1.713-1.635 1.713H6c-.946 0-1.725-.77-1.636-1.713.168-1.791.631-3.648 1.636-4.287h12Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-question' -%}
@@ -976,13 +976,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M4.695 18.082c-1.532-.144-2.82-1.265-3.032-2.787A38.961 38.961 0 0 1 1.68 4.323c.206-1.422 1.368-2.497 2.798-2.646A72.209 72.209 0 0 1 12 1.286c2.573 0 5.054.145 7.47.394a3.178 3.178 0 0 1 2.845 2.695c.263 1.834.397 3.685.4 5.539 0 1.879-.16 3.704-.41 5.479a3.233 3.233 0 0 1-2.89 2.751c-2.525.264-5.06.397-7.598.398-1.799 2.067-3.177 3.09-5.586 4.172v-4.491l-1.165-.106-.37-.035v0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.695 18.082c-1.532-.144-2.82-1.265-3.032-2.787A38.961 38.961 0 0 1 1.68 4.323c.206-1.422 1.368-2.497 2.798-2.646A72.209 72.209 0 0 1 12 1.286c2.573 0 5.054.145 7.47.394a3.178 3.178 0 0 1 2.845 2.695c.263 1.834.397 3.685.4 5.539 0 1.879-.16 3.704-.41 5.479a3.233 3.233 0 0 1-2.89 2.751c-2.525.264-5.06.397-7.598.398-1.799 2.067-3.177 3.09-5.586 4.172v-4.491l-1.165-.106-.37-.035v0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M11.995 10.987c0-.619.504-1 1.392-1.594.823-.549 1.258-1.264 1.063-2.236a2.55 2.55 0 0 0-1.967-1.968A2.53 2.53 0 0 0 9.49 7.646" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M11.993 14.55a.214.214 0 0 1 0-.428M11.993 14.55a.214.214 0 0 0 0-.428" stroke="currentColor"/>
     </svg>
@@ -992,13 +992,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M14.097 4.087c.466-1.317.985-2.602.985-2.602 1.536 1.093 2.908 2.708 3.42 5.005a1.41 1.41 0 0 1-.337 1.26c-1.595 1.732-3.588 2.445-5.464 2.623 0 0 .206-1.466.472-2.88l-1.514-.406a5.143 5.143 0 0 0-4.131.656l-.072.045.894-1.447a5.143 5.143 0 0 1 5.707-2.266l.04.012ZM4.248 16.149c-1.39-.112-2.769-.283-2.769-.283.66-1.766 1.864-3.508 3.948-4.598a1.41 1.41 0 0 1 1.307 0c2.086 1.09 3.29 2.832 3.948 4.598 0 0-1.468.181-2.904.291v1.565a5.143 5.143 0 0 0 1.702 3.823l.063.057-1.63-.489a5.143 5.143 0 0 1-3.665-4.925v-.043.004ZM20.357 18.679a71.67 71.67 0 0 1 1.522 2.33c-1.786.596-3.898.756-6.058-.18A1.41 1.41 0 0 1 15 19.814c-.463-2.308.135-4.34 1.094-5.963 0 0 1.064 1.029 2.052 2.076l1.217-.984a5.143 5.143 0 0 0 1.903-3.728l.005-.084.644 1.575a5.143 5.143 0 0 1-1.525 5.949l-.035.024h.002Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="M14.097 4.087c.466-1.317.985-2.602.985-2.602 1.536 1.093 2.908 2.708 3.42 5.005a1.41 1.41 0 0 1-.337 1.26c-1.595 1.732-3.588 2.445-5.464 2.623 0 0 .206-1.466.472-2.88l-1.514-.406a5.143 5.143 0 0 0-4.131.656l-.072.045.894-1.447a5.143 5.143 0 0 1 5.707-2.266l.04.012ZM4.248 16.149c-1.39-.112-2.769-.283-2.769-.283.66-1.766 1.864-3.508 3.948-4.598a1.41 1.41 0 0 1 1.307 0c2.086 1.09 3.29 2.832 3.948 4.598 0 0-1.468.181-2.904.291v1.565a5.143 5.143 0 0 0 1.702 3.823l.063.057-1.63-.489a5.143 5.143 0 0 1-3.665-4.925v-.043.004ZM20.357 18.679a71.67 71.67 0 0 1 1.522 2.33c-1.786.596-3.898.756-6.058-.18A1.41 1.41 0 0 1 15 19.814c-.463-2.308.135-4.34 1.094-5.963 0 0 1.064 1.029 2.052 2.076l1.217-.984a5.143 5.143 0 0 0 1.903-3.728l.005-.084.644 1.575a5.143 5.143 0 0 1-1.525 5.949l-.035.024h.002Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-return' -%}
@@ -1006,13 +1006,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M2.04 17.208a5.362 5.362 0 0 0 4.721 4.731c1.706.189 3.456.347 5.24.347 1.782 0 3.532-.158 5.238-.347a5.362 5.362 0 0 0 4.72-4.731c.18-1.697.327-3.435.327-5.208 0-1.773-.148-3.513-.326-5.208a5.362 5.362 0 0 0-4.721-4.731c-1.706-.189-3.456-.347-5.239-.347s-3.533.158-5.239.347a5.362 5.362 0 0 0-4.72 4.731c-.18 1.697-.327 3.435-.327 5.208 0 1.773.148 3.513.326 5.208Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor"/>
+      <path d="M2.04 17.208a5.362 5.362 0 0 0 4.721 4.731c1.706.189 3.456.347 5.24.347 1.782 0 3.532-.158 5.238-.347a5.362 5.362 0 0 0 4.72-4.731c.18-1.697.327-3.435.327-5.208 0-1.773-.148-3.513-.326-5.208a5.362 5.362 0 0 0-4.721-4.731c-1.706-.189-3.456-.347-5.239-.347s-3.533.158-5.239.347a5.362 5.362 0 0 0-4.72 4.731c-.18 1.697-.327 3.435-.327 5.208 0 1.773.148 3.513.326 5.208Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor"/>
       <path d="M6.857 13.977h5.907a3.429 3.429 0 0 0 3.429-3.429V7.293M10.2 10.635c-1.468 1.2-2.2 1.934-3.343 3.343C8 15.384 8.732 16.118 10.2 17.32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -1021,14 +1021,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M4.912 1.611c-.888.906-3.546 3.623-3.546 9.96l-.001-.001c0 7.243 7.196 9.913 10.743 10.819 3.544-.906 10.526-3.576 10.526-10.818 0-6.337-2.659-9.054-3.545-9.96H4.912Zm8.457 11.459a3.578 3.578 0 1 1-2.738-6.61 3.578 3.578 0 0 1 2.738 6.61Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
-      <path d="M17.975 19.877c-2.023 1.354-4.286 2.109-5.868 2.512-1.601-.41-3.95-1.18-6.043-2.57a7.15 7.15 0 0 1 11.91.056v.002Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M4.912 1.611c-.888.906-3.546 3.623-3.546 9.96l-.001-.001c0 7.243 7.196 9.913 10.743 10.819 3.544-.906 10.526-3.576 10.526-10.818 0-6.337-2.659-9.054-3.545-9.96H4.912Zm8.457 11.459a3.578 3.578 0 1 1-2.738-6.61 3.578 3.578 0 0 1 2.738 6.61Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M17.975 19.877c-2.023 1.354-4.286 2.109-5.868 2.512-1.601-.41-3.95-1.18-6.043-2.57a7.15 7.15 0 0 1 11.91.056v.002Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path clip-rule="evenodd" d="M4.912 1.611c-.888.906-3.546 3.623-3.546 9.96l-.001-.001c0 7.243 7.196 9.913 10.743 10.819 3.544-.906 10.526-3.576 10.526-10.818 0-6.337-2.659-9.054-3.545-9.96H4.912Zm8.457 11.459a3.578 3.578 0 1 1-2.738-6.61 3.578 3.578 0 0 1 2.738 6.61Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M17.975 19.877c-2.023 1.354-4.286 2.109-5.868 2.512-1.601-.41-3.95-1.18-6.043-2.57a7.15 7.15 0 0 1 11.91.056v.002Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -1038,14 +1038,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M21.394 2.206c-1.128-1.126-3.296-1.36-11.5 2.01-5.716 2.35-9.018 3.738-8.44 7.316.254 1.572 1.87 3.984 3.689 5.925v3.524c0 1.49 1.766 2.27 2.868 1.269L9.4 20.986c.985.61 1.92 1.04 2.667 1.16 3.578.579 4.968-2.727 7.317-8.442 3.368-8.205 3.135-10.371 2.009-11.498h.001Z" stroke="currentColor" stroke-linejoin="round"/>
-      <path d="M21.549 2.376 4.684 16.951c-1.626-1.84-2.997-3.98-3.23-5.417-.578-3.58 2.726-4.972 8.443-7.319C18.099.847 20.268 1.08 21.393 2.206c.055.053.106.11.156.17Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="M21.549 2.376 4.684 16.951c-1.626-1.84-2.997-3.98-3.23-5.417-.578-3.58 2.726-4.972 8.443-7.319C18.099.847 20.268 1.08 21.393 2.206c.055.053.106.11.156.17Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-shield' -%}
@@ -1053,14 +1053,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M1.366 11.571c0-6.337 2.658-9.054 3.546-9.96h14.177c.886.906 3.545 3.623 3.545 9.96 0 7.242-6.982 9.912-10.526 10.818-3.547-.906-10.743-3.576-10.743-10.82l.001.002Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="m12 22.361.106.028c3.545-.906 10.528-3.576 10.528-10.82 0-6.335-2.657-9.05-3.544-9.958H12v20.75Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m12 22.361.106.028c3.545-.906 10.528-3.576 10.528-10.82 0-6.335-2.657-9.05-3.544-9.958H12v20.75Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-smart-watch' -%}
@@ -1068,14 +1068,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
       <path d="M6.468 15.943a1.79 1.79 0 0 0 1.57 1.574c1.278.147 2.603.308 3.962.308 1.36 0 2.685-.161 3.96-.308a1.79 1.79 0 0 0 1.572-1.572c.142-1.273.295-2.593.295-3.945 0-1.354-.153-2.674-.295-3.943a1.792 1.792 0 0 0-1.57-1.574c-1.277-.147-2.602-.308-3.962-.308-1.36 0-2.684.161-3.96.308a1.79 1.79 0 0 0-1.572 1.572c-.142 1.272-.295 2.59-.295 3.945 0 1.354.153 2.674.295 3.943Z" stroke="currentColor"/>
-      <path d="M9.68 22.368a1.785 1.785 0 0 1-1.407-1.654l-.001-.214c-.036-.884-.075-1.914-.111-2.97l.058.007c1.222.142 2.486.288 3.781.288 1.297 0 2.563-.147 3.784-.288l.062-.007c-.038 1.143-.08 2.258-.117 3.184a1.79 1.79 0 0 1-1.406 1.654c-.752.166-1.529.32-2.323.32-.793 0-1.57-.154-2.32-.32ZM15.845 6.47c-.038-1.143-.08-2.258-.118-3.184a1.785 1.785 0 0 0-1.405-1.652c-.75-.167-1.526-.323-2.322-.323-.793 0-1.57.155-2.323.323a1.786 1.786 0 0 0-1.405 1.652c-.037.926-.079 2.04-.116 3.184l.06-.007c1.222-.142 2.487-.288 3.784-.288 1.296 0 2.56.146 3.781.287l.064.008Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M9.68 22.368a1.785 1.785 0 0 1-1.407-1.654l-.001-.214c-.036-.884-.075-1.914-.111-2.97l.058.007c1.222.142 2.486.288 3.781.288 1.297 0 2.563-.147 3.784-.288l.062-.007c-.038 1.143-.08 2.258-.117 3.184a1.79 1.79 0 0 1-1.406 1.654c-.752.166-1.529.32-2.323.32-.793 0-1.57-.154-2.32-.32ZM15.845 6.47c-.038-1.143-.08-2.258-.118-3.184a1.785 1.785 0 0 0-1.405-1.652c-.75-.167-1.526-.323-2.322-.323-.793 0-1.57.155-2.323.323a1.786 1.786 0 0 0-1.405 1.652c-.037.926-.079 2.04-.116 3.184l.06-.007c1.222-.142 2.487-.288 3.784-.288 1.296 0 2.56.146 3.781.287l.064.008Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M9.68 22.368a1.785 1.785 0 0 1-1.407-1.654l-.001-.214c-.036-.884-.075-1.914-.111-2.97l.058.007c1.222.142 2.486.288 3.781.288 1.297 0 2.563-.147 3.784-.288l.062-.007c-.038 1.143-.08 2.258-.117 3.184a1.79 1.79 0 0 1-1.406 1.654c-.752.166-1.529.32-2.323.32-.793 0-1.57-.154-2.32-.32ZM15.845 6.47c-.038-1.143-.08-2.258-.118-3.184a1.785 1.785 0 0 0-1.405-1.652c-.75-.167-1.526-.323-2.322-.323-.793 0-1.57.155-2.323.323a1.786 1.786 0 0 0-1.405 1.652c-.037.926-.079 2.04-.116 3.184l.06-.007c1.222-.142 2.487-.288 3.784-.288 1.296 0 2.56.146 3.781.287l.064.008Z" stroke="currentColor"/>
     </svg>
 
@@ -1084,13 +1084,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M11.206 1.934a.857.857 0 0 1 1.588 0l2.468 6.019 6.647.582a.857.857 0 0 1 .47 1.516l-4.535 3.723a.857.857 0 0 0-.291.844l1.416 6.565a.857.857 0 0 1-1.314.892L12 18.295l-5.655 3.78a.857.857 0 0 1-1.314-.892l1.418-6.565a.857.857 0 0 0-.295-.844l-4.532-3.723a.857.857 0 0 1 .47-1.516l6.647-.582 2.469-6.02h-.002Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="M11.206 1.934a.857.857 0 0 1 1.588 0l2.468 6.019 6.647.582a.857.857 0 0 1 .47 1.516l-4.535 3.723a.857.857 0 0 0-.291.844l1.416 6.565a.857.857 0 0 1-1.314.892L12 18.295l-5.655 3.78a.857.857 0 0 1-1.314-.892l1.418-6.565a.857.857 0 0 0-.295-.844l-4.532-3.723a.857.857 0 0 1 .47-1.516l6.647-.582 2.469-6.02h-.002Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-stop' -%}
@@ -1098,14 +1098,14 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M11.715 21.43c5.365 0 9.715-4.35 9.715-9.715S17.08 2 11.715 2 2 6.35 2 11.715s4.35 9.715 9.715 9.715Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
-      <path d="M21.43 11.715c0 5.365-4.35 9.715-9.715 9.715a9.686 9.686 0 0 1-6.953-2.93A9.683 9.683 0 0 1 2 11.715C2 6.35 6.35 2 11.715 2A9.683 9.683 0 0 1 18.5 4.762a9.686 9.686 0 0 1 2.93 6.953Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M11.715 21.43c5.365 0 9.715-4.35 9.715-9.715S17.08 2 11.715 2 2 6.35 2 11.715s4.35 9.715 9.715 9.715Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
+      <path d="M21.43 11.715c0 5.365-4.35 9.715-9.715 9.715a9.686 9.686 0 0 1-6.953-2.93A9.683 9.683 0 0 1 2 11.715C2 6.35 6.35 2 11.715 2A9.683 9.683 0 0 1 18.5 4.762a9.686 9.686 0 0 1 2.93 6.953Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}"/>
       <path d="M18.5 4.762A9.683 9.683 0 0 0 11.715 2C6.35 2 2 6.35 2 11.715A9.683 9.683 0 0 0 4.762 18.5M18.5 4.762a9.686 9.686 0 0 1 2.93 6.953c0 5.365-4.35 9.715-9.715 9.715a9.686 9.686 0 0 1-6.953-2.93M18.5 4.762 4.762 18.5" stroke="currentColor"/>
     </svg>
 
@@ -1114,7 +1114,7 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
@@ -1122,7 +1122,7 @@
     >
       <path d="M22.269 12.009c0 6.577-3.703 10.277-10.28 10.277-6.575 0-10.275-3.7-10.275-10.277 0-6.575 3.7-10.276 10.277-10.276" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M10.346 6.837c-2.385.541-3.7 2.345-3.7 5.172 0 3.42 1.926 5.343 5.346 5.343 2.964 0 4.805-1.445 5.242-4.06M11.992 12.009l3.56-3.563" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="m15.55 8.451-.212-.692a3.428 3.428 0 0 1 .852-3.436l2.607-2.609.823 2.666 2.666.823-2.61 2.609a3.429 3.429 0 0 1-3.433.852l-.692-.214v.001Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m15.55 8.451-.212-.692a3.428 3.428 0 0 1 .852-3.436l2.607-2.609.823 2.666 2.666.823-2.61 2.609a3.429 3.429 0 0 1-3.433.852l-.692-.214v.001Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-timer' -%}
@@ -1130,13 +1130,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M12 22.488A8.874 8.874 0 1 0 12 4.74a8.874 8.874 0 0 0 0 17.748v0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 22.488A8.874 8.874 0 1 0 12 4.74a8.874 8.874 0 0 0 0 17.748v0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M1.512 4.74a14.021 14.021 0 0 1 4.034-3.228M22.488 4.74a14.021 14.021 0 0 0-4.033-3.228M12 8.774v4.837h4.034" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -1145,13 +1145,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="m4.131 13.337 4.79-9.775c1.253-2.56 4.903-2.56 6.158 0l4.79 9.775a3.43 3.43 0 0 1-3.08 4.937H7.213a3.429 3.429 0 0 1-3.08-4.937Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
+      <path d="m4.131 13.337 4.79-9.775c1.253-2.56 4.903-2.56 6.158 0l4.79 9.775a3.43 3.43 0 0 1-3.08 4.937H7.213a3.429 3.429 0 0 1-3.08-4.937Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linejoin="round"/>
       <path d="M9.528 12 12 14.25v8.25M12 14.25 14.472 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -1160,7 +1160,7 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
@@ -1168,7 +1168,7 @@
     >
       <path d="M19 17.798h1.868a1.714 1.714 0 0 0 1.715-1.715V11.25a3.274 3.274 0 0 0-3.275-3.274H14.395l-.097 7.869" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M8.71 18.175c1.565 0 3.094-.16 4.572-.321m-9.94-.087a1.78 1.78 0 0 1-1.576-1.56c-.189-1.594-.407-3.256-.407-4.96 0-1.705.216-3.366.405-4.96a1.783 1.783 0 0 1 1.577-1.56c1.725-.186 3.523-.409 5.37-.409s3.644.223 5.368.408a1.783 1.783 0 0 1 1.578 1.56c.066.564.136 1.135.199 1.714" stroke="currentColor"/>
-      <path d="M16.061 21.069a2.894 2.894 0 1 1 0-5.793 2.894 2.894 0 0 1 0 5.794v-.001ZM5.832 21.069a2.894 2.894 0 1 1 0-5.792 2.894 2.894 0 0 1 0 5.793v-.001Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16.061 21.069a2.894 2.894 0 1 1 0-5.793 2.894 2.894 0 0 1 0 5.794v-.001ZM5.832 21.069a2.894 2.894 0 1 1 0-5.792 2.894 2.894 0 0 1 0 5.793v-.001Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
   {%- when 'picto-validation' -%}
@@ -1176,13 +1176,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M12 22.714a10.714 10.714 0 1 0 0-21.428 10.714 10.714 0 0 0 0 21.428v0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 22.714a10.714 10.714 0 1 0 0-21.428 10.714 10.714 0 0 0 0 21.428v0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="m7.714 13.071 3.116 3.215c1.468-4.214 2.688-6.062 5.455-8.572" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
@@ -1191,13 +1191,13 @@
       role="presentation"
       fill="none"
       focusable="false"
-      stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}"
+      stroke-width="{{ stroke_width | default: 2 }}"
       width="{{ width | default: 24 }}"
       height="{{ height | default: 24 }}"
       class="{{ class | strip }}"
       viewBox="0 0 24 24"
     >
-      <path d="M10.063 15.95a5.132 5.132 0 0 0-.376.176c-.809.42-.814 1.492-.195 2.16l1.297 1.406a1.715 1.715 0 0 0 2.52 0l1.298-1.406c.617-.668.612-1.74-.195-2.16a5.111 5.111 0 0 0-4.35-.176v0Z" fill="currentColor" fill-opacity="{% if settings.icon_style == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10.063 15.95a5.132 5.132 0 0 0-.376.176c-.809.42-.814 1.492-.195 2.16l1.297 1.406a1.715 1.715 0 0 0 2.52 0l1.298-1.406c.617-.668.612-1.74-.195-2.16a5.111 5.111 0 0 0-4.35-.176v0Z" fill="currentColor" fill-opacity="{% if 'mono' == 'duo' %}.12{% else %}0{% endif %}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M4.84 12.39a10.11 10.11 0 0 1 14.336 0M1.286 7.81a15.15 15.15 0 0 1 21.428 0" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 

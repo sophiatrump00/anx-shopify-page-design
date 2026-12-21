@@ -32,7 +32,7 @@
         {%- endfor -%}
 
       {%- when 'sold_out' -%}
-        {%- if settings.show_sold_out_badge -%}
+        {%- if true -%}
           {%- if variant.available == false -%}
             <sold-out-badge class="badge badge--sold-out">
               {{- 'product.general.sold_out_badge' | t -}}
@@ -41,7 +41,7 @@
         {%- endif -%}
 
       {%- when 'discount' -%}
-        {%- if settings.show_discount -%}
+        {%- if true -%}
           {%- liquid
             assign show_on_sale_badge = false
             assign badge_compare_at_price = variant.compare_at_price
@@ -61,7 +61,7 @@
           -%}
 
           {%- if show_on_sale_badge -%}
-            {%- if settings.discount_mode == 'percentage' -%}
+            {%- if 'percentage' == 'percentage' -%}
               {%- assign savings = badge_compare_at_price | minus: badge_price | times: 100.0 | divided_by: badge_compare_at_price | round | append: '%' -%}
             {%- else -%}
               {%- capture savings -%}{{ badge_compare_at_price | minus: badge_price | money }}{%- endcapture -%}

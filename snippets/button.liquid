@@ -30,7 +30,7 @@
 {%- endcomment -%}
 
 {% liquid
-  assign style = style | default: settings.button_style
+  assign style = style | default: 'fill'
 
   capture class_attribute
     echo 'button'

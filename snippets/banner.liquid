@@ -19,13 +19,13 @@
 {%- case status -%}
   {%- when 'success' -%}
     {%- assign icon = 'success' -%}
-    {%- assign button_background = settings.success_color -%}
+    {%- assign button_background = '#00a341' -%}
   {%- when 'error' -%}
     {%- assign icon = 'error' -%}
-    {%- assign button_background = settings.error_color -%}
+    {%- assign button_background = '#f83a3a' -%}
   {%- when 'warning' -%}
     {%- assign icon = 'warning' -%}
-    {%- assign button_background = settings.warning_color -%}
+    {%- assign button_background = '#ffb74a' -%}
 {%- endcase -%}
 
 <div class="banner banner--{{ status }} {% if button_content != blank %}banner--with-icon{% endif %} {% if text_alignment != 'left' %}justify-center{% endif %}">
