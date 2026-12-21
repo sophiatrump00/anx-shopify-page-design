@@ -70,12 +70,60 @@
   const isA20 = config.handle === 'suntneew-a20-jump-starter-8000mah';
   const isG31 = config.handle === 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
 
+  const G31_VARIANT_COUPONS = {
+    '51847422509351': 1600,
+    '52569095766311': 4900,
+    '52569095799079': 11900,
+  };
+  const A20_VARIANT_COUPONS = IS_HOLIDAY_ACTIVE
+    ? {
+        '51848503001383': 1400,
+        '51847425032487': 1400,
+        '51864706285863': 1400,
+        '51864706318631': 1400,
+        '52569105137959': 2200,
+        '52569105039655': 2200,
+        '52569105236263': 2200,
+        '52569105334567': 2200,
+        '52569105170727': 4200,
+        '52569105072423': 4200,
+        '52569105269031': 4200,
+        '52569105367335': 4200,
+      }
+    : {
+        '51848503001383': 1000,
+        '51847425032487': 1000,
+        '51864706285863': 1000,
+        '51864706318631': 1000,
+        '52569105137959': 1400,
+        '52569105039655': 1400,
+        '52569105236263': 1400,
+        '52569105334567': 1400,
+        '52569105170727': 2600,
+        '52569105072423': 2600,
+        '52569105269031': 2600,
+        '52569105367335': 2600,
+      };
+  const SINGLE_UNIT_HOLIDAY_COUPONS = IS_HOLIDAY_ACTIVE
+    ? {
+        'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24': 2000,
+        'suntneew-m7-4000a-jump-starter-air-compressor': 700,
+      }
+    : {};
+
   const money = (cents) =>
     new Intl.NumberFormat('en-US', { style: 'currency', currency }).format((Number(cents) || 0) / 100);
   const roundCents = (c) => Math.round(Number(c) || 0);
+  const shortMoney = (cents) => {
+    const r = roundCents(cents);
+    if (currency === 'USD' && r % 100 === 0) return `$${r / 100}`;
+    return money(r);
+  };
+  const unitMoney = (cents) => `${shortMoney(roundCents(cents))}/ea`;
 
   const els = {
     grid: root.querySelector('[data-sn-bp-grid]'),
+    bulkBar: root.querySelector('[data-sn-bp-bulk-bar]'),
     unitInline: root.querySelector('[data-sn-bp-unit-inline]'),
     panel: root.querySelector('[data-sn-bp-panel]'),
     qtyInput: root.querySelector('[data-sn-bp-input]'),
@@ -332,90 +380,87 @@
     }
   }
 
+  function getPackDeal(packInfo) {
+    const variantId = String(packInfo.variant?.id || '');
+    const variantCouponCents = isG31
+      ? G31_VARIANT_COUPONS[variantId] || 0
+      : isA20
+      ? A20_VARIANT_COUPONS[variantId] || 0
+      : 0;
+
+    if (variantCouponCents > 0) {
+      const finalTotal = Math.max(0, packInfo.total - variantCouponCents);
+      const finalUnit = roundCents(finalTotal / packInfo.qty);
+      return `<span class="sn-bp-card__deal"><span class="sn-bp-card__coupon">-${shortMoney(variantCouponCents)} coupon</span><span class="sn-bp-card__dot">·</span><span class="sn-bp-card__ea">${unitMoney(finalUnit)}</span></span>`;
+    }
+
+    const singleHolidayCents = packInfo.qty === 1 ? SINGLE_UNIT_HOLIDAY_COUPONS[config.handle] || 0 : 0;
+    if (singleHolidayCents > 0) {
+      const finalUnit = Math.max(0, packInfo.total - singleHolidayCents);
+      return `<span class="sn-bp-card__deal"><span class="sn-bp-card__coupon">-${shortMoney(singleHolidayCents)} coupon</span><span class="sn-bp-card__dot">·</span><span class="sn-bp-card__ea">${unitMoney(finalUnit)}</span></span>`;
+    }
+
+    const promoPct = Number(config.promoPercent || 0);
+    const promoMinCents = Number(config.promoMinSubtotalCents || 0);
+    if (packInfo.qty === 1 && config.promoEnabled && promoPct > 0 && packInfo.total >= promoMinCents) {
+      const saveCents = roundCents((packInfo.total * promoPct) / 100);
+      const finalUnit = Math.max(0, packInfo.total - saveCents);
+      return `<span class="sn-bp-card__deal"><span class="sn-bp-card__coupon">${promoPct}% coupon</span><span class="sn-bp-card__dot">·</span><span class="sn-bp-card__ea">${unitMoney(finalUnit)}</span></span>`;
+    }
+
+    if (packInfo.saved > 0) {
+      return `<span class="sn-bp-card__deal"><span class="sn-bp-card__coupon">Save ${shortMoney(packInfo.saved)}</span><span class="sn-bp-card__dot">·</span><span class="sn-bp-card__ea">${unitMoney(packInfo.unitPrice)}</span></span>`;
+    }
+
+    return `<span class="sn-bp-card__deal sn-bp-card__deal--muted"><span class="sn-bp-card__ea">${unitMoney(packInfo.unitPrice)}</span></span>`;
+  }
+
   function render() {
     const baseVar = getSingleUnitVariant();
     const sel = getSelection();
     const maxPct = groupDef.bulkTiers[0].pct;
     const basePrice = Number(baseVar?.priceCents || 0);
     const minUnit = roundCents(basePrice * (1 - maxPct / 100));
-    const maxSavePerUnit = Math.max(0, basePrice - minUnit);
-    const bulkBadgeText =
-      maxSavePerUnit >= 1000
-        ? `Save up to $${Math.round(maxSavePerUnit / 100)}/ea`
-        : `Save up to ${money(maxSavePerUnit)}/ea`;
 
     const p1 = calcPackInfo(1);
     const p2 = calcPackInfo(2);
     const p4 = calcPackInfo(4);
     const maxQ = getEffectiveMaxQty(baseVar);
 
-    const sub1 = config.cat === 'RV' ? '12V Standard' : '1 Unit';
-    const sub2 = config.cat === 'RV' ? '24V / Dual Bank' : '2 Units Pack';
-    const sub4 = config.cat === 'RV' ? '48V / Off-Grid' : '4 Units Pack';
-
-    const cardHtml = (key, active, extraCls, badgeHtml, title, sub, price, unitLine, bonusHtml) => `
-      <button type="button" class="sn-bp-card ${extraCls} ${active ? 'is-active' : ''}" data-sn-bp-card="${key}" aria-pressed="${active}">
-        ${badgeHtml}
-        <span class="sn-bp-card__title">${title}</span>
-        <span class="sn-bp-card__sub">${sub}</span>
-        <strong class="sn-bp-card__price">${price}</strong>
-        <span class="sn-bp-card__unit">${unitLine}</span>
-        ${bonusHtml}
-      </button>
-    `;
+    const cardHtml = (packInfo, active) => {
+      const suffix = packInfo.qty > 1 ? '<span class="sn-bp-card__suffix">/pack</span>' : '';
+      return `
+        <button type="button" class="sn-bp-card${active ? ' is-active' : ''}" data-sn-bp-card="${packInfo.qty}" aria-pressed="${active}">
+          <span class="sn-bp-card__title">${packInfo.qty} Pack</span>
+          <span class="sn-bp-card__price-row">
+            <strong class="sn-bp-card__price">${money(packInfo.total)}</strong>${suffix}
+          </span>
+          ${getPackDeal(packInfo)}
+        </button>
+      `;
+    };
 
     els.grid.innerHTML = [
-      cardHtml(
-        '1',
-        state.mode === 'pack' && state.packQty === 1,
-        '',
-        '',
-        '1 Pack',
-        sub1,
-        money(p1.total),
-        `${money(p1.unitPrice)}/ea`,
-        `<span class="sn-bp-card__bonus sn-bp-card__bonus--muted">Standard</span>`
-      ),
-      cardHtml(
-        '2',
-        state.mode === 'pack' && state.packQty === 2,
-        '',
-        `<span class="sn-bp-card__badge">Most Popular</span>`,
-        '2 Pack',
-        sub2,
-        money(p2.total),
-        `${money(p2.unitPrice)}/ea`,
-        p2.saved > 0
-          ? `<span class="sn-bp-card__bonus">Save ${money(p2.saved)}</span>`
-          : `<span class="sn-bp-card__bonus sn-bp-card__bonus--muted">2 Units</span>`
-      ),
-      cardHtml(
-        '4',
-        state.mode === 'pack' && state.packQty === 4,
-        '',
-        `<span class="sn-bp-card__badge">Best Pack</span>`,
-        '4 Pack',
-        sub4,
-        money(p4.total),
-        `${money(p4.unitPrice)}/ea`,
-        p4.saved > 0
-          ? `<span class="sn-bp-card__bonus">Save ${money(p4.saved)}</span>`
-          : `<span class="sn-bp-card__bonus sn-bp-card__bonus--muted">4 Units</span>`
-      ),
-      cardHtml(
-        'bulk',
-        state.mode === 'bulk',
-        'sn-bp-card--bulk',
-        `<span class="sn-bp-card__badge sn-bp-card__badge--orange">${bulkBadgeText}</span>`,
-        '5+ Bulk',
-        `5–${maxQ} units`,
-        `From ${money(minUnit)}`,
-        'per unit',
-        `<span class="sn-bp-card__bonus">Enter qty →</span>`
-      ),
+      cardHtml(p1, state.mode === 'pack' && state.packQty === 1),
+      cardHtml(p2, state.mode === 'pack' && state.packQty === 2),
+      cardHtml(p4, state.mode === 'pack' && state.packQty === 4),
     ].join('');
 
-    if (sel.totalUnits > 1 && baseVar?.available) {
+    if (els.bulkBar) {
+      const bulkActive = state.mode === 'bulk';
+      els.bulkBar.classList.toggle('is-active', bulkActive);
+      els.bulkBar.setAttribute('aria-pressed', bulkActive ? 'true' : 'false');
+      els.bulkBar.innerHTML = `
+        <span class="sn-bp-bulk-bar__left">
+          <strong>5+ Bulk</strong>
+          <span class="sn-bp-bulk-bar__range">5–${maxQ} units ·</span>
+          <span>From <span class="sn-bp-bulk-bar__price">${money(minUnit)}/ea</span></span>
+        </span>
+        <span class="sn-bp-bulk-bar__cta">${bulkActive ? 'Selected ▴' : 'Enter qty →'}</span>
+      `;
+    }
+
+    if (state.mode === 'bulk' && sel.totalUnits > 1 && baseVar?.available) {
       els.unitInline.hidden = false;
       els.unitInline.textContent = `${money(sel.unitPrice)}/ea`;
     } else {
@@ -503,15 +548,22 @@
     const card = e.target.closest('[data-sn-bp-card]');
     if (!card) return;
     const key = card.dataset.snBpCard;
-    if (key === 'bulk') {
-      state.mode = 'bulk';
-      state.bulkQty = clampBulk(getSingleUnitVariant(), Math.max(5, state.bulkQty)).qty;
-    } else {
-      state.mode = 'pack';
-      state.packQty = Number(key);
-    }
+    state.mode = 'pack';
+    state.packQty = Number(key);
     render();
   });
+
+  if (els.bulkBar) {
+    els.bulkBar.addEventListener('click', () => {
+      if (state.mode === 'bulk') {
+        state.mode = 'pack';
+      } else {
+        state.mode = 'bulk';
+        state.bulkQty = clampBulk(getSingleUnitVariant(), Math.max(5, state.bulkQty)).qty;
+      }
+      render();
+    });
+  }
 
   els.chips.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-sn-bp-chip]');
