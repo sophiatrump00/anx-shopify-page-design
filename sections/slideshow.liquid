@@ -94,7 +94,12 @@
 
   @media screen and (min-width: 700px) {
     #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media {
-      aspect-ratio: 2 / 1;
+      aspect-ratio: 2.8 / 1;
+      max-height: 600px;
+    }
+
+    #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media > picture > img {
+      object-position: center 48%;
     }
   }
 
@@ -330,8 +335,8 @@
     }
 
     #shopify-section-{{ section.id }} [data-poster-theme="xmas-main"] .slideshow__poster-cta {
-      left: 71%;
-      top: 79.5%;
+      left: 68.6%;
+      top: 82%;
       bottom: auto;
       transform: translate(-50%, -50%);
     }
@@ -347,15 +352,15 @@
     }
 
     #shopify-section-{{ section.id }} [data-poster-theme="xmas-g31"] .slideshow__poster-cta {
-      left: 4.2%;
-      top: 66.5%;
+      left: 15.5%;
+      top: 68%;
       bottom: auto;
       transform: translateY(-50%);
     }
 
     #shopify-section-{{ section.id }} [data-poster-theme="xmas-a20"] .slideshow__poster-cta {
-      left: 4.0%;
-      top: 69.5%;
+      left: 13.8%;
+      top: 67.5%;
       bottom: auto;
       transform: translateY(-50%);
     }
@@ -500,11 +505,11 @@
         {%- assign is_poster_slide = true -%}
       {%- endif -%}
       {%- liquid
-        if block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp'
+        if block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
           assign sn_poster_theme = 'xmas-main'
-        elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop.webp'
+        elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp'
           assign sn_poster_theme = 'xmas-g31'
-        elsif block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop.webp'
+        elsif block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
           assign sn_poster_theme = 'xmas-a20'
         else
           assign sn_poster_theme = 'default'
@@ -512,11 +517,11 @@
 
         if block.settings.title != blank
           assign sn_slide_alt = block.settings.title
-        elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp'
+        elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
           assign sn_slide_alt = 'SuntNeew Merry Christmas Sale — Up to 50% Off LiFePO4 Lithium Batteries & Jump Starters'
-        elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop.webp'
+        elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp'
           assign sn_slide_alt = 'SuntNeew Holiday Special — 12.8V 100Ah Group 31 LiFePO4 Lithium Battery'
-        elsif block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop.webp'
+        elsif block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
           assign sn_slide_alt = 'SuntNeew Christmas Sale — A20 1500A 8000mAh Portable Jump Starter'
         else
           assign sn_slide_alt = 'SuntNeew Holiday Sale — LiFePO4 Batteries & Jump Starters'
