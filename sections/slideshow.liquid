@@ -372,6 +372,38 @@
     #shopify-section-{{ section.id }} .slideshow__slide--poster[data-poster-theme="xmas-a20"]:hover .slideshow__poster-cta {
       transform: translateY(calc(-50% - 2px));
     }
+
+    #shopify-section-{{ section.id }} .slideshow--poster-deck {
+      background: {{ section.settings.background | default: '#F7FAFF' }};
+      padding: 20px 24px 0;
+    }
+
+    #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__carousel {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slideshow-background);
+      box-shadow: 0 20px 44px -26px rgba(15, 28, 46, 0.34);
+    }
+
+    #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__controls {
+      right: 20px;
+      bottom: 18px;
+    }
+
+    #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__poster-cta {
+      min-height: clamp(38px, 3.2vw, 44px);
+      padding: clamp(7px, 0.7vw, 10px) clamp(20px, 2vw, 26px);
+      gap: 8px;
+      font-size: clamp(13px, 1.25vw, 16px);
+    }
+
+    #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__poster-cta-icon {
+      width: clamp(14px, 1.15vw, 16px);
+      height: clamp(14px, 1.15vw, 16px);
+    }
   }
 </style>
 
@@ -391,17 +423,25 @@
     assign sn_holiday_active = true
   endif
   assign sn_rendered_slides = 0
+  assign sn_poster_slides = 0
   for block in section.blocks
     if block.settings.image_asset == 'suntneew-holiday-2026-hero-desktop.webp' and sn_holiday_active == false
       continue
     endif
     assign sn_rendered_slides = sn_rendered_slides | plus: 1
+    if block.settings.subheading == blank and block.settings.title == blank
+      assign sn_poster_slides = sn_poster_slides | plus: 1
+    endif
   endfor
+  assign sn_is_poster_deck = false
+  if sn_rendered_slides > 0 and sn_poster_slides == sn_rendered_slides
+    assign sn_is_poster_deck = true
+  endif
   assign sn_slide_idx = 0
 -%}
 
 <x-slideshow
-  class="slideshow {% unless section.settings.full_width %}slideshow--boxed{% endunless %} {% if sn_rendered_slides > 1 %}slideshow--multiple-slides{% endif %}"
+  class="slideshow {% unless section.settings.full_width %}slideshow--boxed{% endunless %} {% if sn_rendered_slides > 1 %}slideshow--multiple-slides{% endif %} {% if sn_is_poster_deck %}slideshow--poster-deck{% endif %}"
   {% if section.settings.allow_transparent_header %}
     allow-transparent-header
   {% endif %}
