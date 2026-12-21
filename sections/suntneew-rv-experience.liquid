@@ -67,39 +67,180 @@
 {
   "name": "SuntNeew RV experience",
   "settings": [
-    {"type":"text","id":"anchor_id","label":"Anchor ID","default":"features"},
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"FEATURES"},
-    {"type":"text","id":"heading","label":"Heading","default":"RV power designed around the way you travel."},
-    {"type":"richtext","id":"lede","label":"Introduction","default":"<p>Clear product benefits, practical system information and the details that distinguish this battery.</p>"},
-    {"type":"select","id":"layout_mode","label":"Feature layout","default":"stories","options":[{"value":"stories","label":"Wide stories"},{"value":"editorial_grid","label":"Editorial grid"}]}
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "features"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FEATURES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "RV power designed around the way you travel."
+    },
+    {
+      "type": "richtext",
+      "id": "lede",
+      "label": "Introduction",
+      "default": "<p>Clear product benefits, practical system information and the details that distinguish this battery.</p>"
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "Feature layout",
+      "default": "stories",
+      "options": [
+        {
+          "value": "stories",
+          "label": "Wide stories"
+        },
+        {
+          "value": "editorial_grid",
+          "label": "Editorial grid"
+        }
+      ]
+    }
   ],
   "blocks": [
     {
       "type": "feature",
       "name": "Feature",
       "settings": [
-        {"type":"image_picker","id":"image","label":"Image override"},
-        {"type":"text","id":"image_asset","label":"Bundled desktop image"},
-        {"type":"text","id":"mobile_image_asset","label":"Bundled mobile image"},
-        {"type":"text","id":"image_alt","label":"Image alt text","default":"SuntNeew RV battery feature"},
-        {"type":"select","id":"card_size","label":"Editorial card size","default":"tile","options":[{"value":"tile","label":"Tile"},{"value":"wide","label":"Full width"},{"value":"wide-short","label":"Full width, compact image"}]},
-        {"type":"select","id":"media_style","label":"Bundled image fit","default":"cover","options":[{"value":"cover","label":"Cover"},{"value":"contain_light","label":"Contain on light background"},{"value":"contain_dark","label":"Contain on dark background"}]},
-        {"type":"text","id":"eyebrow","label":"Eyebrow","default":"RV POWER"},
-        {"type":"text","id":"heading","label":"Heading","default":"Power for the road ahead."},
-        {"type":"richtext","id":"body","label":"Body","default":"<p>Describe the product benefit in clear customer language.</p>"},
-        {"type":"text","id":"metric_1_value","label":"Metric 1 value"},
-        {"type":"text","id":"metric_1_label","label":"Metric 1 label"},
-        {"type":"text","id":"metric_2_value","label":"Metric 2 value"},
-        {"type":"text","id":"metric_2_label","label":"Metric 2 label"},
-        {"type":"text","id":"metric_3_value","label":"Metric 3 value"},
-        {"type":"text","id":"metric_3_label","label":"Metric 3 label"},
-        {"type":"text","id":"metric_4_value","label":"Metric 4 value"},
-        {"type":"text","id":"metric_4_label","label":"Metric 4 label"},
-        {"type":"text","id":"variant_match","label":"Only show for variant","info":"Optional capacity, color, title or SKU match."}
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Bundled desktop image"
+        },
+        {
+          "type": "text",
+          "id": "mobile_image_asset",
+          "label": "Bundled mobile image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text",
+          "default": "SuntNeew RV battery feature"
+        },
+        {
+          "type": "select",
+          "id": "card_size",
+          "label": "Editorial card size",
+          "default": "tile",
+          "options": [
+            {
+              "value": "tile",
+              "label": "Tile"
+            },
+            {
+              "value": "wide",
+              "label": "Full width"
+            },
+            {
+              "value": "wide-short",
+              "label": "Full width, compact image"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "media_style",
+          "label": "Bundled image fit",
+          "default": "cover",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain_light",
+              "label": "Contain on light background"
+            },
+            {
+              "value": "contain_dark",
+              "label": "Contain on dark background"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "RV POWER"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Power for the road ahead."
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body",
+          "default": "<p>Describe the product benefit in clear customer language.</p>"
+        },
+        {
+          "type": "text",
+          "id": "metric_1_value",
+          "label": "Metric 1 value"
+        },
+        {
+          "type": "text",
+          "id": "metric_1_label",
+          "label": "Metric 1 label"
+        },
+        {
+          "type": "text",
+          "id": "metric_2_value",
+          "label": "Metric 2 value"
+        },
+        {
+          "type": "text",
+          "id": "metric_2_label",
+          "label": "Metric 2 label"
+        },
+        {
+          "type": "text",
+          "id": "metric_3_value",
+          "label": "Metric 3 value"
+        },
+        {
+          "type": "text",
+          "id": "metric_3_label",
+          "label": "Metric 3 label"
+        },
+        {
+          "type": "text",
+          "id": "metric_4_value",
+          "label": "Metric 4 value"
+        },
+        {
+          "type": "text",
+          "id": "metric_4_label",
+          "label": "Metric 4 label"
+        },
+        {
+          "type": "text",
+          "id": "variant_match",
+          "label": "Only show for variant",
+          "info": "Optional capacity, color, title or SKU match."
+        }
       ]
     }
   ],
-  "max_blocks": 12,
-  "presets": [{"name":"SuntNeew RV experience","blocks":[{"type":"feature"},{"type":"feature"}]}]
+  "max_blocks": 12
 }
 {% endschema %}

@@ -1,0 +1,42 @@
+<section class="sn-rv-tech-section">
+  <div class="sn-rv-tech" id="{{ 'rv-long-life-power' | escape }}" data-sn-rv-hotspots>
+    <picture class="sn-rv-tech__background" aria-hidden="true">
+      <source media="(max-width: 699px)" srcset="{{ 'suntneew-rv-tech-bg-mobile.jpg' | asset_url }}">
+      <img src="{{ 'suntneew-rv-tech-bg-desktop.jpg' | asset_url }}" alt="" width="2500" height="1200" loading="lazy">
+    </picture>
+    <div class="sn-rv-tech__veil" aria-hidden="true"></div>
+
+    <div class="sn-rv-tech__shell">
+      <div class="sn-rv-tech__intro">
+        <p class="sn-kicker">{{ 'LONG-LIFE SMART RV POWER' }}</p>
+        <h2>{{ 'Power you can see. Protection you can trust.' }}</h2>
+        <p class="sn-rv-tech__body">{{ 'Built for RV living with long cycle life, Bluetooth 5.0 monitoring, built-in BMS protection and low-temperature charge protection.' }}</p>
+
+        <div class="sn-rv-tech__stats" aria-label="RV battery range highlights">
+          <span><strong>{{ '4,000+ @ 100% DoD' }}</strong></span>
+          <span><strong>{{ 'Bluetooth 5.0 Monitoring' }}</strong></span>
+          <span><strong>{{ 'Low-Temperature Charge Protection' }}</strong></span>
+          <span><strong>{{ '-4 to 140 degrees F Discharge' }}</strong></span>
+        </div>
+
+        <p class="sn-rv-tech__footnote">{{ 'G31 cycle-life references from approved product data: 4,000+ cycles at 100% DoD, 6,000 cycles at 80% DoD and 15,000 cycles at 60% DoD. Actual cycle life varies with depth of discharge, charge/discharge rate, temperature and use.' }}</p>
+        <a class="sn-button" href="{{ '/collections/rv-batteries' | default: '#' }}">{{ 'Explore RV series' }}</a>
+        {% render 'suntneew-rv-model-links' %}
+      </div>
+
+      <div class="sn-rv-tech__visual">
+        <div class="sn-rv-tech__hotspots" aria-label="Explore RV battery features">
+          <button type="button" class="sn-rv-hotspot is-active" style="left: 53%; top: 72%" data-sn-hotspot-index="0" aria-label="Long-life LiFePO4 power" aria-pressed="true"><span class="sn-rv-hotspot__dot" aria-hidden="true"></span></button>
+<button type="button" class="sn-rv-hotspot" style="left: 46%; top: 48%" data-sn-hotspot-index="1" aria-label="Bluetooth 5.0 monitoring" aria-pressed="false"><span class="sn-rv-hotspot__dot" aria-hidden="true"></span></button>
+<button type="button" class="sn-rv-hotspot" style="left: 77%; top: 48%" data-sn-hotspot-index="2" aria-label="Built-in BMS protection" aria-pressed="false"><span class="sn-rv-hotspot__dot" aria-hidden="true"></span></button>
+        </div>
+
+        <div class="sn-rv-tech__details" aria-live="polite">
+          <article class="sn-rv-hotspot-card is-active" data-sn-hotspot-panel="0"><p>01 / 03</p><h3>Long-life LiFePO4 power</h3><div class="sn-rv-hotspot-card__text"><p>Rated for 4,000+ cycles at 100% DoD, 6,000 cycles at 80% DoD and 15,000 cycles at 60% DoD under the stated reference conditions.</p></div></article>
+<article class="sn-rv-hotspot-card" data-sn-hotspot-panel="1" hidden><p>02 / 03</p><h3>Bluetooth 5.0 monitoring</h3><div class="sn-rv-hotspot-card__text"><p>Check state of charge, voltage, current and battery temperature from a compatible phone before changing loads or charging sources.</p></div></article>
+<article class="sn-rv-hotspot-card" data-sn-hotspot-panel="2" hidden><p>03 / 03</p><h3>Built-in BMS protection</h3><div class="sn-rv-hotspot-card__text"><p>Low-temperature charging protection stops charging below 0°C and resumes above 5°C. The BMS also covers overcharge, over-discharge, over-current, short-circuit and over-temperature protection.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -57,13 +57,13 @@
       assign bp_cat = 'JS'
       assign bp_max_qty = 50
   endcase
-  assign sn_promo_enabled = settings.sn_promo_enabled
+  assign sn_promo_enabled = true
   if sn_promo_enabled == nil
     assign sn_promo_enabled = true
   endif
-  assign sn_promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
-  assign sn_promo_pct = settings.sn_promo_percent | default: 5 | plus: 0
-  assign sn_promo_min_cents = settings.sn_promo_min_subtotal | default: 45 | times: 100
+  assign sn_promo_code = 'SN5' | default: 'SN5' | strip | upcase
+  assign sn_promo_pct = 5 | default: 5 | plus: 0
+  assign sn_promo_min_cents = 45 | default: 45 | times: 100
 -%}
 
 {%- if bp_group != '' -%}

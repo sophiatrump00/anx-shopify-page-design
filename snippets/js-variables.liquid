@@ -2,20 +2,20 @@
   // This allows to expose several variables to the global scope, to be used in scripts
   window.themeVariables = {
     settings: {
-      showPageTransition: {{ settings.show_page_transition | json }},
-      staggerProductsApparition: {{ settings.stagger_products_apparition | json }},
-      reduceDrawerAnimation: {{ settings.reduce_drawer_animation | json }},
-      reduceMenuAnimation: {{ settings.reduce_menu_animation | json }},
-      headingApparition: {{ settings.heading_apparition | json }},
+      showPageTransition: {{ false | json }},
+      staggerProductsApparition: {{ true | json }},
+      reduceDrawerAnimation: {{ false | json }},
+      reduceMenuAnimation: {{ false | json }},
+      headingApparition: {{ 'split_fade' | json }},
       pageType: {{ request.page_type | json }},
       moneyFormat: {{ shop.money_format | json }},
       moneyWithCurrencyFormat: {{ shop.money_with_currency_format | json }},
-      currencyCodeEnabled: {{ settings.currency_code_enabled | json }},
-      cartType: {{ settings.cart_type | json }},
-      showDiscount: {{ settings.show_discount | json }},
-      discountMode: {{ settings.discount_mode | json }},
-      pageBackground: {{ settings.background | json }},
-      textColor: {{ settings.text_color | json }}
+      currencyCodeEnabled: {{ false | json }},
+      cartType: {{ 'drawer' | json }},
+      showDiscount: {{ true | json }},
+      discountMode: {{ 'percentage' | json }},
+      pageBackground: {{ '#F4F4F1' | json }},
+      textColor: {{ '#1a1a1a' | json }}
     },
 
     strings: {

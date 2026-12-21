@@ -9,7 +9,7 @@
       <p class="h4">{{ 'collection.general.no_collections' | t }}</p>
 
       {%- assign button_content = 'collection.general.continue_shopping' | t -%}
-      {%- render 'button', href: settings.routes.root_url, size: 'xl', content: button_content -%}
+      {%- render 'button', href: routes.root_url, size: 'xl', content: button_content -%}
     </div>
   </div>
 {%- else -%}
@@ -53,7 +53,7 @@
                   style="--content-over-media-overlay: {{ section.settings.overlay_color.rgb }} / {{ section.settings.overlay_opacity | divided_by: 100.0 }}"
                 >
                   {%- if collection.featured_image != blank -%}
-                    {%- capture sizes -%}(max-width: 699px) 73vw, {{ settings.page_width | divided_by: section.settings.collections_per_row }}px{%- endcapture -%}
+                    {%- capture sizes -%}(max-width: 699px) 73vw, {{ 1600 | divided_by: section.settings.collections_per_row }}px{%- endcapture -%}
                     {{-
                       collection.featured_image
                       | image_url: width: collection.featured_image.width

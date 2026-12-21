@@ -1,0 +1,2207 @@
+{%- render 'section-spacing-collapsing' -%}
+
+<style>
+  #shopify-section-{{ 'guide' }} {
+    --jg-ink: #111827;
+    --jg-navy: #182330;
+    --jg-muted: #374151;
+    --jg-line: #e2e8f0;
+    --jg-accent: #e95416;
+    --jg-accent-hover: #cf470f;
+    --jg-sale: #D92D20;
+    --jg-bg: #f1f3f6;
+    background: var(--jg-bg);
+    color: var(--jg-ink);
+  }
+
+  /* Compact Hero */
+  #shopify-section-{{ 'guide' }} .sn-jg-hero {
+    position: relative;
+    overflow: hidden;
+    background: #0f172a;
+    color: #fff;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .45;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(15 23 42 / .94) 0%, rgb(15 23 42 / .72) 55%, rgb(15 23 42 / .28) 100%);
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 180px;
+    padding-block: clamp(24px, 3vw, 36px);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-hero__eyebrow {
+    margin: 0 0 6px;
+    color: #ff9463;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-hero h1 {
+    max-width: 640px;
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.08;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-hero__sub {
+    max-width: 520px;
+    margin: 0;
+    color: rgb(255 255 255 / .86);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Category Navigation */
+  #shopify-section-{{ 'guide' }} .sn-jg-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--jg-line);
+    scroll-margin-top: 72px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-block: 14px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 8px 16px;
+    border: 1px solid var(--jg-line);
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--jg-navy);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item:first-child {
+    background: var(--jg-navy);
+    border-color: var(--jg-navy);
+    color: #fff;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item--compare {
+    margin-left: auto;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item:hover,
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item:focus-visible {
+    border-color: var(--jg-accent);
+    color: var(--jg-accent);
+    outline: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item:first-child:hover,
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item:first-child:focus-visible,
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item--compare:hover,
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__item--compare:focus-visible {
+    background: var(--jg-accent);
+    border-color: var(--jg-accent);
+    color: #fff;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-nav__txt--mob {
+    display: none;
+  }
+
+  /* Main Body & Shelves */
+  #shopify-section-{{ 'guide' }} .sn-jg-body {
+    padding-block: clamp(24px, 3.2vw, 40px) clamp(56px, 6vw, 84px);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-shelves {
+    display: grid;
+    gap: clamp(32px, 4vw, 48px);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-shelf {
+    scroll-margin-top: 84px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-shelf__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-shelf__head h2 {
+    margin: 0;
+    color: var(--jg-ink);
+    font-size: clamp(19px, 2.2vw, 24px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-shelf__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-shelf__count {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-shelf__arrows {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-arrow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--jg-navy);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgb(15 23 42 / .06);
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-arrow-btn:hover:not(:disabled),
+  #shopify-section-{{ 'guide' }} .sn-jg-arrow-btn:focus-visible:not(:disabled) {
+    border-color: var(--jg-accent);
+    background: var(--jg-accent);
+    color: #fff;
+    outline: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-arrow-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+  }
+
+  /* Unified 3-Col Track + Auto Desktop Carousel (>= 4 SKUs) */
+  #shopify-section-{{ 'guide' }} .sn-jg-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-track--centered {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-track--centered .sn-jg-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+    max-width: calc((100% - 40px) / 3);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-track--carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+    scroll-behavior: smooth;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-track--carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-track--carousel .sn-jg-card {
+    flex: 0 0 calc((100% - 40px) / 3.12);
+    scroll-snap-align: start;
+  }
+
+  /* Polished Elevated Card */
+  #shopify-section-{{ 'guide' }} .sn-jg-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--jg-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgb(15 23 42 / .045);
+    transition: box-shadow .18s ease, border-color .18s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 28px rgb(15 23 42 / .085);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 235px;
+    padding: 30px 14px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card__media-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card__stage img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 195px;
+    object-fit: contain;
+    transition: transform .24s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card:hover .sn-jg-card__stage img {
+    transform: scale(1.03);
+  }
+
+  /* Live Store Style-A Red XX% OFF Badge Only (Zero Hardware Overlap) */
+  #shopify-section-{{ 'guide' }} .sn-jg-save {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--jg-sale);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-quick-eye {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .94);
+    color: #334155;
+    box-shadow: 0 2px 8px rgb(15 23 42 / .08);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .16s ease, transform .16s ease, border-color .16s ease, color .16s ease;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card:hover .sn-jg-quick-eye,
+  #shopify-section-{{ 'guide' }} .sn-jg-quick-eye:focus-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-quick-eye:hover {
+    border-color: var(--jg-accent);
+    color: var(--jg-accent);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 14px 16px 16px;
+  }
+
+  /* Meta Strip Below Stage: Circular Feature Icons + Inline Feature Tag */
+  #shopify-section-{{ 'guide' }} .sn-jg-meta-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-feat-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-feat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #334155;
+    transition: border-color .15s ease, color .15s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-feat-icon:hover {
+    border-color: var(--jg-accent);
+    color: var(--jg-accent);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-inline-tag {
+    padding: 2px 8px;
+    border: 1px solid var(--jg-line);
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  /* 1-Line Bold Title */
+  #shopify-section-{{ 'guide' }} .sn-jg-card__title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -.015em;
+    line-height: 1.3;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card__title a {
+    display: block;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-card__title a:hover {
+    color: var(--jg-accent);
+  }
+
+  /* Crisper 13px Dark Bullet Points */
+  #shopify-section-{{ 'guide' }} .sn-jg-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-bullets li {
+    position: relative;
+    padding-left: 12px;
+    color: var(--jg-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #64748b;
+    font-weight: 700;
+  }
+
+  /* Footer Divider + Price + Balanced Action Buttons */
+  #shopify-section-{{ 'guide' }} .sn-jg-card__footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-price {
+    color: var(--jg-sale);
+    font-size: 19.5px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-price--regular {
+    color: var(--jg-navy);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-compare {
+    color: #6b7280;
+    font-size: 12.5px;
+    text-decoration: line-through;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-swatch {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: box-shadow .14s ease, border-color .14s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-swatch[aria-pressed="true"] {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px var(--jg-accent);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-action-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-form {
+    display: contents;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--jg-ink);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-btn-primary:hover:not(:disabled),
+  #shopify-section-{{ 'guide' }} .sn-jg-btn-primary:focus-visible:not(:disabled) {
+    background: var(--jg-accent);
+    outline: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-btn-primary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #1e293b;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color .15s ease, color .15s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-btn-secondary:hover,
+  #shopify-section-{{ 'guide' }} .sn-jg-btn-secondary:focus-visible {
+    border-color: var(--jg-ink);
+    color: var(--jg-ink);
+    outline: none;
+  }
+
+  /* Collapsible Compare All 7 Spec Matrix */
+  #shopify-section-{{ 'guide' }} .sn-jg-compare-box {
+    scroll-margin-top: 84px;
+    border: 1px solid var(--jg-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgb(15 23 42 / .045);
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-compare-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 0;
+    background: #fff;
+    color: var(--jg-ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-compare-toggle:hover {
+    background: #f8fafc;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-compare-toggle__eyebrow {
+    display: block;
+    color: var(--jg-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-compare-toggle__title {
+    display: block;
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-compare-toggle__pill {
+    flex: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--jg-navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-table-wrap {
+    overflow-x: auto;
+    border-top: 1px solid var(--jg-line);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-table th,
+  #shopify-section-{{ 'guide' }} .sn-jg-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-table th {
+    background: #f8fafc;
+    color: var(--jg-muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-table__sale {
+    color: var(--jg-sale);
+    font-weight: 800;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-table__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: var(--jg-navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-table__link:hover {
+    background: var(--jg-accent);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-footnote {
+    margin: 0;
+    padding: 12px 16px;
+    border-top: 1px solid #f1f5f9;
+    color: var(--jg-muted);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* Cross-Device Floating Bottom-Center Quick-Return Pill + Popover */
+  #shopify-section-{{ 'guide' }} .sn-jg-float-wrap {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(14px);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-wrap.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop {
+    width: 264px;
+    padding: 8px;
+    border: 1px solid var(--jg-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgb(15 23 42 / .2);
+    font-size: 12px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    padding: 4px 10px 6px;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--jg-ink);
+    font-weight: 800;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__close {
+    padding: 2px 6px;
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: var(--jg-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .14s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__link:hover,
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__link:focus-visible {
+    background: #fff7ed;
+    outline: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__num {
+    margin-right: 4px;
+    font-weight: 800;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__meta {
+    color: #64748b;
+    font-size: 11px;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__top {
+    display: block;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--jg-navy);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-pop__top:hover {
+    background: var(--jg-accent);
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid rgb(255 255 255 / .18);
+    border-radius: 999px;
+    background: rgb(24 35 48 / .95);
+    color: #fff;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgb(15 23 42 / .28);
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-btn:hover,
+  #shopify-section-{{ 'guide' }} .sn-jg-float-btn:focus-visible {
+    background: var(--jg-accent);
+    outline: none;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-btn__arrow {
+    color: #ff9463;
+    font-weight: 800;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-btn:hover .sn-jg-float-btn__arrow {
+    color: #fff;
+  }
+
+  #shopify-section-{{ 'guide' }} .sn-jg-float-btn__pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .16);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  @media screen and (max-width: 999px) {
+    #shopify-section-{{ 'guide' }} .sn-jg-track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-track--centered .sn-jg-card {
+      flex: 0 0 calc((100% - 20px) / 2);
+      max-width: calc((100% - 20px) / 2);
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-track--carousel .sn-jg-card {
+      flex: 0 0 calc((100% - 20px) / 2.12);
+    }
+  }
+
+  /* Mobile Horizontal Cards & 2x2 Quick Tap Grid */
+  @media screen and (max-width: 699px) {
+    #shopify-section-{{ 'guide' }} .sn-jg-hero__inner {
+      min-height: 165px;
+      padding-block: 20px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-nav__txt--desk,
+    #shopify-section-{{ 'guide' }} .sn-jg-shelf__arrows {
+      display: none;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-nav__txt--mob {
+      display: inline;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-nav__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-block: 12px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-nav__item {
+      min-height: 40px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-nav__item--compare {
+      margin-left: 0;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-track,
+    #shopify-section-{{ 'guide' }} .sn-jg-track--centered,
+    #shopify-section-{{ 'guide' }} .sn-jg-track--carousel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-track--centered .sn-jg-card,
+    #shopify-section-{{ 'guide' }} .sn-jg-track--carousel .sn-jg-card {
+      flex: none;
+      max-width: none;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-card {
+      flex-direction: row;
+      align-items: stretch;
+      border-radius: 12px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-card__stage {
+      width: 118px;
+      min-width: 118px;
+      height: auto;
+      min-height: 162px;
+      padding: 24px 6px 10px;
+      border-bottom: 0;
+      border-right: 1px solid #f1f5f9;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-card__stage img {
+      max-height: 132px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-quick-eye,
+    #shopify-section-{{ 'guide' }} .sn-jg-meta-strip,
+    #shopify-section-{{ 'guide' }} .sn-jg-bullets li:nth-child(2) {
+      display: none;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-save {
+      top: 6px;
+      right: 6px;
+      padding: 2px 6px;
+      font-size: 10px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-card__body {
+      padding: 11px 12px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-card__title {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-card__title a {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-bullets {
+      gap: 2px;
+      margin-top: 5px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-bullets li {
+      font-size: 11.5px;
+      line-height: 1.38;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-card__footer {
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-price {
+      font-size: 16px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-compare {
+      font-size: 11.5px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-action-row {
+      margin-top: 7px;
+      gap: 6px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-btn-primary,
+    #shopify-section-{{ 'guide' }} .sn-jg-btn-secondary {
+      height: 32px;
+      font-size: 12px;
+      padding: 0 10px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-compare-toggle {
+      padding: 14px 16px;
+    }
+
+    #shopify-section-{{ 'guide' }} .sn-jg-float-wrap {
+      bottom: 16px;
+    }
+  }
+</style>
+
+{%- liquid
+  assign everyday_count = 0
+  assign multitool_count = 0
+  assign heavy_count = 0
+  assign blk_ids = 'family_a20,family_u23,family_u32,family_kb700,family_oj02,family_m7,family_b21ap,family_a3' | split: ','
+  for blk_id in blk_ids
+    case blk_id
+    when 'family_a20'
+      assign blk_type = 'family'
+      assign blk_group = 'everyday'
+      assign blk_also_heavy_duty = false
+      assign blk_model_code = 'A20'
+      assign blk_image_alt = 'SuntNeew A20 8,000mAh Portable Car Jump Starter'
+      assign blk_badge_tone = 'amber'
+      assign blk_eyebrow = 'A20 · 8,000mAh'
+      assign blk_title = 'SuntNeew A20 Jump Starter'
+      assign blk_spec_capacity = '8,000mAh'
+      assign blk_spec_start = '750A'
+      assign blk_spec_peak = '1,500A'
+      assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+      assign blk_spec_highlight = 'Glove-Box Size'
+      assign blk_enable_color_swatches = true
+      assign blk_preview_only = false
+      assign blk_product_handle = 'suntneew-a20-jump-starter-8000mah'
+      assign blk_asset_name = 'suntneew-jump-card-a20-red.webp'
+      assign blk_alt_asset_name = 'suntneew-jump-card-a20-orange.webp'
+      assign blk_badge = 'Best Value'
+      assign blk_summary = 'Ultra-portable 8,000mAh glove-box backup for daily sedans.'
+      assign blk_bullet_3 = 'Glove-box compact · Red & Orange'
+      assign blk_meta_note = '8,000mAh in stock · 1–4 unit packs'
+    when 'family_u23'
+      assign blk_type = 'family'
+      assign blk_group = 'everyday'
+      assign blk_also_heavy_duty = false
+      assign blk_model_code = 'U23'
+      assign blk_image_alt = 'SuntNeew U23 8,000mAh Jump Starter'
+      assign blk_badge_tone = 'slate'
+      assign blk_eyebrow = 'U23 · 8,000mAh'
+      assign blk_title = 'SuntNeew U23 Jump Starter'
+      assign blk_spec_capacity = '8,000mAh'
+      assign blk_spec_start = '700A'
+      assign blk_spec_peak = '1,500A'
+      assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+      assign blk_spec_highlight = 'Slim & Light'
+      assign blk_enable_color_swatches = false
+      assign blk_preview_only = false
+      assign blk_product_handle = 'suntneew-u23-portable-car-jump-starter-8-000mah'
+      assign blk_asset_name = 'suntneew-jump-card-u23.webp'
+      assign blk_alt_asset_name = blank
+      assign blk_badge = blank
+      assign blk_summary = 'Slim 12V everyday starter with reliable 700A cranking power.'
+      assign blk_bullet_3 = 'Ultra-slim body for cars & crossovers'
+      assign blk_meta_note = '12V passenger cars & crossovers'
+    when 'family_u32'
+      assign blk_type = 'family'
+      assign blk_group = 'everyday'
+      assign blk_also_heavy_duty = false
+      assign blk_model_code = 'U32'
+      assign blk_image_alt = 'SuntNeew U32 10,000mAh Jump Starter'
+      assign blk_badge_tone = 'slate'
+      assign blk_eyebrow = 'U32 · 10,000mAh'
+      assign blk_title = 'SuntNeew U32 Jump Starter'
+      assign blk_spec_capacity = '10,000mAh'
+      assign blk_spec_start = '1,000A'
+      assign blk_spec_peak = '2,000A'
+      assign blk_spec_fit = '6.5L Gas / 3.5L Diesel'
+      assign blk_spec_highlight = 'Large LED Screen'
+      assign blk_enable_color_swatches = false
+      assign blk_preview_only = false
+      assign blk_product_handle = 'suntneew-u32-portable-car-jump-starter-10-000mah'
+      assign blk_asset_name = 'suntneew-jump-card-u32.webp'
+      assign blk_alt_asset_name = blank
+      assign blk_badge = blank
+      assign blk_summary = 'Upgraded 2,000A peak starter with oversized LED status screen.'
+      assign blk_bullet_3 = 'Large LED screen · SUVs & light V6/V8'
+      assign blk_meta_note = 'Midsize SUVs & light V6/V8'
+    when 'family_kb700'
+      assign blk_type = 'family'
+      assign blk_group = 'multitool'
+      assign blk_also_heavy_duty = false
+      assign blk_model_code = 'KP700'
+      assign blk_image_alt = 'SuntNeew KP700 Fan Jump Starter with 3-Speed Air Duster'
+      assign blk_badge_tone = 'teal'
+      assign blk_eyebrow = 'KP700 · 7,200mAh'
+      assign blk_title = 'SuntNeew KP700 Air Duster Jump Starter'
+      assign blk_spec_capacity = '7,200mAh'
+      assign blk_spec_start = '500A'
+      assign blk_spec_peak = '1,000A'
+      assign blk_spec_fit = '6.0L Gas / 4.0L Diesel'
+      assign blk_spec_highlight = '3-Speed Air Duster'
+      assign blk_enable_color_swatches = false
+      assign blk_preview_only = false
+      assign blk_product_handle = 'suntneew-kb700-fan-jump-starter-7-200mah'
+      assign blk_asset_name = 'suntneew-jump-card-kb700.webp'
+      assign blk_alt_asset_name = blank
+      assign blk_badge = 'Air Duster'
+      assign blk_summary = '12V jump starter with built-in 3-speed cordless air duster & 2W light.'
+      assign blk_bullet_3 = '3-speed air duster nozzles + 2W light'
+      assign blk_meta_note = 'Includes blower nozzles & 2W light'
+    when 'family_oj02'
+      assign blk_type = 'family'
+      assign blk_group = 'multitool'
+      assign blk_also_heavy_duty = false
+      assign blk_model_code = 'OJ02'
+      assign blk_image_alt = 'SuntNeew OJ02 OBD2 Jump Starter with diagnostic scanner'
+      assign blk_badge_tone = 'teal'
+      assign blk_eyebrow = 'OJ02 · 8,000mAh'
+      assign blk_title = 'SuntNeew OJ02 OBD2 Jump Starter'
+      assign blk_spec_capacity = '8,000mAh'
+      assign blk_spec_start = '700A'
+      assign blk_spec_peak = '1,500A'
+      assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+      assign blk_spec_highlight = 'OBD2 Diagnostics'
+      assign blk_enable_color_swatches = false
+      assign blk_preview_only = false
+      assign blk_product_handle = 'suntneew-oj02-obd2-jump-starter'
+      assign blk_asset_name = 'suntneew-jump-card-oj02.webp'
+      assign blk_alt_asset_name = blank
+      assign blk_badge = 'OBD2'
+      assign blk_summary = 'Jump starter + built-in OBD2 diagnostic code reader & battery check.'
+      assign blk_bullet_3 = 'Built-in OBD2 fault code scanner'
+      assign blk_meta_note = 'Read & clear engine fault codes'
+    when 'family_m7'
+      assign blk_type = 'family'
+      assign blk_group = 'multitool'
+      assign blk_also_heavy_duty = false
+      assign blk_model_code = 'M7'
+      assign blk_image_alt = 'SuntNeew M7 4000A Jump Starter with 150 PSI Air Compressor'
+      assign blk_badge_tone = 'orange'
+      assign blk_eyebrow = 'M7 · 12,000mAh'
+      assign blk_title = 'SuntNeew M7 4000A + 150 PSI Inflator'
+      assign blk_spec_capacity = '12,000mAh'
+      assign blk_spec_start = '2,000A'
+      assign blk_spec_peak = '4,000A'
+      assign blk_spec_fit = '8.0L Gas / 5.0L Diesel'
+      assign blk_spec_highlight = '150 PSI Inflator'
+      assign blk_enable_color_swatches = false
+      assign blk_preview_only = false
+      assign blk_product_handle = 'suntneew-m7-4000a-jump-starter-air-compressor'
+      assign blk_asset_name = 'suntneew-jump-card-m7.webp'
+      assign blk_alt_asset_name = blank
+      assign blk_badge = '150 PSI · NEW'
+      assign blk_summary = 'Compact 4,000A jump starter + 19-cylinder 150 PSI tire inflator.'
+      assign blk_bullet_3 = '19-cylinder 150 PSI · 4 presets + 4 nozzles'
+      assign blk_meta_note = '1.7 lb compact bag · 8.0L Gas / 5.0L Diesel'
+    when 'family_b21ap'
+      assign blk_type = 'family'
+      assign blk_group = 'heavy'
+      assign blk_also_heavy_duty = false
+      assign blk_model_code = 'B21AP'
+      assign blk_image_alt = 'SuntNeew B21AP 5000A Jump Starter with 160 PSI Air Compressor'
+      assign blk_badge_tone = 'orange'
+      assign blk_eyebrow = 'B21AP · 20,000mAh'
+      assign blk_title = 'SuntNeew B21AP 5000A + Air Compressor'
+      assign blk_spec_capacity = '20,000mAh'
+      assign blk_spec_start = '2,500A'
+      assign blk_spec_peak = '5,000A'
+      assign blk_spec_fit = '9.0L Gas / 6.0L Diesel'
+      assign blk_spec_highlight = '160 PSI Inflator'
+      assign blk_enable_color_swatches = false
+      assign blk_preview_only = false
+      assign blk_product_handle = 'suntneew-b21ap-5000a-jump-starter-air-compressor'
+      assign blk_asset_name = 'suntneew-jump-card-b21ap.webp'
+      assign blk_alt_asset_name = blank
+      assign blk_badge = '160 PSI'
+      assign blk_summary = 'Flagship 5,000A jump starter + 160 PSI auto-stop tire inflator.'
+      assign blk_bullet_3 = '160 PSI tire inflator · PD 45W USB-C'
+      assign blk_meta_note = 'PD 45W USB-C · Heavy trucks & RVs'
+    when 'family_a3'
+      assign blk_type = 'family'
+      assign blk_group = 'heavy'
+      assign blk_also_heavy_duty = false
+      assign blk_model_code = 'A3'
+      assign blk_image_alt = 'SuntNeew A3 4000A Jump Starter with USB-C PD60W'
+      assign blk_badge_tone = 'navy'
+      assign blk_eyebrow = 'A3 · 16,000mAh'
+      assign blk_title = 'SuntNeew A3 4000A Jump Starter'
+      assign blk_spec_capacity = '16,000mAh'
+      assign blk_spec_start = '800A'
+      assign blk_spec_peak = '4,000A'
+      assign blk_spec_fit = '8.0L Gas / 5.5L Diesel'
+      assign blk_spec_highlight = 'USB-C PD 60W'
+      assign blk_enable_color_swatches = false
+      assign blk_preview_only = false
+      assign blk_product_handle = 'suntneew-a3-jump-starter-16000mah'
+      assign blk_asset_name = 'suntneew-jump-card-a3.webp'
+      assign blk_alt_asset_name = blank
+      assign blk_badge = '4000A · PD 60W'
+      assign blk_summary = 'High-output 4,000A peak starter with fast USB-C PD60W charging.'
+      assign blk_bullet_3 = 'USB-C PD 60W for trucks & laptops'
+      assign blk_meta_note = 'Full-size pickups, vans & laptops'
+  endcase
+    if blk_type != 'family'
+      continue
+    endif
+    assign fp = all_products[blk_product_handle]
+    if blk_preview_only and fp == blank and request.design_mode == false
+      continue
+    endif
+    if blk_group == 'everyday'
+      assign everyday_count = everyday_count | plus: 1
+    elsif blk_group == 'multitool'
+      assign multitool_count = multitool_count | plus: 1
+    elsif blk_group == 'heavy'
+      assign heavy_count = heavy_count | plus: 1
+    endif
+    if blk_also_heavy_duty and blk_group != 'heavy'
+      assign heavy_count = heavy_count | plus: 1
+    endif
+  endfor
+-%}
+
+<section class="sn-jg" id="jump-starters-top" data-jump-guide>
+  <header class="sn-jg-hero">
+    {%- if 'suntneew-hero-jump-light-desktop.webp' != blank -%}
+      <img
+        class="sn-jg-hero__bg"
+        src="{{ 'suntneew-hero-jump-light-desktop.webp' | asset_url }}"
+        alt=""
+        width="2098"
+        height="749"
+        loading="eager"
+        fetchpriority="high"
+      >
+    {%- endif -%}
+    <div class="sn-jg-hero__scrim" aria-hidden="true"></div>
+    <div class="container sn-jg-hero__inner">
+      <p class="sn-jg-hero__eyebrow">{{ '12V JUMP STARTERS' | escape }}</p>
+      <h1>{{ '12V Portable Car Jump Starters & Tire Inflator Combos' | escape }}</h1>
+      <p class="sn-jg-hero__sub">{{ 'Compact daily backups to 5,000A diesel & inflator tools.' | escape }}</p>
+    </div>
+  </header>
+
+  <nav class="sn-jg-nav" id="jump-categories" aria-label="Jump starter categories">
+    <div class="container">
+      <div class="sn-jg-nav__grid">
+        <a class="sn-jg-nav__item" href="#shelf-everyday" data-jg-anchor="#shelf-everyday">
+          <span class="sn-jg-nav__txt--desk">Everyday Cars ({{ everyday_count }})</span>
+          <span class="sn-jg-nav__txt--mob">Everyday Cars &middot; {{ everyday_count }}</span>
+        </a>
+        <a class="sn-jg-nav__item" href="#shelf-multitool" data-jg-anchor="#shelf-multitool">
+          <span class="sn-jg-nav__txt--desk">2-in-1 Utility ({{ multitool_count }})</span>
+          <span class="sn-jg-nav__txt--mob">2-in-1 Utility &middot; {{ multitool_count }}</span>
+        </a>
+        <a class="sn-jg-nav__item" href="#shelf-heavy" data-jg-anchor="#shelf-heavy">
+          <span class="sn-jg-nav__txt--desk">Heavy-Duty ({{ heavy_count }})</span>
+          <span class="sn-jg-nav__txt--mob">Heavy-Duty &middot; {{ heavy_count }}</span>
+        </a>
+        <a class="sn-jg-nav__item sn-jg-nav__item--compare" href="#jump-compare" data-jg-anchor="#jump-compare" data-jg-open-compare>
+          <span>Compare All {{ everyday_count | plus: multitool_count | plus: heavy_count }} &#8600;</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container sn-jg-body">
+    <div class="sn-jg-shelves">
+      {%- for shelf_num in (1..3) -%}
+        {%- liquid
+          case shelf_num
+            when 1
+              assign shelf_id = 'shelf-everyday'
+              assign shelf_key = 'everyday'
+              assign shelf_heading = '01 · Everyday Cars'
+              assign shelf_count = everyday_count
+            when 2
+              assign shelf_id = 'shelf-multitool'
+              assign shelf_key = 'multitool'
+              assign shelf_heading = '02 · 2-in-1 Utility'
+              assign shelf_count = multitool_count
+            else
+              assign shelf_id = 'shelf-heavy'
+              assign shelf_key = 'heavy'
+              assign shelf_heading = '03 · Heavy-Duty Diesel'
+              assign shelf_count = heavy_count
+          endcase
+          assign use_carousel = false
+          if shelf_count >= 4
+            assign use_carousel = true
+          endif
+        -%}
+
+        <section class="sn-jg-shelf" id="{{ shelf_id }}" data-jg-shelf="{{ shelf_key }}">
+          <header class="sn-jg-shelf__head">
+            <h2>{{ shelf_heading | escape }}</h2>
+            <div class="sn-jg-shelf__right">
+              <span class="sn-jg-shelf__count">{{ shelf_count }} models</span>
+              {%- if use_carousel -%}
+                <div class="sn-jg-shelf__arrows">
+                  <button type="button" class="sn-jg-arrow-btn" data-jg-prev="{{ shelf_id }}" aria-label="Scroll {{ shelf_heading | escape }} left">&#8249;</button>
+                  <button type="button" class="sn-jg-arrow-btn" data-jg-next="{{ shelf_id }}" aria-label="Scroll {{ shelf_heading | escape }} right">&#8250;</button>
+                </div>
+              {%- endif -%}
+            </div>
+          </header>
+
+          <div class="sn-jg-track{% if use_carousel %} sn-jg-track--carousel{% elsif shelf_count < 3 %} sn-jg-track--centered{% endif %}" data-jg-track="{{ shelf_id }}">
+            {%- assign blk_ids = 'family_a20,family_u23,family_u32,family_kb700,family_oj02,family_m7,family_b21ap,family_a3' | split: ',' -%}{%- for blk_id in blk_ids -%}{%- liquid
+  case blk_id
+  when 'family_a20'
+    assign blk_type = 'family'
+    assign blk_group = 'everyday'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'A20'
+    assign blk_image_alt = 'SuntNeew A20 8,000mAh Portable Car Jump Starter'
+    assign blk_badge_tone = 'amber'
+    assign blk_eyebrow = 'A20 · 8,000mAh'
+    assign blk_title = 'SuntNeew A20 Jump Starter'
+    assign blk_spec_capacity = '8,000mAh'
+    assign blk_spec_start = '750A'
+    assign blk_spec_peak = '1,500A'
+    assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+    assign blk_spec_highlight = 'Glove-Box Size'
+    assign blk_enable_color_swatches = true
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-a20-jump-starter-8000mah'
+    assign blk_asset_name = 'suntneew-jump-card-a20-red.webp'
+    assign blk_alt_asset_name = 'suntneew-jump-card-a20-orange.webp'
+    assign blk_badge = 'Best Value'
+    assign blk_summary = 'Ultra-portable 8,000mAh glove-box backup for daily sedans.'
+    assign blk_bullet_3 = 'Glove-box compact · Red & Orange'
+    assign blk_meta_note = '8,000mAh in stock · 1–4 unit packs'
+  when 'family_u23'
+    assign blk_type = 'family'
+    assign blk_group = 'everyday'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'U23'
+    assign blk_image_alt = 'SuntNeew U23 8,000mAh Jump Starter'
+    assign blk_badge_tone = 'slate'
+    assign blk_eyebrow = 'U23 · 8,000mAh'
+    assign blk_title = 'SuntNeew U23 Jump Starter'
+    assign blk_spec_capacity = '8,000mAh'
+    assign blk_spec_start = '700A'
+    assign blk_spec_peak = '1,500A'
+    assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+    assign blk_spec_highlight = 'Slim & Light'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-u23-portable-car-jump-starter-8-000mah'
+    assign blk_asset_name = 'suntneew-jump-card-u23.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = blank
+    assign blk_summary = 'Slim 12V everyday starter with reliable 700A cranking power.'
+    assign blk_bullet_3 = 'Ultra-slim body for cars & crossovers'
+    assign blk_meta_note = '12V passenger cars & crossovers'
+  when 'family_u32'
+    assign blk_type = 'family'
+    assign blk_group = 'everyday'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'U32'
+    assign blk_image_alt = 'SuntNeew U32 10,000mAh Jump Starter'
+    assign blk_badge_tone = 'slate'
+    assign blk_eyebrow = 'U32 · 10,000mAh'
+    assign blk_title = 'SuntNeew U32 Jump Starter'
+    assign blk_spec_capacity = '10,000mAh'
+    assign blk_spec_start = '1,000A'
+    assign blk_spec_peak = '2,000A'
+    assign blk_spec_fit = '6.5L Gas / 3.5L Diesel'
+    assign blk_spec_highlight = 'Large LED Screen'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-u32-portable-car-jump-starter-10-000mah'
+    assign blk_asset_name = 'suntneew-jump-card-u32.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = blank
+    assign blk_summary = 'Upgraded 2,000A peak starter with oversized LED status screen.'
+    assign blk_bullet_3 = 'Large LED screen · SUVs & light V6/V8'
+    assign blk_meta_note = 'Midsize SUVs & light V6/V8'
+  when 'family_kb700'
+    assign blk_type = 'family'
+    assign blk_group = 'multitool'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'KP700'
+    assign blk_image_alt = 'SuntNeew KP700 Fan Jump Starter with 3-Speed Air Duster'
+    assign blk_badge_tone = 'teal'
+    assign blk_eyebrow = 'KP700 · 7,200mAh'
+    assign blk_title = 'SuntNeew KP700 Air Duster Jump Starter'
+    assign blk_spec_capacity = '7,200mAh'
+    assign blk_spec_start = '500A'
+    assign blk_spec_peak = '1,000A'
+    assign blk_spec_fit = '6.0L Gas / 4.0L Diesel'
+    assign blk_spec_highlight = '3-Speed Air Duster'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-kb700-fan-jump-starter-7-200mah'
+    assign blk_asset_name = 'suntneew-jump-card-kb700.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = 'Air Duster'
+    assign blk_summary = '12V jump starter with built-in 3-speed cordless air duster & 2W light.'
+    assign blk_bullet_3 = '3-speed air duster nozzles + 2W light'
+    assign blk_meta_note = 'Includes blower nozzles & 2W light'
+  when 'family_oj02'
+    assign blk_type = 'family'
+    assign blk_group = 'multitool'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'OJ02'
+    assign blk_image_alt = 'SuntNeew OJ02 OBD2 Jump Starter with diagnostic scanner'
+    assign blk_badge_tone = 'teal'
+    assign blk_eyebrow = 'OJ02 · 8,000mAh'
+    assign blk_title = 'SuntNeew OJ02 OBD2 Jump Starter'
+    assign blk_spec_capacity = '8,000mAh'
+    assign blk_spec_start = '700A'
+    assign blk_spec_peak = '1,500A'
+    assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+    assign blk_spec_highlight = 'OBD2 Diagnostics'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-oj02-obd2-jump-starter'
+    assign blk_asset_name = 'suntneew-jump-card-oj02.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = 'OBD2'
+    assign blk_summary = 'Jump starter + built-in OBD2 diagnostic code reader & battery check.'
+    assign blk_bullet_3 = 'Built-in OBD2 fault code scanner'
+    assign blk_meta_note = 'Read & clear engine fault codes'
+  when 'family_m7'
+    assign blk_type = 'family'
+    assign blk_group = 'multitool'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'M7'
+    assign blk_image_alt = 'SuntNeew M7 4000A Jump Starter with 150 PSI Air Compressor'
+    assign blk_badge_tone = 'orange'
+    assign blk_eyebrow = 'M7 · 12,000mAh'
+    assign blk_title = 'SuntNeew M7 4000A + 150 PSI Inflator'
+    assign blk_spec_capacity = '12,000mAh'
+    assign blk_spec_start = '2,000A'
+    assign blk_spec_peak = '4,000A'
+    assign blk_spec_fit = '8.0L Gas / 5.0L Diesel'
+    assign blk_spec_highlight = '150 PSI Inflator'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-m7-4000a-jump-starter-air-compressor'
+    assign blk_asset_name = 'suntneew-jump-card-m7.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = '150 PSI · NEW'
+    assign blk_summary = 'Compact 4,000A jump starter + 19-cylinder 150 PSI tire inflator.'
+    assign blk_bullet_3 = '19-cylinder 150 PSI · 4 presets + 4 nozzles'
+    assign blk_meta_note = '1.7 lb compact bag · 8.0L Gas / 5.0L Diesel'
+  when 'family_b21ap'
+    assign blk_type = 'family'
+    assign blk_group = 'heavy'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'B21AP'
+    assign blk_image_alt = 'SuntNeew B21AP 5000A Jump Starter with 160 PSI Air Compressor'
+    assign blk_badge_tone = 'orange'
+    assign blk_eyebrow = 'B21AP · 20,000mAh'
+    assign blk_title = 'SuntNeew B21AP 5000A + Air Compressor'
+    assign blk_spec_capacity = '20,000mAh'
+    assign blk_spec_start = '2,500A'
+    assign blk_spec_peak = '5,000A'
+    assign blk_spec_fit = '9.0L Gas / 6.0L Diesel'
+    assign blk_spec_highlight = '160 PSI Inflator'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-b21ap-5000a-jump-starter-air-compressor'
+    assign blk_asset_name = 'suntneew-jump-card-b21ap.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = '160 PSI'
+    assign blk_summary = 'Flagship 5,000A jump starter + 160 PSI auto-stop tire inflator.'
+    assign blk_bullet_3 = '160 PSI tire inflator · PD 45W USB-C'
+    assign blk_meta_note = 'PD 45W USB-C · Heavy trucks & RVs'
+  when 'family_a3'
+    assign blk_type = 'family'
+    assign blk_group = 'heavy'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'A3'
+    assign blk_image_alt = 'SuntNeew A3 4000A Jump Starter with USB-C PD60W'
+    assign blk_badge_tone = 'navy'
+    assign blk_eyebrow = 'A3 · 16,000mAh'
+    assign blk_title = 'SuntNeew A3 4000A Jump Starter'
+    assign blk_spec_capacity = '16,000mAh'
+    assign blk_spec_start = '800A'
+    assign blk_spec_peak = '4,000A'
+    assign blk_spec_fit = '8.0L Gas / 5.5L Diesel'
+    assign blk_spec_highlight = 'USB-C PD 60W'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-a3-jump-starter-16000mah'
+    assign blk_asset_name = 'suntneew-jump-card-a3.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = '4000A · PD 60W'
+    assign blk_summary = 'High-output 4,000A peak starter with fast USB-C PD60W charging.'
+    assign blk_bullet_3 = 'USB-C PD 60W for trucks & laptops'
+    assign blk_meta_note = 'Full-size pickups, vans & laptops'
+endcase
+-%}
+              {%- if blk_type != 'family' -%}{% continue %}{%- endif -%}
+              {%- liquid
+                assign show_in_shelf = false
+                if shelf_key == 'heavy'
+                  if blk_group == 'heavy' or blk_also_heavy_duty
+                    assign show_in_shelf = true
+                  endif
+                elsif blk_group == shelf_key
+                  assign show_in_shelf = true
+                endif
+              -%}
+              {%- unless show_in_shelf -%}{% continue %}{%- endunless -%}
+
+              {%- assign family_product = all_products[blk_product_handle] -%}
+              {%- if blk_preview_only and family_product == blank and request.design_mode == false -%}{% continue %}{%- endif -%}
+              {%- if family_product != blank and family_product.url != blank -%}
+                {%- assign family_url = family_product.url -%}
+              {%- else -%}
+                {%- assign family_url = '/products/' | append: blk_product_handle -%}
+              {%- endif -%}
+
+              {%- liquid
+                assign default_variant = family_product.selected_or_first_available_variant
+                assign red_variant = nil
+                assign orange_variant = nil
+                if blk_enable_color_swatches and family_product != blank
+                  for v in family_product.variants
+                    if v.option1 == '8000mAh' and v.option3 == '1 unit' and v.available
+                      if v.option2 == 'Red' and red_variant == nil
+                        assign red_variant = v
+                      elsif v.option2 == 'Orange' and orange_variant == nil
+                        assign orange_variant = v
+                      endif
+                    endif
+                  endfor
+                  if red_variant != nil
+                    assign default_variant = red_variant
+                  elsif orange_variant != nil
+                    assign default_variant = orange_variant
+                  endif
+                endif
+
+                assign active_price = default_variant.price | default: family_product.price
+                assign active_compare = default_variant.compare_at_price | default: family_product.compare_at_price
+                assign has_sale = false
+                assign discount_pct = 0
+                if active_compare > active_price and active_compare > 0
+                  assign has_sale = true
+                  assign diff_price = active_compare | minus: active_price
+                  assign discount_pct = diff_price | times: 100.0 | divided_by: active_compare | round
+                endif
+
+                assign is_available = false
+                if default_variant != blank and default_variant.available
+                  assign is_available = true
+                elsif family_product != blank and family_product.available and default_variant == blank
+                  assign is_available = true
+                endif
+
+                assign primary_img_url = blk_asset_name | asset_url
+                assign alt_img_url = blk_alt_asset_name | asset_url
+                assign model_upper = blk_model_code | upcase | strip
+              -%}
+
+              <article class="sn-jg-card" data-jg-card >
+                <div class="sn-jg-card__stage">
+                  {%- if has_sale and discount_pct > 0 -%}
+                    <span class="sn-jg-save">{{ discount_pct }}% OFF</span>
+                  {%- endif -%}
+                  <a class="sn-jg-card__media-link" href="{{ family_url }}" data-jg-product-link aria-label="{{ blk_title | default: family_product.title | escape }}">
+                    <img
+                      src="{{ primary_img_url }}"
+                      alt="{{ blk_image_alt | default: blk_title | escape }}"
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      data-jg-card-img
+                    >
+                  </a>
+                  <a class="sn-jg-quick-eye" href="{{ family_url }}" data-jg-product-link aria-label="View {{ blk_title | default: family_product.title | escape }} specs" title="View Product Specs">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </a>
+                </div>
+
+                <div class="sn-jg-card__body">
+                  <div class="sn-jg-meta-strip">
+                    <div class="sn-jg-feat-icons">
+                      {%- case model_upper -%}
+                        {%- when 'A20' -%}
+                          <span class="sn-jg-feat-icon" title="1,500A Peak" aria-label="1,500A Peak">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="USB Output" aria-label="USB Output">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="7" rx="1"/><path d="M9 11v4a3 3 0 0 0 6 0v-4M12 18v3"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="LED Flashlight" aria-label="LED Flashlight">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                          </span>
+                        {%- when 'U23' -%}
+                          <span class="sn-jg-feat-icon" title="1,500A Peak" aria-label="1,500A Peak">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="Up to 6.0L Gas" aria-label="Up to 6.0L Gas">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h10l1 3v4H6v-4l1-3z"/><path d="M5 17h14M9 10V7h6v3M3 13h2M19 13h2"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="Ultra-Slim Body" aria-label="Ultra-Slim Body">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                          </span>
+                        {%- when 'U32' -%}
+                          <span class="sn-jg-feat-icon" title="2,000A Peak" aria-label="2,000A Peak">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="Large LED Screen" aria-label="Large LED Screen">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="USB Fast Charge" aria-label="USB Fast Charge">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="7" rx="1"/><path d="M9 11v4a3 3 0 0 0 6 0v-4M12 18v3"/></svg>
+                          </span>
+                        {%- when 'KP700' or 'KB700' -%}
+                          <span class="sn-jg-feat-icon" title="1,000A Peak" aria-label="1,000A Peak">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="3-Speed Air Duster" aria-label="3-Speed Air Duster">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="2W LED Light" aria-label="2W LED Light">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                          </span>
+                        {%- when 'OJ02' -%}
+                          <span class="sn-jg-feat-icon" title="1,500A Peak" aria-label="1,500A Peak">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="OBD2 Scanner" aria-label="OBD2 Scanner">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h2M14 10h2M8 14h8"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="USB Output" aria-label="USB Output">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="7" rx="1"/><path d="M9 11v4a3 3 0 0 0 6 0v-4M12 18v3"/></svg>
+                          </span>
+                        {%- when 'B21AP' -%}
+                          <span class="sn-jg-feat-icon" title="5,000A Peak" aria-label="5,000A Peak">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="160 PSI Inflator" aria-label="160 PSI Inflator">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="PD 45W USB-C" aria-label="PD 45W USB-C">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="7" rx="1"/><path d="M9 11v4a3 3 0 0 0 6 0v-4M12 18v3"/></svg>
+                          </span>
+                        {%- when 'A3' -%}
+                          <span class="sn-jg-feat-icon" title="4,000A Peak" aria-label="4,000A Peak">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="PD 60W USB-C" aria-label="PD 60W USB-C">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="7" rx="1"/><path d="M9 11v4a3 3 0 0 0 6 0v-4M12 18v3"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="Up to 8.0L Gas / 5.5L Diesel" aria-label="Up to 8.0L Gas / 5.5L Diesel">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h10l1 3v4H6v-4l1-3z"/><path d="M5 17h14M9 10V7h6v3M3 13h2M19 13h2"/></svg>
+                          </span>
+                        {%- else -%}
+                          <span class="sn-jg-feat-icon" title="{{ blk_spec_peak | escape }}" aria-label="{{ blk_spec_peak | escape }}">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="{{ blk_spec_fit | escape }}" aria-label="{{ blk_spec_fit | escape }}">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h10l1 3v4H6v-4l1-3z"/><path d="M5 17h14M9 10V7h6v3M3 13h2M19 13h2"/></svg>
+                          </span>
+                          <span class="sn-jg-feat-icon" title="{{ blk_spec_highlight | escape }}" aria-label="{{ blk_spec_highlight | escape }}">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="7" rx="1"/><path d="M9 11v4a3 3 0 0 0 6 0v-4M12 18v3"/></svg>
+                          </span>
+                      {%- endcase -%}
+                    </div>
+                    {%- if blk_badge != blank -%}
+                      <span class="sn-jg-inline-tag">{{ blk_badge | escape }}</span>
+                    {%- endif -%}
+                  </div>
+
+                  <h3 class="sn-jg-card__title">
+                    <a href="{{ family_url }}" data-jg-product-link>{{ blk_title | default: family_product.title | escape }}</a>
+                  </h3>
+
+                  <ul class="sn-jg-bullets" role="list">
+                    <li>{{ blk_spec_peak | escape }} Peak / {{ blk_spec_start | escape }} Start &middot; {{ blk_spec_capacity | escape }}</li>
+                    <li>Up to {{ blk_spec_fit | escape }} (12V)</li>
+                    <li>{{ blk_bullet_3 | default: blk_meta_note | escape }}</li>
+                  </ul>
+
+                  <div class="sn-jg-card__footer">
+                    <div class="sn-jg-price-row">
+                      <div class="sn-jg-prices">
+                        {%- if active_price != blank -%}
+                          <span class="sn-jg-price{% unless has_sale %} sn-jg-price--regular{% endunless %}">{{ active_price | money }}</span>
+                          {%- if has_sale -%}
+                            <span class="sn-jg-compare">{{ active_compare | money }}</span>
+                          {%- endif -%}
+                        {%- endif -%}
+                      </div>
+
+                      {%- if blk_enable_color_swatches and red_variant != nil and orange_variant != nil -%}
+                        <div class="sn-jg-swatches">
+                          <button
+                            type="button"
+                            class="sn-jg-swatch"
+                            aria-label="Red"
+                            title="Red"
+                            aria-pressed="true"
+                            data-jg-swatch
+                            data-variant-id="{{ red_variant.id }}"
+                            data-variant-img="{{ primary_img_url }}"
+                            data-variant-url="{{ red_variant.url | default: family_url }}"
+                            style="background:#dc2626"
+                          ></button>
+                          <button
+                            type="button"
+                            class="sn-jg-swatch"
+                            aria-label="Orange"
+                            title="Orange"
+                            aria-pressed="false"
+                            data-jg-swatch
+                            data-variant-id="{{ orange_variant.id }}"
+                            data-variant-img="{{ alt_img_url }}"
+                            data-variant-url="{{ orange_variant.url | default: family_url }}"
+                            style="background:#f97316"
+                          ></button>
+                        </div>
+                      {%- endif -%}
+                    </div>
+
+                    <div class="sn-jg-action-row">
+                      {%- if family_product != blank and default_variant != blank -%}
+                        {%- form 'product', family_product, is: 'product-form', class: 'sn-jg-form' -%}
+                          <input type="hidden" name="id" value="{{ default_variant.id }}" data-jg-variant-input>
+                          <button type="submit" class="sn-jg-btn-primary"{% unless is_available %} disabled{% endunless %}>
+                            {%- if is_available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+                          </button>
+                        {%- endform -%}
+                      {%- else -%}
+                        <a class="sn-jg-btn-primary" href="{{ family_url }}">View Product</a>
+                      {%- endif -%}
+                      <a class="sn-jg-btn-secondary" href="{{ family_url }}" data-jg-product-link>Details</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+        </section>
+      {%- endfor -%}
+
+      <!-- Collapsible Side-by-Side Spec Compare Table -->
+      <section class="sn-jg-compare-box" id="jump-compare" data-jg-shelf="compare">
+        <button type="button" class="sn-jg-compare-toggle" aria-expanded="true" aria-controls="jump-compare-panel" data-jg-compare-toggle>
+          <span>
+            <span class="sn-jg-compare-toggle__eyebrow">SPEC MATRIX</span>
+            <span class="sn-jg-compare-toggle__title">{{ 'Compare All 8 Models' | escape }}</span>
+          </span>
+          <span class="sn-jg-compare-toggle__pill" data-jg-compare-label>Hide Table &#9652;</span>
+        </button>
+
+        <div id="jump-compare-panel" data-jg-compare-panel>
+          <div class="sn-jg-table-wrap">
+            <table class="sn-jg-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Peak / Start</th>
+                  <th scope="col">Capacity</th>
+                  <th scope="col">Max Engine</th>
+                  <th scope="col">Extra</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- assign blk_ids = 'family_a20,family_u23,family_u32,family_kb700,family_oj02,family_m7,family_b21ap,family_a3' | split: ',' -%}{%- for blk_id in blk_ids -%}{%- liquid
+  case blk_id
+  when 'family_a20'
+    assign blk_type = 'family'
+    assign blk_group = 'everyday'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'A20'
+    assign blk_image_alt = 'SuntNeew A20 8,000mAh Portable Car Jump Starter'
+    assign blk_badge_tone = 'amber'
+    assign blk_eyebrow = 'A20 · 8,000mAh'
+    assign blk_title = 'SuntNeew A20 Jump Starter'
+    assign blk_spec_capacity = '8,000mAh'
+    assign blk_spec_start = '750A'
+    assign blk_spec_peak = '1,500A'
+    assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+    assign blk_spec_highlight = 'Glove-Box Size'
+    assign blk_enable_color_swatches = true
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-a20-jump-starter-8000mah'
+    assign blk_asset_name = 'suntneew-jump-card-a20-red.webp'
+    assign blk_alt_asset_name = 'suntneew-jump-card-a20-orange.webp'
+    assign blk_badge = 'Best Value'
+    assign blk_summary = 'Ultra-portable 8,000mAh glove-box backup for daily sedans.'
+    assign blk_bullet_3 = 'Glove-box compact · Red & Orange'
+    assign blk_meta_note = '8,000mAh in stock · 1–4 unit packs'
+  when 'family_u23'
+    assign blk_type = 'family'
+    assign blk_group = 'everyday'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'U23'
+    assign blk_image_alt = 'SuntNeew U23 8,000mAh Jump Starter'
+    assign blk_badge_tone = 'slate'
+    assign blk_eyebrow = 'U23 · 8,000mAh'
+    assign blk_title = 'SuntNeew U23 Jump Starter'
+    assign blk_spec_capacity = '8,000mAh'
+    assign blk_spec_start = '700A'
+    assign blk_spec_peak = '1,500A'
+    assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+    assign blk_spec_highlight = 'Slim & Light'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-u23-portable-car-jump-starter-8-000mah'
+    assign blk_asset_name = 'suntneew-jump-card-u23.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = blank
+    assign blk_summary = 'Slim 12V everyday starter with reliable 700A cranking power.'
+    assign blk_bullet_3 = 'Ultra-slim body for cars & crossovers'
+    assign blk_meta_note = '12V passenger cars & crossovers'
+  when 'family_u32'
+    assign blk_type = 'family'
+    assign blk_group = 'everyday'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'U32'
+    assign blk_image_alt = 'SuntNeew U32 10,000mAh Jump Starter'
+    assign blk_badge_tone = 'slate'
+    assign blk_eyebrow = 'U32 · 10,000mAh'
+    assign blk_title = 'SuntNeew U32 Jump Starter'
+    assign blk_spec_capacity = '10,000mAh'
+    assign blk_spec_start = '1,000A'
+    assign blk_spec_peak = '2,000A'
+    assign blk_spec_fit = '6.5L Gas / 3.5L Diesel'
+    assign blk_spec_highlight = 'Large LED Screen'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-u32-portable-car-jump-starter-10-000mah'
+    assign blk_asset_name = 'suntneew-jump-card-u32.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = blank
+    assign blk_summary = 'Upgraded 2,000A peak starter with oversized LED status screen.'
+    assign blk_bullet_3 = 'Large LED screen · SUVs & light V6/V8'
+    assign blk_meta_note = 'Midsize SUVs & light V6/V8'
+  when 'family_kb700'
+    assign blk_type = 'family'
+    assign blk_group = 'multitool'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'KP700'
+    assign blk_image_alt = 'SuntNeew KP700 Fan Jump Starter with 3-Speed Air Duster'
+    assign blk_badge_tone = 'teal'
+    assign blk_eyebrow = 'KP700 · 7,200mAh'
+    assign blk_title = 'SuntNeew KP700 Air Duster Jump Starter'
+    assign blk_spec_capacity = '7,200mAh'
+    assign blk_spec_start = '500A'
+    assign blk_spec_peak = '1,000A'
+    assign blk_spec_fit = '6.0L Gas / 4.0L Diesel'
+    assign blk_spec_highlight = '3-Speed Air Duster'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-kb700-fan-jump-starter-7-200mah'
+    assign blk_asset_name = 'suntneew-jump-card-kb700.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = 'Air Duster'
+    assign blk_summary = '12V jump starter with built-in 3-speed cordless air duster & 2W light.'
+    assign blk_bullet_3 = '3-speed air duster nozzles + 2W light'
+    assign blk_meta_note = 'Includes blower nozzles & 2W light'
+  when 'family_oj02'
+    assign blk_type = 'family'
+    assign blk_group = 'multitool'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'OJ02'
+    assign blk_image_alt = 'SuntNeew OJ02 OBD2 Jump Starter with diagnostic scanner'
+    assign blk_badge_tone = 'teal'
+    assign blk_eyebrow = 'OJ02 · 8,000mAh'
+    assign blk_title = 'SuntNeew OJ02 OBD2 Jump Starter'
+    assign blk_spec_capacity = '8,000mAh'
+    assign blk_spec_start = '700A'
+    assign blk_spec_peak = '1,500A'
+    assign blk_spec_fit = '6.0L Gas / 3.0L Diesel'
+    assign blk_spec_highlight = 'OBD2 Diagnostics'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-oj02-obd2-jump-starter'
+    assign blk_asset_name = 'suntneew-jump-card-oj02.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = 'OBD2'
+    assign blk_summary = 'Jump starter + built-in OBD2 diagnostic code reader & battery check.'
+    assign blk_bullet_3 = 'Built-in OBD2 fault code scanner'
+    assign blk_meta_note = 'Read & clear engine fault codes'
+  when 'family_m7'
+    assign blk_type = 'family'
+    assign blk_group = 'multitool'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'M7'
+    assign blk_image_alt = 'SuntNeew M7 4000A Jump Starter with 150 PSI Air Compressor'
+    assign blk_badge_tone = 'orange'
+    assign blk_eyebrow = 'M7 · 12,000mAh'
+    assign blk_title = 'SuntNeew M7 4000A + 150 PSI Inflator'
+    assign blk_spec_capacity = '12,000mAh'
+    assign blk_spec_start = '2,000A'
+    assign blk_spec_peak = '4,000A'
+    assign blk_spec_fit = '8.0L Gas / 5.0L Diesel'
+    assign blk_spec_highlight = '150 PSI Inflator'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-m7-4000a-jump-starter-air-compressor'
+    assign blk_asset_name = 'suntneew-jump-card-m7.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = '150 PSI · NEW'
+    assign blk_summary = 'Compact 4,000A jump starter + 19-cylinder 150 PSI tire inflator.'
+    assign blk_bullet_3 = '19-cylinder 150 PSI · 4 presets + 4 nozzles'
+    assign blk_meta_note = '1.7 lb compact bag · 8.0L Gas / 5.0L Diesel'
+  when 'family_b21ap'
+    assign blk_type = 'family'
+    assign blk_group = 'heavy'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'B21AP'
+    assign blk_image_alt = 'SuntNeew B21AP 5000A Jump Starter with 160 PSI Air Compressor'
+    assign blk_badge_tone = 'orange'
+    assign blk_eyebrow = 'B21AP · 20,000mAh'
+    assign blk_title = 'SuntNeew B21AP 5000A + Air Compressor'
+    assign blk_spec_capacity = '20,000mAh'
+    assign blk_spec_start = '2,500A'
+    assign blk_spec_peak = '5,000A'
+    assign blk_spec_fit = '9.0L Gas / 6.0L Diesel'
+    assign blk_spec_highlight = '160 PSI Inflator'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-b21ap-5000a-jump-starter-air-compressor'
+    assign blk_asset_name = 'suntneew-jump-card-b21ap.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = '160 PSI'
+    assign blk_summary = 'Flagship 5,000A jump starter + 160 PSI auto-stop tire inflator.'
+    assign blk_bullet_3 = '160 PSI tire inflator · PD 45W USB-C'
+    assign blk_meta_note = 'PD 45W USB-C · Heavy trucks & RVs'
+  when 'family_a3'
+    assign blk_type = 'family'
+    assign blk_group = 'heavy'
+    assign blk_also_heavy_duty = false
+    assign blk_model_code = 'A3'
+    assign blk_image_alt = 'SuntNeew A3 4000A Jump Starter with USB-C PD60W'
+    assign blk_badge_tone = 'navy'
+    assign blk_eyebrow = 'A3 · 16,000mAh'
+    assign blk_title = 'SuntNeew A3 4000A Jump Starter'
+    assign blk_spec_capacity = '16,000mAh'
+    assign blk_spec_start = '800A'
+    assign blk_spec_peak = '4,000A'
+    assign blk_spec_fit = '8.0L Gas / 5.5L Diesel'
+    assign blk_spec_highlight = 'USB-C PD 60W'
+    assign blk_enable_color_swatches = false
+    assign blk_preview_only = false
+    assign blk_product_handle = 'suntneew-a3-jump-starter-16000mah'
+    assign blk_asset_name = 'suntneew-jump-card-a3.webp'
+    assign blk_alt_asset_name = blank
+    assign blk_badge = '4000A · PD 60W'
+    assign blk_summary = 'High-output 4,000A peak starter with fast USB-C PD60W charging.'
+    assign blk_bullet_3 = 'USB-C PD 60W for trucks & laptops'
+    assign blk_meta_note = 'Full-size pickups, vans & laptops'
+endcase
+-%}
+                  {%- if blk_type != 'family' -%}{% continue %}{%- endif -%}
+                  {%- assign family_product = all_products[blk_product_handle] -%}
+                  {%- if blk_preview_only and family_product == blank and request.design_mode == false -%}{% continue %}{%- endif -%}
+                  {%- if family_product != blank and family_product.url != blank -%}
+                    {%- assign family_url = family_product.url -%}
+                  {%- else -%}
+                    {%- assign family_url = '/products/' | append: blk_product_handle -%}
+                  {%- endif -%}
+                  {%- assign row_variant = family_product.selected_or_first_available_variant -%}
+                  <tr>
+                    <td><a href="{{ family_url }}" style="color:inherit;text-decoration:none;"><strong>{{ blk_model_code | default: blk_title | escape }}</strong></a></td>
+                    <td>
+                      {%- if row_variant.price != blank -%}
+                        {%- if row_variant.compare_at_price > row_variant.price -%}
+                          <strong class="sn-jg-table__sale">{{ row_variant.price | money }}</strong>
+                          <span class="sn-jg-compare">{{ row_variant.compare_at_price | money }}</span>
+                        {%- else -%}
+                          <strong>{{ row_variant.price | money }}</strong>
+                        {%- endif -%}
+                      {%- else -%}
+                        —
+                      {%- endif -%}
+                    </td>
+                    <td>{{ blk_spec_peak | escape }} / {{ blk_spec_start | escape }}</td>
+                    <td>{{ blk_spec_capacity | escape }}</td>
+                    <td>{{ blk_spec_fit | escape }}</td>
+                    <td>{{ blk_spec_highlight | escape }}</td>
+                    <td><a class="sn-jg-table__link" href="{{ family_url }}">Shop {{ blk_model_code | escape }}</a></td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+          {%- if 'Engine limits apply to compatible 12V vehicles. Confirm exact model specifications and user manual before use.' != blank -%}
+            <p class="sn-jg-footnote">{{ 'Engine limits apply to compatible 12V vehicles. Confirm exact model specifications and user manual before use.' | escape }}</p>
+          {%- endif -%}
+        </div>
+      </section>
+
+      <section class="sn-jg-compare-box" aria-label="Engine Sizing and Roadside Safety Guides" style="margin-top:20px;padding:18px 20px;">
+        <span class="sn-jg-compare-toggle__eyebrow">JUMP STARTER SIZING &amp; SAFETY GUIDES</span>
+        <h2 style="margin:4px 0 12px;font-size:16px;font-weight:800;color:var(--jg-ink);">Engine Sizing &amp; Roadside Safety Guides</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="sn-jg-nav__item" href="/blogs/news/what-size-jump-starter-engine-displacement-guide">What Size Jump Starter Do You Need?</a>
+          <a class="sn-jg-nav__item" href="/pages/how-to-use-a-jump-starter">How to Use a Jump Starter Safely</a>
+          <a class="sn-jg-nav__item" href="/blogs/news/how-to-jump-start-car-safely-step-by-step">Clamp Order &amp; Signal SOP</a>
+          <a class="sn-jg-nav__item" href="/pages/power-calculator">12V Jump Starter Finder</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Cross-Device Bottom-Center Floating Quick-Return Pill + Upward Popover -->
+  <div class="sn-jg-float-wrap" data-jg-float-wrap>
+    <div class="sn-jg-float-pop" id="jg-float-pop" hidden data-jg-float-pop role="menu" aria-label="Jump to jump starter group">
+      <div class="sn-jg-float-pop__head">
+        <span>Jump to Shelf</span>
+        <button type="button" class="sn-jg-float-pop__close" data-jg-float-close aria-label="Close category menu">&#10005;</button>
+      </div>
+      <a class="sn-jg-float-pop__link" href="#shelf-everyday" data-jg-anchor="#shelf-everyday" role="menuitem">
+        <span><span class="sn-jg-float-pop__num" style="color:#e95416">01</span>Everyday Cars</span>
+        <span class="sn-jg-float-pop__meta">{{ everyday_count }}</span>
+      </a>
+      <a class="sn-jg-float-pop__link" href="#shelf-multitool" data-jg-anchor="#shelf-multitool" role="menuitem">
+        <span><span class="sn-jg-float-pop__num" style="color:#0d9488">02</span>2-in-1 Utility</span>
+        <span class="sn-jg-float-pop__meta">{{ multitool_count }}</span>
+      </a>
+      <a class="sn-jg-float-pop__link" href="#shelf-heavy" data-jg-anchor="#shelf-heavy" role="menuitem">
+        <span><span class="sn-jg-float-pop__num" style="color:#334155">03</span>Heavy-Duty Diesel</span>
+        <span class="sn-jg-float-pop__meta">{{ heavy_count }}</span>
+      </a>
+      <a class="sn-jg-float-pop__link" href="#jump-compare" data-jg-anchor="#jump-compare" data-jg-open-compare role="menuitem">
+        <span>Compare All {{ everyday_count | plus: multitool_count | plus: heavy_count }}</span>
+        <span class="sn-jg-float-pop__meta">&#8600;</span>
+      </a>
+      <a class="sn-jg-float-pop__top" href="#jump-categories" data-jg-float-top role="menuitem">&uarr; Back to Top</a>
+    </div>
+
+    <button
+      type="button"
+      class="sn-jg-float-btn"
+      aria-expanded="false"
+      aria-controls="jg-float-pop"
+      data-jg-float-toggle
+    >
+      <span class="sn-jg-float-btn__arrow" aria-hidden="true">&uarr;</span>
+      <span>Categories</span>
+      <span class="sn-jg-float-btn__pill" data-jg-float-current>Everyday</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.querySelector('#shopify-section-{{ 'guide' }} [data-jump-guide]');
+    if (!root || root.dataset.ready === 'true') return;
+    root.dataset.ready = 'true';
+
+    // Color swatch switcher (e.g. A20 Red / Orange)
+    root.querySelectorAll('[data-jg-card]').forEach((card) => {
+      const swatches = [...card.querySelectorAll('[data-jg-swatch]')];
+      if (!swatches.length) return;
+      const img = card.querySelector('[data-jg-card-img]');
+      const variantInput = card.querySelector('[data-jg-variant-input]');
+      const links = [...card.querySelectorAll('[data-jg-product-link]')];
+
+      swatches.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          swatches.forEach((item) => item.setAttribute('aria-pressed', item === btn ? 'true' : 'false'));
+          if (img && btn.dataset.variantImg) img.src = btn.dataset.variantImg;
+          if (variantInput && btn.dataset.variantId) variantInput.value = btn.dataset.variantId;
+          if (btn.dataset.variantUrl) {
+            links.forEach((link) => { link.href = btn.dataset.variantUrl; });
+          }
+        });
+      });
+    });
+
+    // Horizontal carousel controls (activates automatically when shelf has >= 4 SKUs)
+    root.querySelectorAll('[data-jg-track].sn-jg-track--carousel').forEach((track) => {
+      const shelfId = track.dataset.jgTrack;
+      const prevBtn = root.querySelector(`[data-jg-prev="${shelfId}"]`);
+      const nextBtn = root.querySelector(`[data-jg-next="${shelfId}"]`);
+      if (!prevBtn || !nextBtn) return;
+
+      const syncCarouselArrows = () => {
+        prevBtn.disabled = track.scrollLeft <= 4;
+        nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 6;
+      };
+
+      const slideByCard = (dir) => {
+        const card = track.querySelector('.sn-jg-card');
+        const step = card ? (card.offsetWidth + 20) : 360;
+        track.scrollBy({ left: dir * step, behavior: 'smooth' });
+      };
+
+      prevBtn.addEventListener('click', () => slideByCard(-1));
+      nextBtn.addEventListener('click', () => slideByCard(1));
+      track.addEventListener('scroll', syncCarouselArrows, { passive: true });
+      window.addEventListener('resize', syncCarouselArrows);
+      syncCarouselArrows();
+    });
+
+    // Collapsible comparison table
+    const compareToggle = root.querySelector('[data-jg-compare-toggle]');
+    const comparePanel = root.querySelector('[data-jg-compare-panel]');
+    const compareLabel = root.querySelector('[data-jg-compare-label]');
+
+    const setCompareOpen = (open) => {
+      if (!compareToggle || !comparePanel) return;
+      compareToggle.setAttribute('aria-expanded', String(open));
+      comparePanel.hidden = !open;
+      if (compareLabel) compareLabel.innerHTML = open ? 'Hide Table &#9652;' : 'Show Table &#9662;';
+    };
+
+    if (compareToggle) {
+      compareToggle.addEventListener('click', () => {
+        const isOpen = compareToggle.getAttribute('aria-expanded') === 'true';
+        setCompareOpen(!isOpen);
+      });
+    }
+
+    // Cross-device Bottom-Center Floating Categories Popover
+    const nav = root.querySelector('#jump-categories');
+    const floatWrap = root.querySelector('[data-jg-float-wrap]');
+    const floatPop = root.querySelector('[data-jg-float-pop]');
+    const floatToggle = root.querySelector('[data-jg-float-toggle]');
+    const floatClose = root.querySelector('[data-jg-float-close]');
+    const floatTop = root.querySelector('[data-jg-float-top]');
+    const floatCurrent = root.querySelector('[data-jg-float-current]');
+    const shelves = [...root.querySelectorAll('[data-jg-shelf]')];
+    const shelfLabels = {
+      everyday: 'Everyday',
+      multitool: 'Utility',
+      heavy: 'Heavy-Duty',
+      compare: 'Compare'
+    };
+
+    const setFloatOpen = (open) => {
+      if (!floatPop || !floatToggle) return;
+      floatPop.hidden = !open;
+      floatToggle.setAttribute('aria-expanded', String(open));
+    };
+
+    if (floatToggle) {
+      floatToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setFloatOpen(floatPop ? floatPop.hidden : false);
+      });
+    }
+
+    if (floatClose) {
+      floatClose.addEventListener('click', () => setFloatOpen(false));
+    }
+
+    if (floatTop && nav) {
+      floatTop.addEventListener('click', (event) => {
+        event.preventDefault();
+        setFloatOpen(false);
+        nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    // Quick-jump links (and auto-expand compare table when clicking Compare All)
+    root.querySelectorAll('[data-jg-anchor]').forEach((anchor) => {
+      anchor.addEventListener('click', (event) => {
+        const targetSelector = anchor.dataset.jgAnchor;
+        const target = targetSelector ? root.querySelector(targetSelector) : null;
+        if (!target) return;
+        event.preventDefault();
+        setFloatOpen(false);
+        if (anchor.hasAttribute('data-jg-open-compare')) {
+          setCompareOpen(true);
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (floatWrap && !floatWrap.contains(event.target)) {
+        setFloatOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setFloatOpen(false);
+      }
+    });
+
+    const syncFloatState = () => {
+      if (!nav || !floatWrap) return;
+      const navRect = nav.getBoundingClientRect();
+      const passedNav = navRect.bottom < 12;
+      floatWrap.classList.toggle('is-visible', passedNav);
+      if (!passedNav) {
+        setFloatOpen(false);
+      }
+
+      if (floatCurrent && shelves.length) {
+        const midpoint = window.innerHeight * 0.42;
+        let activeKey = 'everyday';
+        for (const shelf of shelves) {
+          if (shelf.getBoundingClientRect().top <= midpoint) {
+            activeKey = shelf.dataset.jgShelf || activeKey;
+          }
+        }
+        floatCurrent.textContent = shelfLabels[activeKey] || 'Everyday';
+      }
+    };
+
+    window.addEventListener('scroll', syncFloatState, { passive: true });
+    window.addEventListener('resize', syncFloatState);
+    syncFloatState();
+  })();
+</script>

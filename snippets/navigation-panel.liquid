@@ -29,7 +29,7 @@
           <button
             is="close-button"
             aria-label="{{ 'general.accessibility.close' | t | escape }}"
-            {%- if section.settings.opening_from == 'bottom' -%}
+            {%- if true -%}
               class="sm-max:hidden"
             {%- endif -%}
           >
@@ -93,21 +93,6 @@
                 assign link_title_downcase = link.title | downcase
                 assign mega_menu_block = ''
                 assign is_image_shown = false
-
-                for block in section.blocks
-                  assign menu_item_downcase = block.settings.menu_item | strip | downcase
-
-                  if menu_item_downcase == link_title_downcase
-                    assign mega_menu_block = block
-
-                    if block.settings.drawer_link_image == 'show'
-                      assign is_image_shown = true
-                      break
-                    endif
-
-                    break
-                  endif
-                endfor
               %}
 
             {%- else -%}
@@ -291,7 +276,7 @@
           ----------------------------------------------------------------------------------------------------------------
         {%- endcomment -%}
 
-        {%- if section.settings.show_social_media -%}
+        {%- if true -%}
           {%- capture social_media -%}{%- render 'social-media' -%}{%- endcapture -%}
         {%- endif -%}
 
@@ -310,7 +295,7 @@
                 {%- endif -%}
 
                 {%- if shop.customer_accounts_enabled -%}
-                  <shopify-account menu="{{ section.settings.customer_account_menu }}">
+                  <shopify-account menu="">
                     <div slot="signed-out-avatar" class="tap-area">
                       <span class="panel-footer__account-link bold text-sm">{{- 'header.general.account' | t -}}</span>
                     </div>

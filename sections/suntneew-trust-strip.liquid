@@ -19,10 +19,63 @@
 
 {% schema %}
 {
-  "name":"SuntNeew trust strip",
-  "max_blocks":5,
-  "settings":[{"type":"text","id":"accessibility_label","label":"Accessibility label","default":"SuntNeew service highlights"}],
-  "blocks":[{"type":"item","name":"Trust item","settings":[{"type":"select","id":"icon","label":"Icon","default":"shield","options":[{"value":"shield","label":"Shield"},{"value":"truck","label":"Truck"},{"value":"headset","label":"Support"},{"value":"battery","label":"Battery"},{"value":"check","label":"Check"}]},{"type":"text","id":"title","label":"Title","default":"Safety-led engineering"},{"type":"text","id":"text","label":"Supporting text","default":"Tested product platforms and documented specifications"}]}],
-  "presets":[{"name":"SuntNeew trust strip","blocks":[{"type":"item"},{"type":"item"},{"type":"item"},{"type":"item"}]}]
+  "name": "SuntNeew trust strip",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "SuntNeew service highlights"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "shield",
+          "options": [
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "headset",
+              "label": "Support"
+            },
+            {
+              "value": "battery",
+              "label": "Battery"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Safety-led engineering"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Supporting text",
+          "default": "Tested product platforms and documented specifications"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

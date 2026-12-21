@@ -42,7 +42,9 @@
     {%- for option in product.options_with_values -%}
       {% liquid
         assign option_downcase = option.name | downcase
-        assign resolved_option_selector_style = block.settings.selector_style
+        assign vp_selector_style = block.settings.selector_style | default: 'block'
+        assign vp_swatch_selector_style = vp_swatch_selector_style | default: 'swatch'
+        assign resolved_option_selector_style = vp_selector_style
         assign pack_pricing = false
         if pack_pricing_enabled and product.handle == 'suntneew-a20-jump-starter-8000mah' and option.name == 'Pack'
           assign pack_pricing = true
@@ -50,16 +52,16 @@
 
         assign swatch_count = option.values | map: 'swatch' | compact | size
 
-        if swatch_count > 0 and block.settings.swatch_selector_style != 'none'
+        if swatch_count > 0 and vp_swatch_selector_style != 'none'
           # Use the swatch selector type only if we have at least one swatch and a supported swatch selector type
-          assign resolved_option_selector_style = block.settings.swatch_selector_style
+          assign resolved_option_selector_style = vp_swatch_selector_style
         endif
 
         # Implementation note: if the option value has no native swatch, BUT that the option name matches a hardcoded list of color names,
         # we fallback to the legacy config-based system. This allows to keep compatibility with stores that were using the config-based, and
         # allow those merchants to upgrade to the new system at their own pace.
-        if swatch_count == 0 and color_label_list contains option_downcase and block.settings.swatch_selector_style != 'none'
-          assign resolved_option_selector_style = block.settings.swatch_selector_style
+        if swatch_count == 0 and color_label_list contains option_downcase and vp_swatch_selector_style != 'none'
+          assign resolved_option_selector_style = vp_swatch_selector_style
         endif
 
         if resolved_option_selector_style == 'dropdown' and force_dropdown_as_block
@@ -163,11 +165,11 @@
           </div>
         {%- else -%}
           <div
-            {% unless block.settings.stack_blocks %}
+            {%- assign vp_stack_blocks = block.settings.stack_blocks -%}{%- if block == blank -%}{%- assign vp_stack_blocks = true -%}{%- endif -%}{% unless vp_stack_blocks %}
               class="scroll-area bleed sm:unbleed"
             {% endunless %}
           >
-            <div class="variant-picker__option-values {% if block.settings.stack_blocks %}wrap{% else %}scroll-area bleed sm:unbleed{% endif %} {% if resolved_option_selector_style == 'swatch' and settings.color_swatch_style == 'rectangle' %}variant-picker__option-values--color gap-4{% else %}gap-2{% endif %}">
+            <div class="variant-picker__option-values {% if vp_stack_blocks %}wrap{% else %}scroll-area bleed sm:unbleed{% endif %} {% if resolved_option_selector_style == 'swatch' and 'round' == 'rectangle' %}variant-picker__option-values--color gap-4{% else %}gap-2{% endif %}">
               {% liquid
                 assign name = form_id | append: '-option' | append: option.position
 

@@ -1,13 +1,13 @@
 {%- liquid
-  assign sn_promo_enabled = settings.sn_promo_enabled
+  assign sn_promo_enabled = true
   if sn_promo_enabled == nil
     assign sn_promo_enabled = true
   endif
 
   assign sn_fallback_code = ''
   if sn_promo_enabled and cart.items.size > 0 and cart.discount_applications.size == 0
-    assign sn_promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
-    assign sn_promo_min_usd = settings.sn_promo_min_subtotal | default: 45 | plus: 0
+    assign sn_promo_code = 'SN5' | default: 'SN5' | strip | upcase
+    assign sn_promo_min_usd = 45 | default: 45 | plus: 0
     assign sn_min_subtotal_cents = sn_promo_min_usd | times: 100
 
     assign sn_now_ts = 'now' | date: '%s' | plus: 0

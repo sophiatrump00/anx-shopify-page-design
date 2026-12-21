@@ -25,6 +25,22 @@ Renders the blocks that make up a product information panel.
     endfor
   -%}
 
+  {%- if section.blocks.size == 0 -%}
+    {%- if product.vendor != blank -%}<div class="product-info__block-item" data-block-type="vendor"><a href="{{ product.vendor | url_for_vendor }}" class="vendor">{{ product.vendor }}</a></div>{%- endif -%}
+    <div class="product-info__block-item" data-block-type="title"><h1 class="product-info__title h2">{{ product.title }}</h1></div>
+    <div class="product-info__block-item" data-block-type="badges">{%- render 'product-badges', types: 'custom', product: product, context: 'product', class: 'product-info__badge-list' -%}</div>
+    <div class="product-info__block-item" data-block-type="price"><div class="product-info__price"><div class="rating-with-text">{%- render 'price-list', variant: product.selected_or_first_available_variant, size: 'lg' -%}{%- render 'product-badges', types: 'sold_out, discount', product: product, context: 'product', class: 'product-info__badge-list' -%}</div></div></div>
+    <div class="product-info__block-item" data-block-type="rating">{%- render 'product-rating', product: product, show_empty: false, block: nil -%}</div>
+    <div class="product-info__block-item" data-block-type="sku"><variant-sku class="product-info__sku text-xs text-subdued">{{ product.selected_or_first_available_variant.sku }}</variant-sku></div>
+    <div class="product-info__block-item" data-block-type="payment_terms">{%- assign product_form_installment_id = 'product-form-installment-' | append: product.id | append: '-' | append: section.id -%}{%- form 'product', product, id: product_form_installment_id -%}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">{{- form | payment_terms -}}{%- endform -%}</div>
+    <hr class="product-info__block-item" data-block-type="separator">
+    {%- if product.description != blank -%}<div class="product-info__block-item" data-block-type="description"><div class="prose">{{ product.description }}</div></div>{%- endif -%}
+    <div class="product-info__block-item" data-block-type="variant_picker">{%- render 'variant-picker', product: product, form_id: product_form_id, update_url: update_url, hide_sold_out_variants: false, block: nil -%}</div>
+    <div class="product-info__block-item" data-block-type="quantity_selector">{%- if product.available -%}{%- assign variant = product.selected_or_first_available_variant -%}<div class="product-info__quantity-selector"><div class="form-control"><label for="{{ product_form_id }}-quantity" class="block-label text-subdued">{{- 'product.quantity.label' | t -}}:</label><quantity-selector class="quantity-selector"><button type="button" tabindex="-1" class="quantity-selector__button" aria-label="{{ 'product.quantity.decrease_quantity' | t }}">{% render 'icon' with 'minus', width: 10, height: 2 %}</button><input id="{{ product_form_id }}-quantity" type="number" is="quantity-input" inputmode="numeric" class="quantity-selector__input" name="quantity" form="{{ product_form_id }}" value="{{ variant.quantity_rule.min | default: 1 }}" step="{{ variant.quantity_rule.increment }}" min="{{ variant.quantity_rule.min }}" {% if variant.quantity_rule.max != nil %}max="{{ variant.quantity_rule.max }}"{% endif %} autocomplete="off"><button type="button" tabindex="-1" class="quantity-selector__button" aria-label="{{ 'product.quantity.increase_quantity' | t }}">{% render 'icon' with 'plus', width: 10, height: 10 %}</button></quantity-selector></div></div>{%- endif -%}</div>
+    <div class="product-info__block-item" data-block-type="suntneew_bundle_selector">{%- render 'suntneew-bundle-selector', product: product, product_form_id: product_form_id, enabled: true, show_savings: false, heading: 'Build a multi-pack', body: 'Choose 1, 2, 5 or 10 units, or use a custom quantity.', discount_percent: 3 -%}</div>
+    <div class="product-info__block-item" data-block-type="buy_buttons">{%- render 'buy-buttons', product: product, form_id: product_form_id, show_payment_button: true, show_gift_card_recipient: false, atc_button_background: blank, atc_button_text_color: blank, payment_button_background: blank, payment_button_text_color: blank -%}</div>
+  {%- endif -%}
+
   {%- for block in section.blocks -%}
     {%- liquid
       assign previous_block_index = forloop.index0 | minus: 1
@@ -467,7 +483,7 @@ Renders the blocks that make up a product information panel.
                 {%- endcapture -%}
 
                 {%- assign horizontal_products_blends = true -%}
-                {%- assign section_background = section.settings.background_gradient | default: section.settings.background | default: settings.background -%}
+                {%- assign section_background = section.settings.background_gradient | default: section.settings.background | default: '#F4F4F1' -%}
 
                 {%- if block.settings.background != 'rgba(0,0,0,0)' and block.settings.background != blank and block.settings.background != section_background -%}
                   {%- assign horizontal_products_blends = false -%}

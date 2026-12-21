@@ -84,45 +84,145 @@
 {
   "name": "SuntNeew Tech Center",
   "settings": [
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"TECHNICAL RESOURCES"},
-    {"type":"text","id":"heading","label":"Heading","default":"Technology, made useful."},
-    {"type":"textarea","id":"intro","label":"Intro","default":"Choose a product family to find practical guidance, model-specific resources and the technical support path that fits your system."},
-    {"type":"text","id":"note_title","label":"Information title","default":"Use the exact model before relying on a document."},
-    {"type":"textarea","id":"note","label":"Information text","default":"Manuals, safety records and compliance documents are published by product model. Match the model on your product label before downloading or installing."}
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "TECHNICAL RESOURCES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Technology, made useful."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Choose a product family to find practical guidance, model-specific resources and the technical support path that fits your system."
+    },
+    {
+      "type": "text",
+      "id": "note_title",
+      "label": "Information title",
+      "default": "Use the exact model before relying on a document."
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Information text",
+      "default": "Manuals, safety records and compliance documents are published by product model. Match the model on your product label before downloading or installing."
+    }
   ],
   "blocks": [
     {
       "type": "family",
       "name": "Product family",
       "settings": [
-        {"type":"select","id":"icon","label":"Icon","default":"rv","options":[{"value":"rv","label":"RV battery"},{"value":"jump","label":"Jump starter"},{"value":"home","label":"Home energy"}]},
-        {"type":"text","id":"family","label":"Family label","default":"RV BATTERIES"},
-        {"type":"text","id":"title","label":"Title","default":"Manuals and fitment"},
-        {"type":"textarea","id":"description","label":"Description","default":"Find guidance matched to the product family and its intended use."},
-        {"type":"text","id":"resource_one_label","label":"Resource 1 title","default":"Product manuals"},
-        {"type":"textarea","id":"resource_one_text","label":"Resource 1 text","default":"Match the guide to the model number on your product label."},
-        {"type":"url","id":"resource_one_url","label":"Resource 1 URL"},
-        {"type":"text","id":"resource_two_label","label":"Resource 2 title","default":"Safety and transport"},
-        {"type":"textarea","id":"resource_two_text","label":"Resource 2 text","default":"Review the model-specific handling, storage and transport information."},
-        {"type":"url","id":"resource_two_url","label":"Resource 2 URL"},
-        {"type":"text","id":"resource_three_label","label":"Resource 3 title","default":"Technical support"},
-        {"type":"textarea","id":"resource_three_text","label":"Resource 3 text","default":"Get help before choosing accessories or installing a system."},
-        {"type":"url","id":"resource_three_url","label":"Resource 3 URL"},
-        {"type":"text","id":"link_label","label":"Family link label","default":"Explore product family"},
-        {"type":"url","id":"link","label":"Family link"}
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "rv",
+          "options": [
+            {
+              "value": "rv",
+              "label": "RV battery"
+            },
+            {
+              "value": "jump",
+              "label": "Jump starter"
+            },
+            {
+              "value": "home",
+              "label": "Home energy"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "family",
+          "label": "Family label",
+          "default": "RV BATTERIES"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Manuals and fitment"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Find guidance matched to the product family and its intended use."
+        },
+        {
+          "type": "text",
+          "id": "resource_one_label",
+          "label": "Resource 1 title",
+          "default": "Product manuals"
+        },
+        {
+          "type": "textarea",
+          "id": "resource_one_text",
+          "label": "Resource 1 text",
+          "default": "Match the guide to the model number on your product label."
+        },
+        {
+          "type": "url",
+          "id": "resource_one_url",
+          "label": "Resource 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "resource_two_label",
+          "label": "Resource 2 title",
+          "default": "Safety and transport"
+        },
+        {
+          "type": "textarea",
+          "id": "resource_two_text",
+          "label": "Resource 2 text",
+          "default": "Review the model-specific handling, storage and transport information."
+        },
+        {
+          "type": "url",
+          "id": "resource_two_url",
+          "label": "Resource 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "resource_three_label",
+          "label": "Resource 3 title",
+          "default": "Technical support"
+        },
+        {
+          "type": "textarea",
+          "id": "resource_three_text",
+          "label": "Resource 3 text",
+          "default": "Get help before choosing accessories or installing a system."
+        },
+        {
+          "type": "url",
+          "id": "resource_three_url",
+          "label": "Resource 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Family link label",
+          "default": "Explore product family"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Family link"
+        }
       ]
     }
   ],
-  "max_blocks": 3,
-  "presets": [
-    {
-      "name": "SuntNeew Tech Center",
-      "blocks": [
-        {"type":"family"},
-        {"type":"family"},
-        {"type":"family"}
-      ]
-    }
-  ]
+  "max_blocks": 3
 }
 {% endschema %}

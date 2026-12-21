@@ -78,18 +78,40 @@
 
 {% schema %}
 {
-  "name":"SuntNeew PDP anchor nav",
-  "settings":[
-    {"type":"checkbox","id":"litime_tabs","label":"LiTime pill tabs and bottom next-tab cards","default":false}
+  "name": "SuntNeew PDP anchor nav",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "litime_tabs",
+      "label": "LiTime pill tabs and bottom next-tab cards",
+      "default": false
+    }
   ],
-  "blocks":[
-    {"type":"link","name":"Anchor link","settings":[
-      {"type":"text","id":"label","label":"Label","default":"Features"},
-      {"type":"text","id":"target_id","label":"Section ID","default":"features"},
-      {"type":"text","id":"subtext","label":"Bottom card subtitle (optional)"}
-    ]}
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Anchor link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Features"
+        },
+        {
+          "type": "text",
+          "id": "target_id",
+          "label": "Section ID",
+          "default": "features"
+        },
+        {
+          "type": "text",
+          "id": "subtext",
+          "label": "Bottom card subtitle (optional)"
+        }
+      ]
+    }
   ],
-  "max_blocks": 6,
-  "presets":[{"name":"SuntNeew PDP anchor nav","blocks":[{"type":"link"},{"type":"link"},{"type":"link"},{"type":"link"}]}]
+  "max_blocks": 6
 }
 {% endschema %}

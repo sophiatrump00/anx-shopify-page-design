@@ -1,0 +1,164 @@
+{%- liquid
+  if template.suffix == 'series-home'
+  assign cb_full_width = true
+  assign cb_allow_transparent_header = false
+  assign cb_enable_parallax = false
+  assign cb_show_collection_title = true
+  assign cb_show_collection_description = true
+  assign cb_show_collection_image = true
+  assign cb_collection_title_size = 'h0'
+  assign cb_image_size = 'md'
+  assign cb_mobile_text_position = 'place-self-center-start text-start'
+  assign cb_desktop_text_position = 'sm:place-self-center-start sm:text-start'
+  assign cb_featured_product_heading = 'Featured product'
+  assign cb_text_color = '#132330'
+  assign cb_overlay_color = '#F6FBFD'
+  assign cb_overlay_opacity = 20
+  assign cb_asset_image = 'suntneew-hero-home-light-desktop.webp'
+  assign cb_asset_image_alt = 'SuntNeew home energy storage beside a solar-powered home'
+  else
+  assign cb_full_width = false
+  assign cb_allow_transparent_header = false
+  assign cb_enable_parallax = true
+  assign cb_show_collection_title = true
+  assign cb_show_collection_description = true
+  assign cb_show_collection_image = true
+  assign cb_collection_title_size = 'h0'
+  assign cb_image_size = 'auto'
+  assign cb_mobile_text_position = 'place-self-center text-center'
+  assign cb_desktop_text_position = 'sm:place-self-center sm:text-center'
+  assign cb_featured_product_heading = 'Featured product'
+  assign cb_text_color = '#ffffff'
+  assign cb_overlay_color = '#000000'
+  assign cb_overlay_opacity = 30
+  endif
+-%}
+{%- assign show_image = false -%}
+
+{%- if cb_show_collection_image and collection.image or cb_image or cb_asset_image != blank -%}
+  {%- assign show_image = true -%}
+{%- endif -%}
+
+{%- capture collection_header -%}
+  {%- if cb_show_collection_title -%}
+    <h1 class="{{ cb_collection_title_size }}" {% if 'split_fade' != 'none' and show_image %}reveal-on-scroll="true"{% endif %}>
+      {%- render 'styled-text', content: collection.title, apparition_effect: true -%}
+    </h1>
+  {%- endif -%}
+
+  {%- if cb_show_collection_description and collection.description != blank -%}
+    <div class="prose">
+      {{- collection.description -}}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if show_image -%}
+  <style>
+    #shopify-section-{{ 'collection-banner' }} {
+      {%- if cb_full_width -%}
+        --section-outer-spacing-block: 0;
+      {%- else -%}
+        --section-spacing-block-end: 0;
+      {%- endif -%}
+
+      --content-over-media-overlay: {{ '0 0 0' }} / {{ cb_overlay_opacity | divided_by: 100.0 }};
+
+      {%- if cb_allow_transparent_header -%}
+        margin-block-start: calc(-1 * var(--header-height) * var(--section-is-first));
+      {%- endif -%}
+    }
+
+    {%- unless cb_full_width -%}
+      .shopify-section:first-child .section[allow-transparent-header] {
+        padding-block-start: max(var(--section-inner-max-spacing-block), var(--header-height));
+      }
+    {%- endunless -%}
+  </style>
+
+  <div
+    {% render 'section-properties' %}
+    {%- if cb_allow_transparent_header -%}
+      allow-transparent-header
+    {% endif %}
+  >
+    {%- capture class -%}collection-banner content-over-media content-over-media--{{ cb_image_size }} {% if cb_full_width %}full-bleed{% else %}shadow-block rounded-lg{% endif %}{%- endcapture -%}
+
+    <image-banner
+      reveal-on-scroll="true"
+      {% if cb_enable_parallax %}
+        parallax="0.3"
+      {% endif %}
+      {% render 'surface', class: class, text_color: cb_text_color %}
+    >
+      {%- assign desktop_image = cb_image | default: collection.image -%}
+      {%- capture default_size -%}{% if cb_enable_parallax %}130vw{% else %}100vw{% endif %}{%- endcapture -%}
+      {%- capture sizes -%}{% if cb_full_width %}{{ default_size }}{% else %}(max-width: 740px) calc({{ default_size }} - 40px), (max-width: 999px) calc({{ default_size }} - 64px), min({{ 1600 | times: 1.3 }}px, {{ default_size }} - 96px){% endif %}{%- endcapture -%}
+
+      <picture>
+        {%- if cb_mobile_image != blank -%}
+          <source
+            media="(max-width: 699px)"
+            srcset="{{ cb_mobile_image | image_url: width: 400 }} 400w, {{ cb_mobile_image | image_url: width: 600 }} 600w, {{ cb_mobile_image | image_url: width: 800 }} 800w, {{ cb_mobile_image | image_url: width: 1000 }} 1000w, {{ cb_mobile_image | image_url: width: 1200 }} 1200w"
+            width="{{ cb_mobile_image.width }}"
+            height="{{ cb_mobile_image.height }}"
+          >
+        {%- endif -%}
+
+        {%- if cb_asset_image != blank -%}
+          <img
+            src="{{ cb_asset_image | asset_url }}"
+            alt="{{ cb_asset_image_alt | default: collection.title | escape }}"
+            width="2800"
+            height="1000"
+            loading="eager"
+          >
+        {%- else -%}
+          {{-
+            desktop_image
+            | image_url: width: desktop_image.width
+            | image_tag: fetchpriority: 'high', sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200'
+          -}}
+        {%- endif -%}
+      </picture>
+
+      {%- if collection_header != blank -%}
+        <div class="{{ cb_mobile_text_position }} {{ cb_desktop_text_position }}">
+          <div class="v-stack gap-4 sm:gap-6">
+            {{- collection_header -}}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if cb_featured_product != blank -%}
+        {%- if cb_desktop_text_position contains 'center-end' or cb_desktop_text_position contains 'start-end' -%}
+          {%- assign featured_product_position = 'place-self-end-start' -%}
+        {%- else -%}
+          {%- assign featured_product_position = 'place-self-end' -%}
+        {%- endif -%}
+
+        <div class="{{ featured_product_position }} hidden md:block">
+          <div class="collection-featured-product">
+            {%- if cb_featured_product_heading != blank -%}
+              <p class="collection-featured-product__title text-xs bold">{{ cb_featured_product_heading | escape }}</p>
+            {%- endif -%}
+
+            <a href="{{ cb_featured_product.url }}" class="collection-featured-product__content">
+              {%- render 'horizontal-product', product: cb_featured_product, size: 'sm', output_link: false -%}
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+    </image-banner>
+  </div>
+{%- else -%}
+  {%- if collection_header != blank -%}
+    <div class="collection-header">
+      <div class="container">
+        <div class="v-stack gap-4 sm:gap-6">
+          {{- collection_header -}}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

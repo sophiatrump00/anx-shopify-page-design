@@ -21,20 +21,39 @@
 {
   "name": "SuntNeew PDP proof bar",
   "settings": [
-    {"type":"text","id":"accessibility_label","label":"Accessibility label","default":"Product highlights"}
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "Product highlights"
+    }
   ],
   "blocks": [
     {
-      "type":"metric",
-      "name":"Metric",
-      "settings":[
-        {"type":"text","id":"value","label":"Value","default":"1500A"},
-        {"type":"text","id":"label","label":"Label","default":"Peak current"},
-        {"type":"text","id":"variant_match","label":"Only show for variant","info":"Optional. Match capacity, color, title or SKU, for example 8000mAh."}
+      "type": "metric",
+      "name": "Metric",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "1500A"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Peak current"
+        },
+        {
+          "type": "text",
+          "id": "variant_match",
+          "label": "Only show for variant",
+          "info": "Optional. Match capacity, color, title or SKU, for example 8000mAh."
+        }
       ]
     }
   ],
-  "max_blocks": 16,
-  "presets":[{"name":"SuntNeew PDP proof bar","blocks":[{"type":"metric"},{"type":"metric"},{"type":"metric"},{"type":"metric"}]}]
+  "max_blocks": 16
 }
 {% endschema %}

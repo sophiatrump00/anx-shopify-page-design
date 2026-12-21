@@ -1,0 +1,444 @@
+<div id="shopify-section-sn-home-hero" class="shopify-section shopify-section--slideshow">
+<style>
+  
+
+  #shopify-section-sn-home-hero {
+    --slideshow-background: #5E0404;
+    --slideshow-controls-background: 255 255 255;
+    --slideshow-controls-color: 255 255 255;
+
+    
+  }
+
+  
+
+  #shopify-section-sn-home-hero .slideshow__slide {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #shopify-section-sn-home-hero .slideshow__slide:not(.slideshow__slide--poster) .content-over-media {
+    --content-over-media-height: clamp(480px, 125vw, 600px);
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-sn-home-hero .slideshow__slide:not(.slideshow__slide--poster) .content-over-media {
+      --content-over-media-height: clamp(460px, 50vw, 800px);
+    }
+  }
+
+  #shopify-section-sn-home-hero .slideshow__slide--poster .content-over-media {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    --content-over-media-height: auto;
+    --content-over-media-gap: 0px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #shopify-section-sn-home-hero .slideshow__slide--poster .content-over-media > picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #shopify-section-sn-home-hero .slideshow__slide--poster .content-over-media > picture > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-sn-home-hero .slideshow__slide--poster .content-over-media {
+      aspect-ratio: 2 / 1;
+    }
+  }
+
+  #shopify-section-sn-home-hero .slideshow__controls {
+    z-index: 4;
+  }
+
+  #shopify-section-sn-home-hero .slideshow__controls .numbered-dots {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(10, 16, 28, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  }
+
+  @media screen and (max-width: 699px) {
+    #shopify-section-sn-home-hero .slideshow__controls {
+      bottom: 7px;
+      right: 12px;
+    }
+  }
+
+  #shopify-section-sn-home-hero .content-over-media > .slideshow__poster-link {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    padding-block-start: 0;
+    grid-area: auto;
+    z-index: 2;
+    display: block;
+    cursor: pointer;
+  }
+
+  #shopify-section-sn-home-hero .slideshow__slide--poster > .slideshow__poster-cta-wrap {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: 58px;
+    padding: 0 136px 0 14px;
+    background: var(--slideshow-slide-background, #111827);
+    pointer-events: auto;
+  }
+
+  @keyframes snPosterShimmer {
+    0%, 58% {
+      transform: translateX(-160%) skewX(-22deg);
+    }
+    100% {
+      transform: translateX(340%) skewX(-22deg);
+    }
+  }
+
+  #shopify-section-sn-home-hero .slideshow__poster-cta {
+    position: static;
+    z-index: 1;
+    pointer-events: auto;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    max-width: 100%;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FFF3B0 0%, #FACC15 38%, #F59E0B 78%, #EA580C 100%);
+    color: #2B0706;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration: none;
+    border: 1.5px solid rgba(255, 251, 235, 0.92);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.36),
+      0 0 16px rgba(250, 204, 21, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  #shopify-section-sn-home-hero .slideshow__poster-cta > span {
+    position: relative;
+    z-index: 1;
+  }
+
+  #shopify-section-sn-home-hero .slideshow__poster-cta::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 44%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-160%) skewX(-22deg);
+    animation: snPosterShimmer 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  #shopify-section-sn-home-hero .slideshow__poster-cta-icon {
+    width: 15px;
+    height: 15px;
+    background: transparent;
+    color: currentColor;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-main"] .slideshow__poster-cta {
+    background: linear-gradient(135deg, #FFF3B0 0%, #FACC15 38%, #F59E0B 78%, #EA580C 100%);
+    color: #2B0706;
+    border-color: rgba(255, 251, 235, 0.92);
+    box-shadow:
+      0 10px 26px rgba(45, 4, 4, 0.52),
+      0 0 22px rgba(250, 204, 21, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-g31"] .slideshow__poster-cta {
+    background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 52%, #EA580C 100%);
+    color: #111827;
+    border-color: rgba(254, 249, 195, 0.9);
+    box-shadow:
+      0 10px 26px rgba(6, 15, 34, 0.56),
+      0 0 20px rgba(245, 158, 11, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-a20"] .slideshow__poster-cta {
+    background: linear-gradient(135deg, #FF9E3D 0%, #FF6A1A 52%, #DC4800 100%);
+    color: #FFFFFF;
+    border-color: rgba(255, 237, 213, 0.88);
+    box-shadow:
+      0 10px 26px rgba(8, 18, 36, 0.5),
+      0 0 20px rgba(255, 106, 26, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  #shopify-section-sn-home-hero .slideshow__poster-cta:active {
+    transform: scale(0.97);
+  }
+
+  #shopify-section-sn-home-hero .slideshow__poster-cta:hover,
+  #shopify-section-sn-home-hero .slideshow__poster-cta:focus-visible,
+  #shopify-section-sn-home-hero .slideshow__slide--poster:hover .slideshow__poster-cta {
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-main"] .slideshow__poster-cta:hover,
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-main"] .slideshow__poster-cta:focus-visible,
+  #shopify-section-sn-home-hero .slideshow__slide--poster[data-poster-theme="xmas-main"]:hover .slideshow__poster-cta {
+    background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 40%, #F59E0B 82%, #EA580C 100%);
+    border-color: #FFFFFF;
+    box-shadow:
+      0 12px 30px rgba(45, 4, 4, 0.62),
+      0 0 28px rgba(253, 224, 71, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-g31"] .slideshow__poster-cta:hover,
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-g31"] .slideshow__poster-cta:focus-visible,
+  #shopify-section-sn-home-hero .slideshow__slide--poster[data-poster-theme="xmas-g31"]:hover .slideshow__poster-cta {
+    background: linear-gradient(135deg, #FEF9C3 0%, #FBBF24 50%, #EA580C 100%);
+    border-color: #FFFFFF;
+    box-shadow:
+      0 12px 30px rgba(6, 15, 34, 0.64),
+      0 0 26px rgba(251, 191, 36, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  }
+
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-a20"] .slideshow__poster-cta:hover,
+  #shopify-section-sn-home-hero [data-poster-theme="xmas-a20"] .slideshow__poster-cta:focus-visible,
+  #shopify-section-sn-home-hero .slideshow__slide--poster[data-poster-theme="xmas-a20"]:hover .slideshow__poster-cta {
+    background: linear-gradient(135deg, #FFB15C 0%, #FF782E 50%, #EA580C 100%);
+    border-color: #FFFFFF;
+    box-shadow:
+      0 12px 30px rgba(8, 18, 36, 0.58),
+      0 0 26px rgba(255, 120, 46, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
+
+  #shopify-section-sn-home-hero .slideshow__poster-cta:hover .slideshow__poster-cta-icon,
+  #shopify-section-sn-home-hero .slideshow__poster-cta:focus-visible .slideshow__poster-cta-icon,
+  #shopify-section-sn-home-hero .slideshow__slide--poster:hover .slideshow__poster-cta-icon {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-sn-home-hero .slideshow__poster-cta::after {
+      animation: none;
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-sn-home-hero .slideshow__slide--poster > .slideshow__poster-cta-wrap {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    #shopify-section-sn-home-hero .slideshow__poster-cta {
+      position: absolute;
+      left: 6%;
+      bottom: 10%;
+      max-width: none;
+      min-height: clamp(42px, 3.2vw, 54px);
+      padding: clamp(8px, 0.7vw, 12px) clamp(22px, 2vw, 34px);
+      gap: 10px;
+      font-size: clamp(14px, 1.25vw, 19px);
+    }
+
+    #shopify-section-sn-home-hero .slideshow__poster-cta-icon {
+      width: clamp(15px, 1.15vw, 18px);
+      height: clamp(15px, 1.15vw, 18px);
+    }
+
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-main"] .slideshow__poster-cta {
+      left: 71%;
+      top: 79.5%;
+      bottom: auto;
+      transform: translate(-50%, -50%);
+    }
+
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-main"] .slideshow__poster-cta:active {
+      transform: translate(-50%, -50%) scale(0.97);
+    }
+
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-main"] .slideshow__poster-cta:hover,
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-main"] .slideshow__poster-cta:focus-visible,
+    #shopify-section-sn-home-hero .slideshow__slide--poster[data-poster-theme="xmas-main"]:hover .slideshow__poster-cta {
+      transform: translate(-50%, calc(-50% - 2px));
+    }
+
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-g31"] .slideshow__poster-cta {
+      left: 4.2%;
+      top: 66.5%;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-a20"] .slideshow__poster-cta {
+      left: 4.0%;
+      top: 69.5%;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-g31"] .slideshow__poster-cta:active,
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-a20"] .slideshow__poster-cta:active {
+      transform: translateY(-50%) scale(0.97);
+    }
+
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-g31"] .slideshow__poster-cta:hover,
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-g31"] .slideshow__poster-cta:focus-visible,
+    #shopify-section-sn-home-hero .slideshow__slide--poster[data-poster-theme="xmas-g31"]:hover .slideshow__poster-cta,
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-a20"] .slideshow__poster-cta:hover,
+    #shopify-section-sn-home-hero [data-poster-theme="xmas-a20"] .slideshow__poster-cta:focus-visible,
+    #shopify-section-sn-home-hero .slideshow__slide--poster[data-poster-theme="xmas-a20"]:hover .slideshow__poster-cta {
+      transform: translateY(calc(-50% - 2px));
+    }
+
+    #shopify-section-sn-home-hero .slideshow--poster-deck {
+      background: #F7FAFF;
+      padding: 20px 24px 0;
+    }
+
+    #shopify-section-sn-home-hero .slideshow--poster-deck .slideshow__carousel {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slideshow-background);
+      box-shadow: 0 20px 44px -26px rgba(15, 28, 46, 0.34);
+    }
+
+    #shopify-section-sn-home-hero .slideshow--poster-deck .slideshow__controls {
+      right: 20px;
+      bottom: 18px;
+    }
+
+    #shopify-section-sn-home-hero .slideshow--poster-deck .slideshow__poster-cta {
+      min-height: clamp(38px, 3.2vw, 44px);
+      padding: clamp(7px, 0.7vw, 10px) clamp(20px, 2vw, 26px);
+      gap: 8px;
+      font-size: clamp(13px, 1.25vw, 16px);
+    }
+
+    #shopify-section-sn-home-hero .slideshow--poster-deck .slideshow__poster-cta-icon {
+      width: clamp(14px, 1.15vw, 16px);
+      height: clamp(14px, 1.15vw, 16px);
+    }
+  }
+</style>
+<x-slideshow class="slideshow slideshow--multiple-slides slideshow--poster-deck">
+  <slideshow-carousel id="slideshow-sn-home-hero" class="slideshow__carousel" selector=".slideshow__slide" transition="fade" autoplay="7" role="region">
+    <custom-cursor class="slideshow__cursor circle-button circle-button--lg circle-button--fill" aria-hidden="true">
+      {%- render 'icon' with 'chevron-right' -%}
+      <svg class="slideshow__cursor-ring" viewBox="-28 -28 56 56" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2"><circle r="27" stroke-dasharray="158.33626974092556" stroke-dashoffset="158.33626974092556px"></circle></svg>
+    </custom-cursor>
+    <div id="block-holiday_slide" class="slideshow__slide slideshow__slide--poster is-selected" data-slide-type="image" data-poster-theme="xmas-main" role="group" style="--slideshow-slide-background: #5E0404; --slideshow-slide-controls-color: 255 255 255;">
+  <div class="content-over-media content-over-media--lg">
+    <picture>
+      <source media="(max-width: 699px)" srcset="{{ 'suntneew-xmas-2026-main-mobile.webp' | asset_url }}">
+      <img src="{{ 'suntneew-xmas-2026-main-desktop.webp' | asset_url }}" alt="SuntNeew Christmas Sale — Up to 50% Off LiFePO4 Batteries & Jump Starters" loading="eager" fetchpriority="high" decoding="async" width="1920" height="960">
+    </picture>
+    <h1 class="sr-only">SuntNeew Holiday Sale — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters</h1>
+    <a class="slideshow__poster-link" href="{{ pages['member-drops'].url | default: '/pages/member-drops' }}" aria-label="Shop Now"></a>
+  </div>
+  <div class="slideshow__poster-cta-wrap">
+    <a class="slideshow__poster-cta" href="{{ pages['member-drops'].url | default: '/pages/member-drops' }}">
+      <span>Shop Now</span>
+      <span class="slideshow__poster-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5L10.5 8l-5 4.5"/></svg></span>
+    </a>
+  </div>
+</div>
+<div id="block-rv_slide" class="slideshow__slide slideshow__slide--poster " data-slide-type="image" data-poster-theme="xmas-g31" role="group" style="--slideshow-slide-background: #0A1B33; --slideshow-slide-controls-color: 255 255 255;">
+  <div class="content-over-media content-over-media--lg">
+    <picture>
+      <source media="(max-width: 699px)" srcset="{{ 'suntneew-xmas-2026-g31-mobile.webp' | asset_url }}">
+      <img src="{{ 'suntneew-xmas-2026-g31-desktop.webp' | asset_url }}" alt="SuntNeew Holiday Special — 12.8V 100Ah Group 31 LiFePO4 Battery" loading="lazy" fetchpriority="auto" decoding="async" width="1920" height="960">
+    </picture>
+    
+    <a class="slideshow__poster-link" href="{{ pages['member-drops'].url | default: '/pages/member-drops' }}" aria-label="Shop Now"></a>
+  </div>
+  <div class="slideshow__poster-cta-wrap">
+    <a class="slideshow__poster-cta" href="{{ pages['member-drops'].url | default: '/pages/member-drops' }}">
+      <span>Shop Now</span>
+      <span class="slideshow__poster-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5L10.5 8l-5 4.5"/></svg></span>
+    </a>
+  </div>
+</div>
+<div id="block-jump_slide" class="slideshow__slide slideshow__slide--poster " data-slide-type="image" data-poster-theme="xmas-a20" role="group" style="--slideshow-slide-background: #0B1E38; --slideshow-slide-controls-color: 255 255 255;">
+  <div class="content-over-media content-over-media--lg">
+    <picture>
+      <source media="(max-width: 699px)" srcset="{{ 'suntneew-xmas-2026-a20-mobile.webp' | asset_url }}">
+      <img src="{{ 'suntneew-xmas-2026-a20-desktop.webp' | asset_url }}" alt="SuntNeew Christmas Sale — A20 Portable Jump Starter" loading="lazy" fetchpriority="auto" decoding="async" width="1920" height="960">
+    </picture>
+    
+    <a class="slideshow__poster-link" href="{{ pages['member-drops'].url | default: '/pages/member-drops' }}" aria-label="Shop Now"></a>
+  </div>
+  <div class="slideshow__poster-cta-wrap">
+    <a class="slideshow__poster-cta" href="{{ pages['member-drops'].url | default: '/pages/member-drops' }}">
+      <span>Shop Now</span>
+      <span class="slideshow__poster-cta-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5L10.5 8l-5 4.5"/></svg></span>
+    </a>
+  </div>
+</div>
+    <div class="slideshow__controls">
+      <page-dots class="numbered-dots" aria-controls="slideshow-sn-home-hero">
+        <button type="button" class="numbered-dots__item" aria-current="true"><svg width="100%" height="100%" style="--percent: 0"><circle cx="50%" cy="50%" r="15"></circle><circle cx="50%" cy="50%" r="15"></circle></svg><span>1</span></button>
+        <button type="button" class="numbered-dots__item" aria-current="false"><svg width="100%" height="100%" style="--percent: 0"><circle cx="50%" cy="50%" r="15"></circle><circle cx="50%" cy="50%" r="15"></circle></svg><span>2</span></button>
+        <button type="button" class="numbered-dots__item" aria-current="false"><svg width="100%" height="100%" style="--percent: 0"><circle cx="50%" cy="50%" r="15"></circle><circle cx="50%" cy="50%" r="15"></circle></svg><span>3</span></button>
+      </page-dots>
+    </div>
+  </slideshow-carousel>
+</x-slideshow>
+</div>

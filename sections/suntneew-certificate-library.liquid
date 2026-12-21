@@ -127,57 +127,205 @@
   "class": "shopify-section--suntneew-certificate-library",
   "tag": "section",
   "settings": [
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"SAFETY & COMPLIANCE"},
-    {"type":"text","id":"heading","label":"Heading","default":"Public product documents"},
-    {"type":"textarea","id":"intro","label":"Intro","default":"Model-matched documents for products sold on SuntNeew.com. Choose your product and download the public copy."},
-    {"type":"text","id":"index_label","label":"Product index label","default":"Browse products"},
-    {"type":"text","id":"standards_label","label":"Standards label","default":"Standards"},
-    {"type":"text","id":"documents_label","label":"Documents label","default":"Public documents"},
-    {"type":"text","id":"file_label","label":"Single file label","default":"file"},
-    {"type":"text","id":"files_label","label":"Multiple files label","default":"files"},
-    {"type":"text","id":"download_label","label":"Download label","default":"Download PDF"},
-    {"type":"text","id":"support_label","label":"Support link label","default":"Contact Support"},
-    {"type":"text","id":"note_title","label":"Information title","default":"Use the model name on your product label."},
-    {"type":"textarea","id":"note","label":"Information text","default":"Public copies remove personal contact details and internal references. Match the model before downloading."}
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SAFETY & COMPLIANCE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Public product documents"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Model-matched documents for products sold on SuntNeew.com. Choose your product and download the public copy."
+    },
+    {
+      "type": "text",
+      "id": "index_label",
+      "label": "Product index label",
+      "default": "Browse products"
+    },
+    {
+      "type": "text",
+      "id": "standards_label",
+      "label": "Standards label",
+      "default": "Standards"
+    },
+    {
+      "type": "text",
+      "id": "documents_label",
+      "label": "Documents label",
+      "default": "Public documents"
+    },
+    {
+      "type": "text",
+      "id": "file_label",
+      "label": "Single file label",
+      "default": "file"
+    },
+    {
+      "type": "text",
+      "id": "files_label",
+      "label": "Multiple files label",
+      "default": "files"
+    },
+    {
+      "type": "text",
+      "id": "download_label",
+      "label": "Download label",
+      "default": "Download PDF"
+    },
+    {
+      "type": "text",
+      "id": "support_label",
+      "label": "Support link label",
+      "default": "Contact Support"
+    },
+    {
+      "type": "text",
+      "id": "note_title",
+      "label": "Information title",
+      "default": "Use the model name on your product label."
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Information text",
+      "default": "Public copies remove personal contact details and internal references. Match the model before downloading."
+    }
   ],
   "blocks": [
     {
       "type": "product_group",
       "name": "Product group",
       "settings": [
-        {"type":"text","id":"group_key","label":"Group key","default":"jump-a20","info":"Use the same key on each document block in this group."},
-        {"type":"text","id":"anchor_id","label":"Anchor ID","default":"jump-a20"},
-        {"type":"select","id":"icon","label":"Icon","default":"jump","options":[{"value":"rv","label":"RV battery"},{"value":"jump","label":"Jump starter"},{"value":"home","label":"Home energy"}]},
-        {"type":"text","id":"family","label":"Family label","default":"JUMP STARTERS"},
-        {"type":"text","id":"title","label":"Product title","default":"A20 jump starter"},
-        {"type":"text","id":"model_line","label":"Model line","default":"CY-A20 · 8,000 / 12,000 / 16,000mAh variants"},
-        {"type":"textarea","id":"standards","label":"Standards","default":"UL 2743 test report|FCC|UN38.3|SDS","info":"Separate badges with a vertical bar (|)."},
-        {"type":"url","id":"support_url","label":"Support URL","info":"Optional fallback shown when this group has no public file."},
-        {"type":"text","id":"support_label","label":"Group support label","default":"Contact Support"}
+        {
+          "type": "text",
+          "id": "group_key",
+          "label": "Group key",
+          "default": "jump-a20",
+          "info": "Use the same key on each document block in this group."
+        },
+        {
+          "type": "text",
+          "id": "anchor_id",
+          "label": "Anchor ID",
+          "default": "jump-a20"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "jump",
+          "options": [
+            {
+              "value": "rv",
+              "label": "RV battery"
+            },
+            {
+              "value": "jump",
+              "label": "Jump starter"
+            },
+            {
+              "value": "home",
+              "label": "Home energy"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "family",
+          "label": "Family label",
+          "default": "JUMP STARTERS"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product title",
+          "default": "A20 jump starter"
+        },
+        {
+          "type": "text",
+          "id": "model_line",
+          "label": "Model line",
+          "default": "CY-A20 · 8,000 / 12,000 / 16,000mAh variants"
+        },
+        {
+          "type": "textarea",
+          "id": "standards",
+          "label": "Standards",
+          "default": "UL 2743 test report|FCC|UN38.3|SDS",
+          "info": "Separate badges with a vertical bar (|)."
+        },
+        {
+          "type": "url",
+          "id": "support_url",
+          "label": "Support URL",
+          "info": "Optional fallback shown when this group has no public file."
+        },
+        {
+          "type": "text",
+          "id": "support_label",
+          "label": "Group support label",
+          "default": "Contact Support"
+        }
       ]
     },
     {
       "type": "document",
       "name": "Public document",
       "settings": [
-        {"type":"text","id":"group_key","label":"Group key","default":"jump-a20"},
-        {"type":"text","id":"standard","label":"Standard badge","default":"FCC"},
-        {"type":"text","id":"title","label":"Document title","default":"FCC Supplier's Declaration of Conformity"},
-        {"type":"text","id":"reference","label":"Reference line","default":"Model CY-A20 · Public copy"},
-        {"type":"text","id":"asset_name","label":"Theme asset filename","info":"Use the redacted public PDF filename. Do not use the original file."},
-        {"type":"url","id":"link","label":"Public file URL","info":"Optional. Theme asset takes priority."},
-        {"type":"checkbox","id":"public_copy_ready","label":"Public copy approved","default":false}
+        {
+          "type": "text",
+          "id": "group_key",
+          "label": "Group key",
+          "default": "jump-a20"
+        },
+        {
+          "type": "text",
+          "id": "standard",
+          "label": "Standard badge",
+          "default": "FCC"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Document title",
+          "default": "FCC Supplier's Declaration of Conformity"
+        },
+        {
+          "type": "text",
+          "id": "reference",
+          "label": "Reference line",
+          "default": "Model CY-A20 · Public copy"
+        },
+        {
+          "type": "text",
+          "id": "asset_name",
+          "label": "Theme asset filename",
+          "info": "Use the redacted public PDF filename. Do not use the original file."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Public file URL",
+          "info": "Optional. Theme asset takes priority."
+        },
+        {
+          "type": "checkbox",
+          "id": "public_copy_ready",
+          "label": "Public copy approved",
+          "default": false
+        }
       ]
     }
   ],
-  "max_blocks": 50,
-  "presets": [
-    {
-      "name": "SuntNeew public documents",
-      "blocks": [
-        {"type":"product_group"}
-      ]
-    }
-  ]
+  "max_blocks": 50
 }
 {% endschema %}

@@ -1,0 +1,19 @@
+<section class="sn-section {% if true %}sn-section--white{% endif %}" id="{{ 'roadside-readiness' | escape }}">
+  <div class="sn-shell">
+    <div class="sn-proof {% if true %}sn-proof--light{% endif %} {% if true %}sn-proof--reverse{% endif %}">
+      <div class="sn-proof__visual" data-sn-proof>
+        <picture>
+          <source media="(max-width: 699px)" srcset="{{ 'suntneew-proof-jump-before-mobile.jpg' | asset_url }}">
+          <img src="{{ 'suntneew-proof-jump-before-desktop.jpg' | asset_url }}" alt="{{ 'SuntNeew jump starter connected in an engine bay' | escape }}" width="2000" height="1200" loading="lazy">
+        </picture>
+        <picture class="sn-proof__after">
+          <source media="(max-width: 699px)" srcset="{{ 'suntneew-proof-jump-after-mobile.jpg' | asset_url }}">
+          <img src="{{ 'suntneew-proof-jump-after-desktop.jpg' | asset_url }}" alt="{{ 'SuntNeew jump starter product visual' | escape }}" width="2000" height="1200" loading="lazy">
+        </picture>
+        <span class="sn-proof__line"></span><span class="sn-proof__handle" aria-hidden="true">↔</span>
+        <input class="sn-proof__range" type="range" min="8" max="92" value="50" aria-label="Compare two product visuals">
+      </div>
+      <div class="sn-proof__content"><p class="sn-kicker">{{ 'ROADSIDE POWER, WITHIN REACH' }}</p><h2>{{ 'Start with the vehicle you drive.' }}</h2><p class="sn-copy">{{ 'Use the supported vehicle and engine information on the product page, then choose the carrying size and emergency functions you will actually use.' }}</p><div class="sn-proof__points">{% if 'Match the stated vehicle and engine coverage before purchase' != blank %}<span class="sn-proof__point">{{ 'Match the stated vehicle and engine coverage before purchase' }}</span>{% endif %}{% if 'Follow the model-specific connection and status guidance' != blank %}<span class="sn-proof__point">{{ 'Follow the model-specific connection and status guidance' }}</span>{% endif %}{% if 'Compare charging ports and emergency-light functions by model' != blank %}<span class="sn-proof__point">{{ 'Compare charging ports and emergency-light functions by model' }}</span>{% endif %}</div><div class="sn-button-row"><a class="sn-button" href="{{ '/collections/jump-starters' | default: '#' }}">{{ 'Explore jump starters' }}</a>{% if blank != blank %}<a class="sn-button sn-button--ghost" href="{{ blank | default: '#' }}">{{ blank }}</a>{% endif %}</div></div>
+    </div>
+  </div>
+</section>

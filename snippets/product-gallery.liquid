@@ -67,17 +67,17 @@
   form="{{ product_form_id }}"
   filtered-indexes="{{ filtered_indexes | json }}"
   {% if unified_pdp %}data-autoplay="false"{% endif %}
-  {%- if section.settings.enable_image_zoom -%}
-    allow-zoom="{{ section.settings.max_image_zoom_level }}"
+  {%- if true -%}
+    allow-zoom="{{ 3 }}"
   {% endif %}
-  {%- if section.settings.enable_suntneew_pdp_experience -%}
+  {%- if true -%}
     data-suntneew-media-gallery
-    data-autoplay-interval="{{ section.settings.suntneew_media_autoplay_interval | default: 6 }}"
+    data-autoplay-interval="{{ 6 | default: 6 }}"
   {%- endif -%}
-  class="product-gallery {% if section.settings.mobile_carousel_control contains 'dots' %}product-gallery--mobile-dots{% endif %} {% if section.settings.desktop_media_layout contains 'grid' %}product-gallery--desktop-grid{% else %}product-gallery--desktop-carousel{% endif %} {% if section.settings.desktop_media_layout == 'carousel_thumbnails_left' %}product-gallery--desktop-thumbnails-left{% endif %} {% if section.settings.mobile_media_size == 'expanded' %}product-gallery--mobile-expanded{% endif %}"
+  class="product-gallery {% if 'dots' contains 'dots' %}product-gallery--mobile-dots{% endif %} {% if 'carousel_thumbnails_bottom' contains 'grid' %}product-gallery--desktop-grid{% else %}product-gallery--desktop-carousel{% endif %} {% if 'carousel_thumbnails_bottom' == 'carousel_thumbnails_left' %}product-gallery--desktop-thumbnails-left{% endif %} {% if 'contained' == 'expanded' %}product-gallery--mobile-expanded{% endif %}"
 >
   {%- capture page_dots -%}
-    <page-dots class="page-dots {% if section.settings.mobile_carousel_control == 'floating_dots' %}page-dots--blurred{% endif %} md:hidden" aria-controls="{{ product_gallery_id }}">
+    <page-dots class="page-dots {% if 'dots' == 'floating_dots' %}page-dots--blurred{% endif %} md:hidden" aria-controls="{{ product_gallery_id }}">
       {%- for media in product.media -%}
         <button type="button" class="tap-area" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}">
           <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: media.position }}</span>
@@ -88,7 +88,7 @@
 
   <div class="product-gallery__ar-wrapper">
     <div class="product-gallery__media-list-wrapper">
-      {%- if section.settings.desktop_media_layout contains 'carousel' and product.media.size > 1 and unified_pdp != true -%}
+      {%- if 'carousel_thumbnails_bottom' contains 'carousel' and product.media.size > 1 and unified_pdp != true -%}
         <custom-cursor
           class="product-gallery__cursor"
           {% if default_media.media_type != 'image' %}
@@ -107,19 +107,19 @@
         --------------------------------------------------------------------------------------------------------------------
       {%- endcomment -%}
       <media-carousel
-        desktop-mode="{{ section.settings.desktop_media_layout }}"
+        desktop-mode="{{ 'carousel_thumbnails_bottom' }}"
         adaptive-height
         initial-index="{{ default_media.position | minus: 1 }}"
-        {% if section.settings.enable_video_autoplay %}
+        {% if false %}
           autoplay
         {% endif %}
         id="{{ product_gallery_id }}"
-        class="product-gallery__media-list {% if section.settings.mobile_media_size == 'expanded' %}full-bleed{% else %}bleed{% endif %} scroll-area md:unbleed"
+        class="product-gallery__media-list {% if 'contained' == 'expanded' %}full-bleed{% else %}bleed{% endif %} scroll-area md:unbleed"
       >
         {%- assign media_attached_to_variant = product.images | where: 'attached_to_variant?', true | map: 'src' -%}
 
         {%- for media in product.media -%}
-          {%- case section.settings.desktop_media_layout -%}
+          {%- case 'carousel_thumbnails_bottom' -%}
             {%- when 'carousel_thumbnails_bottom' -%}
               {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(760px, 42vw){%- endcapture -%}
 
@@ -137,7 +137,7 @@
           {%- endcase -%}
 
           <div
-            class="product-gallery__media {% if media.alt contains '@expand' %}product-gallery__media--expand{% endif %} {% if section.settings.mobile_carousel_control != 'free_scroll' %}snap-center{% endif %}"
+            class="product-gallery__media {% if media.alt contains '@expand' %}product-gallery__media--expand{% endif %} {% if 'dots' != 'free_scroll' %}snap-center{% endif %}"
             data-media-type="{{ media.media_type }}"
             data-media-id="{{ media.id }}"
             {% if media.media_type == 'image' %}
@@ -160,12 +160,12 @@
               media: media,
               sizes: sizes,
               preload: preload,
-              autoplay: section.settings.enable_video_autoplay,
-              loop: section.settings.enable_video_looping,
+              autoplay: false,
+              loop: false,
               group: 'product'
             -%}
 
-            {%- if section.settings.enable_image_zoom and section.settings.desktop_media_layout contains 'grid' and media.media_type == 'image' -%}
+            {%- if true and 'carousel_thumbnails_bottom' contains 'grid' and media.media_type == 'image' -%}
               <div class="product-gallery__zoom hidden md:block">
                 <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">
                   <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
@@ -177,8 +177,8 @@
         {%- endfor -%}
       </media-carousel>
 
-      {%- if section.settings.enable_image_zoom -%}
-        <div class="product-gallery__zoom {% if section.settings.desktop_media_layout contains 'grid' %}md:hidden{% endif %}">
+      {%- if true -%}
+        <div class="product-gallery__zoom {% if 'carousel_thumbnails_bottom' contains 'grid' %}md:hidden{% endif %}">
           <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">
             <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
             {%- render 'icon' with 'image-zoom' -%}
@@ -186,7 +186,7 @@
         </div>
       {%- endif -%}
 
-      {%- if product.media.size > 1 and section.settings.mobile_carousel_control == 'floating_dots' -%}
+      {%- if product.media.size > 1 and 'dots' == 'floating_dots' -%}
         {{- page_dots -}}
       {%- endif -%}
     </div>
@@ -218,7 +218,7 @@
     {%- endif -%}
   </div>
 
-  {%- if section.settings.enable_suntneew_pdp_experience and product.media.size > 0 and unified_pdp != true -%}
+  {%- if true and product.media.size > 0 and unified_pdp != true -%}
     <div class="suntneew-media-modes" role="tablist" aria-label="Product media">
       {%- if has_image_media -%}
         <button type="button" class="suntneew-media-modes__button" data-media-mode="image" role="tab" aria-selected="true">
@@ -250,11 +250,11 @@
   {%- endcomment -%}
 
   {%- if product.media.size > 1 -%}
-    {%- if section.settings.mobile_carousel_control == 'dots' -%}
+    {%- if 'dots' == 'dots' -%}
       {{- page_dots -}}
     {%- endif -%}
 
-    {%- if section.settings.mobile_carousel_control == 'thumbnails' or section.settings.desktop_media_layout contains 'thumbnails' -%}
+    {%- if 'dots' == 'thumbnails' or 'carousel_thumbnails_bottom' contains 'thumbnails' -%}
       <scroll-shadow class="product-gallery__thumbnail-list-wrapper">
         <page-dots align-selected class="product-gallery__thumbnail-list scroll-area bleed md:unbleed" aria-controls="{{ product_gallery_id }}">
           {%- for media in product.media -%}

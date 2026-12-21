@@ -1,12 +1,12 @@
 {%- liquid
   assign promo_context = context | default: 'pdp'
-  assign promo_enabled = settings.sn_promo_enabled
+  assign promo_enabled = true
   if promo_enabled == nil
     assign promo_enabled = true
   endif
-  assign promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
-  assign promo_pct = settings.sn_promo_percent | default: 5 | plus: 0
-  assign promo_min_usd = settings.sn_promo_min_subtotal | default: 45 | plus: 0
+  assign promo_code = 'SN5' | default: 'SN5' | strip | upcase
+  assign promo_pct = 5 | default: 5 | plus: 0
+  assign promo_min_usd = 45 | default: 45 | plus: 0
   assign min_subtotal_cents = promo_min_usd | times: 100
 
   assign sn_now_ts = 'now' | date: '%s' | plus: 0

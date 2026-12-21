@@ -1,0 +1,28 @@
+{%- liquid
+  assign sn_now_ts = 'now' | date: '%s' | plus: 0
+  assign sn_holiday_start_ts = '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_active = false
+  if sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
+    assign sn_holiday_active = true
+  endif
+-%}
+{%- if sn_holiday_active -%}
+  <style>:root { --sticky-announcement-bar-enabled: 0; }</style>
+  <height-observer variable="announcement-bar">
+    <div {% render 'surface', class: 'announcement-bar', background_gradient: blank, background: '#132238', text_color: '#FFFFFF' %}>
+      <marquee-text scrolling-speed="12" class="announcement-bar__scrolling-list">
+        {%- capture content -%}
+          <p class="bold text-xs"><a href="{{ pages['member-drops'].url | default: '/pages/member-drops' }}">Holiday &amp; Year-End Sale · Group 31 100Ah RV Battery $189 (Code: G31SAVE16) · A20 $35.99 (Code: XMASA20) →</a></p>
+          <span class="shape-circle shape--sm"></span>
+        {%- endcapture -%}
+        {%- for i in (1..10) -%}
+          <span class="announcement-bar__item"{% unless forloop.first %} aria-hidden="true"{% endunless %}>{{- content -}}</span>
+        {%- endfor -%}
+      </marquee-text>
+    </div>
+  </height-observer>
+  <script>
+    document.documentElement.style.setProperty('--announcement-bar-height', Math.round((document.getElementById('shopify-section-sn-announcement-bar') || { clientHeight: 0 }).clientHeight) + 'px');
+  </script>
+{%- endif -%}

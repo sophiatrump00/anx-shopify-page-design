@@ -1,0 +1,93 @@
+<style>
+  @media screen and (min-width: 1000px) {
+    #shopify-section-sn-footer {
+      --footer-block-list-gap: var(--spacing-10);
+      --footer-block-list-justify-content: space-between;
+    }
+  }
+</style>
+<div class="footer">
+  <div class="container">
+    <div class="footer__wrapper">
+      <div class="footer__block-list empty:hidden">
+        {%- assign menu = linklists['suntneew-footer-products'] -%}
+        {%- if menu != blank and menu.links.size > 0 -%}
+          <div class="footer__block footer__block--links">
+            <div class="v-stack gap-4 sm:gap-5">
+              <p class="bold">Products</p>
+              <ul class="v-stack gap-3" role="list">
+                {%- for link in menu.links -%}
+                  <li><a href="{{ link.url }}" class="inline-block link-faded break-all">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign menu = linklists['suntneew-footer-explore'] -%}
+        {%- if menu != blank and menu.links.size > 0 -%}
+          <div class="footer__block footer__block--links">
+            <div class="v-stack gap-4 sm:gap-5">
+              <p class="bold">Explore</p>
+              <ul class="v-stack gap-3" role="list">
+                {%- for link in menu.links -%}
+                  <li><a href="{{ link.url }}" class="inline-block link-faded break-all">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign menu = linklists['suntneew-footer-support'] -%}
+        {%- if menu != blank and menu.links.size > 0 -%}
+          <div class="footer__block footer__block--links">
+            <div class="v-stack gap-4 sm:gap-5">
+              <p class="bold">Support</p>
+              <ul class="v-stack gap-3" role="list">
+                {%- for link in menu.links -%}
+                  <li><a href="{{ link.url }}" class="inline-block link-faded break-all">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign menu = linklists['suntneew-footer-company'] -%}
+        {%- if menu != blank and menu.links.size > 0 -%}
+          <div class="footer__block footer__block--links">
+            <div class="v-stack gap-4 sm:gap-5">
+              <p class="bold">Company</p>
+              <ul class="v-stack gap-3" role="list">
+                {%- for link in menu.links -%}
+                  <li><a href="{{ link.url }}" class="inline-block link-faded break-all">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- endif -%}
+        <div class="footer__block footer__block--text">
+          <div class="v-stack gap-4 sm:gap-5">
+            <p class="bold">SuntNeew</p>
+            <div class="prose text-subdued"><p>Power for life,<br>on the road<br>&amp; beyond.</p></div>
+            <div class="v-stack gap-2 text-subdued">
+              <a href="mailto:info@suntneew.com" class="link-faded">info@suntneew.com</a>
+              <p class="text-sm">Room 2502B, 25/F, 148 Electric Road, North Point, Hong Kong</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__aside">
+        <div class="footer__aside-top">
+          {%- render 'social-media', size: 'sm' -%}
+          {%- if shop.enabled_payment_types.size > 0 -%}
+            <div class="footer__payment-icons h-stack wrap gap-2">
+              {%- for type in shop.enabled_payment_types -%}
+                {{- type | payment_type_svg_tag -}}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="footer__aside-bottom">
+          <p class="footer__copyright text-sm text-subdued">&copy; {{ 'now' | date: '%Y' }} SuntNeew. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -15,7 +15,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
-    <meta name="theme-color" content="{{ settings.header_background }}">
+    <meta name="theme-color" content="{{ '#111111' }}">
 
     {%- render 'suntneew-seo-head' -%}
     {%- render 'suntneew-analytics-head' -%}
@@ -134,7 +134,7 @@
   {%- endif -%}
 </head>
 
-  <body class="template-{{ request.page_type | handle }}{% if template.suffix != blank %} template-{{ request.page_type | handle }}-{{ template.suffix | handle }}{% endif %}{% if settings.zoom_image_on_hover %} zoom-image--enabled{% endif %}">
+  <body class="template-{{ request.page_type | handle }}{% if template.suffix != blank %} template-{{ request.page_type | handle }}-{{ template.suffix | handle }}{% endif %}{% if true %} zoom-image--enabled{% endif %}">
     {%- if g31_mobile_live -%}
       {%- render 'suntneew-g31-mobile' -%}
       <div data-g31-desktop>
@@ -155,10 +155,16 @@
     </div>
 
     {%- if request.page_type != 'password' -%}
-      {%- sections 'header-group' -%}
-      {%- sections 'overlay-group' -%}
+      <div id="shopify-section-sn-announcement-bar" class="shopify-section shopify-section--announcement-bar">
+        {%- render 'sn-locked-announcement-bar' -%}
+      </div>
+      <div id="shopify-section-sn-header" class="shopify-section shopify-section--header">
+        {%- render 'sn-locked-header' -%}
+      </div>
+      {%- section 'cart-drawer' -%}
+      {%- section 'search-drawer' -%}
 
-      {%- if settings.cart_type == 'popover' -%}
+      {%- if 'drawer' == 'popover' -%}
         <cart-notification-drawer open-from="bottom" class="quick-buy-drawer drawer"></cart-notification-drawer>
       {%- endif -%}
     {%- endif -%}
@@ -175,7 +181,9 @@
         added into the main element to ensure that dynamic sections added into the footer group are properly laid out.
       {%- endcomment -%}
       {%- if request.page_type != 'password' -%}
-        {%- sections 'footer-group' -%}
+        <div id="shopify-section-sn-footer" class="shopify-section shopify-section--footer">
+          {%- render 'sn-locked-footer' -%}
+        </div>
       {%- endif -%}
     </main>
     {%- if g31_mobile_live -%}</div>{%- endif -%}

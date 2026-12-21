@@ -203,64 +203,325 @@
 
 {% schema %}
 {
-  "name":"SuntNeew PDP details",
-  "settings":[
-    {"type":"text","id":"anchor_id","label":"Anchor ID","default":"specifications"},
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Product details"},
-    {"type":"text","id":"heading","label":"Heading","default":"Specifications at a glance"},
-    {"type":"richtext","id":"lede","label":"Introduction","default":"<p>Choose a category to inspect the technical details.</p>"},
-    {"type":"text","id":"primary_group_heading","label":"Primary specs group","default":"Energy & performance"},
-    {"type":"text","id":"system_group_heading","label":"System specs group","default":"Electrical & system"},
-    {"type":"text","id":"installation_group_heading","label":"Installation specs group","default":"Installation & environment"},
-    {"type":"text","id":"included_eyebrow","label":"Included eyebrow","default":"What is included"},
-    {"type":"text","id":"included_heading","label":"Included heading","default":"In the box"},
-    {"type":"text","id":"download_eyebrow","label":"Downloads eyebrow","default":"Reference material"},
-    {"type":"text","id":"download_heading","label":"Downloads heading","default":"Manuals & Documents"},
-    {"type":"text","id":"manuals_group_heading","label":"Manuals group heading","default":"User Manuals"},
-    {"type":"text","id":"compliance_group_heading","label":"Compliance group heading","default":"Safety & Compliance"},
-    {"type":"text","id":"compliance_library_label","label":"Compliance library link label","default":"View public documents"},
-    {"type":"text","id":"pdf_card_eyebrow","label":"PDF card eyebrow","default":"ORIGINAL FILE"},
-    {"type":"textarea","id":"pdf_card_description","label":"PDF card description","default":"Keep the original English document for download, printing or offline reference."},
-    {"type":"text","id":"pdf_card_action","label":"PDF card action","default":"Download PDF"},
-    {"type":"text","id":"online_manual_eyebrow","label":"Online manual eyebrow","default":"MOBILE & MULTILINGUAL"},
-    {"type":"text","id":"online_manual_label","label":"Online manual label","default":"Read the online manual"},
-    {"type":"textarea","id":"online_manual_description","label":"Online manual description","default":"Responsive instructions that follow the language selected on the store."},
-    {"type":"text","id":"online_manual_action","label":"Online manual action","default":"Open in Support"},
-    {"type":"text","id":"certifications_eyebrow","label":"Certifications eyebrow","default":"MODEL-MATCHED EVIDENCE"},
-    {"type":"text","id":"certifications_label","label":"Certifications label","default":"View certifications"},
-    {"type":"textarea","id":"certifications_description","label":"Certifications description","default":"See the standards, document purpose and KP700 / KP-700 model scope in Support."},
-    {"type":"text","id":"certifications_action","label":"Certifications action","default":"Review documents"},
-    {"type":"text","id":"compliance_eyebrow","label":"Compliance eyebrow","default":"WHAT THE DOCUMENTS COVER"},
-    {"type":"textarea","id":"compliance_note","label":"Compliance note","default":"Only model-matched public copies should be uploaded here. Check the model, report number and scope before relying on a document."},
-    {"type":"text","id":"compliance_scope_label","label":"Compliance scope label","default":"View scope and document status"},
-    {"type":"text","id":"compliance_link_label","label":"Compliance link label","default":"View public copy"},
-    {"type":"text","id":"compliance_pending_label","label":"Pending compliance label","default":"Public copy pending"},
-    {"type":"text","id":"compliance_request_label","label":"Compliance request label","default":"Request a model-matched copy"},
-    {"type":"url","id":"compliance_request_url","label":"Compliance request URL"}
+  "name": "SuntNeew PDP details",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "specifications"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Product details"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Specifications at a glance"
+    },
+    {
+      "type": "richtext",
+      "id": "lede",
+      "label": "Introduction",
+      "default": "<p>Choose a category to inspect the technical details.</p>"
+    },
+    {
+      "type": "text",
+      "id": "primary_group_heading",
+      "label": "Primary specs group",
+      "default": "Energy & performance"
+    },
+    {
+      "type": "text",
+      "id": "system_group_heading",
+      "label": "System specs group",
+      "default": "Electrical & system"
+    },
+    {
+      "type": "text",
+      "id": "installation_group_heading",
+      "label": "Installation specs group",
+      "default": "Installation & environment"
+    },
+    {
+      "type": "text",
+      "id": "included_eyebrow",
+      "label": "Included eyebrow",
+      "default": "What is included"
+    },
+    {
+      "type": "text",
+      "id": "included_heading",
+      "label": "Included heading",
+      "default": "In the box"
+    },
+    {
+      "type": "text",
+      "id": "download_eyebrow",
+      "label": "Downloads eyebrow",
+      "default": "Reference material"
+    },
+    {
+      "type": "text",
+      "id": "download_heading",
+      "label": "Downloads heading",
+      "default": "Manuals & Documents"
+    },
+    {
+      "type": "text",
+      "id": "manuals_group_heading",
+      "label": "Manuals group heading",
+      "default": "User Manuals"
+    },
+    {
+      "type": "text",
+      "id": "compliance_group_heading",
+      "label": "Compliance group heading",
+      "default": "Safety & Compliance"
+    },
+    {
+      "type": "text",
+      "id": "compliance_library_label",
+      "label": "Compliance library link label",
+      "default": "View public documents"
+    },
+    {
+      "type": "text",
+      "id": "pdf_card_eyebrow",
+      "label": "PDF card eyebrow",
+      "default": "ORIGINAL FILE"
+    },
+    {
+      "type": "textarea",
+      "id": "pdf_card_description",
+      "label": "PDF card description",
+      "default": "Keep the original English document for download, printing or offline reference."
+    },
+    {
+      "type": "text",
+      "id": "pdf_card_action",
+      "label": "PDF card action",
+      "default": "Download PDF"
+    },
+    {
+      "type": "text",
+      "id": "online_manual_eyebrow",
+      "label": "Online manual eyebrow",
+      "default": "MOBILE & MULTILINGUAL"
+    },
+    {
+      "type": "text",
+      "id": "online_manual_label",
+      "label": "Online manual label",
+      "default": "Read the online manual"
+    },
+    {
+      "type": "textarea",
+      "id": "online_manual_description",
+      "label": "Online manual description",
+      "default": "Responsive instructions that follow the language selected on the store."
+    },
+    {
+      "type": "text",
+      "id": "online_manual_action",
+      "label": "Online manual action",
+      "default": "Open in Support"
+    },
+    {
+      "type": "text",
+      "id": "certifications_eyebrow",
+      "label": "Certifications eyebrow",
+      "default": "MODEL-MATCHED EVIDENCE"
+    },
+    {
+      "type": "text",
+      "id": "certifications_label",
+      "label": "Certifications label",
+      "default": "View certifications"
+    },
+    {
+      "type": "textarea",
+      "id": "certifications_description",
+      "label": "Certifications description",
+      "default": "See the standards, document purpose and KP700 / KP-700 model scope in Support."
+    },
+    {
+      "type": "text",
+      "id": "certifications_action",
+      "label": "Certifications action",
+      "default": "Review documents"
+    },
+    {
+      "type": "text",
+      "id": "compliance_eyebrow",
+      "label": "Compliance eyebrow",
+      "default": "WHAT THE DOCUMENTS COVER"
+    },
+    {
+      "type": "textarea",
+      "id": "compliance_note",
+      "label": "Compliance note",
+      "default": "Only model-matched public copies should be uploaded here. Check the model, report number and scope before relying on a document."
+    },
+    {
+      "type": "text",
+      "id": "compliance_scope_label",
+      "label": "Compliance scope label",
+      "default": "View scope and document status"
+    },
+    {
+      "type": "text",
+      "id": "compliance_link_label",
+      "label": "Compliance link label",
+      "default": "View public copy"
+    },
+    {
+      "type": "text",
+      "id": "compliance_pending_label",
+      "label": "Pending compliance label",
+      "default": "Public copy pending"
+    },
+    {
+      "type": "text",
+      "id": "compliance_request_label",
+      "label": "Compliance request label",
+      "default": "Request a model-matched copy"
+    },
+    {
+      "type": "url",
+      "id": "compliance_request_url",
+      "label": "Compliance request URL"
+    }
   ],
-  "blocks":[
-    {"type":"spec","name":"Specification","settings":[
-      {"type":"text","id":"label","label":"Label","default":"Capacity"},
-      {"type":"text","id":"value","label":"Value","default":"8,000mAh"},
-      {"type":"select","id":"group","label":"Specification group","default":"primary","options":[{"value":"primary","label":"Energy & performance"},{"value":"system","label":"Electrical & system"},{"value":"installation","label":"Installation & environment"}]},
-      {"type":"text","id":"variant_match","label":"Only show for variant","info":"Optional capacity, color, title or SKU match."}
-    ]},
-    {"type":"included","name":"Included item","settings":[
-      {"type":"text","id":"item","label":"Item","default":"Product unit"},
-      {"type":"text","id":"variant_match","label":"Only show for variant"}
-    ]},
-    {"type":"download","name":"Download","settings":[
-      {"type":"text","id":"label","label":"Label","default":"User manual — pending upload"},
-      {"type":"url","id":"link","label":"File or page link"},
-      {"type":"text","id":"asset_name","label":"Bundled asset filename","info":"Optional theme asset, for example suntneew-wl5a-spec-v2.jpg."},
-      {"type":"text","id":"variant_match","label":"Only show for variant"},
-      {"type":"select","id":"document_group","label":"Document group","default":"manuals","options":[{"value":"manuals","label":"User manuals"},{"value":"compliance","label":"Safety & compliance"}]},
-      {"type":"text","id":"standard","label":"Standard or badge text","info":"Optional. Used on safety and compliance cards."},
-      {"type":"textarea","id":"description","label":"Scope or description","info":"Optional. Explain the model, report scope or document purpose."},
-      {"type":"checkbox","id":"public_copy_ready","label":"Public copy is redacted and approved","default":false}
-    ]}
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Specification",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Capacity"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "8,000mAh"
+        },
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Specification group",
+          "default": "primary",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Energy & performance"
+            },
+            {
+              "value": "system",
+              "label": "Electrical & system"
+            },
+            {
+              "value": "installation",
+              "label": "Installation & environment"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "variant_match",
+          "label": "Only show for variant",
+          "info": "Optional capacity, color, title or SKU match."
+        }
+      ]
+    },
+    {
+      "type": "included",
+      "name": "Included item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "item",
+          "label": "Item",
+          "default": "Product unit"
+        },
+        {
+          "type": "text",
+          "id": "variant_match",
+          "label": "Only show for variant"
+        }
+      ]
+    },
+    {
+      "type": "download",
+      "name": "Download",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "User manual — pending upload"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "File or page link"
+        },
+        {
+          "type": "text",
+          "id": "asset_name",
+          "label": "Bundled asset filename",
+          "info": "Optional theme asset, for example suntneew-wl5a-spec-v2.jpg."
+        },
+        {
+          "type": "text",
+          "id": "variant_match",
+          "label": "Only show for variant"
+        },
+        {
+          "type": "select",
+          "id": "document_group",
+          "label": "Document group",
+          "default": "manuals",
+          "options": [
+            {
+              "value": "manuals",
+              "label": "User manuals"
+            },
+            {
+              "value": "compliance",
+              "label": "Safety & compliance"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "standard",
+          "label": "Standard or badge text",
+          "info": "Optional. Used on safety and compliance cards."
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Scope or description",
+          "info": "Optional. Explain the model, report scope or document purpose."
+        },
+        {
+          "type": "checkbox",
+          "id": "public_copy_ready",
+          "label": "Public copy is redacted and approved",
+          "default": false
+        }
+      ]
+    }
   ],
-  "max_blocks": 40,
-  "presets":[{"name":"SuntNeew PDP details","blocks":[{"type":"spec"},{"type":"spec"},{"type":"included"},{"type":"download"}]}]
+  "max_blocks": 40
 }
 {% endschema %}

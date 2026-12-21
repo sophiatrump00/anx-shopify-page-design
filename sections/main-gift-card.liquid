@@ -62,7 +62,7 @@
       >
         <p class="bold">{{ 'gift_card.issued.remaining_amount' | t }}</p>
 
-        {% if settings.currency_code_enabled %}
+        {% if false %}
           {%- assign gift_card_balance = gift_card.balance | money_with_currency -%}
           {%- assign gift_card_initial_value = gift_card.initial_value | money_with_currency -%}
         {% else %}

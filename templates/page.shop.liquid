@@ -1,0 +1,24 @@
+{%- comment -%}Code-locked US Liquid template{%- endcomment -%}
+<section class="sn-shop-nav"><div class="sn-shell"><header class="sn-heading"><div><p class="sn-heading__eyebrow">SHOP ALL</p><h2>Explore SuntNeew</h2></div></header><div class="sn-shop-nav__links"><a class="sn-shop-nav__link" href="#"><strong>LiFePO4 Batteries</strong></a><a class="sn-shop-nav__link" href="#"><strong>Jump Starters</strong></a></div></div></section>
+{%- assign fc_col = collections['rv-batteries'] -%}
+{%- if fc_col != blank and fc_col.products_count > 0 -%}
+<section class="section-spacing"><div class="container"><div class="section-stack">
+  <div class="section-header"><h2 class="h2">LiFePO4 Batteries</h2><a href="{{ fc_col.url }}" class="link-faded">View all</a></div>
+  <product-list class="product-list" style="--product-list-items-per-row: 3;">
+    {%- for product in fc_col.products limit: 12 -%}
+      {%- render 'product-card', product: product, stacked: true, show_badges: true -%}
+    {%- endfor -%}
+  </product-list>
+</div></div></section>
+{%- endif -%}
+{%- assign fc_col = collections['jump-starters'] -%}
+{%- if fc_col != blank and fc_col.products_count > 0 -%}
+<section class="section-spacing"><div class="container"><div class="section-stack">
+  <div class="section-header"><h2 class="h2">Jump Starters</h2><a href="{{ fc_col.url }}" class="link-faded">View all</a></div>
+  <product-list class="product-list" style="--product-list-items-per-row: 3;">
+    {%- for product in fc_col.products limit: 12 -%}
+      {%- render 'product-card', product: product, stacked: true, show_badges: true -%}
+    {%- endfor -%}
+  </product-list>
+</div></div></section>
+{%- endif -%}

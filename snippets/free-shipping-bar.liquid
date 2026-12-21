@@ -36,7 +36,7 @@
 {%- if cart.requires_shipping -%}
   <free-shipping-bar
     class="free-shipping-bar"
-    threshold="{{ settings.cart_free_shipping_threshold | times: 100.0 }}"
+    threshold="{{ '50' | times: 100.0 }}"
     total-price="{{ calculated_total_price }}"
     reached-message="{{ 'cart.free_shipping_bar.limit_reached_html' | t | escape }}"
     unreached-message="{{ 'cart.free_shipping_bar.limit_unreached_html' | t | escape }}"

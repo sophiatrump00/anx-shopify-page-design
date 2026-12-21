@@ -52,19 +52,36 @@
   "class": "shopify-section--suntneew-shop-navigation",
   "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "all_label", "label": "All products label", "default": "All Products" }
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "All products label",
+      "default": "All Products"
+    }
   ],
   "blocks": [
     {
       "type": "category",
       "name": "Category",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "text", "id": "label", "label": "Display label" },
-        { "type": "image_picker", "id": "image", "label": "Category image", "info": "Defaults to the collection image or first product image." }
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Display label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category image",
+          "info": "Defaults to the collection image or first product image."
+        }
       ]
     }
-  ],
-  "presets": [{ "name": "SuntNeew shop navigation" }]
+  ]
 }
 {% endschema %}

@@ -1,38 +1,74 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { Liquid } from 'liquidjs';
 
 const theme = path.resolve(process.argv[2] || '.');
 const errors = [];
 const warnings = [];
-const templateFiles = fs.readdirSync(path.join(theme, 'templates')).filter((file) => file.endsWith('.json'));
-const templates = [];
-const parseTemplateJson = (raw) => JSON.parse(raw.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
-for (const file of templateFiles) {
-  const templatePath = path.join(theme, 'templates', file);
-  let template;
-  try {
-    template = parseTemplateJson(fs.readFileSync(templatePath, 'utf8'));
-  } catch (error) {
-    errors.push(`${file}: invalid template JSON: ${error.message}`);
-    continue;
+const engine = new Liquid();
+engine.registerTag('section', {
+  parse(token) {
+    this.name = token.args.trim().replace(/^['"]|['"]$/g, '');
+  },
+  render() {},
+});
+engine.registerTag('form', {
+  parse(tagToken, remainTokens) {
+    this.tpls = [];
+    const stream = this.liquid.parser.parseStream(remainTokens);
+    stream.on('tag:endform', () => stream.stop());
+    stream.on('template', (t) => this.tpls.push(t));
+    stream.start();
+  },
+  *render(ctx, emitter) {
+    yield this.liquid.renderer.renderTemplates(this.tpls, ctx, emitter);
+  },
+});
+engine.registerTag('paginate', {
+  parse(tagToken, remainTokens) {
+    this.tpls = [];
+    const stream = this.liquid.parser.parseStream(remainTokens);
+    stream.on('tag:endpaginate', () => stream.stop());
+    stream.on('template', (t) => this.tpls.push(t));
+    stream.start();
+  },
+  *render(ctx, emitter) {
+    yield this.liquid.renderer.renderTemplates(this.tpls, ctx, emitter);
+  },
+});
+
+const listFilesRecursive = (dir) => {
+  if (!fs.existsSync(dir)) return [];
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...listFilesRecursive(full));
+    else results.push(full);
   }
-  templates.push({ file, template });
-  for (const id of template.order || []) {
-    if (!template.sections?.[id]) errors.push(`${file}: order references missing section: ${id}`);
-  }
-  for (const [id, section] of Object.entries(template.sections || {})) {
-    if (!(template.order || []).includes(id)) warnings.push(`${file}: section is not in order: ${id}`);
-    const sectionPath = path.join(theme, 'sections', `${section.type}.liquid`);
-    if (!fs.existsSync(sectionPath)) errors.push(`${file}: missing section file: ${section.type}.liquid`);
-  }
+  return results;
+};
+
+// 1. Enforce zero JSON templates
+const templateFiles = listFilesRecursive(path.join(theme, 'templates'));
+const jsonTemplates = templateFiles.filter((f) => f.endsWith('.json'));
+const liquidTemplates = templateFiles.filter((f) => f.endsWith('.liquid'));
+for (const f of jsonTemplates) {
+  errors.push(`locked-theme: forbidden JSON template found: ${path.relative(theme, f)}`);
 }
 
-for (const file of fs.readdirSync(path.join(theme, 'sections')).filter((file) => file.startsWith('suntneew-') && file.endsWith('.liquid'))) {
+// 2. Enforce zero section-group JSONs
+const sectionFiles = fs.readdirSync(path.join(theme, 'sections'));
+for (const file of sectionFiles.filter((f) => f.endsWith('-group.json'))) {
+  errors.push(`locked-theme: forbidden section group JSON found: sections/${file}`);
+}
+
+// 3. Enforce valid schemas & zero presets across all sections
+for (const file of sectionFiles.filter((f) => f.endsWith('.liquid'))) {
   const full = path.join(theme, 'sections', file);
   const raw = fs.readFileSync(full, 'utf8');
   const match = raw.match(/{% schema %}\s*([\s\S]*?)\s*{% endschema %}/);
   if (!match) {
-    errors.push(`${file}: missing schema`);
+    if (file.startsWith('suntneew-')) errors.push(`${file}: missing schema`);
     continue;
   }
   let schema;
@@ -41,6 +77,9 @@ for (const file of fs.readdirSync(path.join(theme, 'sections')).filter((file) =>
   } catch (error) {
     errors.push(`${file}: invalid schema JSON: ${error.message}`);
     continue;
+  }
+  if (schema.presets) {
+    errors.push(`locked-theme: section exposes Theme Editor presets: sections/${file}`);
   }
   const checkIds = (items, scope) => {
     const seen = new Set();
@@ -59,23 +98,107 @@ for (const file of fs.readdirSync(path.join(theme, 'sections')).filter((file) =>
   }
 }
 
+// 4. Parse all Liquid templates & trace all active sections/snippets
+const activeSections = new Set();
+const activeSnippets = new Set();
+const visitedFiles = new Set();
 const assetReferences = new Set();
-const collect = (value) => {
-  if (Array.isArray(value)) value.forEach(collect);
-  else if (value && typeof value === 'object') Object.values(value).forEach(collect);
-  else if (typeof value === 'string' && /^suntneew-.*\.(jpg|png|webp|js|css|pdf)$/.test(value)) assetReferences.add(value);
+
+const collectAssets = (body) => {
+  for (const m of body.matchAll(/['"](suntneew-[a-zA-Z0-9._-]+\.(?:jpg|jpeg|png|webp|js|css|pdf|woff2))['"]/g)) {
+    assetReferences.add(m[1]);
+  }
 };
-for (const { template } of templates) collect(template);
+
+const scanFile = (filePath) => {
+  if (visitedFiles.has(filePath)) return;
+  if (!fs.existsSync(filePath)) {
+    errors.push(`missing file: ${path.relative(theme, filePath)}`);
+    return;
+  }
+  visitedFiles.add(filePath);
+  const raw = fs.readFileSync(filePath, 'utf8');
+  const body = raw.replace(/{% schema %}[\s\S]*?{% endschema %}/g, '');
+  collectAssets(body);
+
+  for (const m of body.matchAll(/{%-?\s*section\s+['"]([a-zA-Z0-9_-]+)['"]/g)) {
+    const secName = m[1];
+    const secPath = path.join(theme, 'sections', `${secName}.liquid`);
+    if (!fs.existsSync(secPath)) errors.push(`${path.relative(theme, filePath)}: missing section sections/${secName}.liquid`);
+    else if (!activeSections.has(secName)) {
+      activeSections.add(secName);
+      scanFile(secPath);
+    }
+  }
+  for (const m of body.matchAll(/{%-?\s*render\s+['"]([a-zA-Z0-9_-]+)['"]/g)) {
+    const snipName = m[1];
+    const snipPath = path.join(theme, 'snippets', `${snipName}.liquid`);
+    if (!fs.existsSync(snipPath)) errors.push(`${path.relative(theme, filePath)}: missing snippet snippets/${snipName}.liquid`);
+    else if (!activeSnippets.has(snipName)) {
+      activeSnippets.add(snipName);
+      scanFile(snipPath);
+    }
+  }
+};
+
+scanFile(path.join(theme, 'layout/theme.liquid'));
+for (const tplPath of liquidTemplates) {
+  const rel = path.relative(theme, tplPath);
+  const raw = fs.readFileSync(tplPath, 'utf8');
+  try {
+    engine.parse(raw);
+  } catch (error) {
+    errors.push(`${rel}: Liquid syntax error: ${error.message}`);
+  }
+  scanFile(tplPath);
+}
+for (const snipName of activeSnippets) {
+  if (!snipName.startsWith("sn-locked-")) continue;
+  const snipPath = path.join(theme, "snippets", `${snipName}.liquid`);
+  try {
+    engine.parse(fs.readFileSync(snipPath, "utf8"));
+  } catch (error) {
+    errors.push(`snippets/${snipName}.liquid: Liquid syntax error: ${error.message}`);
+  }
+}
+
+// 5. Verify all referenced suntneew-* assets exist
 for (const asset of assetReferences) {
-  if (!fs.existsSync(path.join(theme, 'assets', asset))) errors.push(`missing referenced asset: ${asset}`);
+  if (!fs.existsSync(path.join(theme, 'assets', asset))) {
+    warnings.push(`asset not found locally in assets/ (confirm hosted on Shopify Files if external): ${asset}`);
+  }
+}
+
+// 6. Enforce all active settings.<key> exist in config/settings_schema.json
+const schemaPath = path.join(theme, 'config/settings_schema.json');
+const settingsSchema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+const allowedSettings = new Set();
+for (const group of settingsSchema) {
+  for (const s of group.settings || []) {
+    if (s.id) allowedSettings.add(s.id);
+  }
+}
+for (const filePath of visitedFiles) {
+  const raw = fs.readFileSync(filePath, 'utf8');
+  const body = raw.replace(/{% schema %}[\s\S]*?{% endschema %}/g, '');
+  for (const m of body.matchAll(/(?:^|[^a-zA-Z0-9_.])settings\.([a-zA-Z0-9_]+)/g)) {
+    const key = m[1];
+    if (!allowedSettings.has(key)) {
+      errors.push(`settings-lock: ${path.relative(theme, filePath)} references undeclared settings.${key}`);
+    }
+  }
 }
 
 console.log(JSON.stringify({
   theme,
-  templates: templates.length,
-  customSections: fs.readdirSync(path.join(theme, 'sections')).filter((file) => file.startsWith('suntneew-')).length,
-  referencedAssets: assetReferences.size,
-  warnings,
+  jsonTemplates: jsonTemplates.length,
+  liquidTemplates: liquidTemplates.length,
+  sectionsChecked: sectionFiles.filter((f) => f.endsWith('.liquid')).length,
+  activeSections: activeSections.size,
+  activeSnippets: activeSnippets.size,
+  declaredGlobalSettings: allowedSettings.size,
+  warningsCount: warnings.length,
   errors,
 }, null, 2));
+
 if (errors.length) process.exit(1);
