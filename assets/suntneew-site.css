@@ -1,9 +1,24 @@
 /* Global navigation for the product-series information architecture. */
+html,
+body {
+  overflow-x: clip;
+}
+
+.shopify-section--announcement-bar {
+  overflow-x: clip;
+}
+
 .shopify-section--announcement-bar .announcement-bar {
+  overflow-x: clip;
   padding-block: 8px;
   font-size: 12px;
   letter-spacing: .03em;
   line-height: 1.35;
+}
+
+.shopify-section--announcement-bar .announcement-bar__scrolling-list {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .header {
