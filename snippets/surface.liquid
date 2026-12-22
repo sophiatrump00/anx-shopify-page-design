@@ -23,8 +23,17 @@
   {%- capture class -%}{{ class }} bg-gradient{%- endcapture -%}
   {%- capture style -%}{{ style }} --gradient: {{ background_gradient }};{%- endcapture -%}
 {%- else -%}
+  {%- assign bg_rgb = background.rgb -%}
+  {%- if bg_rgb == blank and background contains '#' -%}
+    {%- assign bg_r = background | color_extract: 'red' -%}
+    {%- assign bg_g = background | color_extract: 'green' -%}
+    {%- assign bg_b = background | color_extract: 'blue' -%}
+    {%- assign bg_rgb = bg_r | append: ' ' | append: bg_g | append: ' ' | append: bg_b -%}
+  {%- elsif bg_rgb == blank -%}
+    {%- assign bg_rgb = background -%}
+  {%- endif -%}
   {%- capture class -%}{{ class }} bg-custom{%- endcapture -%}
-  {%- capture style -%}{{ style }} --background: {{ background.rgb }};{%- endcapture -%}
+  {%- capture style -%}{{ style }} --background: {{ bg_rgb }};{%- endcapture -%}
 {%- endif -%}
 
 {%- if background_blur_radius != blank and background_opacity < 100 -%}
@@ -33,8 +42,17 @@
 {%- endif -%}
 
 {%- unless text_color == 'rgba(0,0,0,0)' or text_color == blank -%}
+  {%- assign tc_rgb = text_color.rgb -%}
+  {%- if tc_rgb == blank and text_color contains '#' -%}
+    {%- assign tc_r = text_color | color_extract: 'red' -%}
+    {%- assign tc_g = text_color | color_extract: 'green' -%}
+    {%- assign tc_b = text_color | color_extract: 'blue' -%}
+    {%- assign tc_rgb = tc_r | append: ' ' | append: tc_g | append: ' ' | append: tc_b -%}
+  {%- elsif tc_rgb == blank -%}
+    {%- assign tc_rgb = text_color -%}
+  {%- endif -%}
   {%- capture class -%}{{ class }} text-custom {%- endcapture -%}
-  {%- capture style -%}{{ style }} --text-color: {{ text_color.rgb }};{%- endcapture -%}
+  {%- capture style -%}{{ style }} --text-color: {{ tc_rgb }};{%- endcapture -%}
 {%- endunless -%}
 
 {%- if class != blank -%}

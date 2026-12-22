@@ -44,23 +44,59 @@
 
     {%- capture class -%}{{ class }} bg-gradient{%- endcapture -%}
     {%- capture style_attributes -%}{{ style_attributes }} --gradient: {{ background_gradient }}; --background: {{ gradient_first_stop[0] }} {{ gradient_first_stop[1] }} {{ gradient_first_stop[2] }};{%- endcapture -%}
-  {%- else -%}
+    {%- else -%}
+    {%- assign bg_rgb = background.rgb -%}
+    {%- if bg_rgb == blank and background contains '#' -%}
+      {%- assign bg_r = background | color_extract: 'red' -%}
+      {%- assign bg_g = background | color_extract: 'green' -%}
+      {%- assign bg_b = background | color_extract: 'blue' -%}
+      {%- assign bg_rgb = bg_r | append: ' ' | append: bg_g | append: ' ' | append: bg_b -%}
+    {%- elsif bg_rgb == blank -%}
+      {%- assign bg_rgb = background -%}
+    {%- endif -%}
     {%- capture class -%}{{ class }} bg-custom{%- endcapture -%}
-    {%- capture style_attributes -%}{{ style_attributes }} --background: {{ background.rgb }};{%- endcapture -%}
+    {%- capture style_attributes -%}{{ style_attributes }} --background: {{ bg_rgb }};{%- endcapture -%}
   {%- endif -%}
 {%- endif -%}
 
 {%- unless text_color == 'rgba(0,0,0,0)' or text_color == blank -%}
+  {%- assign tc_rgb = text_color.rgb -%}
+  {%- if tc_rgb == blank and text_color contains '#' -%}
+    {%- assign tc_r = text_color | color_extract: 'red' -%}
+    {%- assign tc_g = text_color | color_extract: 'green' -%}
+    {%- assign tc_b = text_color | color_extract: 'blue' -%}
+    {%- assign tc_rgb = tc_r | append: ' ' | append: tc_g | append: ' ' | append: tc_b -%}
+  {%- elsif tc_rgb == blank -%}
+    {%- assign tc_rgb = text_color -%}
+  {%- endif -%}
   {%- capture class -%}{{ class }} text-custom{%- endcapture -%}
-  {%- capture style_attributes -%}{{ style_attributes }} --text-color: {{ text_color.rgb }};{%- endcapture -%}
+  {%- capture style_attributes -%}{{ style_attributes }} --text-color: {{ tc_rgb }};{%- endcapture -%}
 {%- endunless -%}
 
 {%- unless input_background == 'rgba(0,0,0,0)' or input_background == blank -%}
-  {%- capture style_attributes -%}{{ style_attributes }} --input-background: {{ input_background.rgb }};{%- endcapture -%}
+  {%- assign ibg_rgb = input_background.rgb -%}
+  {%- if ibg_rgb == blank and input_background contains '#' -%}
+    {%- assign ibg_r = input_background | color_extract: 'red' -%}
+    {%- assign ibg_g = input_background | color_extract: 'green' -%}
+    {%- assign ibg_b = input_background | color_extract: 'blue' -%}
+    {%- assign ibg_rgb = ibg_r | append: ' ' | append: ibg_g | append: ' ' | append: ibg_b -%}
+  {%- elsif ibg_rgb == blank -%}
+    {%- assign ibg_rgb = input_background -%}
+  {%- endif -%}
+  {%- capture style_attributes -%}{{ style_attributes }} --input-background: {{ ibg_rgb }};{%- endcapture -%}
 {%- endunless -%}
 
 {%- unless input_text_color == 'rgba(0,0,0,0)' or input_text_color == blank -%}
-  {%- capture style_attributes -%}{{ style_attributes }} --input-text-color: {{ input_text_color.rgb }};{%- endcapture -%}
+  {%- assign itc_rgb = input_text_color.rgb -%}
+  {%- if itc_rgb == blank and input_text_color contains '#' -%}
+    {%- assign itc_r = input_text_color | color_extract: 'red' -%}
+    {%- assign itc_g = input_text_color | color_extract: 'green' -%}
+    {%- assign itc_b = input_text_color | color_extract: 'blue' -%}
+    {%- assign itc_rgb = itc_r | append: ' ' | append: itc_g | append: ' ' | append: itc_b -%}
+  {%- elsif itc_rgb == blank -%}
+    {%- assign itc_rgb = input_text_color -%}
+  {%- endif -%}
+  {%- capture style_attributes -%}{{ style_attributes }} --input-text-color: {{ itc_rgb }};{%- endcapture -%}
 {%- endunless -%}
 
 {%- if class != blank -%}

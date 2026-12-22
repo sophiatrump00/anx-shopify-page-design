@@ -1,0 +1,93 @@
+{%- if collection != blank and collection.products_count > 0 -%}
+  {%- assign scroll_area_id = 'scroll-area-' | append: section_id -%}
+  {%- assign display_count = products_count | default: 4 | times: 1 -%}
+  <section id="shopify-section-{{ section_id }}" class="shopify-section shopify-section--featured-collection">
+    <style>
+      #shopify-section-{{ section_id }} {
+        --section-background-hash: 0;
+      }
+
+      #shopify-section-{{ section_id }} + * {
+        --previous-section-background-hash: 0;
+      }
+
+      #shopify-section-{{ section_id }} .product-list {
+        --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+        --product-list-items-per-row: 1;
+        --product-list-carousel-item-width: 74vw;
+        --product-list-grid: auto / auto-flow var(--product-list-carousel-item-width);
+      }
+
+      @media screen and (min-width: 700px) {
+        #shopify-section-{{ section_id }} .product-list {
+          --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+          --product-list-items-per-row: 2;
+          --product-list-carousel-item-width: 36vw;
+        }
+      }
+
+      @media screen and (min-width: 1000px) {
+        #shopify-section-{{ section_id }} .product-list {
+          --product-list-items-per-row: 4;
+          --product-list-carousel-item-width: calc(var(--container-inner-width) / 4 - (var(--product-list-column-gap) / 4 * 3));
+        }
+      }
+    </style>
+
+    <div{% if anchor_id != blank %} id="{{ anchor_id | handle }}"{% endif %} class="section section-blends section-full text-custom" style="--text-color: 24 35 48;">
+      <div class="section-stack">
+        <div class="sn-shop-loop-carousel">
+          <div class="sn-shop-section-header-row">
+            <section-header class="section-header">
+              <div class="prose">
+                {%- if subheading != blank -%}
+                  <p class="subheading">{{- subheading | escape -}}</p>
+                {%- endif -%}
+                {%- if title != blank -%}
+                  <h2 class="h2" reveal-on-scroll="true">
+                    <span class="text-custom" style="--text-color: 233 84 22;"><split-lines>{{ title | strip | escape }}</split-lines></span>
+                  </h2>
+                {%- endif -%}
+              </div>
+            </section-header>
+            <div class="sn-shop-loop-carousel__controls">
+              <button type="button" class="sn-shop-loop-carousel__arrow sn-shop-loop-carousel__arrow--prev" data-shop-carousel-prev aria-controls="{{ scroll_area_id }}" aria-label="{{ 'general.accessibility.previous' | t | escape }}">
+                {%- render 'icon' with 'chevron-left', direction_aware: true -%}
+              </button>
+              <button type="button" class="sn-shop-loop-carousel__arrow sn-shop-loop-carousel__arrow--next" data-shop-carousel-next aria-controls="{{ scroll_area_id }}" aria-label="{{ 'general.accessibility.next' | t | escape }}">
+                {%- render 'icon' with 'chevron-right', direction_aware: true -%}
+              </button>
+            </div>
+          </div>
+
+          <div class="sn-shop-loop-carousel__track">
+            <scroll-carousel
+              selector="product-card"
+              id="{{ scroll_area_id }}"
+              class="scroll-area bleed {% if display_count > 4 %}is-scrollable{% endif %}"
+            >
+              <reveal-items selector=".product-list > *">
+                <product-list class="product-list">
+                  {%- for product in collection.products limit: display_count -%}
+                    {%- render 'product-card',
+                      product: product,
+                      stacked: false,
+                      position: forloop.index,
+                      background: '#FFFFFF',
+                      text_color: '#182330',
+                      show_badges: true,
+                      shop_card: true,
+                      section_id: section_id,
+                      products_per_row_desktop: 4,
+                      products_per_row_mobile: '1'
+                    -%}
+                  {%- endfor -%}
+                </product-list>
+              </reveal-items>
+            </scroll-carousel>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}

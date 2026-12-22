@@ -1,24 +1,63 @@
-{%- comment -%}Code-locked US Liquid template{%- endcomment -%}
-<section class="sn-shop-nav"><div class="sn-shell"><header class="sn-heading"><div><p class="sn-heading__eyebrow">SHOP ALL</p><h2>Explore SuntNeew</h2></div></header><div class="sn-shop-nav__links"><a class="sn-shop-nav__link" href="#"><strong>LiFePO4 Batteries</strong></a><a class="sn-shop-nav__link" href="#"><strong>Jump Starters</strong></a></div></div></section>
-{%- assign fc_col = collections['rv-batteries'] -%}
-{%- if fc_col != blank and fc_col.products_count > 0 -%}
-<section class="section-spacing"><div class="container"><div class="section-stack">
-  <div class="section-header"><h2 class="h2">LiFePO4 Batteries</h2><a href="{{ fc_col.url }}" class="link-faded">View all</a></div>
-  <product-list class="product-list" style="--product-list-items-per-row: 3;">
-    {%- for product in fc_col.products limit: 12 -%}
-      {%- render 'product-card', product: product, stacked: true, show_badges: true -%}
-    {%- endfor -%}
-  </product-list>
-</div></div></section>
-{%- endif -%}
-{%- assign fc_col = collections['jump-starters'] -%}
-{%- if fc_col != blank and fc_col.products_count > 0 -%}
-<section class="section-spacing"><div class="container"><div class="section-stack">
-  <div class="section-header"><h2 class="h2">Jump Starters</h2><a href="{{ fc_col.url }}" class="link-faded">View all</a></div>
-  <product-list class="product-list" style="--product-list-items-per-row: 3;">
-    {%- for product in fc_col.products limit: 12 -%}
-      {%- render 'product-card', product: product, stacked: true, show_badges: true -%}
-    {%- endfor -%}
-  </product-list>
-</div></div></section>
-{%- endif -%}
+{%- comment -%}Code-locked US Liquid template restoring pre-lockdown Shop layout{%- endcomment -%}
+{{ 'suntneew-shop.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'suntneew-shop.js' | asset_url }}" defer></script>
+
+{%- assign rv_collection = collections['rv-batteries'] -%}
+{%- assign jump_collection = collections['jump-starters'] -%}
+
+<section id="shopify-section-sn-shop-navigation" class="shopify-section shopify-section--suntneew-shop-navigation">
+  <suntneew-shop-navigation class="sn-shop-nav">
+    <nav class="sn-shop-nav__bar" aria-label="Shop categories">
+      <div class="sn-shop-nav__bar-inner">
+        <h1 class="sn-shop-nav__current" style="margin:0;font:inherit;" aria-current="page">All Products</h1>
+        {%- if rv_collection != blank -%}
+          <a href="{{ rv_collection.url }}">LiFePO4 Batteries</a>
+        {%- endif -%}
+        {%- if jump_collection != blank -%}
+          <a href="{{ jump_collection.url }}">Jump Starters</a>
+        {%- endif -%}
+      </div>
+    </nav>
+
+    <div class="sn-shop-nav__catalog" id="sn-shop-catalog-sn-shop-navigation">
+      <div class="sn-shop-nav__tiles-wrap">
+        <div class="sn-shop-nav__tiles">
+          {%- if rv_collection != blank -%}
+            <a class="sn-shop-nav__tile" href="{{ rv_collection.url }}">
+              <span class="sn-shop-nav__tile-media">
+                <img src="{{ 'suntneew-shop-white-g31.jpg' | asset_url }}" alt="LiFePO4 Batteries" width="1200" height="1200" loading="eager">
+              </span>
+              <span class="sn-shop-nav__tile-label">LiFePO4 Batteries</span>
+            </a>
+          {%- endif -%}
+          {%- if jump_collection != blank -%}
+            <a class="sn-shop-nav__tile" href="{{ jump_collection.url }}">
+              <span class="sn-shop-nav__tile-media">
+                <img src="{{ 'suntneew-shop-white-kb700.jpg' | asset_url }}" alt="Jump Starters" width="1200" height="1200" loading="eager">
+              </span>
+              <span class="sn-shop-nav__tile-label">Jump Starters</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </suntneew-shop-navigation>
+</section>
+
+{%- render 'sn-locked-shop-collection',
+  collection: rv_collection,
+  section_id: 'sn-shop-rv',
+  anchor_id: 'shop-rv-batteries',
+  subheading: '12.8V LiFePO4 power',
+  title: 'LiFePO4 Batteries',
+  products_count: 4
+-%}
+
+{%- render 'sn-locked-shop-collection',
+  collection: jump_collection,
+  section_id: 'sn-shop-jump',
+  anchor_id: 'shop-jump-starters',
+  subheading: 'Roadside readiness',
+  title: 'Jump Starters',
+  products_count: 8
+-%}

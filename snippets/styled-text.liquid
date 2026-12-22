@@ -37,7 +37,16 @@
     if gradient != blank
       echo '--gradient: ' | append: gradient
     elsif text_color != blank and text_color != 'rgba(0,0,0,0)'
-      echo '--text-color: ' | append: text_color.rgb | append: ';'
+      assign st_text_rgb = text_color.rgb
+      if st_text_rgb == blank and text_color contains '#'
+        assign st_r = text_color | color_extract: 'red'
+        assign st_g = text_color | color_extract: 'green'
+        assign st_b = text_color | color_extract: 'blue'
+        assign st_text_rgb = st_r | append: ' ' | append: st_g | append: ' ' | append: st_b
+      elsif st_text_rgb == blank
+        assign st_text_rgb = text_color
+      endif
+      echo '--text-color: ' | append: st_text_rgb | append: ';'
     endif
   endcapture
 -%}
