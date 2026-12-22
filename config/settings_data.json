@@ -4,6 +4,25 @@
     "text_font": "barlow_n4",
     "favicon": "shopify://shop_images/suntneew-eu-favicon-512.png",
     "content_for_index": [],
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "blocks": {},
+        "block_order": [],
+        "settings": {
+          "enable_sticky": false,
+          "show_on_homepage_only": false,
+          "navigation_mode": "arrows",
+          "autoplay": false,
+          "cycle_speed": 6,
+          "scrolling_speed": 14,
+          "text_size": "text-xs",
+          "background": "#111111",
+          "background_gradient": "",
+          "text_color": "#FFFFFF"
+        }
+      }
+    },
     "blocks": {
       "14060646107696862457": {
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",

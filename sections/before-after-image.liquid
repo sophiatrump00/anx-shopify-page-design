@@ -48,7 +48,7 @@
     <div class="section-stack__main">
       <div {% render 'surface', class: 'before-after shadow', text_color: section.settings.before_text_color %}>
         <div {% render 'surface', class: 'before-after__before-image', text_color: section.settings.before_text_color %}>
-          {%- capture sizes -%}(max-width: 999px) 100vw, {% if text_position == 'center' and section.settings.expand_image %}min({{ settings.page_width }}px, 100vw){% else %}1000px{% endif %}{%- endcapture -%}
+          {%- capture sizes -%}(max-width: 999px) 100vw, {% if text_position == 'center' and section.settings.expand_image %}min(1440px, 100vw){% else %}1000px{% endif %}{%- endcapture -%}
 
           {%- if section.settings.before_image != blank -%}
             <picture>
@@ -288,6 +288,12 @@
       "id": "drag_cursor_color",
       "label": "Drag cursor color",
       "default": "#000000"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before/after image",
+      "category": "Media"
     }
   ]
 }

@@ -82,7 +82,7 @@
             {%- if block.type == 'image' -%}
               {%- if block.settings.image != blank -%}
                 {%- assign width_ratio = 100.0 | divided_by: block.settings.media_width -%}
-                {%- assign maximum_image_width = settings.page_width | divided_by: width_ratio -%}
+                {%- assign maximum_image_width = 1440 | divided_by: width_ratio -%}
 
                 {%- capture sizes -%}(max-width: 999px) 100vw, min({{ maximum_image_width | ceil }}px, {{ block.settings.media_width }}vw){% endcapture %}
 
@@ -146,7 +146,7 @@
                       ></iframe>
                     {%- elsif block.settings.external_video_url.type == 'vimeo' -%}
                       <iframe
-                        src="https://player.vimeo.com/video/{{ block.settings.external_video_url.id }}?autoplay=1&autopause=1&background={% if block.settings.autoplay %}1{% else %}0{% endif %}&loop=1&muted={% if block.settings.autoplay %}1{% else %}0{% endif %}&transparent=0&responsive=1&portrait=0&title=0&byline=0&color={{ settings.text_color | remove_first: '#' }}"
+                        src="https://player.vimeo.com/video/{{ block.settings.external_video_url.id }}?autoplay=1&autopause=1&background={% if block.settings.autoplay %}1{% else %}0{% endif %}&loop=1&muted={% if block.settings.autoplay %}1{% else %}0{% endif %}&transparent=0&responsive=1&portrait=0&title=0&byline=0&color={{ '#1A1A1A' | remove_first: '#' }}"
                         allow="autoplay; encrypted-media;"
                         allowfullscreen="allowfullscreen"
                       ></iframe>
@@ -161,9 +161,9 @@
           <div
             {% render 'surface',
               class: content_class,
-              background: block.settings.background,
-              background_gradient: block.settings.background_gradient,
-              text_color: block.settings.text_color
+              background: block.'#F4F4F1',
+              background_gradient: block.'#F4F4F1'_gradient,
+              text_color: block.'#1A1A1A'
             %}
           >
             <div class="prose break-all {{ block.settings.text_position }}" reveal-on-scroll="true">
@@ -1191,6 +1191,17 @@
           "type": "color",
           "id": "button_text_color",
           "label": "Button text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media with text",
+      "category": "Media",
+      "blocks": [
+        {
+          "type": "image"
         }
       ]
     }
