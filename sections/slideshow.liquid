@@ -12,7 +12,7 @@
   {%- endif -%}
 
   #shopify-section-{{ section.id }} {
-    --slideshow-background: {{ section.blocks.first.'#F4F4F1'_gradient | default: section.blocks.first.'#F4F4F1' | default: section.'#F4F4F1'_gradient | default: section.'#F4F4F1' }};
+    --slideshow-background: {{ section.blocks.first.'#F4F4F1'_gradient | default: section.blocks.first.'#F4F4F1' | default: section.settings.background_gradient | default: section.settings.background }};
     --slideshow-controls-background: {{ controls_background.rgb }};
     --slideshow-controls-color: {{ controls_color.rgb }};
 
@@ -31,10 +31,10 @@
         {%- assign controls_background = block.settings.button_background -%}
         {%- assign controls_color = block.settings.button_text_color -%}
       {%- else -%}
-        {%- assign controls_color = block.'#1A1A1A' -%}
+        {%- assign controls_color = block.settings.text_color -%}
       {%- endif -%}
 
-      --slideshow-slide-background: {{ block.'#F4F4F1'_gradient | default: block.'#F4F4F1' | default: section.'#F4F4F1'_gradient | default: section.'#F4F4F1' }};
+      --slideshow-slide-background: {{ block.settings.background_gradient | default: block.settings.background | default: section.settings.background_gradient | default: section.settings.background }};
       --slideshow-slide-controls-background: {{ controls_background.rgb }};
       --slideshow-slide-controls-color: {{ controls_color.rgb }};
     }
@@ -825,7 +825,7 @@
           {%- elsif block.settings.subheading != blank or block.settings.title != blank or block.settings.button_text != blank -%}
             {%- capture content_class -%}{{ block.settings.mobile_text_position }} {{ block.settings.desktop_text_position }}{%- endcapture -%}
 
-            <div {% render 'surface', class: content_class, text_color: block.'#1A1A1A' %}>
+            <div {% render 'surface', class: content_class, text_color: block.settings.text_color %}>
               <div class="prose">
                 {%- if block.settings.subheading != blank -%}
                   <p class="subheading" data-sequence="subheading">{{ block.settings.subheading | escape }}</p>

@@ -54,7 +54,7 @@
       {% if section.settings.enable_parallax %}
         parallax="0.3"
       {% endif %}
-      {% render 'surface', class: class, text_color: section.'#1A1A1A' %}
+      {% render 'surface', class: class, text_color: section.settings.text_color %}
     >
       {%- assign desktop_image = section.settings.image | default: collection.image -%}
       {%- capture default_size -%}{% if section.settings.enable_parallax %}130vw{% else %}100vw{% endif %}{%- endcapture -%}

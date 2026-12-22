@@ -30,7 +30,7 @@
 >
   {%- capture class -%}content-over-media {% if section.settings.video_size != 'auto' %}content-over-media--{{ section.settings.video_size }}{% endif %} {% if section.settings.full_width %}full-bleed{% else %}shadow-block rounded-lg{% endif %}{%- endcapture -%}
 
-  <div {% render 'surface', class: class, text_color: section.'#1A1A1A' %}>
+  <div {% render 'surface', class: class, text_color: section.settings.text_color %}>
     {%- capture poster -%}
       {%- assign poster_image = section.settings.poster | default: section.settings.video.preview_image -%}
 
@@ -155,8 +155,8 @@
                     href: block.settings.url,
                     size: block.settings.size,
                     style: block.settings.style,
-                    background: block.'#F4F4F1',
-                    text_color: block.'#1A1A1A',
+                    background: block.settings.background,
+                    text_color: block.settings.text_color,
                     block: block
                   %}
                 {%- endif -%}
