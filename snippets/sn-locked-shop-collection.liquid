@@ -44,8 +44,8 @@
                   <p class="subheading">{{- subheading | escape -}}</p>
                 {%- endif -%}
                 {%- if title != blank -%}
-                  <h2 class="h2" reveal-on-scroll="true">
-                    <span class="text-custom" style="--text-color: 233 84 22;"><split-lines>{{ title | strip | escape }}</split-lines></span>
+                  <h2 class="h2">
+                    <span class="text-custom" style="--text-color: 233 84 22;">{{ title | strip | escape }}</span>
                   </h2>
                 {%- endif -%}
               </div>

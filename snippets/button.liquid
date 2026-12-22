@@ -59,18 +59,36 @@
 
 {%- capture style_attribute -%}
   {%- if background != blank and background != 'rgba(0,0,0,0)' -%}
-    --button-background: {{ background.rgb }} / var(--button-background-opacity, 1);
+    {%- assign btn_bg_rgb = background.rgb -%}
+    {%- if btn_bg_rgb == blank and background contains '#' -%}
+      {%- assign btn_bg_r = background | color_extract: 'red' -%}
+      {%- assign btn_bg_g = background | color_extract: 'green' -%}
+      {%- assign btn_bg_b = background | color_extract: 'blue' -%}
+      {%- assign btn_bg_rgb = btn_bg_r | append: ' ' | append: btn_bg_g | append: ' ' | append: btn_bg_b -%}
+    {%- elsif btn_bg_rgb == blank -%}
+      {%- assign btn_bg_rgb = background -%}
+    {%- endif -%}
+    --button-background: {{ btn_bg_rgb }} / var(--button-background-opacity, 1);
 
     {%- if style != 'outline' -%}
-      --button-outline-color: {{ background.rgb }};
+      --button-outline-color: {{ btn_bg_rgb }};
     {%- endif -%}
   {%- endif -%}
 
   {%- if text_color != blank and text_color != 'rgba(0,0,0,0)' -%}
-    --button-text-color: {{ text_color.rgb }};
+    {%- assign btn_tc_rgb = text_color.rgb -%}
+    {%- if btn_tc_rgb == blank and text_color contains '#' -%}
+      {%- assign btn_tc_r = text_color | color_extract: 'red' -%}
+      {%- assign btn_tc_g = text_color | color_extract: 'green' -%}
+      {%- assign btn_tc_b = text_color | color_extract: 'blue' -%}
+      {%- assign btn_tc_rgb = btn_tc_r | append: ' ' | append: btn_tc_g | append: ' ' | append: btn_tc_b -%}
+    {%- elsif btn_tc_rgb == blank -%}
+      {%- assign btn_tc_rgb = text_color -%}
+    {%- endif -%}
+    --button-text-color: {{ btn_tc_rgb }};
 
     {%- if style == 'outline' -%}
-      --button-outline-color: {{ text_color.rgb }};
+      --button-outline-color: {{ btn_tc_rgb }};
     {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}

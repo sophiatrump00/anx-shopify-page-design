@@ -1,6 +1,16 @@
 {%- render 'section-spacing-collapsing' -%}
 
-{%- if true and collection.filters.size > 0 -%}
+{%- assign mc_is_series_home = false -%}
+{%- if template.suffix == 'series-home' -%}
+  {%- assign mc_is_series_home = true -%}
+{%- endif -%}
+{%- assign mc_show_sort_by = true -%}
+{%- assign mc_filter_layout = 'sidebar' -%}
+{%- if mc_is_series_home -%}
+  {%- assign show_filters = false -%}
+  {%- assign mc_show_sort_by = false -%}
+  {%- assign mc_filter_layout = 'drawer' -%}
+{%- elsif collection.filters.size > 0 -%}
   {%- assign show_filters = true -%}
 {%- else -%}
   {%- assign show_filters = false -%}
@@ -32,14 +42,14 @@
 
   @media screen and (min-width: 1000px) {
     #shopify-section-{{ section.id }} {
-      --product-list-items-per-row: {% if 'sidebar' == 'sidebar' %}2{% else %}{{ 3 | at_most: 3 }}{% endif %};
+      --product-list-items-per-row: {% if mc_filter_layout == 'sidebar' %}2{% else %}{{ 3 | at_most: 3 }}{% endif %};
       --product-list-promo-grid-column: span 2;
     }
   }
 
   @media screen and (min-width: 1200px) {
     #shopify-section-{{ section.id }} {
-      --product-list-items-per-row: {% if 'sidebar' == 'sidebar' %}{{ 3 | at_most: 3 }}{% else %}{{ 3 }}{% endif %};
+      --product-list-items-per-row: {% if mc_filter_layout == 'sidebar' %}{{ 3 | at_most: 3 }}{% else %}{{ 3 }}{% endif %};
     }
   }
 
@@ -108,31 +118,31 @@
 
       {%- assign visible_products_count = collection.products_count | minus: hidden_products_count -%}
 
-      <div class="collection {% if show_filters %}collection--filters-{{ 'sidebar' | escape }}{% endif %}">
-        {%- if show_filters or true -%}
+      <div class="collection {% if show_filters %}collection--filters-{{ mc_filter_layout | escape }}{% endif %}">
+        {%- if show_filters or mc_show_sort_by -%}
           {%- comment -%}
             IMPLEMENTATION NOTE: we have to output the drawer no matter what, as it is used on mobile (all the time) or desktop (when in drawer mode)
           {%- endcomment -%}
 
           <facet-drawer header-bordered id="facets-drawer" class="facets-drawer drawer" open-from="left">
             <p class="h5" slot="header">{{ 'collection.faceting.filters' | t }}</p>
-            {%- render 'facets-vertical', results: collection, show_filters: show_filters, show_sort_by: true, update_on_change: false -%}
+            {%- render 'facets-vertical', results: collection, show_filters: show_filters, show_sort_by: mc_show_sort_by, update_on_change: false -%}
           </facet-drawer>
 
-          {%- if 'sidebar' == 'horizontal' -%}
-            {%- render 'collection-top-bar', results: collection, show_filters: show_filters, show_active_filters: show_filters, show_sort_by: true -%}
+          {%- if mc_filter_layout == 'horizontal' -%}
+            {%- render 'collection-top-bar', results: collection, show_filters: show_filters, show_active_filters: show_filters, show_sort_by: mc_show_sort_by -%}
           {%- else -%}
-            {%- render 'collection-top-bar', results: collection, show_filters: false, show_active_filters: show_filters, show_sort_by: true -%}
+            {%- render 'collection-top-bar', results: collection, show_filters: false, show_active_filters: show_filters, show_sort_by: mc_show_sort_by -%}
           {%- endif -%}
 
           {%- comment -%}We also need to render the button, that is floating on mobile{%- endcomment -%}
-          {%- if show_filters or true -%}
+          {%- if show_filters or mc_show_sort_by -%}
             {%- capture content_key -%}
-              {%- if show_filters and true -%}
+              {%- if show_filters and mc_show_sort_by -%}
                 collection.faceting.filter_and_sort
-              {%- elsif show_filters and true == false -%}
+              {%- elsif show_filters and mc_show_sort_by == false -%}
                 collection.faceting.filter_button
-              {%- elsif show_filters == false and true -%}
+              {%- elsif show_filters == false and mc_show_sort_by -%}
                 collection.faceting.sort_by
               {%- endif -%}
             {%- endcapture -%}
@@ -152,7 +162,7 @@
           {%- endif -%}
         {%- endif -%}
 
-        {%- if show_filters and 'sidebar' == 'sidebar' -%}
+        {%- if show_filters and mc_filter_layout == 'sidebar' -%}
           <div class="collection__facets">
             <safe-sticky class="collection__facets-scroller">
               {%- render 'facets-vertical', results: collection, show_filters: true, show_sort_by: false, update_on_change: true -%}

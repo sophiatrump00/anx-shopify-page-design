@@ -175,6 +175,11 @@
 
     <main role="main" id="main" class="anchor">
       {{ content_for_layout }}
+      {%- if request.page_type == 'product' -%}
+        {%- unless template.suffix == blank or template.suffix == 'ad19' or template.suffix == 'home-vh' or template.suffix == 'home-wl5a' or template.suffix == 'home-wl10b' or template.suffix == 'pre-order' -%}
+          {%- section 'suntneew-quick-buy' -%}
+        {%- endunless -%}
+      {%- endif -%}
 
       {%- comment -%}
         IMPLEMENTATION NOTE: due to the very complex logic of margin/padding collapsing in Impact, the footer group is

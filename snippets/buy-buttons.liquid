@@ -101,6 +101,30 @@
         text_color: atc_button_text_color
       -%}
 
+      {%- assign pay_bg_rgb = '' -%}
+      {%- if payment_button_background != blank and payment_button_background != 'rgba(0,0,0,0)' -%}
+        {%- assign pay_bg_rgb = payment_button_background.rgb -%}
+        {%- if pay_bg_rgb == blank and payment_button_background contains '#' -%}
+          {%- assign pay_bg_r = payment_button_background | color_extract: 'red' -%}
+          {%- assign pay_bg_g = payment_button_background | color_extract: 'green' -%}
+          {%- assign pay_bg_b = payment_button_background | color_extract: 'blue' -%}
+          {%- assign pay_bg_rgb = pay_bg_r | append: ' ' | append: pay_bg_g | append: ' ' | append: pay_bg_b -%}
+        {%- elsif pay_bg_rgb == blank -%}
+          {%- assign pay_bg_rgb = payment_button_background -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- assign pay_tc_rgb = '' -%}
+      {%- if payment_button_text_color != blank and payment_button_text_color != 'rgba(0,0,0,0)' -%}
+        {%- assign pay_tc_rgb = payment_button_text_color.rgb -%}
+        {%- if pay_tc_rgb == blank and payment_button_text_color contains '#' -%}
+          {%- assign pay_tc_r = payment_button_text_color | color_extract: 'red' -%}
+          {%- assign pay_tc_g = payment_button_text_color | color_extract: 'green' -%}
+          {%- assign pay_tc_b = payment_button_text_color | color_extract: 'blue' -%}
+          {%- assign pay_tc_rgb = pay_tc_r | append: ' ' | append: pay_tc_g | append: ' ' | append: pay_tc_b -%}
+        {%- elsif pay_tc_rgb == blank -%}
+          {%- assign pay_tc_rgb = payment_button_text_color -%}
+        {%- endif -%}
+      {%- endif -%}
       {%- if show_suntneew_purchase_panel -%}
         <button
           type="button"
@@ -108,8 +132,8 @@
           form="{{ form_id }}"
           data-suntneew-buy-now
           {% if button_disabled %}disabled{% endif %}
-          {% if payment_button_background != blank and payment_button_background != 'rgba(0,0,0,0)' or payment_button_text_color != blank and payment_button_text_color != 'rgba(0,0,0,0)' %}
-            style="{% if payment_button_background != blank and payment_button_background != 'rgba(0,0,0,0)' %}--button-background: {{ payment_button_background.rgb }} / var(--button-background-opacity, 1); --button-outline-color: {{ payment_button_background.rgb }};{% endif %}{% if payment_button_text_color != blank and payment_button_text_color != 'rgba(0,0,0,0)' %} --button-text-color: {{ payment_button_text_color.rgb }};{% endif %}"
+          {% if pay_bg_rgb != blank or pay_tc_rgb != blank %}
+            style="{% if pay_bg_rgb != blank %}--button-background: {{ pay_bg_rgb }} / var(--button-background-opacity, 1); --button-outline-color: {{ pay_bg_rgb }};{% endif %}{% if pay_tc_rgb != blank %} --button-text-color: {{ pay_tc_rgb }};{% endif %}"
           {% endif %}
         >
           Buy Now
@@ -123,12 +147,12 @@
               display: none;
             {%- endunless -%}
 
-            {%- if payment_button_background != blank and payment_button_background != 'rgba(0,0,0,0)' -%}
-              --button-background: {{ payment_button_background.rgb }};
+            {%- if pay_bg_rgb != blank -%}
+              --button-background: {{ pay_bg_rgb }};
             {%- endif -%}
 
-            {%- if payment_button_text_color != blank and payment_button_text_color != 'rgba(0,0,0,0)' -%}
-              --button-text-color: {{ payment_button_text_color.rgb }};
+            {%- if pay_tc_rgb != blank -%}
+              --button-text-color: {{ pay_tc_rgb }};
             {%- endif -%}
           }
         </style>

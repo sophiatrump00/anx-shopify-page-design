@@ -109,6 +109,18 @@
     {%- case product.handle -%}
       {%- when 'suntneew-a20-jump-starter-8000mah' -%}{%- assign shop_card_color_assets = 'orange:suntneew-shop-white-a20.jpg,red:suntneew-shop-white-a20-red.jpg' -%}
     {%- endcase -%}
+    {%- if shop_card_color_assets != blank -%}
+      {%- assign active_color_title = product.selected_or_first_available_variant.title | downcase -%}
+      {%- assign shop_color_pairs = shop_card_color_assets | split: ',' -%}
+      {%- for shop_color_pair in shop_color_pairs -%}
+        {%- assign shop_color_parts = shop_color_pair | split: ':' -%}
+        {%- assign shop_color_key = shop_color_parts[0] | strip | downcase -%}
+        {%- if active_color_title contains shop_color_key -%}
+          {%- assign shop_card_asset = shop_color_parts[1] | strip -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
   {%- endif -%}
 
   {%- if product.media.size > 0 or shop_card_media != blank -%}
@@ -227,13 +239,34 @@
       {%- assign shop_use_case = product.metafields.custom.suntneew_use_case.value | first -%}
       {%- assign shop_engine = product.metafields.custom.suntneew_engine_coverage.value | first -%}
       {%- assign shop_form_factor = product.metafields.custom.suntneew_form_factor.value | first -%}
-      {%- assign shop_highlight_one = shop_capacity | default: shop_system | default: shop_use_case | default: 'Everyday power' -%}
-      {%- assign shop_highlight_two = shop_engine | default: shop_form_factor | default: shop_use_case | default: 'Ready for the road' -%}
+      {%- assign shop_fallback_one = 'Everyday power' -%}
+      {%- assign shop_fallback_two = 'Ready for the road' -%}
+      {%- assign shop_fallback_three = 'Built for real life' -%}
+      {%- case product.handle -%}
+        {%- when 'suntneew-kb700-fan-jump-starter-7-200mah' -%}
+          {%- assign shop_fallback_one = '7,200mAh · 1,000A Peak' -%}
+          {%- assign shop_fallback_two = '105,000 RPM 3-Speed Blower' -%}
+          {%- assign shop_fallback_three = '2-in-1 Jump Starter & Duster' -%}
+        {%- when 'suntneew-oj02-obd2-jump-starter' -%}
+          {%- assign shop_fallback_one = '1,500A Peak Jump Starter' -%}
+          {%- assign shop_fallback_two = '9 Built-In OBD2 Functions' -%}
+          {%- assign shop_fallback_three = '12 Languages · 36W USB-A' -%}
+        {%- when 'suntneew-m7-4000a-jump-starter-air-compressor' -%}
+          {%- assign shop_fallback_one = '12,000mAh · 4,000A Peak' -%}
+          {%- assign shop_fallback_two = 'Up to 8.0L Gas / 5.0L Diesel' -%}
+          {%- assign shop_fallback_three = '150 PSI Air Compressor' -%}
+        {%- when 'suntneew-b21ap-5000a-jump-starter-air-compressor' -%}
+          {%- assign shop_fallback_one = '20,000mAh · 5,000A Peak' -%}
+          {%- assign shop_fallback_two = 'Up to 9.0L Gas / 6.0L Diesel' -%}
+          {%- assign shop_fallback_three = '150 PSI Compressor · 45W PD' -%}
+      {%- endcase -%}
+      {%- assign shop_highlight_one = shop_capacity | default: shop_system | default: shop_use_case | default: shop_fallback_one -%}
+      {%- assign shop_highlight_two = shop_engine | default: shop_form_factor | default: shop_use_case | default: shop_fallback_two -%}
       {%- if product.metafields.custom.suntneew_bluetooth_monitoring.value == true -%}
         {%- assign shop_highlight_three = 'Bluetooth monitoring' -%}
         {%- assign shop_highlight_three_icon = 'picto-bluetooth' -%}
       {%- else -%}
-        {%- assign shop_highlight_three = shop_use_case | default: shop_system | default: 'Built for real life' -%}
+        {%- assign shop_highlight_three = shop_use_case | default: shop_system | default: shop_fallback_three -%}
         {%- assign shop_highlight_three_icon = 'picto-shield' -%}
       {%- endif -%}
       <div class="sn-shop-card__highlights" aria-label="Product highlights">

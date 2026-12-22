@@ -1,24 +1,71 @@
-<div id="shopify-section-sn-home-faq" class="shopify-section shopify-section--faq">
-<div class="section-spacing color-scheme--1" style="--section-background-hash: 0;">
-  <div class="container container--md">
-    <div class="section-stack">
-      <div class="section-stack__intro">
-        <div class="v-stack gap-4">
-          <p class="subheading">SUPPORT</p>
-          <h2 class="h2">Questions before you choose?</h2>
-          <div class="prose"><p>Use these starting points, then check the selected product page or request model-specific technical guidance.</p></div>
+<section id="shopify-section-sn-home-faq" class="shopify-section shopify-section--faq">
+  <style>
+    #shopify-section-sn-home-faq {
+      --section-background-hash: 0;
+      --section-stack-intro: 50%;
+      --section-stack-main: 50%;
+    }
+
+    #shopify-section-sn-home-faq + * {
+      --previous-section-background-hash: 0;
+    }
+  </style>
+
+  {%- assign faq_contact_url = pages['contact-us'].url | default: '/pages/contact-us' -%}
+  {%- capture faq_subcontent -%}
+    <div class="faq-availability">
+      <div class="v-stack gap-4">
+        <div class="v-stack">
+          <p>Technical guidance for product selection and setup.</p>
+          <span class="text-subdued">Contact Support for product-specific guidance.</span>
         </div>
       </div>
-      <div class="section-stack__main">
-        <div class="accordion-box rounded bg-secondary">
-          {%- capture accordion_content -%}<div class="prose"><p>The RV battery range is live now. Choose from four active products in the LiFePO4 Batteries collection, then open the model page to check physical fit, operating limits, specifications and support details.</p></div>{%- endcapture -%}{%- render 'accordion', title: 'Where can I find the RV battery products?', content: accordion_content -%}
-{%- capture accordion_content -%}<div class="prose"><p>No. Stored energy and continuous output are different constraints. Compare both values, alongside system voltage, cables, fuse requirements and intended load.</p></div>{%- endcapture -%}{%- render 'accordion', title: 'Does more Ah always mean more output?', content: accordion_content -%}
-{%- capture accordion_content -%}<div class="prose"><p>Start with the supported vehicle and engine range listed on the product page, then compare portability, capacity, ports and emergency-light features.</p></div>{%- endcapture -%}{%- render 'accordion', title: 'Which jump starter should I choose?', content: accordion_content -%}
-{%- capture accordion_content -%}<div class="prose"><p>Open the document center and match the exact model code on your product label. Contact Support if you need destination-specific technical documentation.</p></div>{%- endcapture -%}{%- render 'accordion', title: 'Where can I find model documents and test information?', content: accordion_content -%}
+
+      {%- render 'button',
+        content: 'Contact support',
+        href: faq_contact_url,
+        size: 'xl',
+        background: '#263D63',
+        text_color: '#FFFFFF'
+      -%}
+    </div>
+  {%- endcapture -%}
+
+  <div class="section section-boxed bg-custom text-custom" style="--background: 246 248 250; --text-color: 27 36 51;">
+    <div class="section-stack section-stack--horizontal">
+      <div class="section-stack__intro">
+        <div class="v-stack gap-10">
+          <div class="prose">
+            <p class="subheading">SUPPORT</p>
+            <h2 class="h2">
+              <span class="text-custom" style="--text-color: 27 36 51;">Questions before you choose?</span>
+            </h2>
+            <p>Use these starting points, then check the selected product page or request model-specific technical guidance.</p>
+          </div>
+
+          <div class="hidden lg:block">
+            {{- faq_subcontent -}}
+          </div>
         </div>
+      </div>
+
+      <div class="section-stack__main">
+        <div class="accordion-box rounded bg-custom text-custom" style="--background: 242 247 253; --text-color: 27 36 51;">
+          {%- capture accordion_content -%}<div class="prose"><p>The RV battery range is live now. Choose from four active products in the LiFePO4 Batteries collection, then open the model page to check physical fit, operating limits, specifications and support details.</p></div>{%- endcapture -%}
+          {%- render 'accordion', title: 'Where can I find the RV battery products?', content: accordion_content -%}
+          {%- capture accordion_content -%}<div class="prose"><p>No. Stored energy and continuous output are different constraints. Compare both values, alongside system voltage, cables, fuse requirements and intended load.</p></div>{%- endcapture -%}
+          {%- render 'accordion', title: 'Does more Ah always mean more output?', content: accordion_content -%}
+          {%- capture accordion_content -%}<div class="prose"><p>Start with the supported vehicle and engine range listed on the product page, then compare portability, capacity, ports and emergency-light features.</p></div>{%- endcapture -%}
+          {%- render 'accordion', title: 'Which jump starter should I choose?', content: accordion_content -%}
+          {%- capture accordion_content -%}<div class="prose"><p>Open the document center and match the exact model code on your product label. Contact Support if you need destination-specific technical documentation.</p></div>{%- endcapture -%}
+          {%- render 'accordion', title: 'Where can I find model documents and test information?', content: accordion_content -%}
+        </div>
+      </div>
+
+      <div class="lg:hidden">
+        {{- faq_subcontent -}}
       </div>
     </div>
   </div>
-</div>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I find the RV battery products?","acceptedAnswer":{"@type":"Answer","text":"<p>The RV battery range is live now. Choose from four active products in the LiFePO4 Batteries collection, then open the model page to check physical fit, operating limits, specifications and support details.</p>"}},{"@type":"Question","name":"Does more Ah always mean more output?","acceptedAnswer":{"@type":"Answer","text":"<p>No. Stored energy and continuous output are different constraints. Compare both values, alongside system voltage, cables, fuse requirements and intended load.</p>"}},{"@type":"Question","name":"Which jump starter should I choose?","acceptedAnswer":{"@type":"Answer","text":"<p>Start with the supported vehicle and engine range listed on the product page, then compare portability, capacity, ports and emergency-light features.</p>"}},{"@type":"Question","name":"Where can I find model documents and test information?","acceptedAnswer":{"@type":"Answer","text":"<p>Open the document center and match the exact model code on your product label. Contact Support if you need destination-specific technical documentation.</p>"}}]}</script>
-</div>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I find the RV battery products?","acceptedAnswer":{"@type":"Answer","text":"<p>The RV battery range is live now. Choose from four active products in the LiFePO4 Batteries collection, then open the model page to check physical fit, operating limits, specifications and support details.</p>"}},{"@type":"Question","name":"Does more Ah always mean more output?","acceptedAnswer":{"@type":"Answer","text":"<p>No. Stored energy and continuous output are different constraints. Compare both values, alongside system voltage, cables, fuse requirements and intended load.</p>"}},{"@type":"Question","name":"Which jump starter should I choose?","acceptedAnswer":{"@type":"Answer","text":"<p>Start with the supported vehicle and engine range listed on the product page, then compare portability, capacity, ports and emergency-light features.</p>"}},{"@type":"Question","name":"Where can I find model documents and test information?","acceptedAnswer":{"@type":"Answer","text":"<p>Open the document center and match the exact model code on your product label. Contact Support if you need destination-specific technical documentation.</p>"}}]}</script>
+</section>
