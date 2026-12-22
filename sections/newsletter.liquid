@@ -3,7 +3,7 @@
 {%- if section.settings.image -%}
   <style>
     #shopify-section-{{ section.id }} {
-      {%- if section.'#F4F4F1'_gradient != blank or section.'#F4F4F1' != blank and section.'#F4F4F1' != 'rgba(0,0,0,0)' -%}
+      {%- if section.settings.background_gradient != blank or section.settings.background != blank and section.settings.background != 'rgba(0,0,0,0)' -%}
         --section-spacing-block: 0px;
       {%- endif -%}
 
@@ -71,10 +71,10 @@
       <div
         {% render 'surface',
           class: 'newsletter-box',
-          background: section.'#F4F4F1',
-          background_gradient: section.'#F4F4F1'_gradient,
+          background: section.settings.background,
+          background_gradient: section.settings.background_gradient,
           background_fallback: 'bg-secondary',
-          text_color: section.'#1A1A1A'
+          text_color: section.settings.text_color
         %}
       >
         {{- newsletter_content -}}

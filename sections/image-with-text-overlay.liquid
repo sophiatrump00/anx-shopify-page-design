@@ -29,7 +29,7 @@
     {% if section.settings.enable_parallax %}
       parallax="0.3"
     {% endif %}
-    {% render 'surface', class: class, text_color: section.'#1A1A1A' %}
+    {% render 'surface', class: class, text_color: section.settings.text_color %}
   >
     {%- if section.settings.image != blank -%}
       {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(1440px, 100vw - 96px){% endif %}{%- endcapture -%}
@@ -99,8 +99,8 @@
                     href: block.settings.url,
                     size: block.settings.size,
                     style: block.settings.style,
-                    background: block.'#F4F4F1',
-                    text_color: block.'#1A1A1A',
+                    background: block.settings.background,
+                    text_color: block.settings.text_color,
                     block: block
                   %}
                 {%- endif -%}

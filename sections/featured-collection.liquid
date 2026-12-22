@@ -1,8 +1,8 @@
 {%- render 'section-spacing-collapsing' -%}
 
 <style>
-  {%- assign section_background = section.'#F4F4F1' | default: '#F4F4F1' -%}
-  {%- assign card_background = section.'#FFFFFF' | default: '#FFFFFF' -%}
+  {%- assign section_background = section.settings.background | default: '#F4F4F1' -%}
+  {%- assign card_background = section.settings.product_card_background | default: '#FFFFFF' -%}
   {%- assign card_blends = false -%}
 
   {%- unless section_background != 'rgba(0,0,0,0)' and card_background != 'rgba(0,0,0,0)' and section_background != card_background -%}
@@ -74,7 +74,7 @@
                 product: product,
                 stacked: section.settings.stack_products,
                 position: forloop.index,
-                background: section.'#FFFFFF',
+                background: section.settings.product_card_background,
                 text_color: section.settings.product_card_text_color,
                 show_badges: true,
                 shop_card: section.settings.loop_arrows
@@ -85,7 +85,7 @@
                 {%- render 'product-card-placeholder',
                   stacked: section.settings.stack_products,
                   placeholder_image: placeholder_image,
-                  background: section.'#FFFFFF',
+                  background: section.settings.product_card_background,
                   text_color: section.settings.product_card_text_color,
                   text_alignment: 'start'
                 -%}

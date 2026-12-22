@@ -23,7 +23,7 @@
           {%- when 'heading' -%}
             {%- if block.settings.text != blank -%}
               <p class="{{ block.settings.heading_tag }} hyphenate" {{ block.shopify_attributes }}>
-                {%- render 'styled-text', content: block.settings.text, text_color: block.'#1A1A1A', gradient: block.settings.gradient -%}
+                {%- render 'styled-text', content: block.settings.text, text_color: block.settings.text_color, gradient: block.settings.gradient -%}
               </p>
             {%- endif -%}
 
@@ -66,7 +66,7 @@
 
           {%- when 'button' -%}
             {%- if block.settings.text != blank -%}
-              {% render 'button', content: block.settings.text, href: block.settings.url, size: block.settings.size, style: block.settings.style, background: block.'#F4F4F1', text_color: block.'#1A1A1A', block: block %}
+              {% render 'button', content: block.settings.text, href: block.settings.url, size: block.settings.size, style: block.settings.style, background: block.settings.background, text_color: block.settings.text_color, block: block %}
             {%- endif -%}
 
           {%- when 'icon' -%}

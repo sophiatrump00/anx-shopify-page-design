@@ -70,9 +70,9 @@
             id="media-grid-{{ block.id }}"
             {% render 'surface',
               class: 'content-over-media rounded',
-              background: block.'#F4F4F1',
-              background_gradient: block.'#F4F4F1'_gradient,
-              text_color: block.'#1A1A1A'
+              background: block.settings.background,
+              background_gradient: block.settings.background_gradient,
+              text_color: block.settings.text_color
             %}
           >
             {%- liquid
