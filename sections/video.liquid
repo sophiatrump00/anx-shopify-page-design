@@ -30,12 +30,12 @@
 >
   {%- capture class -%}content-over-media {% if section.settings.video_size != 'auto' %}content-over-media--{{ section.settings.video_size }}{% endif %} {% if section.settings.full_width %}full-bleed{% else %}shadow-block rounded-lg{% endif %}{%- endcapture -%}
 
-  <div {% render 'surface', class: class, text_color: section.settings.text_color %}>
+  <div {% render 'surface', class: class, text_color: section.'#1A1A1A' %}>
     {%- capture poster -%}
       {%- assign poster_image = section.settings.poster | default: section.settings.video.preview_image -%}
 
       {%- if section.settings.autoplay == false and poster_image != blank -%}
-        {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min({{ settings.page_width }}px, 100vw - 96px){% endif %}{%- endcapture -%}
+        {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(1440px, 100vw - 96px){% endif %}{%- endcapture -%}
         {{- poster_image | image_url: width: poster_image.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
       {%- endif -%}
     {%- endcapture -%}
@@ -109,7 +109,7 @@
             ></iframe>
           {%- elsif section.settings.external_video_url.type == 'vimeo' -%}
             <iframe
-              src="https://player.vimeo.com/video/{{ section.settings.external_video_url.id }}?autopause=1&{% if section.settings.autoplay %}background=1&autoplay=1&loop=1&muted=1&{% endif %}transparent=0&responsive=1&portrait=0&title=0&byline=0&color={{ settings.text_color | remove_first: '#' }}"
+              src="https://player.vimeo.com/video/{{ section.settings.external_video_url.id }}?autopause=1&{% if section.settings.autoplay %}background=1&autoplay=1&loop=1&muted=1&{% endif %}transparent=0&responsive=1&portrait=0&title=0&byline=0&color={{ '#1A1A1A' | remove_first: '#' }}"
               allow="autoplay; encrypted-media;"
               allowfullscreen="allowfullscreen"
             ></iframe>
@@ -155,8 +155,8 @@
                     href: block.settings.url,
                     size: block.settings.size,
                     style: block.settings.style,
-                    background: block.settings.background,
-                    text_color: block.settings.text_color,
+                    background: block.'#F4F4F1',
+                    text_color: block.'#1A1A1A',
                     block: block
                   %}
                 {%- endif -%}
@@ -438,6 +438,23 @@
           "id": "text_color",
           "label": "Text",
           "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video",
+      "category": "Media",
+      "blocks": [
+        {
+          "type": "play"
+        },
+        {
+          "type": "heading",
+          "settings": {
+            "text": "Video"
+          }
         }
       ]
     }

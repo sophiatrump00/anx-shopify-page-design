@@ -42,7 +42,7 @@
                     }}
                   </video-media>
                 {%- elsif block.settings.image != blank -%}
-                  {%- capture sizes -%}(max-width: 699px) calc(73vw - 40px), (max-width: 999px) calc(38vw - 64px), calc(min({{ settings.page_width }}px, 100vw) / {{ block.settings.column_size }}){%- endcapture -%}
+                  {%- capture sizes -%}(max-width: 699px) calc(73vw - 40px), (max-width: 999px) calc(38vw - 64px), calc(min(1440px, 100vw) / {{ block.settings.column_size }}){%- endcapture -%}
                   {{-
                     block.settings.image
                     | image_url: width: 1600
@@ -349,6 +349,26 @@
             }
           ],
           "default": "12"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multi-column",
+      "category": "Storytelling",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {}
+        },
+        {
+          "type": "item",
+          "settings": {}
+        },
+        {
+          "type": "item",
+          "settings": {}
         }
       ]
     }

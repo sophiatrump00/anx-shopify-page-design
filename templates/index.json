@@ -1,0 +1,171 @@
+{
+  "sections": {
+    "main_slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "holiday_slide": {
+          "type": "image",
+          "settings": {
+            "image_asset": "suntneew-xmas-2026-main-desktop-wide.webp",
+            "mobile_image_asset": "suntneew-xmas-2026-main-mobile.webp",
+            "content_max_width": 560,
+            "mobile_text_position": "place-self-start text-start",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
+            "subheading": "",
+            "title": "",
+            "heading_tag": "h1",
+            "button_text": "Shop Now",
+            "button_link": "shopify://pages/member-drops",
+            "text_color": "#FFFFFF",
+            "button_background": "#FFFFFF",
+            "button_text_color": "#1B2433",
+            "overlay_color": "#0F1C2E",
+            "overlay_opacity": 0,
+            "background": "#5E0404"
+          }
+        },
+        "rv_slide": {
+          "type": "image",
+          "settings": {
+            "image_asset": "suntneew-xmas-2026-g31-desktop-wide.webp",
+            "mobile_image_asset": "suntneew-xmas-2026-g31-mobile.webp",
+            "content_max_width": 560,
+            "mobile_text_position": "place-self-start text-start",
+            "desktop_text_position": "sm:place-self-start sm:text-start",
+            "subheading": "",
+            "title": "",
+            "heading_tag": "h2",
+            "button_text": "Shop Now",
+            "button_link": "shopify://products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31",
+            "text_color": "#FFFFFF",
+            "button_background": "#FFFFFF",
+            "button_text_color": "#1B2433",
+            "overlay_color": "#172033",
+            "overlay_opacity": 0,
+            "background": "#0A1B33"
+          }
+        },
+        "jump_slide": {
+          "type": "image",
+          "settings": {
+            "image_asset": "suntneew-xmas-2026-a20-desktop-wide.webp",
+            "mobile_image_asset": "suntneew-xmas-2026-a20-mobile.webp",
+            "content_max_width": 560,
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
+            "subheading": "",
+            "title": "",
+            "heading_tag": "h2",
+            "button_text": "Shop Now",
+            "button_link": "shopify://products/suntneew-a20-jump-starter-8000mah",
+            "text_color": "#FFFFFF",
+            "button_background": "#FFFFFF",
+            "button_text_color": "#1B2433",
+            "overlay_color": "#101621",
+            "overlay_opacity": 0,
+            "background": "#0B1E38"
+          }
+        }
+      },
+      "block_order": [
+        "holiday_slide",
+        "rv_slide",
+        "jump_slide"
+      ],
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": false,
+        "show_initial_transition": false,
+        "show_holiday_promo_strip": true,
+        "image_size": "lg",
+        "controls_type": "numbers",
+        "transition_type": "fade",
+        "autoplay": true,
+        "cycle_speed": 7,
+        "background": "#F7FAFF"
+      }
+    },
+    "core_showcase": {
+      "type": "sn-home-core-showcase",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I find the RV battery products?",
+            "content": "<p>The RV battery range is live now. Choose from four active products in the LiFePO4 Batteries collection, then open the model page to check physical fit, operating limits, specifications and support details.</p>"
+          }
+        },
+        "q2": {
+          "type": "item",
+          "settings": {
+            "title": "Does more Ah always mean more output?",
+            "content": "<p>No. Stored energy and continuous output are different constraints. Compare both values, alongside system voltage, cables, fuse requirements and intended load.</p>"
+          }
+        },
+        "q3": {
+          "type": "item",
+          "settings": {
+            "title": "Which jump starter should I choose?",
+            "content": "<p>Start with the supported vehicle and engine range listed on the product page, then compare portability, capacity, ports and emergency-light features.</p>"
+          }
+        },
+        "q4": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I find model documents and test information?",
+            "content": "<p>Open the document center and match the exact model code on your product label. Contact Support if you need destination-specific technical documentation.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "full_width": false,
+        "subheading": "SUPPORT",
+        "title": "Questions before you choose?",
+        "content": "<p>Use these starting points, then check the selected product page or request model-specific technical guidance.</p>",
+        "team_avatar_width": 120,
+        "support_hours": "Technical guidance for product selection and setup.",
+        "answer_time": "Contact Support for product-specific guidance.",
+        "button_text": "Contact support",
+        "button_url": "shopify://pages/contact-us",
+        "text_position": "left",
+        "background": "#F6F8FA",
+        "text_color": "#1B2433",
+        "heading_color": "#1B2433",
+        "button_background": "#263D63",
+        "button_text_color": "#FFFFFF",
+        "accordion_background": "#F2F7FD",
+        "accordion_text_color": "#1B2433"
+      }
+    },
+    "newsletter": {
+      "type": "sn-home-newsletter",
+      "settings": {
+        "eyebrow": "NEWSLETTER",
+        "title": "Stay in the Loop",
+        "subtitle": "New releases, exclusive deals, setup tips, and power solutions — straight to your inbox.",
+        "input_placeholder": "Enter your email",
+        "button_label": "Subscribe Now",
+        "consent_prefix": "I agree to receive updates and have read the",
+        "privacy_label": "Privacy Policy",
+        "success_message": "You're subscribed! Watch your inbox for new releases, exclusive deals, and power tips.",
+        "tags": "newsletter,homepage"
+      }
+    }
+  },
+  "order": [
+    "main_slideshow",
+    "core_showcase",
+    "faq",
+    "newsletter"
+  ]
+}

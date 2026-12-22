@@ -8,11 +8,11 @@
     {%- assign controls_background = section.blocks.first.settings.button_background -%}
     {%- assign controls_color = section.blocks.first.settings.button_text_color -%}
   {%- else -%}
-    {%- assign controls_color = section.blocks.first.settings.text_color -%}
+    {%- assign controls_color = section.blocks.first.'#1A1A1A' -%}
   {%- endif -%}
 
   #shopify-section-{{ section.id }} {
-    --slideshow-background: {{ section.blocks.first.settings.background_gradient | default: section.blocks.first.settings.background | default: section.settings.background_gradient | default: section.settings.background }};
+    --slideshow-background: {{ section.blocks.first.'#F4F4F1'_gradient | default: section.blocks.first.'#F4F4F1' | default: section.'#F4F4F1'_gradient | default: section.'#F4F4F1' }};
     --slideshow-controls-background: {{ controls_background.rgb }};
     --slideshow-controls-color: {{ controls_color.rgb }};
 
@@ -31,10 +31,10 @@
         {%- assign controls_background = block.settings.button_background -%}
         {%- assign controls_color = block.settings.button_text_color -%}
       {%- else -%}
-        {%- assign controls_color = block.settings.text_color -%}
+        {%- assign controls_color = block.'#1A1A1A' -%}
       {%- endif -%}
 
-      --slideshow-slide-background: {{ block.settings.background_gradient | default: block.settings.background | default: section.settings.background_gradient | default: section.settings.background }};
+      --slideshow-slide-background: {{ block.'#F4F4F1'_gradient | default: block.'#F4F4F1' | default: section.'#F4F4F1'_gradient | default: section.'#F4F4F1' }};
       --slideshow-slide-controls-background: {{ controls_background.rgb }};
       --slideshow-slide-controls-color: {{ controls_color.rgb }};
     }
@@ -427,6 +427,217 @@
       display: block;
     }
   }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-strip {
+    width: 100%;
+    background: #f6f8fa;
+    padding: 16px 24px 0;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-strip__grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card {
+    position: relative;
+    min-height: 152px;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 12px 30px -18px rgba(15, 28, 46, 0.42);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -18px rgba(15, 28, 46, 0.5);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card--rv {
+    background: linear-gradient(105deg, #07162a 0%, #0d2442 54%, #102a49 100%);
+    border: 1px solid rgba(163, 230, 53, 0.22);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card--jump {
+    background: linear-gradient(105deg, #16181d 0%, #231a16 56%, #2b1d14 100%);
+    border: 1px solid rgba(255, 148, 77, 0.24);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s ease;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card:hover .sn-hero-promo-card__photo img {
+    transform: scale(1.05);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card--rv .sn-hero-promo-card__photo::after {
+    background: linear-gradient(90deg, #0d2442 0%, rgba(13, 36, 66, 0.55) 36%, rgba(13, 36, 66, 0.06) 100%);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card--jump .sn-hero-promo-card__photo::after {
+    background: linear-gradient(90deg, #231a16 0%, rgba(35, 26, 22, 0.52) 38%, rgba(35, 26, 22, 0.06) 100%);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__content {
+    position: relative;
+    z-index: 2;
+    padding: 18px 24px;
+    max-width: 68%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__tag--rv {
+    background: rgba(132, 204, 22, 0.2);
+    border: 1px solid rgba(163, 230, 53, 0.5);
+    color: #d9f99d;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__tag--jump {
+    background: rgba(255, 106, 26, 0.22);
+    border: 1px solid rgba(255, 148, 77, 0.55);
+    color: #fed7aa;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__price {
+    background: #facc15;
+    color: #2b0706;
+    font-size: 11.5px;
+    font-weight: 900;
+    line-height: 1.2;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__title {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__meta {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__cta {
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card:hover .sn-hero-promo-card__cta {
+    transform: translateX(2px);
+    filter: brightness(1.06);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__cta--rv {
+    background: linear-gradient(135deg, #d9f99d 0%, #84cc16 100%);
+    color: #142603;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-promo-card__cta--jump {
+    background: linear-gradient(135deg, #ffb067 0%, #ff6a1a 100%);
+    color: #260d00;
+  }
+
+  @media screen and (max-width: 699px) {
+    #shopify-section-{{ section.id }} .sn-hero-promo-strip {
+      padding: 12px 14px 0;
+    }
+
+    #shopify-section-{{ section.id }} .sn-hero-promo-strip__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .sn-hero-promo-card {
+      min-height: 124px;
+    }
+
+    #shopify-section-{{ section.id }} .sn-hero-promo-card__photo {
+      width: 44%;
+    }
+
+    #shopify-section-{{ section.id }} .sn-hero-promo-card__content {
+      padding: 14px 16px;
+      max-width: 74%;
+      gap: 5px;
+    }
+
+    #shopify-section-{{ section.id }} .sn-hero-promo-card__title {
+      font-size: 17px;
+    }
+
+    #shopify-section-{{ section.id }} .sn-hero-promo-card__meta {
+      font-size: 11.5px;
+    }
+  }
 </style>
 
 {%- comment -%}
@@ -534,7 +745,7 @@
       {%- capture slide -%}
         <div class="content-over-media content-over-media--{{ section.settings.image_size }} {% unless section.settings.full_width %}rounded{% endunless %}" style="--content-over-media-content-max-width: {{ block.settings.content_max_width }}px; --content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
           {%- comment -%}---------------- MEDIA ----------------{%- endcomment -%}
-          {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}min({{ settings.page_width }}px, 100vw){% endif %}{%- endcapture -%}
+          {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}min(1440px, 100vw){% endif %}{%- endcapture -%}
 
           {%- if block.type == 'image' -%}
             {%- if block.settings.image != blank -%}
@@ -614,7 +825,7 @@
           {%- elsif block.settings.subheading != blank or block.settings.title != blank or block.settings.button_text != blank -%}
             {%- capture content_class -%}{{ block.settings.mobile_text_position }} {{ block.settings.desktop_text_position }}{%- endcapture -%}
 
-            <div {% render 'surface', class: content_class, text_color: block.settings.text_color %}>
+            <div {% render 'surface', class: content_class, text_color: block.'#1A1A1A' %}>
               <div class="prose">
                 {%- if block.settings.subheading != blank -%}
                   <p class="subheading" data-sequence="subheading">{{ block.settings.subheading | escape }}</p>
@@ -751,6 +962,41 @@
   </slideshow-carousel>
 </x-slideshow>
 
+{%- if section.settings.show_holiday_promo_strip and sn_holiday_active -%}
+  <div class="sn-hero-promo-strip" role="region" aria-label="Holiday featured deals">
+    <div class="sn-hero-promo-strip__grid">
+      <a class="sn-hero-promo-card sn-hero-promo-card--rv" href="{{ all_products['suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'].url | default: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' }}" aria-label="Shop Group 31 100Ah LiFePO4 Battery — $189 with code G31SAVE16">
+        <div class="sn-hero-promo-card__photo" aria-hidden="true">
+          <img src="{{ 'suntneew-rv-230ah-feature-lifestyle-desktop.jpg' | asset_url }}" alt="" width="1200" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="sn-hero-promo-card__content">
+          <div class="sn-hero-promo-card__kicker-row">
+            <span class="sn-hero-promo-card__tag sn-hero-promo-card__tag--rv">RV LiFePO4 Deal</span>
+            <span class="sn-hero-promo-card__price">$189</span>
+          </div>
+          <h2 class="sn-hero-promo-card__title">Group 31 100Ah Battery</h2>
+          <p class="sn-hero-promo-card__meta">Code: G31SAVE16 · Free US Shipping</p>
+          <span class="sn-hero-promo-card__cta sn-hero-promo-card__cta--rv">Shop RV Batteries &rarr;</span>
+        </div>
+      </a>
+      <a class="sn-hero-promo-card sn-hero-promo-card--jump" href="{{ all_products['suntneew-a20-jump-starter-8000mah'].url | default: '/products/suntneew-a20-jump-starter-8000mah' }}" aria-label="Shop A20 Portable Jump Starter — $35.99 with code XMASA20">
+        <div class="sn-hero-promo-card__photo" aria-hidden="true">
+          <img src="{{ 'suntneew-use-jump.jpg' | asset_url }}" alt="" width="900" height="1050" loading="lazy" decoding="async">
+        </div>
+        <div class="sn-hero-promo-card__content">
+          <div class="sn-hero-promo-card__kicker-row">
+            <span class="sn-hero-promo-card__tag sn-hero-promo-card__tag--jump">Winter Road-Ready</span>
+            <span class="sn-hero-promo-card__price">$35.99</span>
+          </div>
+          <h2 class="sn-hero-promo-card__title">A20 Portable Jump Starter</h2>
+          <p class="sn-hero-promo-card__meta">Code: XMASA20 · Ships in 2 Bus. Days</p>
+          <span class="sn-hero-promo-card__cta sn-hero-promo-card__cta--jump">Shop Jump Starters &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Slideshow",
@@ -781,6 +1027,12 @@
       "type": "checkbox",
       "id": "show_initial_transition",
       "label": "Show initial transition",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_holiday_promo_strip",
+      "label": "Show holiday deal strip below hero",
       "default": false
     },
     {
@@ -1352,6 +1604,26 @@
           "type": "color_background",
           "id": "background_gradient",
           "label": "Background gradient"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slideshow",
+      "category": "Banners",
+      "blocks": [
+        {
+          "type": "image",
+          "settings": {
+            "title": "Slide 1"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "title": "Slide 2"
+          }
         }
       ]
     }

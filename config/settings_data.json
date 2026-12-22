@@ -3,6 +3,35 @@
     "heading_font": "barlow_n7",
     "text_font": "barlow_n4",
     "content_for_index": [],
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "blocks": {
+          "bf_2026": {
+            "type": "message",
+            "settings": {
+              "text": "Holiday & Year-End Sale · Group 31 100Ah RV Battery $189 (Code: G31SAVE16) · A20 $35.99 (Code: XMASA20) →",
+              "url": "shopify://pages/member-drops"
+            }
+          }
+        },
+        "block_order": [
+          "bf_2026"
+        ],
+        "settings": {
+          "enable_sticky": false,
+          "show_on_homepage_only": false,
+          "navigation_mode": "scrolling",
+          "autoplay": false,
+          "cycle_speed": 6,
+          "scrolling_speed": 12,
+          "text_size": "text-xs",
+          "background": "#132238",
+          "background_gradient": "",
+          "text_color": "#FFFFFF"
+        }
+      }
+    },
     "blocks": {
       "14060646107696862457": {
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
@@ -10,7 +39,7 @@
         "settings": {}
       },
       "1513253815146976218": {
-        "type": "shopify://apps/omnisend-email-marketing-sms/blocks/app-embed/44704aa2-794f-4c5d-8c8e-039c841158e9",
+        "type": "shopify://apps/omnisend-email-marketing-sms/blocks/app-embed/44704aa2-794f-4c5d-8c8e-039c8413e5d8",
         "disabled": false,
         "settings": {}
       },

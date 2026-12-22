@@ -29,10 +29,10 @@
     {% if section.settings.enable_parallax %}
       parallax="0.3"
     {% endif %}
-    {% render 'surface', class: class, text_color: section.settings.text_color %}
+    {% render 'surface', class: class, text_color: section.'#1A1A1A' %}
   >
     {%- if section.settings.image != blank -%}
-      {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min({{ settings.page_width }}px, 100vw - 96px){% endif %}{%- endcapture -%}
+      {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(1440px, 100vw - 96px){% endif %}{%- endcapture -%}
       {%- capture fetch_priority -%}{% if section.index == 1 %}high{% else %}low{% endif %}{%- endcapture -%}
 
       <picture>
@@ -69,7 +69,7 @@
                 {%- if block.settings.text != blank -%}
                   <p
                     class="{{ block.settings.heading_tag }}"
-                    {% if settings.heading_apparition != 'none' %}
+                    {% if 'split_fade' != 'none' %}
                       reveal-on-scroll="true"
                     {% endif %}
                     {{ block.shopify_attributes }}
@@ -99,8 +99,8 @@
                     href: block.settings.url,
                     size: block.settings.size,
                     style: block.settings.style,
-                    background: block.settings.background,
-                    text_color: block.settings.text_color,
+                    background: block.'#F4F4F1',
+                    text_color: block.'#1A1A1A',
                     block: block
                   %}
                 {%- endif -%}
@@ -453,6 +453,30 @@
           "type": "color",
           "id": "text_color",
           "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text overlay",
+      "category": "Banners",
+      "blocks": [
+        {
+          "type": "subheading",
+          "settings": {
+            "text": "Subheading"
+          }
+        },
+        {
+          "type": "heading",
+          "settings": {
+            "text": "Image with text overlay",
+            "heading_tag": "h1"
+          }
+        },
+        {
+          "type": "richtext"
         }
       ]
     }

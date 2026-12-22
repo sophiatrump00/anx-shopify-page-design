@@ -1,0 +1,146 @@
+<section id="sn-home-newsletter-{{ section.id }}" class="sn-home-newsletter" aria-labelledby="sn-home-newsletter-title-{{ section.id }}">
+  <div class="sn-home-newsletter__shell">
+    <div class="sn-home-newsletter__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sn-home-newsletter__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="sn-home-newsletter-title-{{ section.id }}" class="sn-home-newsletter__title">{{ section.settings.title | escape }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="sn-home-newsletter__subtitle">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+
+      {%- assign sn_privacy_url = shop.privacy_policy.url | default: pages['privacy-policy'].url | default: '/pages/privacy-policy' -%}
+      {%- assign sn_form_id = 'sn-home-newsletter-form-' | append: section.id -%}
+
+      {%- form 'customer', id: sn_form_id, class: 'sn-home-newsletter__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="sn-home-newsletter__notice sn-home-newsletter__notice--success" role="status">
+            <svg class="sn-home-newsletter__notice-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M6.2 10.2 8.8 12.8 14 7.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ section.settings.success_message | escape }}</span>
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="sn-home-newsletter__notice sn-home-newsletter__notice--error" role="alert">
+              <svg class="sn-home-newsletter__notice-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M10 6.2v4.6M10 13.7h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <span>
+                {%- if form.errors.messages['email'] != blank -%}
+                  {{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}.
+                {%- else -%}
+                  {{ form.errors | default_errors }}
+                {%- endif -%}
+              </span>
+            </div>
+          {%- endif -%}
+
+          <input type="hidden" name="contact[tags]" value="{{ section.settings.tags | default: 'newsletter,homepage' | escape }}">
+
+          <div class="sn-home-newsletter__field-group">
+            <label class="sr-only" for="sn-home-newsletter-email-{{ section.id }}">Email address</label>
+            <input
+              id="sn-home-newsletter-email-{{ section.id }}"
+              class="sn-home-newsletter__input"
+              type="email"
+              name="contact[email]"
+              value="{{ form.email | escape }}"
+              placeholder="{{ section.settings.input_placeholder | escape }}"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="off"
+              enterkeyhint="send"
+              required
+            >
+            <button class="sn-home-newsletter__submit" type="submit">{{ section.settings.button_label | escape }}</button>
+          </div>
+
+          <label class="sn-home-newsletter__consent" for="sn-home-newsletter-consent-{{ section.id }}">
+            <input
+              id="sn-home-newsletter-consent-{{ section.id }}"
+              class="sn-home-newsletter__checkbox"
+              type="checkbox"
+              required
+            >
+            <span class="sn-home-newsletter__consent-text">{{ section.settings.consent_prefix | escape }} <a href="{{ sn_privacy_url }}">{{ section.settings.privacy_label | escape }}</a>.</span>
+          </label>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Newsletter Band",
+  "class": "shopify-section--sn-home-newsletter",
+  "tag": "div",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "NEWSLETTER"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Stay in the Loop"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "New releases, exclusive deals, setup tips, and power solutions — straight to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe Now"
+    },
+    {
+      "type": "text",
+      "id": "consent_prefix",
+      "label": "Consent text prefix",
+      "default": "I agree to receive updates and have read the"
+    },
+    {
+      "type": "text",
+      "id": "privacy_label",
+      "label": "Privacy link label",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "You're subscribed! Watch your inbox for new releases, exclusive deals, and power tips."
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Customer tags",
+      "default": "newsletter,homepage"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Newsletter Band"
+    }
+  ]
+}
+{% endschema %}

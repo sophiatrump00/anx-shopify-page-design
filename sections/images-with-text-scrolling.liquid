@@ -60,7 +60,7 @@
             {%- if block.settings.title != blank -%}
               <p
                 class="h1"
-                {% if settings.heading_apparition != 'none' %}
+                {% if 'split_fade' != 'none' %}
                   reveal-on-scroll="true"
                 {% endif %}
               >
@@ -109,7 +109,7 @@
             {%- if block.settings.title != blank -%}
               <p
                 class="h1"
-                {% if settings.heading_apparition != 'none' %}
+                {% if 'split_fade' != 'none' %}
                   reveal-on-scroll="true"
                 {% endif %}
               >
@@ -547,6 +547,26 @@
           "id": "content",
           "label": "Content",
           "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Images and text scrolling",
+      "category": "Media",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "title": "Heading 1"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Heading 2"
+          }
         }
       ]
     }
