@@ -1,3 +1,4 @@
+<section id="shopify-section-collection-banner" class="shopify-section shopify-section--collection-banner">
 {%- liquid
   if template.suffix == 'series-home'
   assign cb_full_width = true
@@ -41,8 +42,8 @@
 
 {%- capture collection_header -%}
   {%- if cb_show_collection_title -%}
-    <h1 class="{{ cb_collection_title_size }}" {% if 'split_fade' != 'none' and show_image %}reveal-on-scroll="true"{% endif %}>
-      {%- render 'styled-text', content: collection.title, apparition_effect: true -%}
+    <h1 class="{{ cb_collection_title_size }}">
+      {%- render 'styled-text', content: collection.title, apparition_effect: false -%}
     </h1>
   {%- endif -%}
 
@@ -162,3 +163,4 @@
     </div>
   {%- endif -%}
 {%- endif -%}
+</section>
