@@ -53,10 +53,6 @@
       addHomeTarget(targets, section.querySelector('.sn-power-calculator-entry__shell'), 'copy', 0);
     });
 
-    document.querySelectorAll('.sn-home-newsletter').forEach((section) => {
-      addHomeTarget(targets, section.querySelector('.sn-home-newsletter__inner'), 'copy', 0);
-    });
-
     return targets;
   };
 
