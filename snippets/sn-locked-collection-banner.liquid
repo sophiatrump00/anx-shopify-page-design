@@ -63,7 +63,7 @@
         --section-spacing-block-end: 0;
       {%- endif -%}
 
-      --content-over-media-overlay: {{ '0 0 0' }} / {{ cb_overlay_opacity | divided_by: 100.0 }};
+      --content-over-media-overlay: {% if template.suffix == 'series-home' %}246 251 253 / 0.72{% else %}0 0 0 / {{ cb_overlay_opacity | divided_by: 100.0 }}{% endif %};
 
       {%- if cb_allow_transparent_header -%}
         margin-block-start: calc(-1 * var(--header-height) * var(--section-is-first));
