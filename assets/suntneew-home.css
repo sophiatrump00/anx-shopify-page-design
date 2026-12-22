@@ -976,6 +976,7 @@
   color: #182231;
   border-top: 1px solid rgba(24, 34, 49, 0.08);
   border-bottom: 1px solid rgba(24, 34, 49, 0.08);
+  margin-top: clamp(44px, 4.5vw, 72px);
   padding-block: clamp(56px, 6.2vw, 88px);
   scroll-margin-top: 104px;
 }
@@ -1017,6 +1018,7 @@
   color: #59697d;
   font-size: clamp(14.5px, 1.1vw, 16px);
   line-height: 1.6;
+  text-wrap: balance;
 }
 
 .sn-home-newsletter__form {
@@ -1122,6 +1124,7 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+  white-space: nowrap;
   transition: color 160ms ease;
 }
 
@@ -1167,6 +1170,7 @@
 
 @media (max-width: 540px) {
   .sn-home-newsletter {
+    margin-top: 40px;
     padding-block: 48px;
   }
 
