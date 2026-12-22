@@ -8,11 +8,11 @@
     {%- assign controls_background = section.blocks.first.settings.button_background -%}
     {%- assign controls_color = section.blocks.first.settings.button_text_color -%}
   {%- else -%}
-    {%- assign controls_color = section.blocks.first.'#1A1A1A' -%}
+    {%- assign controls_color = section.blocks.first.settings.text_color -%}
   {%- endif -%}
 
   #shopify-section-{{ section.id }} {
-    --slideshow-background: {{ section.blocks.first.'#F4F4F1'_gradient | default: section.blocks.first.'#F4F4F1' | default: section.settings.background_gradient | default: section.settings.background }};
+    --slideshow-background: {{ section.blocks.first.settings.background_gradient | default: section.blocks.first.settings.background | default: section.settings.background_gradient | default: section.settings.background }};
     --slideshow-controls-background: {{ controls_background.rgb }};
     --slideshow-controls-color: {{ controls_color.rgb }};
 
