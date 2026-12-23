@@ -323,9 +323,13 @@
       assign applied_amount = applied_amount | plus: alloc
     endif
   endfor
+  assign has_active_promo = false
+  if promo_pct > 0 or use_fixed_coupon
+    assign has_active_promo = true
+  endif
 -%}
 
-{%- if promo_enabled and promo_code != blank and (promo_pct > 0 or use_fixed_coupon) -%}
+{%- if promo_enabled and promo_code != blank and has_active_promo -%}
   {%- if promo_context != 'cart' and product != blank -%}
     {%- liquid
       if use_fixed_coupon
