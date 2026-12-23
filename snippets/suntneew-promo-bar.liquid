@@ -83,9 +83,13 @@
   assign t_unlock_msg = 'suntneew_eu.promo.unlock_msg' | t: amount: promo_min_eur, pct: promo_pct, code: promo_code
   assign t_orders_min = 'suntneew_eu.promo.orders_min' | t: amount: promo_min_eur
   assign t_single_unit_note = 'suntneew_eu.promo.single_unit_note' | t: pct: promo_pct, amount: promo_min_eur
+  assign has_active_promo = false
+  if promo_pct > 0 or use_fixed_coupon
+    assign has_active_promo = true
+  endif
 -%}
 
-{%- if promo_enabled and active_pdp_code != blank and (promo_pct > 0 or use_fixed_coupon) -%}
+{%- if promo_enabled and active_pdp_code != blank and has_active_promo -%}
   {%- if promo_context != 'cart' and product != blank -%}
     {%- liquid
       if use_fixed_coupon
