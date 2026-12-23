@@ -20,12 +20,88 @@
             "show_shop_reviews": false,
             "empty_state": "empty_widget"
           }
+        },
+        "faq_01": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which vehicles can the 8,000mAh A20 start?",
+            "answer": "<p>The in-stock 8,000mAh model (750A starting / 1,500A peak) starts 12V vehicles up to 6.0L gas or 3.0L diesel from −20°C to 60°C (−4°F to 140°F). Never use it on 24V systems.</p>"
+          }
+        },
+        "faq_02": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How many jump-starts can I get per charge?",
+            "answer": "<p>Up to ~25 starts on a standard 1.5L test vehicle at 100% charge. Larger V6/V8 engines, cold weather, and heavily drained batteries consume more energy per crank, so recharge above 50% after use.</p>"
+          }
+        },
+        "faq_03": {
+          "type": "faq_item",
+          "settings": {
+            "question": "When will 12,000mAh and 16,000mAh be back?",
+            "answer": "<p>Both higher-capacity variants (3,000A and 4,000A peak) are currently sold out, while Orange and Red 8,000mAh kits are in stock at our U.S. warehouse.</p>"
+          }
+        },
+        "faq_04": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Why is the smart clamp showing red or beeping?",
+            "answer": "<p>A solid red light or continuous beep means protection tripped (reverse polarity, short circuit, or out-of-range voltage). Unplug, clean terminal corrosion, connect Red to + and Black to −, wait for solid green, and verify A20 is at 50%+ charge before starting.</p>"
+          }
+        },
+        "faq_05": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can A20 start a completely dead car battery?",
+            "answer": "<p>A20 is an emergency booster, not a wall battery charger. It starts a weak 12V battery immediately; if your vehicle battery is deeply depleted or sulfated, clean post corrosion and charge that battery briefly before retrying.</p>"
+          }
+        },
+        "faq_06": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What comes in the box—is a carry bag included?",
+            "answer": "<p>Included: A20 unit (0.9 lb, 7 × 3.5 × 1.9 in), 10AWG smart clamps (~60 cm span), a USB-A to USB-C cable, and user manual. A carry bag and wall adapter are not included; the short, heavy-gauge cables reduce voltage drop during 750A+ cranking.</p>"
+          }
+        },
+        "faq_07": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I store and recharge A20 in my car?",
+            "answer": "<p>Store it dry within −10°C to 50°C and recharge at least every 3 months so it stays ready in your glove box.</p>"
+          }
+        },
+        "faq_08": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fast does A20 recharge, and which adapter works best?",
+            "answer": "<p>Recharge at room temperature (0°C–45°C) via USB-C at 9V/2A (~1.5–3 hours to full) or 5V/2A. Standard 5V/1A car USB ports charge much more slowly; pair the supplied cable with an 18W (9V/2A) adapter for fastest top-up.</p>"
+          }
+        },
+        "faq_09": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can A20 charge phones or run a flashlight?",
+            "answer": "<p>Yes. Two USB-A outputs (5V/2A, 3A max shared) charge phones and small devices alongside a 3-mode LED flashlight (Steady, Flashing, SOS).</p>"
+          }
         }
       },
       "block_order": [
-        "judge_me_reviews_review_widget_a20"
+        "judge_me_reviews_review_widget_a20",
+        "faq_01",
+        "faq_02",
+        "faq_03",
+        "faq_04",
+        "faq_05",
+        "faq_06",
+        "faq_07",
+        "faq_08",
+        "faq_09"
       ],
-      "settings": {}
+      "settings": {
+        "faq_eyebrow": "BEFORE YOU GO",
+        "faq_heading": "Questions before you order.",
+        "faq_intro": "Quick vehicle compatibility, charging, and in-the-box checks for A20."
+      }
     }
   },
   "order": [

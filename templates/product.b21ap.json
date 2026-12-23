@@ -20,12 +20,64 @@
             "show_shop_reviews": false,
             "empty_state": "empty_widget"
           }
+        },
+        "faq_01": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will B21AP start a dead V8 truck or diesel SUV?",
+            "answer": "<p>Yes. B21AP delivers 5,000A peak (2,500A starting) current, rated for 12V vehicles up to 9.0L gas or 6.0L diesel in operating temperatures from −20°C to 75°C (−4°F to 167°F). Never use it on 24V vehicles.</p>"
+          }
+        },
+        "faq_02": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I carry the 20,000mAh B21AP in luggage or keep it in my car year-round?",
+            "answer": "<p>Its rated battery energy is 74Wh (below the standard 100Wh FAA cabin carry-on limit; always check your airline before flying). Keep it in your trunk or glove area within −20°C to 75°C operating limits and top off every 3 months.</p>"
+          }
+        },
+        "faq_03": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fast does the 160 PSI compressor inflate a car tire, and does it shut off automatically?",
+            "answer": "<p>It fills a typical car tire from 0 to 35 PSI in roughly 5 minutes. Select a preset (Car, Motorcycle, Bike, Ball) or dial in a custom PSI / BAR / KPA / kg/cm² target, and it stops automatically when reached.</p>"
+          }
+        },
+        "faq_04": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fast does B21AP recharge, and can it charge laptops or phones?",
+            "answer": "<p>Two-way USB-C PD 45W recharges devices rapidly and tops up B21AP from empty in around 2 hours with a compatible 45W PD wall adapter, alongside an 18W USB-A port.</p>"
+          }
+        },
+        "faq_05": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What happens if I accidentally connect the jumper clamps backward?",
+            "answer": "<p>The spark-proof smart clamps detect reverse polarity or short circuits before sending power, blocking output and alerting you immediately with the indicator light and buzzer.</p>"
+          }
+        },
+        "faq_06": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What accessories and warranty are included with B21AP?",
+            "answer": "<p>Included: B21AP unit, heavy-duty smart clamps, braided air hose, 4 nozzle adapters, USB-C charging cable, EVA hard carrying case, user manual, and a 2-year manufacturer warranty.</p>"
+          }
         }
       },
       "block_order": [
-        "judge_me_reviews_review_widget_b21ap"
+        "judge_me_reviews_review_widget_b21ap",
+        "faq_01",
+        "faq_02",
+        "faq_03",
+        "faq_04",
+        "faq_05",
+        "faq_06"
       ],
-      "settings": {}
+      "settings": {
+        "faq_eyebrow": "BEFORE YOU GO",
+        "faq_heading": "Questions before you order.",
+        "faq_intro": "Quick checks on engine compatibility, 160 PSI inflation, clamp safety, and PD 45W recharging."
+      }
     }
   },
   "order": [

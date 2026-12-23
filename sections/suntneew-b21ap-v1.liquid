@@ -754,39 +754,24 @@
 
         <!-- TAB 6: FAQ -->
         <div class="pdp-tab-panel" id="b21ap-panel-faq" role="tabpanel" aria-labelledby="b21ap-tab-faq" data-tab-panel="faq" hidden>
+          {%- assign b21_faq_blocks = section.blocks | where: 'type', 'faq_item' -%}
           <section class="pdp-section sn-faq-section" id="faq">
             <div class="sn-faq-head">
-              <p class="eyebrow">BEFORE YOU GO</p>
-              <h2>Questions before you order.</h2>
-              <p class="section-intro">Quick checks on engine compatibility, 160 PSI inflation, clamp safety, and PD 45W recharging.</p>
+              <p class="eyebrow">{{ section.settings.faq_eyebrow | default: 'BEFORE YOU GO' | escape }}</p>
+              <h2>{{ section.settings.faq_heading | default: 'Questions before you order.' | escape }}</h2>
+              <p class="section-intro">{{ section.settings.faq_intro | default: 'Quick checks on engine compatibility, 160 PSI inflation, clamp safety, and PD 45W recharging.' | escape }}</p>
             </div>
-            <div class="sn-faq-list">
-              <details data-faq-id="b21ap-q1">
-                <summary>Will B21AP start a dead V8 truck or diesel SUV?</summary>
-                <div class="faq-answer"><p>Yes. B21AP delivers 5,000A peak (2,500A starting) current, rated for 12V vehicles up to 9.0L gas or 6.0L diesel in operating temperatures from −20°C to 75°C (−4°F to 167°F). Never use it on 24V vehicles.</p></div>
-              </details>
-              <details>
-                <summary>Can I carry the 20,000mAh B21AP in luggage or keep it in my car year-round?</summary>
-                <div class="faq-answer"><p>Its rated battery energy is 74Wh (below the standard 100Wh FAA cabin carry-on limit; always check your airline before flying). Keep it in your trunk or glove area within −20°C to 75°C operating limits and top off every 3 months.</p></div>
-              </details>
-
-              <details data-faq-id="b21ap-q2">
-                <summary>How fast does the 160 PSI compressor inflate a car tire, and does it shut off automatically?</summary>
-                <div class="faq-answer"><p>It fills a typical car tire from 0 to 35 PSI in roughly 5 minutes. Select a preset (Car, Motorcycle, Bike, Ball) or dial in a custom PSI / BAR / KPA / kg/cm² target, and it stops automatically when reached.</p></div>
-              </details>
-              <details>
-                <summary>How fast does B21AP recharge, and can it charge laptops or phones?</summary>
-                <div class="faq-answer"><p>Two-way USB-C PD 45W recharges devices rapidly and tops up B21AP from empty in around 2 hours with a compatible 45W PD wall adapter, alongside an 18W USB-A port.</p></div>
-              </details>
-
-              <details data-faq-id="b21ap-q3">
-                <summary>What happens if I accidentally connect the jumper clamps backward?</summary>
-                <div class="faq-answer"><p>The spark-proof smart clamps detect reverse polarity or short circuits before sending power, blocking output and alerting you immediately with the indicator light and buzzer.</p></div>
-              </details>
-              <details>
-                <summary>What accessories and warranty are included with B21AP?</summary>
-                <div class="faq-answer"><p>Included: B21AP unit, heavy-duty smart clamps, braided air hose, 4 nozzle adapters, USB-C charging cable, EVA hard carrying case, user manual, and a 2-year manufacturer warranty.</p></div>
-              </details>
+            <div class="sn-faq-list-wrap">
+              <div class="faq-group">
+                {%- for fb in b21_faq_blocks -%}
+                  {%- if fb.settings.question != blank or fb.settings.answer != blank -%}
+                    <details data-faq-id="b21ap-faq-{{ forloop.index }}" {{ fb.shopify_attributes }}>
+                      <summary>{{ fb.settings.question | escape }}</summary>
+                      <div class="faq-answer">{{ fb.settings.answer }}</div>
+                    </details>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
             </div>
           </section>
         </div>
@@ -842,11 +827,15 @@
   "name": "B21AP product page",
   "tag": "section",
   "class": "b21ap-product-section",
-  "max_blocks": 25,
+  "max_blocks": 40,
   "settings": [
     { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow", "default": "B21AP / ALL-IN-ONE ROAD PROTECTION" },
     { "type": "text", "id": "headline_sub", "label": "Buy box headline subcopy" },
     { "type": "textarea", "id": "highlights_lines", "label": "Highlights (Bold | Rest per line; leave blank for defaults)" },
+    { "type": "header", "content": "FAQ" },
+    { "type": "text", "id": "faq_eyebrow", "label": "FAQ eyebrow", "default": "BEFORE YOU GO" },
+    { "type": "text", "id": "faq_heading", "label": "FAQ heading", "default": "Questions before you order." },
+    { "type": "text", "id": "faq_intro", "label": "FAQ intro", "default": "Quick checks on engine compatibility, 160 PSI inflation, clamp safety, and PD 45W recharging." },
     { "type": "header", "content": "PDP Coupon Override" },
     { "type": "checkbox", "id": "pdp_coupon_enabled", "label": "Show coupon bar on this product", "default": true },
     { "type": "text", "id": "pdp_coupon_label", "label": "Coupon badge label (optional)" },
@@ -889,6 +878,14 @@
         { "type": "text", "id": "img2_asset", "label": "Image 2 asset" },
         { "type": "text", "id": "img2_alt", "label": "Image 2 alt" },
         { "type": "text", "id": "support_text", "label": "Footnote" }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "New question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Add your answer here.</p>" }
       ]
     }
   ]
