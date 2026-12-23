@@ -2,7 +2,7 @@
   SuntNeew US Judge.me Review Widget Snippet (Code-Locked)
   Uses the preserved Judge.me Core App Embed in config/settings_data.json.
 {%- endcomment -%}
-<div class="sn-us-judgeme-wrap" id="reviews" style="max-width:1200px;margin:0 auto;padding:24px 16px 40px;">
+<div class="sn-us-judgeme-wrap"{% if wrap_id != blank %} id="{{ wrap_id }}"{% endif %} style="max-width:1200px;margin:0 auto;padding:24px 16px 40px;">
   <div
     id="judgeme_product_reviews"
     class="jdgm-widget jdgm-review-widget"
