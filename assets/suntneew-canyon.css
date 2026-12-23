@@ -22,9 +22,10 @@ html, body {
 }
 
 .shopify-section-group-header-group,
+#shopify-section-suntneew-canyon-header,
 .cn-sticky-anchor {
   position: sticky;
-  top: 0;
+  top: calc(var(--sticky-announcement-bar-enabled, 0) * var(--announcement-bar-height, 0px));
   z-index: 60;
 }
 
