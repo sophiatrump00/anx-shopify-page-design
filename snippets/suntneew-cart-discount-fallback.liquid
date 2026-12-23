@@ -1,27 +1,45 @@
 {%- liquid
-  assign sn_promo_enabled = true
+  assign sn_promo_enabled = settings.sn_promo_enabled
   if sn_promo_enabled == nil
     assign sn_promo_enabled = true
   endif
 
   assign sn_fallback_code = ''
   if sn_promo_enabled and cart.items.size > 0 and cart.discount_applications.size == 0
-    assign sn_promo_code = 'SN5' | default: 'SN5' | strip | upcase
-    assign sn_promo_min_usd = 45 | default: 45 | plus: 0
+    assign sn_promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+    assign sn_promo_min_usd = settings.sn_promo_min_order
+    if sn_promo_min_usd == nil
+      assign sn_promo_min_usd = 45
+    else
+      assign sn_promo_min_usd = sn_promo_min_usd | plus: 0
+    endif
     assign sn_min_subtotal_cents = sn_promo_min_usd | times: 100
 
+    assign sn_holiday_enabled = settings.sn_holiday_promo_enabled
+    if sn_holiday_enabled == nil
+      assign sn_holiday_enabled = true
+    endif
     assign sn_now_ts = 'now' | date: '%s' | plus: 0
     assign sn_cw7_end_ts = '2026-12-07T07:00:00Z' | date: '%s' | plus: 0
-    assign sn_holiday_start_ts = '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
-    assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+    assign sn_holiday_start_ts = settings.sn_holiday_start_iso | default: '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
+    assign sn_holiday_end_ts = settings.sn_holiday_end_iso | default: '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
     assign sn_holiday_active = false
-    if sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
+    if sn_holiday_enabled and sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
       assign sn_holiday_active = true
     endif
 
     if sn_promo_code == 'CW7' and sn_now_ts >= sn_cw7_end_ts
       assign sn_promo_code = 'SN5'
     endif
+
+    assign g31_1_code = settings.sn_g31_1_code | default: 'G31SAVE16' | strip | upcase
+    assign g31_2_code = settings.sn_g31_2_code | default: 'G31SAVE49' | strip | upcase
+    assign g31_4_code = settings.sn_g31_4_code | default: 'G31SAVE119' | strip | upcase
+    assign hol_a20_1_code = settings.sn_holiday_a20_1_code | default: 'XMASA20' | strip | upcase
+    assign hol_a20_2_code = settings.sn_holiday_a20_2_code | default: 'XMASA20P2' | strip | upcase
+    assign hol_a20_4_code = settings.sn_holiday_a20_4_code | default: 'XMASA20P4' | strip | upcase
+    assign hol_m7_code = settings.sn_holiday_m7_code | default: 'XMASM7' | strip | upcase
+    assign hol_g24_code = settings.sn_holiday_g24_code | default: 'RVXMAS20' | strip | upcase
 
     assign sn_g31_code = ''
     assign sn_a20_code = ''
@@ -39,6 +57,17 @@
       assign sn_is_a20 = false
       assign sn_is_holiday_special = false
 
+      assign sn_item_pack_tier = 1
+      if sn_variant_lc contains '4 unit' or sn_variant_lc contains '4-pack' or sn_variant_lc contains '4 pack'
+        assign sn_item_pack_tier = 4
+      elsif sn_variant_lc contains '2 unit' or sn_variant_lc contains '2-pack' or sn_variant_lc contains '2 pack'
+        assign sn_item_pack_tier = 2
+      elsif sn_vid_str == '52569095799079' or sn_vid_str == '52569105170727' or sn_vid_str == '52569105072423' or sn_vid_str == '52569105269031' or sn_vid_str == '52569105367335'
+        assign sn_item_pack_tier = 4
+      elsif sn_vid_str == '52569095766311' or sn_vid_str == '52569105137959' or sn_vid_str == '52569105039655' or sn_vid_str == '52569105236263' or sn_vid_str == '52569105334567'
+        assign sn_item_pack_tier = 2
+      endif
+
       if sn_handle == 'suntneew-12-8v-230ah-lifepo4-rv-battery' or sn_handle == 'suntneew-12-8v-314ah-lifepo4-rv-battery'
         assign sn_has_gift_battery = true
       elsif sn_handle == 'suntneew-kb700-fan-jump-starter-7-200mah'
@@ -47,32 +76,32 @@
 
       if sn_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
         assign sn_is_g31 = true
-        if sn_vid_str == '52569095799079'
-          assign sn_g31_code = 'G31SAVE119'
-        elsif sn_vid_str == '52569095766311' and sn_g31_code != 'G31SAVE119'
-          assign sn_g31_code = 'G31SAVE49'
-        elsif sn_vid_str == '51847422509351' and item.quantity < 5 and sn_g31_code == ''
-          assign sn_g31_code = 'G31SAVE16'
+        if sn_item_pack_tier == 4
+          assign sn_g31_code = g31_4_code
+        elsif sn_item_pack_tier == 2 and sn_g31_code != g31_4_code
+          assign sn_g31_code = g31_2_code
+        elsif item.quantity < 5 and sn_g31_code == ''
+          assign sn_g31_code = g31_1_code
         endif
       elsif sn_handle == 'suntneew-a20-jump-starter-8000mah'
         assign sn_is_a20 = true
-        if sn_vid_str == '52569105170727' or sn_vid_str == '52569105072423' or sn_vid_str == '52569105269031' or sn_vid_str == '52569105367335'
+        if sn_item_pack_tier == 4
           if sn_holiday_active
-            assign sn_a20_code = 'XMASA20P4'
+            assign sn_a20_code = hol_a20_4_code
           else
             assign sn_a20_code = 'A20SAVE26'
           endif
-        elsif sn_vid_str == '52569105137959' or sn_vid_str == '52569105039655' or sn_vid_str == '52569105236263' or sn_vid_str == '52569105334567'
-          if sn_a20_code != 'A20SAVE26' and sn_a20_code != 'XMASA20P4'
+        elsif sn_item_pack_tier == 2
+          if sn_a20_code != 'A20SAVE26' and sn_a20_code != hol_a20_4_code
             if sn_holiday_active
-              assign sn_a20_code = 'XMASA20P2'
+              assign sn_a20_code = hol_a20_2_code
             else
               assign sn_a20_code = 'A20SAVE14'
             endif
           endif
         elsif item.quantity < 5 and sn_a20_code == ''
           if sn_holiday_active
-            assign sn_a20_code = 'XMASA20'
+            assign sn_a20_code = hol_a20_1_code
           else
             assign sn_a20_code = 'A20SAVE10'
           endif
@@ -80,15 +109,15 @@
       elsif sn_holiday_active and sn_handle == 'suntneew-m7-4000a-jump-starter-air-compressor' and item.quantity == 1
         assign sn_is_holiday_special = true
         if sn_holiday_unit_code == ''
-          assign sn_holiday_unit_code = 'XMASM7'
+          assign sn_holiday_unit_code = hol_m7_code
         endif
       elsif sn_holiday_active and sn_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' and item.quantity == 1
         assign sn_is_holiday_special = true
-        assign sn_holiday_unit_code = 'RVXMAS20'
+        assign sn_holiday_unit_code = hol_g24_code
       endif
 
       assign sn_is_multipack = false
-      if sn_variant_lc contains '2 unit' or sn_variant_lc contains '4 unit'
+      if sn_variant_lc contains '2 unit' or sn_variant_lc contains '4 unit' or sn_variant_lc contains '2-pack' or sn_variant_lc contains '4-pack'
         assign sn_is_multipack = true
       endif
 

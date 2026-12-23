@@ -48,11 +48,34 @@
       <p class="product-spec-line">12.8V · 100Ah · 1,280Wh · Bluetooth</p>
       {%- assign rating = product.metafields.reviews.rating.value -%}{%- assign review_count = product.metafields.reviews.rating_count.value | default: 0 -%}{%- if rating != blank and review_count > 0 -%}<a class="rating-link" href="#reviews"><span class="stars" aria-label="{{ rating.rating }} out of {{ rating.scale_max }} stars">★★★★★</span><strong>{{ rating.rating | round: 1 }}</strong><span>{{ 'product.rating_count' | t: count: review_count }}</span></a>{%- endif -%}
       
-      <p class="product-description">House power for the road. Deep-cycle power for the water. One lighter battery for your next setup.</p>
+      <p class="product-description">{{ section.settings.headline_sub | default: 'House power for the road. Deep-cycle power for the water. One lighter battery for your next setup.' | escape }}</p>
+      {%- if section.settings.highlights_lines != blank -%}
+      <ul class="product-highlights" aria-label="Product highlights">
+      {%- assign g31_hl_lines = section.settings.highlights_lines | newline_to_br | split: '<br />' -%}
+      {%- for raw_line in g31_hl_lines -%}
+        {%- assign clean_line = raw_line | strip -%}
+        {%- if clean_line == blank -%}{% continue %}{%- endif -%}
+        {%- assign hl_parts = clean_line | split: '|' -%}
+        <li><span><strong>{{ hl_parts[0] | strip | escape }}</strong>{% if hl_parts[1] != blank %} {{ hl_parts[1] | strip | escape }}{% endif %}</span></li>
+      {%- endfor -%}
+      </ul>
+      {%- else -%}
       <ul class="product-highlights" aria-label="Product highlights"><li><span><strong>Power for the way you travel.</strong> 12.8V 100Ah and 1,280Wh for RV house loads, compatible trolling motors and solar storage.</span></li><li><span><strong>A quick check from your phone.</strong> Bluetooth monitoring puts charge level, voltage, current and temperature close at hand.</span></li><li><span><strong>Built for repeat trips.</strong> LiFePO4 cells rated for 4,000+ cycles at 100% depth of discharge.</span></li><li><span><strong>Protection built in.</strong> 100A BMS, low-temperature charge protection and an IP65 enclosure.</span></li><li><span><strong>Lighter to lift. Room to expand.</strong> About 21.2 lb, with support for matched batteries in up to a 4P4S bank.</span></li></ul>
+      {%- endif -%}
       <div class="sn-pack-total" id="main-price" aria-live="polite" aria-atomic="true"><p class="sn-pack-total__label">Total price</p><div class="sn-pack-total__amounts"><strong id="total-price">{{ selected_variant.price | money }}</strong><del id="compare-price" hidden></del><span>{{ cart.currency.iso_code | default: shop.currency }}</span></div><p class="sn-pack-total__saving" id="total-saving" hidden></p></div>
       <p class="product-tax">Taxes calculated at checkout.</p>
-      {%- render 'suntneew-promo-bar', context: 'pdp' -%}
+      {%- render 'suntneew-promo-bar',
+        context: 'pdp',
+        pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+        pdp_coupon_code: section.settings.pdp_coupon_code,
+        pdp_coupon_amount: section.settings.pdp_coupon_amount,
+        pdp_coupon_percent: section.settings.pdp_coupon_percent,
+        pdp_coupon_pack2_code: section.settings.pdp_coupon_pack2_code,
+        pdp_coupon_pack2_amount: section.settings.pdp_coupon_pack2_amount,
+        pdp_coupon_pack4_code: section.settings.pdp_coupon_pack4_code,
+        pdp_coupon_pack4_amount: section.settings.pdp_coupon_pack4_amount,
+        pdp_coupon_label: section.settings.pdp_coupon_label
+      -%}
       <div class="product-options"><fieldset class="pack-options"><legend>Pack: <span id="chosen-pack">{{ selected_variant.option1 | escape }}</span></legend><div class="pack-choices" id="pack-choices">{% for variant in product.variants %}{% unless variant.option1 == 'Any quantity' %}<label class="sn-pack-choice"><input type="radio" name="pack" value="{{ variant.option1 | escape }}"{% if variant.id == selected_variant.id %} checked{% endif %}><span class="sn-pack-choice__body"><strong>{{ variant.option1 | escape }}</strong></span></label>{% endunless %}{% endfor %}</div></fieldset></div>
       <p class="sn-g31-fit-note">Drop-in Group 31 size (13.34 × 7.28 × 8.58 in) · Use a 14.4–14.6V LiFePO4 charger · Not for engine starting.</p>
       {% form 'product', product, is: 'product-form', id: product_form_id %}
@@ -112,7 +135,20 @@
   "name": "G31 selected PDP",
   "tag": "section",
   "class": "g31-selected-product-section",
-  "settings": [],
+  "settings": [
+    { "type": "text", "id": "headline_sub", "label": "Buy box headline subcopy" },
+    { "type": "textarea", "id": "highlights_lines", "label": "Highlights (Bold | Rest per line; leave blank for defaults)" },
+    { "type": "header", "content": "PDP Coupon Override" },
+    { "type": "checkbox", "id": "pdp_coupon_enabled", "label": "Show coupon bar on this product", "default": true },
+    { "type": "text", "id": "pdp_coupon_label", "label": "Coupon badge label (optional)" },
+    { "type": "text", "id": "pdp_coupon_code", "label": "1-Pack / default coupon code" },
+    { "type": "number", "id": "pdp_coupon_amount", "label": "1-Pack fixed amount off (USD)", "default": 0 },
+    { "type": "range", "id": "pdp_coupon_percent", "label": "Override discount percent (when fixed off is 0)", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 0 },
+    { "type": "text", "id": "pdp_coupon_pack2_code", "label": "2-Pack coupon code (optional)" },
+    { "type": "number", "id": "pdp_coupon_pack2_amount", "label": "2-Pack fixed amount off (USD)", "default": 0 },
+    { "type": "text", "id": "pdp_coupon_pack4_code", "label": "4-Pack coupon code (optional)" },
+    { "type": "number", "id": "pdp_coupon_pack4_amount", "label": "4-Pack fixed amount off (USD)", "default": 0 }
+  ],
   "blocks": [
     {
       "type": "@app"

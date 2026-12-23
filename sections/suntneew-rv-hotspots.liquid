@@ -1,8 +1,16 @@
 <section class="sn-rv-tech-section">
   <div class="sn-rv-tech" id="{{ section.settings.anchor_id | escape }}" data-sn-rv-hotspots>
     <picture class="sn-rv-tech__background" aria-hidden="true">
-      <source media="(max-width: 699px)" srcset="{{ section.settings.mobile_background_asset | asset_url }}">
-      <img src="{{ section.settings.desktop_background_asset | asset_url }}" alt="" width="2500" height="1200" loading="lazy">
+      {%- if section.settings.mobile_background_image != blank -%}
+        <source media="(max-width: 699px)" srcset="{{ section.settings.mobile_background_image | image_url: width: 1200 }}">
+      {%- elsif section.settings.mobile_background_asset != blank -%}
+        <source media="(max-width: 699px)" srcset="{{ section.settings.mobile_background_asset | asset_url }}">
+      {%- endif -%}
+      {%- if section.settings.desktop_background_image != blank -%}
+        {{- section.settings.desktop_background_image | image_url: width: 2500 | image_tag: widths: '1000,1600,2200,2500', sizes: '100vw', loading: 'lazy', alt: '' -}}
+      {%- else -%}
+        <img src="{{ section.settings.desktop_background_asset | asset_url }}" alt="" width="2500" height="1200" loading="lazy">
+      {%- endif -%}
     </picture>
     <div class="sn-rv-tech__veil" aria-hidden="true"></div>
 
@@ -68,10 +76,20 @@
       "default": "rv-long-life-power"
     },
     {
+      "type": "image_picker",
+      "id": "desktop_background_image",
+      "label": "Desktop background image"
+    },
+    {
       "type": "text",
       "id": "desktop_background_asset",
       "label": "Desktop background asset",
       "default": "suntneew-rv-tech-bg-desktop.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_background_image",
+      "label": "Mobile background image"
     },
     {
       "type": "text",
@@ -189,6 +207,11 @@
           "default": "<p>Explore a key feature of the RV battery range.</p>"
         }
       ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SuntNeew RV hotspots"
     }
   ]
 }

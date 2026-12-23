@@ -57,13 +57,59 @@
       assign bp_cat = 'JS'
       assign bp_max_qty = 50
   endcase
-  assign sn_promo_enabled = true
+
+  assign sn_promo_enabled = settings.sn_promo_enabled
   if sn_promo_enabled == nil
     assign sn_promo_enabled = true
   endif
-  assign sn_promo_code = 'SN5' | default: 'SN5' | strip | upcase
-  assign sn_promo_pct = 5 | default: 5 | plus: 0
-  assign sn_promo_min_cents = 45 | default: 45 | times: 100
+  if pdp_coupon_enabled == false
+    assign sn_promo_enabled = false
+  endif
+  assign sn_promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign sn_promo_pct = settings.sn_promo_percent
+  if sn_promo_pct == nil
+    assign sn_promo_pct = 5
+  else
+    assign sn_promo_pct = sn_promo_pct | plus: 0
+  endif
+  assign sn_promo_min_order = settings.sn_promo_min_order
+  if sn_promo_min_order == nil
+    assign sn_promo_min_order = 45
+  else
+    assign sn_promo_min_order = sn_promo_min_order | plus: 0
+  endif
+  assign sn_promo_min_cents = sn_promo_min_order | times: 100
+
+  assign sn_ov_code = pdp_coupon_code | default: '' | strip | upcase
+  assign sn_ov_amt = pdp_coupon_amount | default: 0 | plus: 0
+  assign sn_ov_pct = pdp_coupon_percent | default: 0 | plus: 0
+  assign sn_ov_p2_amt = pdp_coupon_pack2_amount | default: 0 | plus: 0
+  assign sn_ov_p4_amt = pdp_coupon_pack4_amount | default: 0 | plus: 0
+  if sn_ov_code != blank and sn_ov_pct > 0 and sn_ov_amt <= 0
+    assign sn_promo_code = sn_ov_code
+    assign sn_promo_pct = sn_ov_pct
+  endif
+
+  assign sn_holiday_enabled = settings.sn_holiday_promo_enabled
+  if sn_holiday_enabled == nil
+    assign sn_holiday_enabled = true
+  endif
+  assign sn_now_ts = 'now' | date: '%s' | plus: 0
+  assign sn_holiday_start_ts = settings.sn_holiday_start_iso | default: '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = settings.sn_holiday_end_iso | default: '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_active = false
+  if sn_holiday_enabled and sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
+    assign sn_holiday_active = true
+  endif
+
+  assign g31_1_cents = settings.sn_g31_1_off | default: 16 | plus: 0 | times: 100
+  assign g31_2_cents = settings.sn_g31_2_off | default: 49 | plus: 0 | times: 100
+  assign g31_4_cents = settings.sn_g31_4_off | default: 119 | plus: 0 | times: 100
+  assign hol_a20_1_cents = settings.sn_holiday_a20_1_off | default: 14 | plus: 0 | times: 100
+  assign hol_a20_2_cents = settings.sn_holiday_a20_2_off | default: 22 | plus: 0 | times: 100
+  assign hol_a20_4_cents = settings.sn_holiday_a20_4_off | default: 42 | plus: 0 | times: 100
+  assign hol_m7_cents = settings.sn_holiday_m7_off | default: 7 | plus: 0 | times: 100
+  assign hol_g24_cents = settings.sn_holiday_g24_off | default: 20 | plus: 0 | times: 100
 -%}
 
 {%- if bp_group != '' -%}
@@ -92,6 +138,18 @@
         "promoCode": {{ sn_promo_code | json }},
         "promoPercent": {{ sn_promo_pct | json }},
         "promoMinSubtotalCents": {{ sn_promo_min_cents | json }},
+        "holidayActive": {{ sn_holiday_active | json }},
+        "g31PackCents": { "1": {{ g31_1_cents }}, "2": {{ g31_2_cents }}, "4": {{ g31_4_cents }} },
+        "holidayA20PackCents": { "1": {{ hol_a20_1_cents }}, "2": {{ hol_a20_2_cents }}, "4": {{ hol_a20_4_cents }} },
+        "holidaySingleCents": {
+          "suntneew-12-8v-100ah-lifepo4-rv-battery-group-24": {{ hol_g24_cents }},
+          "suntneew-m7-4000a-jump-starter-air-compressor": {{ hol_m7_cents }}
+        },
+        "overridePackCents": {
+          "1": {{ sn_ov_amt | times: 100 }},
+          "2": {{ sn_ov_p2_amt | times: 100 }},
+          "4": {{ sn_ov_p4_amt | times: 100 }}
+        },
         "variants": [
           {%- for v in product.variants -%}
             {
@@ -138,7 +196,7 @@
       <div class="sn-bp-chips" data-sn-bp-chips></div>
 
       <div class="sn-bp-amber" data-sn-bp-amber hidden>
-        Enter <strong>5+ units</strong> to unlock Bulk Savings — or choose <strong>1 / 2 / 4 Pack</strong> above.
+        Enter <strong>5+ units</strong> to enable Bulk Savings — or choose <strong>1 / 2 / 4 Pack</strong> above.
       </div>
 
       <div class="sn-bp-savings" data-sn-bp-savings>

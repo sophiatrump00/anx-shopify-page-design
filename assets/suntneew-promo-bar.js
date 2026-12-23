@@ -124,7 +124,13 @@
     const clean = String(code || '').trim().toUpperCase();
     if (!clean) return false;
     const cfg = getConfiguredPromo();
-    return clean === cfg.code || G31_CODES.has(clean) || A20_CODES.has(clean) || HOLIDAY_CODES.has(clean);
+    if (clean === cfg.code || clean === cfg.fixedCode || G31_CODES.has(clean) || A20_CODES.has(clean) || HOLIDAY_CODES.has(clean)) {
+      return true;
+    }
+    if (cfg.variantCoupons) {
+      return Object.values(cfg.variantCoupons).some((entry) => String(entry?.code || '').trim().toUpperCase() === clean);
+    }
+    return false;
   }
 
   function parseCodeSet(raw) {

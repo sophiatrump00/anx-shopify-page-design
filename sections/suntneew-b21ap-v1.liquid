@@ -215,21 +215,56 @@
           </div>
           <p class="product-tax">Taxes calculated at checkout.</p>
 
-          {%- render 'suntneew-promo-bar', context: 'pdp' -%}
+          {%- render 'suntneew-promo-bar',
+            context: 'pdp',
+            pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+            pdp_coupon_code: section.settings.pdp_coupon_code,
+            pdp_coupon_amount: section.settings.pdp_coupon_amount,
+            pdp_coupon_percent: section.settings.pdp_coupon_percent,
+            pdp_coupon_pack2_code: section.settings.pdp_coupon_pack2_code,
+            pdp_coupon_pack2_amount: section.settings.pdp_coupon_pack2_amount,
+            pdp_coupon_pack4_code: section.settings.pdp_coupon_pack4_code,
+            pdp_coupon_pack4_amount: section.settings.pdp_coupon_pack4_amount,
+            pdp_coupon_label: section.settings.pdp_coupon_label
+          -%}
 
-          <p class="product-description">Jump-start dead 12V gas or diesel engines, inflate tires automatically up to 160 PSI, and fast-charge devices from one carry-ready kit.</p>
+          <p class="product-description">{{ section.settings.headline_sub | default: 'Jump-start dead 12V gas or diesel engines, inflate tires automatically up to 160 PSI, and fast-charge devices from one carry-ready kit.' | escape }}</p>
 
-          <ul class="product-highlights" id="product-highlights" data-collapsed="true" aria-label="Product highlights">
-            <li><span><strong>5,000A peak cranking power.</strong> Rated for 12V vehicles up to 9.0L gas or 6.0L diesel in −20°C to 75°C weather.</span></li>
-            <li><span><strong>160 PSI smart air compressor.</strong> 4 presets (Car, Motorcycle, Bike, Ball) with real-time PSI gauge and automatic shutoff.</span></li>
-            <li><span><strong>Spark-proof smart clamps.</strong> Built-in 10+ safety protections with clear status indicators and buzzer alerts.</span></li>
-            <li class="sn-highlight-extra"><span><strong>20,000mAh power bank &amp; PD 45W.</strong> High-density 74Wh reserve with two-way USB-C PD 45W and USB-A fast output.</span></li>
-            <li class="sn-highlight-extra"><span><strong>3-mode LED light &amp; EVA hard case.</strong> Steady, Red Warning, and SOS modes packed cleanly with braided air hose &amp; nozzles.</span></li>
-          </ul>
-          <button type="button" class="sn-highlights-toggle" id="highlights-toggle" aria-controls="product-highlights" aria-expanded="false">+ 2 more highlights ▾</button>
+          {%- if section.settings.highlights_lines != blank -%}
+            <ul class="product-highlights" id="product-highlights" data-collapsed="true" aria-label="Product highlights">
+              {%- assign b21_hl_lines = section.settings.highlights_lines | newline_to_br | split: '<br />' -%}
+              {%- assign b21_hl_idx = 0 -%}
+              {%- for raw_line in b21_hl_lines -%}
+                {%- assign clean_line = raw_line | strip -%}
+                {%- if clean_line == blank -%}{% continue %}{%- endif -%}
+                {%- assign b21_hl_idx = b21_hl_idx | plus: 1 -%}
+                {%- assign hl_parts = clean_line | split: '|' -%}
+                <li{% if b21_hl_idx > 3 %} class="sn-highlight-extra"{% endif %}><span><strong>{{ hl_parts[0] | strip | escape }}</strong>{% if hl_parts[1] != blank %} {{ hl_parts[1] | strip | escape }}{% endif %}</span></li>
+              {%- endfor -%}
+            </ul>
+            {%- if b21_hl_idx > 3 -%}{%- assign b21_extra_hl = b21_hl_idx | minus: 3 -%}<button type="button" class="sn-highlights-toggle" id="highlights-toggle" aria-controls="product-highlights" aria-expanded="false">+ {{ b21_extra_hl }} more highlights ▾</button>{%- endif -%}
+          {%- else -%}
+            <ul class="product-highlights" id="product-highlights" data-collapsed="true" aria-label="Product highlights">
+              <li><span><strong>5,000A peak cranking power.</strong> Rated for 12V vehicles up to 9.0L gas or 6.0L diesel in −20°C to 75°C weather.</span></li>
+              <li><span><strong>160 PSI smart air compressor.</strong> 4 presets (Car, Motorcycle, Bike, Ball) with real-time PSI gauge and automatic shutoff.</span></li>
+              <li><span><strong>Spark-proof smart clamps.</strong> Built-in 10+ safety protections with clear status indicators and buzzer alerts.</span></li>
+              <li class="sn-highlight-extra"><span><strong>20,000mAh power bank &amp; PD 45W.</strong> High-density 74Wh reserve with two-way USB-C PD 45W and USB-A fast output.</span></li>
+              <li class="sn-highlight-extra"><span><strong>3-mode LED light &amp; EVA hard case.</strong> Steady, Red Warning, and SOS modes packed cleanly with braided air hose &amp; nozzles.</span></li>
+            </ul>
+            <button type="button" class="sn-highlights-toggle" id="highlights-toggle" aria-controls="product-highlights" aria-expanded="false">+ 2 more highlights ▾</button>
+          {%- endif -%}
 
           {% form 'product', product, is: 'product-form', id: product_form_id %}
-            {%- render 'suntneew-bulk-picker', product: product, selected_variant: selected_variant -%}
+            {%- render 'suntneew-bulk-picker',
+              product: product,
+              selected_variant: selected_variant,
+              pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+              pdp_coupon_code: section.settings.pdp_coupon_code,
+              pdp_coupon_amount: section.settings.pdp_coupon_amount,
+              pdp_coupon_percent: section.settings.pdp_coupon_percent,
+              pdp_coupon_pack2_amount: section.settings.pdp_coupon_pack2_amount,
+              pdp_coupon_pack4_amount: section.settings.pdp_coupon_pack4_amount
+            -%}
             <p class="quantity-label"><label id="quantity-label" for="quantity">Number of units</label></p>
             <div class="purchase-row">
               <div class="quantity-control">
@@ -289,6 +324,82 @@
           </div>
 
           <div id="feature-content">
+            {%- assign b21_custom_features = section.blocks | where: 'type', 'feature_single' -%}
+            {%- assign b21_custom_pairs = section.blocks | where: 'type', 'feature_pair' -%}
+            {%- if b21_custom_features.size > 0 or b21_custom_pairs.size > 0 -%}
+              {%- assign b21_idx = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'feature_single' -%}
+                  {%- assign b21_idx = b21_idx | plus: 1 -%}
+                  <section data-group="0{{ b21_idx }}" id="feature-b-{{ forloop.index }}" class="{% if b21_idx == 1 %}feature-opening{% else %}feature-section{% endif %}" {{ block.shopify_attributes }}>
+                    {%- if block.settings.heading != blank -%}
+                      <div class="section-heading">
+                        {%- if block.settings.eyebrow != blank -%}<p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+                        <h2>{{ block.settings.heading | escape }}</h2>
+                        {%- if block.settings.body != blank -%}<p>{{ block.settings.body | escape }}</p>{%- endif -%}
+                      </div>
+                    {%- endif -%}
+                    {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+                      <div class="image-module">
+                        <button class="image-button" type="button" data-zoom-trigger aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
+                          {%- if block.settings.image != blank -%}
+                            {{- block.settings.image | image_url: width: 1464 | image_tag: loading: 'lazy', decoding: 'async', alt: block.settings.image_alt, draggable: 'false' -}}
+                          {%- else -%}
+                            <img src="{{ block.settings.image_asset | asset_url }}" width="1464" height="600" loading="lazy" decoding="async" alt="{{ block.settings.image_alt | escape }}" draggable="false">
+                          {%- endif -%}
+                          <span class="zoom-label" aria-hidden="true"></span>
+                        </button>
+                      </div>
+                    {%- endif -%}
+                    {%- if block.settings.support_text != blank -%}<p class="support-text">{{ block.settings.support_text | escape }}</p>{%- endif -%}
+                  </section>
+                {%- elsif block.type == 'feature_pair' -%}
+                  {%- assign b21_idx = b21_idx | plus: 1 -%}
+                  <section data-group="0{{ b21_idx }}" id="feature-b-{{ forloop.index }}" class="feature-section" {{ block.shopify_attributes }}>
+                    <div class="section-heading">
+                      {%- if block.settings.eyebrow != blank -%}<p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+                      <h2>{{ block.settings.heading | escape }}</h2>
+                      {%- if block.settings.body != blank -%}<p>{{ block.settings.body | escape }}</p>{%- endif -%}
+                    </div>
+                    <div class="feature-pair">
+                      <div class="pair-tabs" aria-label="{{ block.settings.heading | escape }}">
+                        <button type="button" aria-controls="pair-b-{{ forloop.index }}-a" aria-pressed="true">{{ block.settings.tab1_label | escape }}</button>
+                        <button type="button" aria-controls="pair-b-{{ forloop.index }}-b" aria-pressed="false">{{ block.settings.tab2_label | escape }}</button>
+                      </div>
+                      <div class="pair-track" id="pair-b-{{ forloop.index }}" tabindex="0" role="region" aria-label="{{ block.settings.heading | escape }}">
+                        <article class="feature-card" id="pair-b-{{ forloop.index }}-a">
+                          <h3 class="card-title"><span class="card-number">01</span>{{ block.settings.tab1_label | escape }}</h3>
+                          <div class="image-module">
+                            <button class="image-button" type="button" data-zoom-trigger aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
+                              {%- if block.settings.img1 != blank -%}
+                                {{- block.settings.img1 | image_url: width: 1464 | image_tag: loading: 'lazy', decoding: 'async', alt: block.settings.img1_alt, draggable: 'false' -}}
+                              {%- else -%}
+                                <img src="{{ block.settings.img1_asset | asset_url }}" width="1464" height="600" loading="lazy" decoding="async" alt="{{ block.settings.img1_alt | escape }}" draggable="false">
+                              {%- endif -%}
+                              <span class="zoom-label" aria-hidden="true"></span>
+                            </button>
+                          </div>
+                        </article>
+                        <article class="feature-card" id="pair-b-{{ forloop.index }}-b">
+                          <h3 class="card-title"><span class="card-number">02</span>{{ block.settings.tab2_label | escape }}</h3>
+                          <div class="image-module">
+                            <button class="image-button" type="button" data-zoom-trigger aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
+                              {%- if block.settings.img2 != blank -%}
+                                {{- block.settings.img2 | image_url: width: 1464 | image_tag: loading: 'lazy', decoding: 'async', alt: block.settings.img2_alt, draggable: 'false' -}}
+                              {%- else -%}
+                                <img src="{{ block.settings.img2_asset | asset_url }}" width="1464" height="600" loading="lazy" decoding="async" alt="{{ block.settings.img2_alt | escape }}" draggable="false">
+                              {%- endif -%}
+                              <span class="zoom-label" aria-hidden="true"></span>
+                            </button>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                    {%- if block.settings.support_text != blank -%}<p class="support-text">{{ block.settings.support_text | escape }}</p>{%- endif -%}
+                  </section>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
             <!-- Hero Opening Banner -->
             <section data-group="01" id="feature-01" aria-label="B21AP product introduction" class="feature-opening">
               <div class="image-module">
@@ -466,6 +577,7 @@
                 </details>
               </div>
             </section>
+            {%- endif -%}
           </div>
 
           <section class="pdp-section preparation" id="before-use">
@@ -730,12 +842,55 @@
   "name": "B21AP product page",
   "tag": "section",
   "class": "b21ap-product-section",
-  "settings": [],
-  "blocks": [
-    {
-      "type": "@app"
-    }
+  "max_blocks": 25,
+  "settings": [
+    { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow", "default": "B21AP / ALL-IN-ONE ROAD PROTECTION" },
+    { "type": "text", "id": "headline_sub", "label": "Buy box headline subcopy" },
+    { "type": "textarea", "id": "highlights_lines", "label": "Highlights (Bold | Rest per line; leave blank for defaults)" },
+    { "type": "header", "content": "PDP Coupon Override" },
+    { "type": "checkbox", "id": "pdp_coupon_enabled", "label": "Show coupon bar on this product", "default": true },
+    { "type": "text", "id": "pdp_coupon_label", "label": "Coupon badge label (optional)" },
+    { "type": "text", "id": "pdp_coupon_code", "label": "1-Pack / default coupon code" },
+    { "type": "number", "id": "pdp_coupon_amount", "label": "1-Pack fixed amount off (USD)", "default": 0 },
+    { "type": "range", "id": "pdp_coupon_percent", "label": "Override discount percent (when fixed off is 0)", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 0 },
+    { "type": "text", "id": "pdp_coupon_pack2_code", "label": "2-Pack coupon code (optional)" },
+    { "type": "number", "id": "pdp_coupon_pack2_amount", "label": "2-Pack fixed amount off (USD)", "default": 0 },
+    { "type": "text", "id": "pdp_coupon_pack4_code", "label": "4-Pack coupon code (optional)" },
+    { "type": "number", "id": "pdp_coupon_pack4_amount", "label": "4-Pack fixed amount off (USD)", "default": 0 }
   ],
-  "max_blocks": 5
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "feature_single",
+      "name": "Feature single",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "body", "label": "Body" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Image asset filename" },
+        { "type": "text", "id": "image_alt", "label": "Image alt" },
+        { "type": "text", "id": "support_text", "label": "Footnote" }
+      ]
+    },
+    {
+      "type": "feature_pair",
+      "name": "Feature pair",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "body", "label": "Body" },
+        { "type": "text", "id": "tab1_label", "label": "Tab 1 label" },
+        { "type": "image_picker", "id": "img1", "label": "Image 1" },
+        { "type": "text", "id": "img1_asset", "label": "Image 1 asset" },
+        { "type": "text", "id": "img1_alt", "label": "Image 1 alt" },
+        { "type": "text", "id": "tab2_label", "label": "Tab 2 label" },
+        { "type": "image_picker", "id": "img2", "label": "Image 2" },
+        { "type": "text", "id": "img2_asset", "label": "Image 2 asset" },
+        { "type": "text", "id": "img2_alt", "label": "Image 2 alt" },
+        { "type": "text", "id": "support_text", "label": "Footnote" }
+      ]
+    }
+  ]
 }
 {% endschema %}

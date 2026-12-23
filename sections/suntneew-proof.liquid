@@ -3,12 +3,28 @@
     <div class="sn-proof {% if section.settings.white_background %}sn-proof--light{% endif %} {% if section.settings.reverse_layout %}sn-proof--reverse{% endif %}">
       <div class="sn-proof__visual" data-sn-proof>
         <picture>
-          <source media="(max-width: 699px)" srcset="{{ section.settings.before_mobile_asset | asset_url }}">
-          <img src="{{ section.settings.before_desktop_asset | asset_url }}" alt="{{ section.settings.before_alt | escape }}" width="2000" height="1200" loading="lazy">
+          {%- if section.settings.before_mobile_image != blank -%}
+            <source media="(max-width: 699px)" srcset="{{ section.settings.before_mobile_image | image_url: width: 1200 }}">
+          {%- else -%}
+            <source media="(max-width: 699px)" srcset="{{ section.settings.before_mobile_asset | asset_url }}">
+          {%- endif -%}
+          {%- if section.settings.before_desktop_image != blank -%}
+            {{- section.settings.before_desktop_image | image_url: width: 2000 | image_tag: widths: '800,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 55vw', loading: 'lazy', alt: section.settings.before_alt -}}
+          {%- else -%}
+            <img src="{{ section.settings.before_desktop_asset | asset_url }}" alt="{{ section.settings.before_alt | escape }}" width="2000" height="1200" loading="lazy">
+          {%- endif -%}
         </picture>
         <picture class="sn-proof__after">
-          <source media="(max-width: 699px)" srcset="{{ section.settings.after_mobile_asset | asset_url }}">
-          <img src="{{ section.settings.after_desktop_asset | asset_url }}" alt="{{ section.settings.after_alt | escape }}" width="2000" height="1200" loading="lazy">
+          {%- if section.settings.after_mobile_image != blank -%}
+            <source media="(max-width: 699px)" srcset="{{ section.settings.after_mobile_image | image_url: width: 1200 }}">
+          {%- else -%}
+            <source media="(max-width: 699px)" srcset="{{ section.settings.after_mobile_asset | asset_url }}">
+          {%- endif -%}
+          {%- if section.settings.after_desktop_image != blank -%}
+            {{- section.settings.after_desktop_image | image_url: width: 2000 | image_tag: widths: '800,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 55vw', loading: 'lazy', alt: section.settings.after_alt -}}
+          {%- else -%}
+            <img src="{{ section.settings.after_desktop_asset | asset_url }}" alt="{{ section.settings.after_alt | escape }}" width="2000" height="1200" loading="lazy">
+          {%- endif -%}
         </picture>
         <span class="sn-proof__line"></span><span class="sn-proof__handle" aria-hidden="true">↔</span>
         <input class="sn-proof__range" type="range" min="8" max="92" value="50" aria-label="Compare two product visuals">
@@ -39,6 +55,26 @@
       "id": "reverse_layout",
       "label": "Reverse layout",
       "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "before_desktop_image",
+      "label": "Before desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_desktop_image",
+      "label": "After desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_mobile_image",
+      "label": "Before mobile image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_mobile_image",
+      "label": "After mobile image"
     },
     {
       "type": "select",
@@ -171,6 +207,11 @@
       "type": "url",
       "id": "secondary_link",
       "label": "Secondary button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SuntNeew proof slider"
     }
   ]
 }

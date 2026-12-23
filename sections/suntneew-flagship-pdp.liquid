@@ -1114,19 +1114,47 @@
           </div>
           <p class="product-tax">Taxes calculated at checkout.</p>
 
-          {%- render 'suntneew-promo-bar', context: 'pdp' -%}
+          {%- render 'suntneew-promo-bar',
+            context: 'pdp',
+            pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+            pdp_coupon_code: section.settings.pdp_coupon_code,
+            pdp_coupon_amount: section.settings.pdp_coupon_amount,
+            pdp_coupon_percent: section.settings.pdp_coupon_percent,
+            pdp_coupon_pack2_code: section.settings.pdp_coupon_pack2_code,
+            pdp_coupon_pack2_amount: section.settings.pdp_coupon_pack2_amount,
+            pdp_coupon_pack4_code: section.settings.pdp_coupon_pack4_code,
+            pdp_coupon_pack4_amount: section.settings.pdp_coupon_pack4_amount,
+            pdp_coupon_label: section.settings.pdp_coupon_label
+          -%}
           {%- liquid
             assign sn_bnpl_base_cents = unit_price_cents
             assign sn_bnpl_handle = product.handle | default: '' | downcase | strip
-            if sn_bnpl_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
-              if selected_variant.id == 52569095799079
-                assign sn_bnpl_base_cents = unit_price_cents | minus: 11900 | at_least: 0
-              elsif selected_variant.id == 52569095766311
-                assign sn_bnpl_base_cents = unit_price_cents | minus: 4900 | at_least: 0
-              else
-                assign sn_bnpl_base_cents = unit_price_cents | minus: 1600 | at_least: 0
+            assign sn_bnpl_vtitle_lc = selected_variant.title | default: '' | downcase
+            assign sn_bnpl_tier = 1
+            if sn_bnpl_vtitle_lc contains '4 unit' or sn_bnpl_vtitle_lc contains '4-pack' or sn_bnpl_vtitle_lc contains '4 pack' or selected_variant.id == 52569095799079
+              assign sn_bnpl_tier = 4
+            elsif sn_bnpl_vtitle_lc contains '2 unit' or sn_bnpl_vtitle_lc contains '2-pack' or sn_bnpl_vtitle_lc contains '2 pack' or selected_variant.id == 52569095766311
+              assign sn_bnpl_tier = 2
+            endif
+            assign sn_bnpl_off_cents = 0
+            if section.settings.pdp_coupon_enabled != false
+              if sn_bnpl_tier == 4 and section.settings.pdp_coupon_pack4_amount > 0
+                assign sn_bnpl_off_cents = section.settings.pdp_coupon_pack4_amount | times: 100
+              elsif sn_bnpl_tier == 2 and section.settings.pdp_coupon_pack2_amount > 0
+                assign sn_bnpl_off_cents = section.settings.pdp_coupon_pack2_amount | times: 100
+              elsif section.settings.pdp_coupon_amount > 0
+                assign sn_bnpl_off_cents = section.settings.pdp_coupon_amount | times: 100
+              elsif sn_bnpl_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+                if sn_bnpl_tier == 4
+                  assign sn_bnpl_off_cents = settings.sn_g31_4_off | default: 119 | plus: 0 | times: 100
+                elsif sn_bnpl_tier == 2
+                  assign sn_bnpl_off_cents = settings.sn_g31_2_off | default: 49 | plus: 0 | times: 100
+                else
+                  assign sn_bnpl_off_cents = settings.sn_g31_1_off | default: 16 | plus: 0 | times: 100
+                endif
               endif
             endif
+            assign sn_bnpl_base_cents = unit_price_cents | minus: sn_bnpl_off_cents | at_least: 0
             assign sn_bnpl_quarter_cents = sn_bnpl_base_cents | plus: 2 | divided_by: 4
           -%}
           <p class="sn-klarna-bnpl" data-sn-klarna-bnpl{% if sn_bnpl_base_cents < 3500 %} hidden{% endif %}>
@@ -1172,7 +1200,16 @@
                 assign rv_coupon_cents = 9400
               endif
             -%}
-            {%- render 'suntneew-bulk-picker', product: product, selected_variant: selected_variant -%}
+            {%- render 'suntneew-bulk-picker',
+              product: product,
+              selected_variant: selected_variant,
+              pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+              pdp_coupon_code: section.settings.pdp_coupon_code,
+              pdp_coupon_amount: section.settings.pdp_coupon_amount,
+              pdp_coupon_percent: section.settings.pdp_coupon_percent,
+              pdp_coupon_pack2_amount: section.settings.pdp_coupon_pack2_amount,
+              pdp_coupon_pack4_amount: section.settings.pdp_coupon_pack4_amount
+            -%}
             {%- if is_multi_variant_pack -%}
               <div class="sn-rv-pack-picker" data-sn-rv-pack-picker data-sn-pack-mode="multi-variant">
                 <p class="sn-rv-pack-picker__label">System configuration <span>· Select pack size</span></p>
@@ -1214,15 +1251,22 @@
                       <span class="sn-rv-pack-card__unit">{{ v_per_unit_cents | money }}/unit</span>
                       {%- if rv_handle_lc == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' -%}
                         {%- liquid
-                          assign g31_off_cents = 1600
-                          assign g31_off_label = '$16'
+                          assign g31_off_num = settings.sn_g31_1_off | default: 16 | plus: 0
                           if v_units == 2
-                            assign g31_off_cents = 4900
-                            assign g31_off_label = '$49'
+                            assign g31_off_num = settings.sn_g31_2_off | default: 49 | plus: 0
+                            if section.settings.pdp_coupon_pack2_amount > 0
+                              assign g31_off_num = section.settings.pdp_coupon_pack2_amount
+                            endif
                           elsif v_units >= 4
-                            assign g31_off_cents = 11900
-                            assign g31_off_label = '$119'
+                            assign g31_off_num = settings.sn_g31_4_off | default: 119 | plus: 0
+                            if section.settings.pdp_coupon_pack4_amount > 0
+                              assign g31_off_num = section.settings.pdp_coupon_pack4_amount
+                            endif
+                          elsif section.settings.pdp_coupon_amount > 0
+                            assign g31_off_num = section.settings.pdp_coupon_amount
                           endif
+                          assign g31_off_cents = g31_off_num | times: 100
+                          assign g31_off_label = '$' | append: g31_off_num
                           assign v_net_cents = v.price | minus: g31_off_cents | at_least: 0
                         -%}
                         <span class="sn-rv-pack-card__bonus is-free">{{ v_net_cents | money }} w/ {{ g31_off_label }} coupon</span>
@@ -1452,23 +1496,31 @@
                       {%- if block.settings.body != blank -%}<p>{{ block.settings.body | escape }}</p>{%- endif -%}
                     </div>
                   {%- endif -%}
-                  {%- if block.settings.image_asset != blank -%}
-                    {%- assign raw_f_img = block.settings.image_asset | strip -%}
+                  {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
                     {%- assign f_alt = block.settings.image_alt | default: block.settings.heading -%}
                     <div class="image-module">
-                      {%- if raw_f_img contains 'http://' or raw_f_img contains 'https://' -%}
-                        {%- assign f_img_url = raw_f_img -%}
+                      {%- if block.settings.image != blank -%}
+                        {%- assign f_img_url = block.settings.image | image_url: width: 1600 -%}
                         <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ f_img_url }}" data-zoom-title="{{ block.settings.heading | default: block.settings.image_alt | escape }}" aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
-                          <img src="{{ f_img_url }}" alt="{{ f_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                          {{- block.settings.image | image_url: width: 1464 | image_tag: widths: '600,1000,1464', sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', decoding: 'async', alt: f_alt, draggable: 'false' -}}
                           <span class="zoom-label" aria-hidden="true"></span>
                         </button>
                       {%- else -%}
-                        {%- capture f_zoom_url -%}{%- render 'suntneew-asset-url', asset_name: raw_f_img -%}{%- endcapture -%}
-                        {%- assign f_zoom_url = f_zoom_url | strip -%}
-                        <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ f_zoom_url }}" data-zoom-title="{{ block.settings.heading | default: block.settings.image_alt | escape }}" aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
-                          {%- render 'suntneew-asset-image', asset_name: raw_f_img, alt: f_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
-                          <span class="zoom-label" aria-hidden="true"></span>
-                        </button>
+                        {%- assign raw_f_img = block.settings.image_asset | strip -%}
+                        {%- if raw_f_img contains 'http://' or raw_f_img contains 'https://' -%}
+                          {%- assign f_img_url = raw_f_img -%}
+                          <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ f_img_url }}" data-zoom-title="{{ block.settings.heading | default: block.settings.image_alt | escape }}" aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
+                            <img src="{{ f_img_url }}" alt="{{ f_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                            <span class="zoom-label" aria-hidden="true"></span>
+                          </button>
+                        {%- else -%}
+                          {%- capture f_zoom_url -%}{%- render 'suntneew-asset-url', asset_name: raw_f_img -%}{%- endcapture -%}
+                          {%- assign f_zoom_url = f_zoom_url | strip -%}
+                          <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ f_zoom_url }}" data-zoom-title="{{ block.settings.heading | default: block.settings.image_alt | escape }}" aria-label="Enlarge {{ block.settings.heading | default: block.settings.image_alt | escape }} image">
+                            {%- render 'suntneew-asset-image', asset_name: raw_f_img, alt: f_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
+                            <span class="zoom-label" aria-hidden="true"></span>
+                          </button>
+                        {%- endif -%}
                       {%- endif -%}
                     </div>
                   {%- endif -%}
@@ -1479,8 +1531,10 @@
               {%- elsif block.type == 'feature_pair' -%}
                 {%- assign feat_idx = feat_idx | plus: 1 -%}
                 {%- assign pair_count = 2 -%}
-                {%- if block.settings.tab3_label != blank and block.settings.img3_asset != blank -%}
-                  {%- assign pair_count = 3 -%}
+                {%- if block.settings.tab3_label != blank -%}
+                  {%- if block.settings.img3 != blank or block.settings.img3_asset != blank -%}
+                    {%- assign pair_count = 3 -%}
+                  {%- endif -%}
                 {%- endif -%}
                 <section class="feature-section" id="feature-b-{{ forloop.index }}" {{ block.shopify_attributes }}>
                   <div class="section-heading">
@@ -1497,61 +1551,82 @@
                       {%- endif -%}
                     </div>
                     <div class="pair-track" id="pair-{{ forloop.index }}" tabindex="0" role="region" aria-label="{{ block.settings.heading | escape }}">
-                      {%- assign raw_img1 = block.settings.img1_asset | strip -%}
                       {%- assign img1_alt = block.settings.img1_alt | default: block.settings.tab1_label -%}
                       <article class="feature-card" id="pair-{{ forloop.index }}-a">
                         <h3 class="card-title"><span class="card-number">01</span>{{ block.settings.tab1_label | escape }}</h3>
                         <div class="image-module">
-                          {%- if raw_img1 contains 'http://' or raw_img1 contains 'https://' -%}
-                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img1 }}" data-zoom-title="{{ block.settings.tab1_label | escape }}" aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
-                              <img src="{{ raw_img1 }}" alt="{{ img1_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                          {%- if block.settings.img1 != blank -%}
+                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ block.settings.img1 | image_url: width: 1600 }}" data-zoom-title="{{ block.settings.tab1_label | escape }}" aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
+                              {{- block.settings.img1 | image_url: width: 1464 | image_tag: widths: '600,1000,1464', sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', decoding: 'async', alt: img1_alt, draggable: 'false' -}}
                               <span class="zoom-label" aria-hidden="true"></span>
                             </button>
                           {%- else -%}
-                            {%- capture img1_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img1 -%}{%- endcapture -%}
-                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img1_zoom | strip }}" data-zoom-title="{{ block.settings.tab1_label | escape }}" aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
-                              {%- render 'suntneew-asset-image', asset_name: raw_img1, alt: img1_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
-                              <span class="zoom-label" aria-hidden="true"></span>
-                            </button>
+                            {%- assign raw_img1 = block.settings.img1_asset | strip -%}
+                            {%- if raw_img1 contains 'http://' or raw_img1 contains 'https://' -%}
+                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img1 }}" data-zoom-title="{{ block.settings.tab1_label | escape }}" aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
+                                <img src="{{ raw_img1 }}" alt="{{ img1_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                                <span class="zoom-label" aria-hidden="true"></span>
+                              </button>
+                            {%- else -%}
+                              {%- capture img1_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img1 -%}{%- endcapture -%}
+                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img1_zoom | strip }}" data-zoom-title="{{ block.settings.tab1_label | escape }}" aria-label="Enlarge {{ block.settings.tab1_label | escape }} image">
+                                {%- render 'suntneew-asset-image', asset_name: raw_img1, alt: img1_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
+                                <span class="zoom-label" aria-hidden="true"></span>
+                              </button>
+                            {%- endif -%}
                           {%- endif -%}
                         </div>
                       </article>
-                      {%- assign raw_img2 = block.settings.img2_asset | strip -%}
                       {%- assign img2_alt = block.settings.img2_alt | default: block.settings.tab2_label -%}
                       <article class="feature-card" id="pair-{{ forloop.index }}-b">
                         <h3 class="card-title"><span class="card-number">02</span>{{ block.settings.tab2_label | escape }}</h3>
                         <div class="image-module">
-                          {%- if raw_img2 contains 'http://' or raw_img2 contains 'https://' -%}
-                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img2 }}" data-zoom-title="{{ block.settings.tab2_label | escape }}" aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
-                              <img src="{{ raw_img2 }}" alt="{{ img2_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                          {%- if block.settings.img2 != blank -%}
+                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ block.settings.img2 | image_url: width: 1600 }}" data-zoom-title="{{ block.settings.tab2_label | escape }}" aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
+                              {{- block.settings.img2 | image_url: width: 1464 | image_tag: widths: '600,1000,1464', sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', decoding: 'async', alt: img2_alt, draggable: 'false' -}}
                               <span class="zoom-label" aria-hidden="true"></span>
                             </button>
                           {%- else -%}
-                            {%- capture img2_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img2 -%}{%- endcapture -%}
-                            <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img2_zoom | strip }}" data-zoom-title="{{ block.settings.tab2_label | escape }}" aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
-                              {%- render 'suntneew-asset-image', asset_name: raw_img2, alt: img2_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
-                              <span class="zoom-label" aria-hidden="true"></span>
-                            </button>
+                            {%- assign raw_img2 = block.settings.img2_asset | strip -%}
+                            {%- if raw_img2 contains 'http://' or raw_img2 contains 'https://' -%}
+                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img2 }}" data-zoom-title="{{ block.settings.tab2_label | escape }}" aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
+                                <img src="{{ raw_img2 }}" alt="{{ img2_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                                <span class="zoom-label" aria-hidden="true"></span>
+                              </button>
+                            {%- else -%}
+                              {%- capture img2_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img2 -%}{%- endcapture -%}
+                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img2_zoom | strip }}" data-zoom-title="{{ block.settings.tab2_label | escape }}" aria-label="Enlarge {{ block.settings.tab2_label | escape }} image">
+                                {%- render 'suntneew-asset-image', asset_name: raw_img2, alt: img2_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
+                                <span class="zoom-label" aria-hidden="true"></span>
+                              </button>
+                            {%- endif -%}
                           {%- endif -%}
                         </div>
                       </article>
                       {%- if pair_count == 3 -%}
-                        {%- assign raw_img3 = block.settings.img3_asset | strip -%}
                         {%- assign img3_alt = block.settings.img3_alt | default: block.settings.tab3_label -%}
                         <article class="feature-card" id="pair-{{ forloop.index }}-c">
                           <h3 class="card-title"><span class="card-number">03</span>{{ block.settings.tab3_label | escape }}</h3>
                           <div class="image-module">
-                            {%- if raw_img3 contains 'http://' or raw_img3 contains 'https://' -%}
-                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img3 }}" data-zoom-title="{{ block.settings.tab3_label | escape }}" aria-label="Enlarge {{ block.settings.tab3_label | escape }} image">
-                                <img src="{{ raw_img3 }}" alt="{{ img3_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                            {%- if block.settings.img3 != blank -%}
+                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ block.settings.img3 | image_url: width: 1600 }}" data-zoom-title="{{ block.settings.tab3_label | escape }}" aria-label="Enlarge {{ block.settings.tab3_label | escape }} image">
+                                {{- block.settings.img3 | image_url: width: 1464 | image_tag: widths: '600,1000,1464', sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', decoding: 'async', alt: img3_alt, draggable: 'false' -}}
                                 <span class="zoom-label" aria-hidden="true"></span>
                               </button>
                             {%- else -%}
-                              {%- capture img3_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img3 -%}{%- endcapture -%}
-                              <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img3_zoom | strip }}" data-zoom-title="{{ block.settings.tab3_label | escape }}" aria-label="Enlarge {{ block.settings.tab3_label | escape }} image">
-                                {%- render 'suntneew-asset-image', asset_name: raw_img3, alt: img3_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
-                                <span class="zoom-label" aria-hidden="true"></span>
-                              </button>
+                              {%- assign raw_img3 = block.settings.img3_asset | strip -%}
+                              {%- if raw_img3 contains 'http://' or raw_img3 contains 'https://' -%}
+                                <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ raw_img3 }}" data-zoom-title="{{ block.settings.tab3_label | escape }}" aria-label="Enlarge {{ block.settings.tab3_label | escape }} image">
+                                  <img src="{{ raw_img3 }}" alt="{{ img3_alt | escape }}" width="1464" height="600" loading="lazy" decoding="async" draggable="false">
+                                  <span class="zoom-label" aria-hidden="true"></span>
+                                </button>
+                              {%- else -%}
+                                {%- capture img3_zoom -%}{%- render 'suntneew-asset-url', asset_name: raw_img3 -%}{%- endcapture -%}
+                                <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ img3_zoom | strip }}" data-zoom-title="{{ block.settings.tab3_label | escape }}" aria-label="Enlarge {{ block.settings.tab3_label | escape }} image">
+                                  {%- render 'suntneew-asset-image', asset_name: raw_img3, alt: img3_alt, sizes: '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 92vw, 1180px', loading: 'lazy', width: 1464, height: 600 -%}
+                                  <span class="zoom-label" aria-hidden="true"></span>
+                                </button>
+                              {%- endif -%}
                             {%- endif -%}
                           </div>
                         </article>
@@ -2545,7 +2620,17 @@
     { "type": "text", "id": "manual_en_desc", "label": "English manual description" },
     { "type": "text", "id": "manual_multi_asset", "label": "Multilingual manual PDF asset" },
     { "type": "textarea", "id": "compliance_docs", "label": "Compliance PDFs (Title | Asset | Desc)" },
-    { "type": "text", "id": "faq_intro", "label": "FAQ intro" }
+    { "type": "text", "id": "faq_intro", "label": "FAQ intro" },
+    { "type": "header", "content": "PDP Coupon Override" },
+    { "type": "checkbox", "id": "pdp_coupon_enabled", "label": "Show coupon bar on this product", "default": true },
+    { "type": "text", "id": "pdp_coupon_label", "label": "Coupon badge label (optional)" },
+    { "type": "text", "id": "pdp_coupon_code", "label": "1-Pack / default coupon code" },
+    { "type": "number", "id": "pdp_coupon_amount", "label": "1-Pack fixed amount off (USD)", "default": 0 },
+    { "type": "range", "id": "pdp_coupon_percent", "label": "Override discount percent (when fixed off is 0)", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 0 },
+    { "type": "text", "id": "pdp_coupon_pack2_code", "label": "2-Pack coupon code (optional)" },
+    { "type": "number", "id": "pdp_coupon_pack2_amount", "label": "2-Pack fixed amount off (USD)", "default": 0 },
+    { "type": "text", "id": "pdp_coupon_pack4_code", "label": "4-Pack coupon code (optional)" },
+    { "type": "number", "id": "pdp_coupon_pack4_amount", "label": "4-Pack fixed amount off (USD)", "default": 0 }
   ],
   "blocks": [
     { "type": "@app" },
@@ -2556,6 +2641,7 @@
         { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
         { "type": "text", "id": "heading", "label": "Heading" },
         { "type": "textarea", "id": "body", "label": "Body" },
+        { "type": "image_picker", "id": "image", "label": "Image (uploads override asset filename)" },
         { "type": "text", "id": "image_asset", "label": "Image asset filename" },
         { "type": "text", "id": "image_alt", "label": "Image alt" },
         { "type": "text", "id": "support_text", "label": "Footnote" }
@@ -2569,12 +2655,15 @@
         { "type": "text", "id": "heading", "label": "Heading" },
         { "type": "textarea", "id": "body", "label": "Body" },
         { "type": "text", "id": "tab1_label", "label": "Tab 1 label" },
+        { "type": "image_picker", "id": "img1", "label": "Image 1" },
         { "type": "text", "id": "img1_asset", "label": "Image 1 asset" },
         { "type": "text", "id": "img1_alt", "label": "Image 1 alt" },
         { "type": "text", "id": "tab2_label", "label": "Tab 2 label" },
+        { "type": "image_picker", "id": "img2", "label": "Image 2" },
         { "type": "text", "id": "img2_asset", "label": "Image 2 asset" },
         { "type": "text", "id": "img2_alt", "label": "Image 2 alt" },
         { "type": "text", "id": "tab3_label", "label": "Tab 3 label (optional)" },
+        { "type": "image_picker", "id": "img3", "label": "Image 3 (optional)" },
         { "type": "text", "id": "img3_asset", "label": "Image 3 asset (optional)" },
         { "type": "text", "id": "img3_alt", "label": "Image 3 alt (optional)" },
         { "type": "text", "id": "support_text", "label": "Footnote" }

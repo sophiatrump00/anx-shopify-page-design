@@ -1,4 +1,4 @@
-{%- comment -%}Code-locked US Liquid template restoring pre-lockdown Shop layout{%- endcomment -%}
+{%- comment -%}Code-managed US Liquid template for Shop layout{%- endcomment -%}
 {{ 'suntneew-shop.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'suntneew-shop.js' | asset_url }}" defer></script>
 
@@ -44,7 +44,7 @@
   </suntneew-shop-navigation>
 </section>
 
-{%- render 'sn-locked-shop-collection',
+{%- render 'sn-core-shop-collection',
   collection: rv_collection,
   section_id: 'sn-shop-rv',
   anchor_id: 'shop-rv-batteries',
@@ -53,7 +53,7 @@
   products_count: 4
 -%}
 
-{%- render 'sn-locked-shop-collection',
+{%- render 'sn-core-shop-collection',
   collection: jump_collection,
   section_id: 'sn-shop-jump',
   anchor_id: 'shop-jump-starters',

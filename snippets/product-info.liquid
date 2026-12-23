@@ -172,7 +172,10 @@ Renders the blocks that make up a product information panel.
                 </p>
               {%- endif -%}
               {%- if context == 'main_product' -%}
-                {%- render 'suntneew-promo-bar', context: 'pdp' -%}
+                {%- assign sn_has_promo_block = section.blocks | where: 'type', 'suntneew_promo_bar' -%}
+                {%- if sn_has_promo_block.size == 0 -%}
+                  {%- render 'suntneew-promo-bar', context: 'pdp' -%}
+                {%- endif -%}
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -418,6 +421,20 @@ Renders the blocks that make up a product information panel.
 
         {%- when 'suntneew_shipping_note' -%}
           {%- render 'suntneew-shipping-note', block: block -%}
+
+        {%- when 'suntneew_promo_bar' -%}
+          {%- render 'suntneew-promo-bar',
+            context: 'pdp',
+            pdp_coupon_enabled: block.settings.pdp_coupon_enabled,
+            pdp_coupon_code: block.settings.pdp_coupon_code,
+            pdp_coupon_amount: block.settings.pdp_coupon_amount,
+            pdp_coupon_percent: block.settings.pdp_coupon_percent,
+            pdp_coupon_pack2_code: block.settings.pdp_coupon_pack2_code,
+            pdp_coupon_pack2_amount: block.settings.pdp_coupon_pack2_amount,
+            pdp_coupon_pack4_code: block.settings.pdp_coupon_pack4_code,
+            pdp_coupon_pack4_amount: block.settings.pdp_coupon_pack4_amount,
+            pdp_coupon_label: block.settings.pdp_coupon_label
+          -%}
 
         {%- when 'collapsible_text' -%}
           {%- if block.settings.title != blank and block.settings.content != blank or block.settings.page.content != blank -%}

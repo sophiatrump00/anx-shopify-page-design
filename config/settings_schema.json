@@ -8,28 +8,187 @@
     "theme_support_url": "https://support.maestrooo.com/article/203-contact-us"
   },
   {
-    "name": "Core Assets (Code-Locked Theme)",
+    "name": "Brand Typography & Assets",
     "settings": [
       {
         "type": "paragraph",
-        "content": "All colors, typography sizes, spacing, layout, buttons, cards, and promo codes are locked in code. Manage changes via Git."
+        "content": "Core brand colors, spacing, and layout tokens are managed by the design system. Configure fonts, favicon, and storewide promotions below."
       },
       {
         "type": "font_picker",
         "id": "heading_font",
-        "label": "Heading font (locked)",
+        "label": "Heading font",
         "default": "barlow_n7"
       },
       {
         "type": "font_picker",
         "id": "text_font",
-        "label": "Body font (locked)",
+        "label": "Body font",
         "default": "barlow_n4"
       },
       {
         "type": "image_picker",
         "id": "favicon",
         "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Storewide Promo & Coupons",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sn_promo_enabled",
+        "label": "Enable storewide promo bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sn_promo_code",
+        "label": "Default promo code",
+        "default": "SN5"
+      },
+      {
+        "type": "range",
+        "id": "sn_promo_percent",
+        "label": "Default discount percent",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "%",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "sn_promo_min_order",
+        "label": "Minimum order subtotal (USD)",
+        "default": 45
+      },
+      {
+        "type": "header",
+        "content": "Scheduled Seasonal Campaign"
+      },
+      {
+        "type": "checkbox",
+        "id": "sn_holiday_promo_enabled",
+        "label": "Enable scheduled seasonal campaign",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sn_holiday_start_iso",
+        "label": "Campaign start (UTC ISO)",
+        "default": "2026-12-17T05:00:00Z"
+      },
+      {
+        "type": "text",
+        "id": "sn_holiday_end_iso",
+        "label": "Campaign end (UTC ISO)",
+        "default": "2027-01-04T04:59:59Z"
+      },
+      {
+        "type": "header",
+        "content": "Group 31 Pack Coupons"
+      },
+      {
+        "type": "text",
+        "id": "sn_g31_1_code",
+        "label": "G31 1-Pack code",
+        "default": "G31SAVE16"
+      },
+      {
+        "type": "number",
+        "id": "sn_g31_1_off",
+        "label": "G31 1-Pack amount off (USD)",
+        "default": 16
+      },
+      {
+        "type": "text",
+        "id": "sn_g31_2_code",
+        "label": "G31 2-Pack code",
+        "default": "G31SAVE49"
+      },
+      {
+        "type": "number",
+        "id": "sn_g31_2_off",
+        "label": "G31 2-Pack amount off (USD)",
+        "default": 49
+      },
+      {
+        "type": "text",
+        "id": "sn_g31_4_code",
+        "label": "G31 4-Pack code",
+        "default": "G31SAVE119"
+      },
+      {
+        "type": "number",
+        "id": "sn_g31_4_off",
+        "label": "G31 4-Pack amount off (USD)",
+        "default": 119
+      },
+      {
+        "type": "header",
+        "content": "Seasonal A20, M7 & G24 Coupons"
+      },
+      {
+        "type": "text",
+        "id": "sn_holiday_a20_1_code",
+        "label": "A20 1-Pack seasonal code",
+        "default": "XMASA20"
+      },
+      {
+        "type": "number",
+        "id": "sn_holiday_a20_1_off",
+        "label": "A20 1-Pack seasonal off (USD)",
+        "default": 14
+      },
+      {
+        "type": "text",
+        "id": "sn_holiday_a20_2_code",
+        "label": "A20 2-Pack seasonal code",
+        "default": "XMASA20P2"
+      },
+      {
+        "type": "number",
+        "id": "sn_holiday_a20_2_off",
+        "label": "A20 2-Pack seasonal off (USD)",
+        "default": 22
+      },
+      {
+        "type": "text",
+        "id": "sn_holiday_a20_4_code",
+        "label": "A20 4-Pack seasonal code",
+        "default": "XMASA20P4"
+      },
+      {
+        "type": "number",
+        "id": "sn_holiday_a20_4_off",
+        "label": "A20 4-Pack seasonal off (USD)",
+        "default": 42
+      },
+      {
+        "type": "text",
+        "id": "sn_holiday_m7_code",
+        "label": "M7 1-Pack seasonal code",
+        "default": "XMASM7"
+      },
+      {
+        "type": "number",
+        "id": "sn_holiday_m7_off",
+        "label": "M7 1-Pack seasonal off (USD)",
+        "default": 7
+      },
+      {
+        "type": "text",
+        "id": "sn_holiday_g24_code",
+        "label": "G24 1-Pack seasonal code",
+        "default": "RVXMAS20"
+      },
+      {
+        "type": "number",
+        "id": "sn_holiday_g24_off",
+        "label": "G24 1-Pack seasonal off (USD)",
+        "default": 20
       }
     ]
   }

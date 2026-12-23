@@ -1,21 +1,76 @@
 {%- liquid
   assign promo_context = context | default: 'pdp'
-  assign promo_enabled = true
+  assign promo_enabled = settings.sn_promo_enabled
   if promo_enabled == nil
     assign promo_enabled = true
   endif
-  assign promo_code = 'SN5' | default: 'SN5' | strip | upcase
-  assign promo_pct = 5 | default: 5 | plus: 0
-  assign promo_min_usd = 45 | default: 45 | plus: 0
+  if pdp_coupon_enabled == false
+    assign promo_enabled = false
+  endif
+
+  assign promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign promo_pct = settings.sn_promo_percent
+  if promo_pct == nil
+    assign promo_pct = 5
+  else
+    assign promo_pct = promo_pct | plus: 0
+  endif
+  assign promo_min_usd = settings.sn_promo_min_order
+  if promo_min_usd == nil
+    assign promo_min_usd = 45
+  else
+    assign promo_min_usd = promo_min_usd | plus: 0
+  endif
   assign min_subtotal_cents = promo_min_usd | times: 100
 
+  assign sn_holiday_enabled = settings.sn_holiday_promo_enabled
+  if sn_holiday_enabled == nil
+    assign sn_holiday_enabled = true
+  endif
+  assign sn_holiday_start_iso = settings.sn_holiday_start_iso | default: '2026-12-17T05:00:00Z' | strip
+  assign sn_holiday_end_iso = settings.sn_holiday_end_iso | default: '2027-01-04T04:59:59Z' | strip
   assign sn_now_ts = 'now' | date: '%s' | plus: 0
-  assign sn_holiday_start_ts = '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
-  assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_start_ts = sn_holiday_start_iso | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = sn_holiday_end_iso | date: '%s' | plus: 0
   assign sn_holiday_active = false
-  if sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
+  if sn_holiday_enabled and sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
     assign sn_holiday_active = true
   endif
+
+  assign g31_1_code = settings.sn_g31_1_code | default: 'G31SAVE16' | strip | upcase
+  assign g31_1_off = settings.sn_g31_1_off | default: 16 | plus: 0
+  assign g31_1_cents = g31_1_off | times: 100
+  assign g31_2_code = settings.sn_g31_2_code | default: 'G31SAVE49' | strip | upcase
+  assign g31_2_off = settings.sn_g31_2_off | default: 49 | plus: 0
+  assign g31_2_cents = g31_2_off | times: 100
+  assign g31_4_code = settings.sn_g31_4_code | default: 'G31SAVE119' | strip | upcase
+  assign g31_4_off = settings.sn_g31_4_off | default: 119 | plus: 0
+  assign g31_4_cents = g31_4_off | times: 100
+
+  assign a20_1_code = 'A20SAVE10'
+  assign a20_1_off = 10
+  assign a20_2_code = 'A20SAVE14'
+  assign a20_2_off = 14
+  assign a20_4_code = 'A20SAVE26'
+  assign a20_4_off = 26
+  if sn_holiday_active
+    assign a20_1_code = settings.sn_holiday_a20_1_code | default: 'XMASA20' | strip | upcase
+    assign a20_1_off = settings.sn_holiday_a20_1_off | default: 14 | plus: 0
+    assign a20_2_code = settings.sn_holiday_a20_2_code | default: 'XMASA20P2' | strip | upcase
+    assign a20_2_off = settings.sn_holiday_a20_2_off | default: 22 | plus: 0
+    assign a20_4_code = settings.sn_holiday_a20_4_code | default: 'XMASA20P4' | strip | upcase
+    assign a20_4_off = settings.sn_holiday_a20_4_off | default: 42 | plus: 0
+  endif
+  assign a20_1_cents = a20_1_off | times: 100
+  assign a20_2_cents = a20_2_off | times: 100
+  assign a20_4_cents = a20_4_off | times: 100
+
+  assign hol_m7_code = settings.sn_holiday_m7_code | default: 'XMASM7' | strip | upcase
+  assign hol_m7_off = settings.sn_holiday_m7_off | default: 7 | plus: 0
+  assign hol_m7_cents = hol_m7_off | times: 100
+  assign hol_g24_code = settings.sn_holiday_g24_code | default: 'RVXMAS20' | strip | upcase
+  assign hol_g24_off = settings.sn_holiday_g24_off | default: 20 | plus: 0
+  assign hol_g24_cents = hol_g24_off | times: 100
 
   assign is_a20_handle = false
   assign is_g31_handle = false
@@ -36,73 +91,178 @@
     endif
   endif
 
+  assign pdp_ov_code = pdp_coupon_code | default: '' | strip | upcase
+  assign pdp_ov_amount = pdp_coupon_amount | default: 0 | plus: 0
+  assign pdp_ov_pct = pdp_coupon_percent | default: 0 | plus: 0
+  assign pdp_ov_p2_code = pdp_coupon_pack2_code | default: '' | strip | upcase
+  assign pdp_ov_p2_amount = pdp_coupon_pack2_amount | default: 0 | plus: 0
+  assign pdp_ov_p4_code = pdp_coupon_pack4_code | default: '' | strip | upcase
+  assign pdp_ov_p4_amount = pdp_coupon_pack4_amount | default: 0 | plus: 0
+  assign pdp_ov_label = pdp_coupon_label | default: '' | strip
+
+  assign has_pdp_override = false
+  if pdp_ov_code != blank or pdp_ov_p2_code != blank or pdp_ov_p4_code != blank
+    assign has_pdp_override = true
+  endif
+  if pdp_ov_code != blank and pdp_ov_pct > 0 and pdp_ov_amount <= 0
+    assign promo_code = pdp_ov_code
+    assign promo_pct = pdp_ov_pct
+  endif
+
   assign single_unit_cents = 0
   assign pdp_variant_id_str = ''
+  assign pdp_variant_title_lc = ''
   if product != blank
     assign pdp_variant = product.selected_or_first_available_variant
     assign pdp_variant_id_str = pdp_variant.id | append: ''
+    assign pdp_variant_title_lc = pdp_variant.title | default: '' | downcase
     assign unit_cents = pdp_variant.price | default: product.price | default: 0
     assign single_unit_cents = unit_cents
+  endif
+
+  assign pdp_pack_tier = 1
+  if pdp_variant_title_lc contains '4 unit' or pdp_variant_title_lc contains '4-pack' or pdp_variant_title_lc contains '4 pack'
+    assign pdp_pack_tier = 4
+  elsif pdp_variant_title_lc contains '2 unit' or pdp_variant_title_lc contains '2-pack' or pdp_variant_title_lc contains '2 pack'
+    assign pdp_pack_tier = 2
+  elsif pdp_variant_id_str == '52569095799079' or pdp_variant_id_str == '52569105170727' or pdp_variant_id_str == '52569105072423' or pdp_variant_id_str == '52569105269031' or pdp_variant_id_str == '52569105367335'
+    assign pdp_pack_tier = 4
+  elsif pdp_variant_id_str == '52569095766311' or pdp_variant_id_str == '52569105137959' or pdp_variant_id_str == '52569105039655' or pdp_variant_id_str == '52569105236263' or pdp_variant_id_str == '52569105334567'
+    assign pdp_pack_tier = 2
   endif
 
   assign fixed_coupon_code = ''
   assign fixed_coupon_cents = 0
   assign fixed_coupon_label = ''
-  if is_g31_handle
-    case pdp_variant_id_str
-      when '52569095799079'
-        assign fixed_coupon_code = 'G31SAVE119'
-        assign fixed_coupon_cents = 11900
-        assign fixed_coupon_label = '$119'
-      when '52569095766311'
-        assign fixed_coupon_code = 'G31SAVE49'
-        assign fixed_coupon_cents = 4900
-        assign fixed_coupon_label = '$49'
-      else
-        assign fixed_coupon_code = 'G31SAVE16'
-        assign fixed_coupon_cents = 1600
-        assign fixed_coupon_label = '$16'
-    endcase
-  elsif is_a20_handle
-    if sn_holiday_active
-      case pdp_variant_id_str
-        when '52569105170727', '52569105072423', '52569105269031', '52569105367335'
-          assign fixed_coupon_code = 'XMASA20P4'
-          assign fixed_coupon_cents = 4200
-          assign fixed_coupon_label = '$42'
-        when '52569105137959', '52569105039655', '52569105236263', '52569105334567'
-          assign fixed_coupon_code = 'XMASA20P2'
-          assign fixed_coupon_cents = 2200
-          assign fixed_coupon_label = '$22'
-        else
-          assign fixed_coupon_code = 'XMASA20'
-          assign fixed_coupon_cents = 1400
-          assign fixed_coupon_label = '$14'
-      endcase
-    else
-      case pdp_variant_id_str
-        when '52569105170727', '52569105072423', '52569105269031', '52569105367335'
-          assign fixed_coupon_code = 'A20SAVE26'
-          assign fixed_coupon_cents = 2600
-          assign fixed_coupon_label = '$26'
-        when '52569105137959', '52569105039655', '52569105236263', '52569105334567'
-          assign fixed_coupon_code = 'A20SAVE14'
-          assign fixed_coupon_cents = 1400
-          assign fixed_coupon_label = '$14'
-        else
-          assign fixed_coupon_code = 'A20SAVE10'
-          assign fixed_coupon_cents = 1000
-          assign fixed_coupon_label = '$10'
-      endcase
+
+  if has_pdp_override
+    if pdp_pack_tier == 4 and pdp_ov_p4_code != blank and pdp_ov_p4_amount > 0
+      assign fixed_coupon_code = pdp_ov_p4_code
+      assign fixed_coupon_cents = pdp_ov_p4_amount | times: 100
+      assign fixed_coupon_label = '$' | append: pdp_ov_p4_amount
+    elsif pdp_pack_tier == 2 and pdp_ov_p2_code != blank and pdp_ov_p2_amount > 0
+      assign fixed_coupon_code = pdp_ov_p2_code
+      assign fixed_coupon_cents = pdp_ov_p2_amount | times: 100
+      assign fixed_coupon_label = '$' | append: pdp_ov_p2_amount
+    elsif pdp_ov_code != blank and pdp_ov_amount > 0
+      assign fixed_coupon_code = pdp_ov_code
+      assign fixed_coupon_cents = pdp_ov_amount | times: 100
+      assign fixed_coupon_label = '$' | append: pdp_ov_amount
     endif
-  elsif sn_holiday_active and is_m7_handle
-    assign fixed_coupon_code = 'XMASM7'
-    assign fixed_coupon_cents = 700
-    assign fixed_coupon_label = '$7'
-  elsif sn_holiday_active and is_g24_handle
-    assign fixed_coupon_code = 'RVXMAS20'
-    assign fixed_coupon_cents = 2000
-    assign fixed_coupon_label = '$20'
+  endif
+
+  if fixed_coupon_code == blank and is_g31_handle
+    if pdp_pack_tier == 4
+      assign fixed_coupon_code = g31_4_code
+      assign fixed_coupon_cents = g31_4_cents
+      assign fixed_coupon_label = '$' | append: g31_4_off
+    elsif pdp_pack_tier == 2
+      assign fixed_coupon_code = g31_2_code
+      assign fixed_coupon_cents = g31_2_cents
+      assign fixed_coupon_label = '$' | append: g31_2_off
+    else
+      assign fixed_coupon_code = g31_1_code
+      assign fixed_coupon_cents = g31_1_cents
+      assign fixed_coupon_label = '$' | append: g31_1_off
+    endif
+  elsif fixed_coupon_code == blank and is_a20_handle
+    if pdp_pack_tier == 4
+      assign fixed_coupon_code = a20_4_code
+      assign fixed_coupon_cents = a20_4_cents
+      assign fixed_coupon_label = '$' | append: a20_4_off
+    elsif pdp_pack_tier == 2
+      assign fixed_coupon_code = a20_2_code
+      assign fixed_coupon_cents = a20_2_cents
+      assign fixed_coupon_label = '$' | append: a20_2_off
+    else
+      assign fixed_coupon_code = a20_1_code
+      assign fixed_coupon_cents = a20_1_cents
+      assign fixed_coupon_label = '$' | append: a20_1_off
+    endif
+  elsif fixed_coupon_code == blank and sn_holiday_active and is_m7_handle
+    assign fixed_coupon_code = hol_m7_code
+    assign fixed_coupon_cents = hol_m7_cents
+    assign fixed_coupon_label = '$' | append: hol_m7_off
+  elsif fixed_coupon_code == blank and sn_holiday_active and is_g24_handle
+    assign fixed_coupon_code = hol_g24_code
+    assign fixed_coupon_cents = hol_g24_cents
+    assign fixed_coupon_label = '$' | append: hol_g24_off
+  endif
+
+  assign variant_coupons_json = ''
+  if product != blank
+    if has_pdp_override or is_g31_handle or is_a20_handle
+      if pdp_ov_p2_code != blank or pdp_ov_p4_code != blank or is_g31_handle or is_a20_handle
+        capture variant_coupons_json
+          echo '{'
+          assign vc_first = true
+          for v in product.variants
+            assign v_tlc = v.title | default: '' | downcase
+            assign v_id_str = v.id | append: ''
+            assign v_tier = 1
+            if v_tlc contains '4 unit' or v_tlc contains '4-pack' or v_tlc contains '4 pack'
+              assign v_tier = 4
+            elsif v_tlc contains '2 unit' or v_tlc contains '2-pack' or v_tlc contains '2 pack'
+              assign v_tier = 2
+            elsif v_id_str == '52569095799079' or v_id_str == '52569105170727' or v_id_str == '52569105072423' or v_id_str == '52569105269031' or v_id_str == '52569105367335'
+              assign v_tier = 4
+            elsif v_id_str == '52569095766311' or v_id_str == '52569105137959' or v_id_str == '52569105039655' or v_id_str == '52569105236263' or v_id_str == '52569105334567'
+              assign v_tier = 2
+            endif
+            assign v_code = ''
+            assign v_cents = 0
+            if v_tier == 4
+              if pdp_ov_p4_code != blank and pdp_ov_p4_amount > 0
+                assign v_code = pdp_ov_p4_code
+                assign v_cents = pdp_ov_p4_amount | times: 100
+              elsif is_g31_handle
+                assign v_code = g31_4_code
+                assign v_cents = g31_4_cents
+              elsif is_a20_handle
+                assign v_code = a20_4_code
+                assign v_cents = a20_4_cents
+              endif
+            elsif v_tier == 2
+              if pdp_ov_p2_code != blank and pdp_ov_p2_amount > 0
+                assign v_code = pdp_ov_p2_code
+                assign v_cents = pdp_ov_p2_amount | times: 100
+              elsif is_g31_handle
+                assign v_code = g31_2_code
+                assign v_cents = g31_2_cents
+              elsif is_a20_handle
+                assign v_code = a20_2_code
+                assign v_cents = a20_2_cents
+              endif
+            else
+              if pdp_ov_code != blank and pdp_ov_amount > 0
+                assign v_code = pdp_ov_code
+                assign v_cents = pdp_ov_amount | times: 100
+              elsif is_g31_handle
+                assign v_code = g31_1_code
+                assign v_cents = g31_1_cents
+              elsif is_a20_handle
+                assign v_code = a20_1_code
+                assign v_cents = a20_1_cents
+              endif
+            endif
+            if v_code != blank and v_cents > 0
+              unless vc_first
+                echo ','
+              endunless
+              assign vc_first = false
+              echo v_id_str | json
+              echo ':{"code":'
+              echo v_code | json
+              echo ',"cents":'
+              echo v_cents
+              echo '}'
+            endif
+          endfor
+          echo '}'
+        endcapture
+        assign variant_coupons_json = variant_coupons_json | strip
+      endif
+    endif
   endif
 
   assign use_fixed_coupon = false
@@ -123,20 +283,36 @@
   assign is_a20_applied = false
   assign is_holiday_applied = false
 
+  assign known_g31_csv = ',' | append: g31_1_code | append: ',' | append: g31_2_code | append: ',' | append: g31_4_code | append: ',G31SAVE16,G31SAVE49,G31SAVE119,'
+  assign known_a20_csv = ',' | append: a20_1_code | append: ',' | append: a20_2_code | append: ',' | append: a20_4_code | append: ',A20SAVE10,A20SAVE14,A20SAVE26,XMASA20,XMASA20P2,XMASA20P4,'
+  assign known_hol_csv = ',' | append: hol_m7_code | append: ',' | append: hol_g24_code | append: ',XMASM7,RVXMAS20,'
+
   for app in cart.discount_applications
     assign app_code_up = app.title | upcase | strip
     assign wrapped_code = ',' | append: app_code_up | append: ','
-    if app_code_up == promo_code or app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119' or app_code_up == 'A20SAVE10' or app_code_up == 'A20SAVE14' or app_code_up == 'A20SAVE26' or app_code_up == 'XMASA20' or app_code_up == 'XMASA20P2' or app_code_up == 'XMASA20P4' or app_code_up == 'XMASM7' or app_code_up == 'RVXMAS20'
+    assign is_known_code = false
+    if app_code_up == promo_code or app_code_up == active_pdp_code or known_g31_csv contains wrapped_code or known_a20_csv contains wrapped_code or known_hol_csv contains wrapped_code
+      assign is_known_code = true
+    endif
+    if pdp_ov_code != blank and app_code_up == pdp_ov_code
+      assign is_known_code = true
+    elsif pdp_ov_p2_code != blank and app_code_up == pdp_ov_p2_code
+      assign is_known_code = true
+    elsif pdp_ov_p4_code != blank and app_code_up == pdp_ov_p4_code
+      assign is_known_code = true
+    endif
+
+    if is_known_code
       if app_code_up == active_pdp_code or promo_context == 'cart'
         assign is_applied = true
       endif
-      if app_code_up == 'G31SAVE16' or app_code_up == 'G31SAVE49' or app_code_up == 'G31SAVE119'
+      if known_g31_csv contains wrapped_code
         assign is_g31_applied = true
       endif
-      if app_code_up == 'A20SAVE10' or app_code_up == 'A20SAVE14' or app_code_up == 'A20SAVE26' or app_code_up == 'XMASA20' or app_code_up == 'XMASA20P2' or app_code_up == 'XMASA20P4'
+      if known_a20_csv contains wrapped_code
         assign is_a20_applied = true
       endif
-      if app_code_up == 'XMASM7' or app_code_up == 'RVXMAS20'
+      if known_hol_csv contains wrapped_code
         assign is_holiday_applied = true
       endif
       unless applied_codes_csv contains wrapped_code
@@ -149,7 +325,7 @@
   endfor
 -%}
 
-{%- if promo_enabled and promo_code != blank and promo_pct > 0 -%}
+{%- if promo_enabled and promo_code != blank and (promo_pct > 0 or use_fixed_coupon) -%}
   {%- if promo_context != 'cart' and product != blank -%}
     {%- liquid
       if use_fixed_coupon
@@ -184,7 +360,9 @@
         data-sn-fixed-code="{{ fixed_coupon_code | escape }}"
         data-sn-fixed-cents="{{ fixed_coupon_cents }}"
       {% endif %}
-      {% if is_g31_handle %}
+      {% if variant_coupons_json != blank and variant_coupons_json != '{}' %}
+        data-sn-variant-coupons='{{ variant_coupons_json }}'
+      {% elsif is_g31_handle %}
         data-sn-variant-coupons-mode="g31"
       {% elsif is_a20_handle %}
         data-sn-variant-coupons-mode="a20"
@@ -205,7 +383,7 @@
             <div class="sn-rv-bonus-card__info">
               <span class="sn-rv-bonus-card__badge is-free">HOLIDAY GIFT INCLUDED</span>
               <strong class="sn-rv-bonus-card__title">FREE $79.99 KP700 Fan Jump Starter + 1-Yr Bonus Warranty</strong>
-              <span class="sn-rv-bonus-card__price">Includes 30-Day Price Match · Auto-unlocked in cart</span>
+              <span class="sn-rv-bonus-card__price">Includes 30-Day Price Match · Auto-applied in cart</span>
             </div>
             <button type="button" class="sn-rv-bonus-card__btn is-free" data-sn-kp700-bundle-add="{{ pdp_variant_id_str }}">Add w/ Free Gift</button>
           </div>
@@ -223,7 +401,7 @@
         <span class="sn-coupon-toggle__check" aria-hidden="true">{% if is_applied %}✓{% endif %}</span>
         <span class="sn-coupon-toggle__body">
           <span class="sn-coupon-toggle__top">
-            <span class="sn-coupon-toggle__tag" data-sn-coupon-tag>{%- if is_applied -%}Applied{%- else -%}Coupon{%- endif -%}</span>
+            <span class="sn-coupon-toggle__tag" data-sn-coupon-tag>{%- if is_applied -%}Applied{%- else -%}{{ pdp_ov_label | default: 'Coupon' }}{%- endif -%}</span>
             <strong class="sn-coupon-toggle__lead" data-sn-coupon-lead>
               {%- if use_fixed_coupon -%}
                 {%- if is_applied -%}
@@ -254,7 +432,7 @@
         {% if is_toggle_initial %}hidden{% endif %}
       >
         {%- unless is_toggle_initial -%}
-          Orders ${{ promo_min_usd }}+ unlock {{ promo_pct }}% OFF ({{ promo_code }}) · Choose 2+ Pack below for instant savings
+          Orders ${{ promo_min_usd }}+ get {{ promo_pct }}% OFF ({{ promo_code }}) · Choose 2+ Pack below for instant savings
         {%- endunless -%}
       </div>
 
@@ -278,10 +456,22 @@
 
       for item in cart.items
         assign item_vid_str = item.variant_id | append: ''
+        assign item_vtitle_lc = item.variant.title | default: '' | downcase
         assign item_handle = item.product.handle | default: '' | downcase | strip
         assign is_g31_item = false
         assign is_a20_item = false
         assign is_holiday_item = false
+
+        assign item_pack_tier = 1
+        if item_vtitle_lc contains '4 unit' or item_vtitle_lc contains '4-pack' or item_vtitle_lc contains '4 pack'
+          assign item_pack_tier = 4
+        elsif item_vtitle_lc contains '2 unit' or item_vtitle_lc contains '2-pack' or item_vtitle_lc contains '2 pack'
+          assign item_pack_tier = 2
+        elsif item_vid_str == '52569095799079' or item_vid_str == '52569105170727' or item_vid_str == '52569105072423' or item_vid_str == '52569105269031' or item_vid_str == '52569105367335'
+          assign item_pack_tier = 4
+        elsif item_vid_str == '52569095766311' or item_vid_str == '52569105137959' or item_vid_str == '52569105039655' or item_vid_str == '52569105236263' or item_vid_str == '52569105334567'
+          assign item_pack_tier = 2
+        endif
 
         if item_handle == 'suntneew-12-8v-230ah-lifepo4-rv-battery' or item_handle == 'suntneew-12-8v-314ah-lifepo4-rv-battery'
           assign has_gift_rv_cart = true
@@ -291,66 +481,46 @@
 
         if item_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
           assign is_g31_item = true
-          if item_vid_str == '52569095799079'
-            assign g31_cart_code = 'G31SAVE119'
-            assign g31_cart_label = '$119 OFF'
-            assign g31_cart_cents = 11900
-          elsif item_vid_str == '52569095766311' and g31_cart_code != 'G31SAVE119'
-            assign g31_cart_code = 'G31SAVE49'
-            assign g31_cart_label = '$49 OFF'
-            assign g31_cart_cents = 4900
-          elsif item_vid_str == '51847422509351' and item.quantity < 5 and g31_cart_code == ''
-            assign g31_cart_code = 'G31SAVE16'
-            assign g31_cart_label = '$16 OFF'
-            assign g31_cart_cents = 1600
+          if item_pack_tier == 4
+            assign g31_cart_code = g31_4_code
+            assign g31_cart_label = '$' | append: g31_4_off | append: ' OFF'
+            assign g31_cart_cents = g31_4_cents
+          elsif item_pack_tier == 2 and g31_cart_code != g31_4_code
+            assign g31_cart_code = g31_2_code
+            assign g31_cart_label = '$' | append: g31_2_off | append: ' OFF'
+            assign g31_cart_cents = g31_2_cents
+          elsif item.quantity < 5 and g31_cart_code == ''
+            assign g31_cart_code = g31_1_code
+            assign g31_cart_label = '$' | append: g31_1_off | append: ' OFF'
+            assign g31_cart_cents = g31_1_cents
           endif
         elsif item_handle == 'suntneew-a20-jump-starter-8000mah'
           assign is_a20_item = true
-          if item_vid_str == '52569105170727' or item_vid_str == '52569105072423' or item_vid_str == '52569105269031' or item_vid_str == '52569105367335'
-            if sn_holiday_active
-              assign a20_cart_code = 'XMASA20P4'
-              assign a20_cart_label = '$42 OFF'
-              assign a20_cart_cents = 4200
-            else
-              assign a20_cart_code = 'A20SAVE26'
-              assign a20_cart_label = '$26 OFF'
-              assign a20_cart_cents = 2600
-            endif
-          elsif item_vid_str == '52569105137959' or item_vid_str == '52569105039655' or item_vid_str == '52569105236263' or item_vid_str == '52569105334567'
-            if a20_cart_code != 'A20SAVE26' and a20_cart_code != 'XMASA20P4'
-              if sn_holiday_active
-                assign a20_cart_code = 'XMASA20P2'
-                assign a20_cart_label = '$22 OFF'
-                assign a20_cart_cents = 2200
-              else
-                assign a20_cart_code = 'A20SAVE14'
-                assign a20_cart_label = '$14 OFF'
-                assign a20_cart_cents = 1400
-              endif
-            endif
+          if item_pack_tier == 4
+            assign a20_cart_code = a20_4_code
+            assign a20_cart_label = '$' | append: a20_4_off | append: ' OFF'
+            assign a20_cart_cents = a20_4_cents
+          elsif item_pack_tier == 2 and a20_cart_code != a20_4_code
+            assign a20_cart_code = a20_2_code
+            assign a20_cart_label = '$' | append: a20_2_off | append: ' OFF'
+            assign a20_cart_cents = a20_2_cents
           elsif item.quantity < 5 and a20_cart_code == ''
-            if sn_holiday_active
-              assign a20_cart_code = 'XMASA20'
-              assign a20_cart_label = '$14 OFF'
-              assign a20_cart_cents = 1400
-            else
-              assign a20_cart_code = 'A20SAVE10'
-              assign a20_cart_label = '$10 OFF'
-              assign a20_cart_cents = 1000
-            endif
+            assign a20_cart_code = a20_1_code
+            assign a20_cart_label = '$' | append: a20_1_off | append: ' OFF'
+            assign a20_cart_cents = a20_1_cents
           endif
         elsif sn_holiday_active and item_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24' and item.quantity == 1
           assign is_holiday_item = true
-          assign holiday_cart_code = 'RVXMAS20'
-          assign holiday_cart_label = '$20 OFF'
-          assign holiday_cart_cents = 2000
+          assign holiday_cart_code = hol_g24_code
+          assign holiday_cart_label = '$' | append: hol_g24_off | append: ' OFF'
+          assign holiday_cart_cents = hol_g24_cents
           assign holiday_cart_cond = 'G24 Holiday Deal'
         elsif sn_holiday_active and item_handle == 'suntneew-m7-4000a-jump-starter-air-compressor' and item.quantity == 1
           assign is_holiday_item = true
           if holiday_cart_code == ''
-            assign holiday_cart_code = 'XMASM7'
-            assign holiday_cart_label = '$7 OFF'
-            assign holiday_cart_cents = 700
+            assign holiday_cart_code = hol_m7_code
+            assign holiday_cart_label = '$' | append: hol_m7_off | append: ' OFF'
+            assign holiday_cart_cents = hol_m7_cents
             assign holiday_cart_cond = 'M7 Holiday Deal'
           endif
         endif
@@ -548,7 +718,7 @@
             {%- if cart.total_price >= min_subtotal_cents -%}
               ✓ Volume savings active — beats {{ promo_pct }}% coupon (auto-applied at checkout)
             {%- else -%}
-              Orders ${{ promo_min_usd }}+ unlock {{ promo_pct }}% OFF ({{ promo_code }}) on single-unit items
+              Orders ${{ promo_min_usd }}+ get {{ promo_pct }}% OFF ({{ promo_code }}) on single-unit items
             {%- endif -%}
           </span>
         </div>

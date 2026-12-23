@@ -38,6 +38,7 @@ engine.registerTag('paginate', {
 });
 
 const ALLOWED_JSON_TEMPLATES = new Set([
+  // Homepage & standard marketing
   'templates/index.json',
   'templates/page.json',
   'templates/page.contact.json',
@@ -45,7 +46,47 @@ const ALLOWED_JSON_TEMPLATES = new Set([
   'templates/blog.json',
   'templates/article.json',
   'templates/collection.json',
+  // All product templates
   'templates/product.json',
+  'templates/product.rv-g31.json',
+  'templates/product.rv-g24.json',
+  'templates/product.rv-230ah.json',
+  'templates/product.rv-314ah.json',
+  'templates/product.a3.json',
+  'templates/product.a20.json',
+  'templates/product.b21ap.json',
+  'templates/product.kb700.json',
+  'templates/product.m7.json',
+  'templates/product.oj02.json',
+  'templates/product.u23.json',
+  'templates/product.u32.json',
+  'templates/product.home-vh.json',
+  'templates/product.home-wl10b.json',
+  'templates/product.home-wl5a.json',
+  'templates/product.ad19.json',
+  'templates/product.pre-order.json',
+  'templates/product.g31-selected-preview.json',
+  // Technical compliance & after-sales support pages
+  'templates/page.support.json',
+  'templates/page.manuals-certifications.json',
+  'templates/page.technology.json',
+  'templates/page.qr-support.json',
+  'templates/page.support-a20.json',
+  'templates/page.support-a3.json',
+  'templates/page.support-b21ap.json',
+  'templates/page.support-c2.json',
+  'templates/page.support-kb700.json',
+  'templates/page.support-m7.json',
+  'templates/page.support-oj02.json',
+  'templates/page.support-rv-230ah.json',
+  'templates/page.support-rv-314ah.json',
+  'templates/page.support-rv-g24.json',
+  'templates/page.support-rv-g31.json',
+  'templates/page.support-u23.json',
+  'templates/page.support-u32.json',
+  'templates/page.support-vh.json',
+  'templates/page.support-wl10b.json',
+  'templates/page.support-wl5a.json',
 ]);
 
 const ALLOWED_PRESET_SECTIONS = new Set([
@@ -53,6 +94,11 @@ const ALLOWED_PRESET_SECTIONS = new Set([
   'faq.liquid',
   'newsletter.liquid',
   'sn-home-newsletter.liquid',
+  'suntneew-path-grid.liquid',
+  'suntneew-calculator-entry.liquid',
+  'suntneew-rv-hotspots.liquid',
+  'suntneew-proof.liquid',
+  'suntneew-confidence-grid.liquid',
   'rich-text.liquid',
   'image-with-text-overlay.liquid',
   'media-with-text.liquid',
@@ -85,7 +131,7 @@ const listFilesRecursive = (dir) => {
 
 const parseTemplateJson = (raw) => JSON.parse(raw.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
 
-// 1. Enforce hybrid JSON template allowlist (all flagship PDPs / 3D / calculator / guides / support stay .liquid)
+// 1. Enforce core boundary JSON template allowlist (power calculator, guides, shop, member-drops stay .liquid)
 const templateFiles = listFilesRecursive(path.join(theme, 'templates'));
 const jsonTemplates = templateFiles.filter((f) => f.endsWith('.json'));
 const liquidTemplates = templateFiles.filter((f) => f.endsWith('.liquid'));
@@ -94,24 +140,24 @@ for (const f of jsonTemplates) {
   const rel = path.relative(theme, f).replace(/\\/g, '/');
   jsonBaseNames.add(rel.replace(/\.json$/, ''));
   if (!ALLOWED_JSON_TEMPLATES.has(rel)) {
-    errors.push(`hybrid-lock: forbidden JSON template found (must stay code-locked .liquid): ${rel}`);
+    errors.push(`core-boundary: unexpected JSON template found (must stay code-managed .liquid): ${rel}`);
   }
 }
 for (const f of liquidTemplates) {
   const rel = path.relative(theme, f).replace(/\\/g, '/');
   const base = rel.replace(/\.liquid$/, '');
   if (jsonBaseNames.has(base)) {
-    errors.push(`hybrid-lock: duplicate .json and .liquid template for ${base}`);
+    errors.push(`core-boundary: duplicate .json and .liquid template for ${base}`);
   }
 }
 
-// 2. Enforce zero section-group JSONs (Header & Footer stay code-locked in layout/theme.liquid)
+// 2. Enforce zero section-group JSONs (Header & Footer stay code-managed in layout/theme.liquid)
 const sectionFiles = fs.readdirSync(path.join(theme, 'sections'));
 for (const file of sectionFiles.filter((f) => f.endsWith('-group.json'))) {
-  errors.push(`hybrid-lock: forbidden section group JSON found: sections/${file}`);
+  errors.push(`core-boundary: forbidden section group JSON found: sections/${file}`);
 }
 
-// 3. Enforce valid schemas & restricted presets (never expose presets on suntneew-* or locked sections)
+// 3. Enforce valid schemas, restricted presets, and zero legacy "(Locked)" labels
 for (const file of sectionFiles.filter((f) => f.endsWith('.liquid'))) {
   const full = path.join(theme, 'sections', file);
   const raw = fs.readFileSync(full, 'utf8');
@@ -127,8 +173,11 @@ for (const file of sectionFiles.filter((f) => f.endsWith('.liquid'))) {
     errors.push(`${file}: invalid schema JSON: ${error.message}`);
     continue;
   }
+  if (typeof schema.name === 'string' && /\(locked\)/i.test(schema.name)) {
+    errors.push(`naming-guard: section schema name must not contain (Locked): sections/${file} (${schema.name})`);
+  }
   if (schema.presets && !ALLOWED_PRESET_SECTIONS.has(file)) {
-    errors.push(`hybrid-lock: protected section exposes Theme Editor presets: sections/${file}`);
+    errors.push(`core-boundary: protected section exposes Theme Editor presets: sections/${file}`);
   }
   const checkIds = (items, scope) => {
     const seen = new Set();
@@ -144,6 +193,14 @@ for (const file of sectionFiles.filter((f) => f.endsWith('.liquid'))) {
     if (blockTypes.has(block.type)) errors.push(`${file}: duplicate block type ${block.type}`);
     blockTypes.add(block.type);
     checkIds(block.settings, `block ${block.type}`);
+  }
+}
+
+// Guard against legacy sn-locked-* snippet filenames
+const snippetFiles = fs.readdirSync(path.join(theme, 'snippets'));
+for (const file of snippetFiles) {
+  if (file.startsWith('sn-locked-')) {
+    errors.push(`naming-guard: legacy sn-locked-* snippet found: snippets/${file}`);
   }
 }
 
@@ -200,7 +257,6 @@ const scanFile = (filePath) => {
 
 scanFile(path.join(theme, 'layout/theme.liquid'));
 
-// Also scan open preset sections so any global settings.* bugs are caught proactively
 for (const file of ALLOWED_PRESET_SECTIONS) {
   const secPath = path.join(theme, 'sections', file);
   if (fs.existsSync(secPath)) scanFile(secPath);
@@ -242,7 +298,7 @@ for (const tplPath of liquidTemplates) {
   scanFile(tplPath);
 }
 for (const snipName of activeSnippets) {
-  if (!snipName.startsWith('sn-locked-')) continue;
+  if (!snipName.startsWith('sn-core-') && !snipName.startsWith('sn-system-')) continue;
   const snipPath = path.join(theme, 'snippets', `${snipName}.liquid`);
   try {
     engine.parse(fs.readFileSync(snipPath, 'utf8'));
@@ -273,14 +329,14 @@ for (const filePath of visitedFiles) {
   for (const m of body.matchAll(/(?:^|[^a-zA-Z0-9_.])settings\.([a-zA-Z0-9_]+)/g)) {
     const key = m[1];
     if (!allowedSettings.has(key)) {
-      errors.push(`settings-lock: ${path.relative(theme, filePath)} references undeclared settings.${key}`);
+      errors.push(`settings-schema: ${path.relative(theme, filePath)} references undeclared settings.${key}`);
     }
   }
 }
 
 console.log(JSON.stringify({
   theme,
-  mode: 'hybrid-json-liquid',
+  mode: 'open-editor-with-core-modules',
   jsonTemplates: jsonTemplates.length,
   liquidTemplates: liquidTemplates.length,
   sectionsChecked: sectionFiles.filter((f) => f.endsWith('.liquid')).length,

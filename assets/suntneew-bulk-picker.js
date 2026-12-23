@@ -381,11 +381,27 @@
   }
 
   function getPackDeal(packInfo) {
+    if (config.promoEnabled === false) {
+      if (packInfo.saved > 0) {
+        return `<span class="sn-bp-card__deal"><span class="sn-bp-card__coupon">Save ${shortMoney(packInfo.saved)}</span><span class="sn-bp-card__dot">·</span><span class="sn-bp-card__ea">${unitMoney(packInfo.unitPrice)}</span></span>`;
+      }
+      return `<span class="sn-bp-card__deal sn-bp-card__deal--muted"><span class="sn-bp-card__ea">${unitMoney(packInfo.unitPrice)}</span></span>`;
+    }
+
+    const packKey = String(packInfo.qty);
+    const overrideCents = Number(config.overridePackCents?.[packKey] || 0);
+    if (overrideCents > 0) {
+      const finalTotal = Math.max(0, packInfo.total - overrideCents);
+      const finalUnit = roundCents(finalTotal / packInfo.qty);
+      return `<span class="sn-bp-card__deal"><span class="sn-bp-card__coupon">-${shortMoney(overrideCents)} coupon</span><span class="sn-bp-card__dot">·</span><span class="sn-bp-card__ea">${unitMoney(finalUnit)}</span></span>`;
+    }
+
     const variantId = String(packInfo.variant?.id || '');
+    const holActive = typeof config.holidayActive === 'boolean' ? config.holidayActive : IS_HOLIDAY_ACTIVE;
     const variantCouponCents = isG31
-      ? G31_VARIANT_COUPONS[variantId] || 0
+      ? Number(config.g31PackCents?.[packKey] || G31_VARIANT_COUPONS[variantId] || 0)
       : isA20
-      ? A20_VARIANT_COUPONS[variantId] || 0
+      ? Number((holActive ? config.holidayA20PackCents?.[packKey] : 0) || A20_VARIANT_COUPONS[variantId] || 0)
       : 0;
 
     if (variantCouponCents > 0) {
@@ -394,7 +410,10 @@
       return `<span class="sn-bp-card__deal"><span class="sn-bp-card__coupon">-${shortMoney(variantCouponCents)} coupon</span><span class="sn-bp-card__dot">·</span><span class="sn-bp-card__ea">${unitMoney(finalUnit)}</span></span>`;
     }
 
-    const singleHolidayCents = packInfo.qty === 1 ? SINGLE_UNIT_HOLIDAY_COUPONS[config.handle] || 0 : 0;
+    const singleHolidayCents =
+      packInfo.qty === 1 && holActive
+        ? Number(config.holidaySingleCents?.[config.handle] || SINGLE_UNIT_HOLIDAY_COUPONS[config.handle] || 0)
+        : 0;
     if (singleHolidayCents > 0) {
       const finalUnit = Math.max(0, packInfo.total - singleHolidayCents);
       return `<span class="sn-bp-card__deal"><span class="sn-bp-card__coupon">-${shortMoney(singleHolidayCents)} coupon</span><span class="sn-bp-card__dot">·</span><span class="sn-bp-card__ea">${unitMoney(finalUnit)}</span></span>`;

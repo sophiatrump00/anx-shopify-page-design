@@ -21,7 +21,11 @@
           </div>
           <a class="sn-light-link" href="{{ section.settings.product_link | default: '#' }}">{{ section.settings.product_link_label }}</a>
         </div>
-        <img src="{{ section.settings.product_asset | asset_url }}" alt="{{ section.settings.product_alt | escape }}" width="1000" height="1000" loading="lazy">
+        {%- if section.settings.product_image != blank -%}
+          {{- section.settings.product_image | image_url: width: 1000 | image_tag: widths: '500,800,1000', sizes: '(max-width: 699px) 100vw, 40vw', loading: 'lazy', alt: section.settings.product_alt -}}
+        {%- else -%}
+          <img src="{{ section.settings.product_asset | asset_url }}" alt="{{ section.settings.product_alt | escape }}" width="1000" height="1000" loading="lazy">
+        {%- endif -%}
       </article>
 
       <div class="sn-confidence__small-grid">
@@ -80,6 +84,11 @@
       "id": "body",
       "label": "Body",
       "default": "Model-matched documents, clear policies and technical support help you make a practical purchase decision."
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image"
     },
     {
       "type": "text",
@@ -182,6 +191,11 @@
           "default": "Limited product warranty coverage for eligible defects, subject to the model-specific warranty terms."
         }
       ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SuntNeew confidence grid"
     }
   ]
 }
