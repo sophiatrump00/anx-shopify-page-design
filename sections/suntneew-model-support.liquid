@@ -42,7 +42,12 @@
               <li class="sn-tech-center__resource">
                 <span class="sn-tech-center__resource-index">02</span>
                 <div>
-                  <a href="{{ block.settings.manual_asset | asset_url }}" target="_blank" rel="noopener">
+                  {%- if block.settings.manual_asset contains 'http://' or block.settings.manual_asset contains 'https://' -%}
+                    {%- assign ms_manual_url = block.settings.manual_asset -%}
+                  {%- else -%}
+                    {%- assign ms_manual_url = block.settings.manual_asset | asset_url -%}
+                  {%- endif -%}
+                  <a href="{{ ms_manual_url }}" target="_blank" rel="noopener">
                     <strong>{{ block.settings.manual_label }}</strong>
                     <p>{{ 'suntneew_auto.s6de62ea9eeaf' | t }}</p>
                   </a>
@@ -144,7 +149,7 @@
           "type": "text",
           "id": "manual_asset",
           "label": "Manual asset filename",
-          "default": "suntneew-u23-user-manual-en-fr-de.pdf"
+          "default": "https://cdn.shopify.com/s/files/1/0903/4815/9271/files/suntneew-u23-user-manual-en-fr-de.pdf?v=1797991008"
         },
         {
           "type": "text",

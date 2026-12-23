@@ -18,7 +18,11 @@
           {%- if block.settings.link != blank -%}
             {%- assign qr_primary_document_url = block.settings.link -%}
           {%- elsif block.settings.asset_name != blank -%}
-            {%- assign qr_primary_document_url = block.settings.asset_name | asset_url -%}
+            {%- if block.settings.asset_name contains 'http://' or block.settings.asset_name contains 'https://' -%}
+              {%- assign qr_primary_document_url = block.settings.asset_name -%}
+            {%- else -%}
+              {%- assign qr_primary_document_url = block.settings.asset_name | asset_url -%}
+            {%- endif -%}
           {%- endif -%}
         {%- endif -%}
       {%- endif -%}
@@ -66,7 +70,11 @@
                 {%- if block.settings.link != blank -%}
                   {%- assign manual_document_url = block.settings.link -%}
                 {%- elsif block.settings.asset_name != blank -%}
-                  {%- assign manual_document_url = block.settings.asset_name | asset_url -%}
+                  {%- if block.settings.asset_name contains 'http://' or block.settings.asset_name contains 'https://' -%}
+                    {%- assign manual_document_url = block.settings.asset_name -%}
+                  {%- else -%}
+                    {%- assign manual_document_url = block.settings.asset_name | asset_url -%}
+                  {%- endif -%}
                 {%- endif -%}
                 {%- if manual_document_url != blank -%}
                   <a class="sn-pdp-resource-card" href="{{ manual_document_url }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
@@ -130,7 +138,12 @@
                   {%- if block.settings.link != blank -%}
                     <a class="sn-pdp-download" href="{{ block.settings.link }}" target="_blank" rel="noopener" {% if block.settings.variant_match != blank %}data-variant-match="{{ block.settings.variant_match | escape }}"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
                   {%- elsif block.settings.asset_name != blank -%}
-                    <a class="sn-pdp-download" href="{{ block.settings.asset_name | asset_url }}" target="_blank" rel="noopener" {% if block.settings.variant_match != blank %}data-variant-match="{{ block.settings.variant_match | escape }}"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+                    {%- if block.settings.asset_name contains 'http://' or block.settings.asset_name contains 'https://' -%}
+                      {%- assign dl_url = block.settings.asset_name -%}
+                    {%- else -%}
+                      {%- assign dl_url = block.settings.asset_name | asset_url -%}
+                    {%- endif -%}
+                    <a class="sn-pdp-download" href="{{ dl_url }}" target="_blank" rel="noopener" {% if block.settings.variant_match != blank %}data-variant-match="{{ block.settings.variant_match | escape }}"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
                   {%- else -%}
                     <span class="sn-pdp-download" aria-disabled="true" {% if block.settings.variant_match != blank %}data-variant-match="{{ block.settings.variant_match | escape }}"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</span>
                   {%- endif -%}
@@ -184,7 +197,11 @@
                     {%- if block.settings.link != blank -%}
                       {%- assign compliance_document_url = block.settings.link -%}
                     {%- elsif block.settings.asset_name != blank and block.settings.public_copy_ready -%}
-                      {%- assign compliance_document_url = block.settings.asset_name | asset_url -%}
+                      {%- if block.settings.asset_name contains 'http://' or block.settings.asset_name contains 'https://' -%}
+                        {%- assign compliance_document_url = block.settings.asset_name -%}
+                      {%- else -%}
+                        {%- assign compliance_document_url = block.settings.asset_name | asset_url -%}
+                      {%- endif -%}
                     {%- endif -%}
                     {%- if block.settings.public_copy_ready and compliance_document_url != blank -%}
                       <a class="sn-pdp-compliance-doc" href="{{ compliance_document_url }}" target="_blank" rel="noopener" {% if block.settings.variant_match != blank %}data-variant-match="{{ block.settings.variant_match | escape }}"{% endif %} {{ block.shopify_attributes }}>

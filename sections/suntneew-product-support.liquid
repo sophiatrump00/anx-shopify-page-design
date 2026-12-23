@@ -34,7 +34,12 @@
       </a>
 
       {%- if section.settings.manual_asset_name != blank -%}
-        <a id="download" class="sn-product-support__resource-card" href="{{ section.settings.manual_asset_name | asset_url }}" target="_blank" rel="noopener">
+        {%- if section.settings.manual_asset_name contains 'http://' or section.settings.manual_asset_name contains 'https://' -%}
+          {%- assign ps_manual_url = section.settings.manual_asset_name -%}
+        {%- else -%}
+          {%- assign ps_manual_url = section.settings.manual_asset_name | asset_url -%}
+        {%- endif -%}
+        <a id="download" class="sn-product-support__resource-card" href="{{ ps_manual_url }}" target="_blank" rel="noopener">
           <span>{{ section.settings.pdf_card_eyebrow }}</span>
           <strong>{{ section.settings.pdf_label }}</strong>
           <small>{{ section.settings.pdf_card_description }}</small>
@@ -71,7 +76,12 @@
         </div>
         <div class="sn-support__manual-actions">
           {%- if section.settings.manual_asset_name != blank -%}
-            <a class="sn-support__button" href="{{ section.settings.manual_asset_name | asset_url }}" target="_blank" rel="noopener">{{ section.settings.pdf_label }}</a>
+            {%- if section.settings.manual_asset_name contains 'http://' or section.settings.manual_asset_name contains 'https://' -%}
+              {%- assign ps_manual_url = section.settings.manual_asset_name -%}
+            {%- else -%}
+              {%- assign ps_manual_url = section.settings.manual_asset_name | asset_url -%}
+            {%- endif -%}
+            <a class="sn-support__button" href="{{ ps_manual_url }}" target="_blank" rel="noopener">{{ section.settings.pdf_label }}</a>
           {%- endif -%}
           {%- if section.settings.product_url != blank -%}
             <a class="sn-support__text-link" href="{{ section.settings.product_url }}">{{ section.settings.product_label }} <span aria-hidden="true">&rarr;</span></a>
@@ -137,7 +147,12 @@
                     {%- if doc_file != blank -%}
                       {%- assign doc_label = doc_parts[1] | strip -%}
                       {%- if doc_label == blank -%}{%- assign doc_label = 'Download document' -%}{%- endif -%}
-                      <li><a class="sn-support__compliance-download" href="{{ doc_file | asset_url }}" target="_blank" rel="noopener">{{ doc_label }}<span aria-hidden="true">&darr;</span></a></li>
+                      {%- if doc_file contains 'http://' or doc_file contains 'https://' -%}
+                        {%- assign doc_url = doc_file -%}
+                      {%- else -%}
+                        {%- assign doc_url = doc_file | asset_url -%}
+                      {%- endif -%}
+                      <li><a class="sn-support__compliance-download" href="{{ doc_url }}" target="_blank" rel="noopener">{{ doc_label }}<span aria-hidden="true">&darr;</span></a></li>
                     {%- endif -%}
                   {%- endfor -%}
                 </ul>
@@ -173,7 +188,7 @@
     {"type": "text", "id": "online_card_label", "label": "Online manual label", "default": "Read the online manual"},
     {"type": "textarea", "id": "online_card_description", "label": "Online manual description", "default": "Responsive instructions that follow the language selected on the store."},
     {"type": "text", "id": "online_card_action", "label": "Online manual action", "default": "Start reading"},
-    {"type": "text", "id": "manual_asset_name", "label": "PDF asset filename", "default": "suntneew-kb700-user-manual-en-fr-de.pdf"},
+    {"type": "text", "id": "manual_asset_name", "label": "PDF asset filename", "default": "https://cdn.shopify.com/s/files/1/0903/4815/9271/files/suntneew-kb700-user-manual-en-fr-de.pdf?v=1797990851"},
     {"type": "text", "id": "pdf_card_eyebrow", "label": "PDF eyebrow", "default": "ORIGINAL ENGLISH FILE"},
     {"type": "text", "id": "pdf_label", "label": "PDF label", "default": "Download English PDF"},
     {"type": "textarea", "id": "pdf_card_description", "label": "PDF description", "default": "Keep the original seven-page file for printing or offline reference."},
