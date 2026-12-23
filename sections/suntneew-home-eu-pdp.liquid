@@ -13,6 +13,16 @@
     assign p_prefix = '/de'
   endif
   assign prod_prefix = routes.root_url | append: '/products/' | replace: '//', '/'
+  assign sn_enable_3d = true
+  if section.settings.enable_3d == false
+    assign sn_enable_3d = false
+  endif
+  assign sn_use_shopify_media = section.settings.use_shopify_media | default: false
+  assign sn_hl_raw = section.settings.highlights_lines | default: '' | strip
+  assign sn_hl_lines = '' | split: ''
+  if sn_hl_raw != blank
+    assign sn_hl_lines = sn_hl_raw | newline_to_br | split: '<br />'
+  endif
 -%}
 
 {{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
@@ -72,6 +82,50 @@
         "sn-home-vh-bento-hero-16x9.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-home-vh-bento-hero-16x9-sn-v2.webp?v=1797335274",
         "sn-home-bento-silent-wl5a.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-home-bento-silent-wl5a-sn-v2.webp?v=1797335250",
         "sn-home-bento-delivery-pallet.webp": "https://cdn.shopify.com/s/files/1/0821/1428/1621/files/sn-home-bento-delivery-pallet.webp?v=1797298909"
+      },
+      "shopifyMedia": [
+        {%- assign sm_first = true -%}
+        {%- for m in product.media -%}
+          {%- if m.media_type == 'image' -%}
+            {%- unless sm_first -%},{%- endunless -%}{"src":{{ m | image_url: width: 1600 | json }},"alt":{{ m.alt | default: product.title | json }}}
+            {%- assign sm_first = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ],
+      "editorOverrides": {
+        "enable3d": {{ sn_enable_3d | json }},
+        "useShopifyMedia": {{ sn_use_shopify_media | json }},
+        "eyebrow": {{ section.settings.eyebrow_override | default: '' | strip | json }},
+        "title": {{ section.settings.title_override | default: '' | strip | json }},
+        "specLine": {{ section.settings.spec_line_override | default: '' | strip | json }},
+        "highlights": [
+          {%- assign hl_first = true -%}
+          {%- for line in sn_hl_lines -%}
+            {%- assign tline = line | strip -%}
+            {%- if tline != blank -%}
+              {%- unless hl_first -%},{%- endunless -%}{{ tline | json }}
+              {%- assign hl_first = false -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ],
+        "galleryImages": [
+          {%- assign gi_first = true -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'gallery_image' and block.settings.image != blank -%}
+              {%- unless gi_first -%},{%- endunless -%}{"src":{{ block.settings.image | image_url: width: 1600 | json }},"alt":{{ block.settings.alt | default: block.settings.image.alt | default: product.title | json }}}
+              {%- assign gi_first = false -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ],
+        "featureCards": [
+          {%- assign fc_first = true -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'feature_card' -%}
+              {%- unless fc_first -%},{%- endunless -%}{"src":{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1600 | json }}{% else %}""{% endif %},"eyebrow":{{ block.settings.eyebrow | default: '' | json }},"title":{{ block.settings.title | default: '' | json }},"body":{{ block.settings.body | default: '' | json }}}
+              {%- assign fc_first = false -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ]
       }
     }
   </script>
@@ -179,6 +233,15 @@
               <span id="sn-home-stock-text">{% if is_de %}Lager Pfungstadt (DE) · Planbare UN3480-Palette mit Hebebühne &amp; Termin-Avis{% else %}Pfungstadt Warehouse (DE) · Scheduled UN3480 tail-lift pallet dispatch{% endif %}</span>
             </div>
           </div>
+
+          {%- render 'suntneew-promo-bar',
+            context: 'pdp',
+            pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+            pdp_coupon_code: section.settings.pdp_coupon_code,
+            pdp_coupon_amount: section.settings.pdp_coupon_amount,
+            pdp_coupon_percent: section.settings.pdp_coupon_percent,
+            pdp_coupon_label: section.settings.pdp_coupon_label
+          -%}
 
           <div class="eu-spec-strip" id="sn-home-spec-strip" role="list" aria-label="{% if is_de %}Kernwerte{% else %}Key Specs{% endif %}"></div>
           <ul class="product-highlights" id="sn-home-highlights"></ul>
@@ -504,7 +567,122 @@
           "label": "VH (VH10A 10.24 kWh / VH15A 15.36 kWh)"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_3d",
+      "label": "Enable interactive 3D view",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "use_shopify_media",
+      "label": "Use Shopify product media for gallery",
+      "info": "When enabled, Shopify product images replace the built-in gallery unless custom Gallery image blocks are added.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Product Copy Overrides"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_override",
+      "label": "Eyebrow override"
+    },
+    {
+      "type": "text",
+      "id": "title_override",
+      "label": "Title override"
+    },
+    {
+      "type": "text",
+      "id": "spec_line_override",
+      "label": "Spec line override"
+    },
+    {
+      "type": "textarea",
+      "id": "highlights_lines",
+      "label": "Highlights / 5-point bullets",
+      "info": "One bullet per line. Leave blank to keep default model highlights."
+    },
+    {
+      "type": "header",
+      "content": "PDP Coupon Override"
+    },
+    {
+      "type": "checkbox",
+      "id": "pdp_coupon_enabled",
+      "label": "Show coupon bar on this PDP",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pdp_coupon_code",
+      "label": "Custom coupon code"
+    },
+    {
+      "type": "number",
+      "id": "pdp_coupon_amount",
+      "label": "Fixed discount amount (EUR)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "pdp_coupon_percent",
+      "label": "Percent discount (%)",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "pdp_coupon_label",
+      "label": "Coupon label override"
     }
-  ]
+  ],
+  "blocks": [
+    {
+      "type": "gallery_image",
+      "name": "Gallery image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text / badge"
+        }
+      ]
+    },
+    {
+      "type": "feature_card",
+      "name": "Feature / A+ card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow / kicker"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20
 }
 {% endschema %}

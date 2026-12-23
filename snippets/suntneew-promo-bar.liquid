@@ -1,14 +1,47 @@
 {%- liquid
   assign promo_context = context | default: 'pdp'
-  assign promo_enabled = true
+  assign promo_enabled = settings.sn_promo_enabled
   if promo_enabled == nil
     assign promo_enabled = true
   endif
-  assign promo_code = 'SN5' | default: 'SN5' | strip | upcase
-  assign promo_pct = 5 | default: 5 | plus: 0
-  assign promo_min_eur = 45 | default: 45 | plus: 0
+  if pdp_coupon_enabled == false
+    assign promo_enabled = false
+  endif
+  assign promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign promo_pct = settings.sn_promo_percent
+  if promo_pct == nil
+    assign promo_pct = 5
+  else
+    assign promo_pct = promo_pct | plus: 0
+  endif
+  assign promo_min_eur = settings.sn_promo_min_order
+  if promo_min_eur == nil
+    assign promo_min_eur = 45
+  else
+    assign promo_min_eur = promo_min_eur | plus: 0
+  endif
   assign min_subtotal_cents = promo_min_eur | times: 100
   assign active_currency = cart.currency.iso_code | default: shop.currency | default: 'EUR'
+
+  assign pdp_ov_code = pdp_coupon_code | default: '' | strip | upcase
+  assign pdp_ov_amt = pdp_coupon_amount | default: 0 | plus: 0
+  assign pdp_ov_pct = pdp_coupon_percent | default: 0 | plus: 0
+  assign pdp_ov_label = pdp_coupon_label | default: '' | strip
+  assign use_fixed_coupon = false
+  assign fixed_coupon_code = ''
+  assign fixed_coupon_cents = 0
+  if pdp_ov_code != blank and pdp_ov_amt > 0
+    assign use_fixed_coupon = true
+    assign fixed_coupon_code = pdp_ov_code
+    assign fixed_coupon_cents = pdp_ov_amt | times: 100
+  elsif pdp_ov_code != blank and pdp_ov_pct > 0
+    assign promo_code = pdp_ov_code
+    assign promo_pct = pdp_ov_pct
+  endif
+  assign active_pdp_code = promo_code
+  if use_fixed_coupon
+    assign active_pdp_code = fixed_coupon_code
+  endif
 
   assign unit_cents = 0
   if product != blank
@@ -24,7 +57,7 @@
   for app in cart.discount_applications
     assign app_code_up = app.title | upcase | strip
     assign wrapped_code = ',' | append: app_code_up | append: ','
-    if app_code_up == promo_code
+    if app_code_up == promo_code or app_code_up == active_pdp_code
       assign is_applied = true
       unless applied_codes_csv contains wrapped_code
         assign applied_codes_csv = applied_codes_csv | append: app_code_up | append: ','
@@ -37,6 +70,9 @@
 
   assign t_applied = 'suntneew_eu.promo.applied' | t
   assign t_coupon = 'suntneew_eu.promo.coupon' | t
+  if pdp_ov_label != blank
+    assign t_coupon = pdp_ov_label
+  endif
   assign t_apply = 'suntneew_eu.promo.apply' | t
   assign t_final = 'suntneew_eu.promo.final' | t
   assign t_save = 'suntneew_eu.promo.save' | t
@@ -49,17 +85,26 @@
   assign t_single_unit_note = 'suntneew_eu.promo.single_unit_note' | t: pct: promo_pct, amount: promo_min_eur
 -%}
 
-{%- if promo_enabled and promo_code != blank and promo_pct > 0 -%}
+{%- if promo_enabled and active_pdp_code != blank and (promo_pct > 0 or use_fixed_coupon) -%}
   {%- if promo_context != 'cart' and product != blank -%}
     {%- liquid
-      assign save_cents = unit_cents | times: promo_pct | divided_by: 100.0 | round
-      assign final_cents = unit_cents | minus: save_cents
-      if final_cents < 0
-        assign final_cents = 0
-      endif
-      assign is_toggle_initial = false
-      if unit_cents >= min_subtotal_cents
+      if use_fixed_coupon
+        assign save_cents = fixed_coupon_cents
+        assign final_cents = unit_cents | minus: save_cents
+        if final_cents < 0
+          assign final_cents = 0
+        endif
         assign is_toggle_initial = true
+      else
+        assign save_cents = unit_cents | times: promo_pct | divided_by: 100.0 | round
+        assign final_cents = unit_cents | minus: save_cents
+        if final_cents < 0
+          assign final_cents = 0
+        endif
+        assign is_toggle_initial = false
+        if unit_cents >= min_subtotal_cents
+          assign is_toggle_initial = true
+        endif
       endif
     -%}
     {%- capture promo_i18n_json -%}
@@ -76,6 +121,10 @@
       data-sn-promo-percent="{{ promo_pct }}"
       data-sn-promo-min-cents="{{ min_subtotal_cents }}"
       data-sn-promo-min-eur="{{ promo_min_eur }}"
+      {% if use_fixed_coupon %}
+        data-sn-fixed-code="{{ fixed_coupon_code | escape }}"
+        data-sn-fixed-cents="{{ fixed_coupon_cents }}"
+      {% endif %}
       data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
       data-sn-i18n="{{ promo_i18n_json | strip | escape }}"
     >
@@ -84,7 +133,7 @@
         class="sn-coupon-toggle{% if is_applied %} is-applied{% endif %}"
         role="switch"
         aria-checked="{% if is_applied %}true{% else %}false{% endif %}"
-        data-sn-coupon-toggle="{{ promo_code | escape }}"
+        data-sn-coupon-toggle="{{ active_pdp_code | escape }}"
         {% unless is_toggle_initial %}hidden{% endunless %}
       >
         <span class="sn-coupon-toggle__check" aria-hidden="true">{% if is_applied %}✓{% endif %}</span>
@@ -92,18 +141,26 @@
           <span class="sn-coupon-toggle__top">
             <span class="sn-coupon-toggle__tag" data-sn-coupon-tag>{%- if is_applied -%}{{ t_applied }}{%- else -%}{{ t_coupon }}{%- endif -%}</span>
             <strong class="sn-coupon-toggle__lead" data-sn-coupon-lead>
-              {%- if is_applied -%}
-                {{ promo_pct }}% {{ t_off }} {{ t_coupon_applied }} ({{ t_save }} {{ save_cents | money }})
+              {%- if use_fixed_coupon -%}
+                {%- if is_applied -%}
+                  {{ save_cents | money }} {{ t_coupon_applied }}
+                {%- else -%}
+                  {{ t_apply_coupon }} {{ save_cents | money }}
+                {%- endif -%}
               {%- else -%}
-                {{ t_apply_coupon }} {{ promo_pct }}% {{ t_off }} ({{ t_save }} {{ save_cents | money }})
+                {%- if is_applied -%}
+                  {{ promo_pct }}% {{ t_off }} {{ t_coupon_applied }} ({{ t_save }} {{ save_cents | money }})
+                {%- else -%}
+                  {{ t_apply_coupon }} {{ promo_pct }}% {{ t_off }} ({{ t_save }} {{ save_cents | money }})
+                {%- endif -%}
               {%- endif -%}
             </strong>
           </span>
           <span class="sn-coupon-toggle__final">
-            <span class="sn-coupon-toggle__sep" aria-hidden="true">· </span>{{ t_final }} <strong data-sn-coupon-final>{{ final_cents | money }}</strong><span class="sn-coupon-toggle__code-mob"> · {{ promo_code }}</span>
+            <span class="sn-coupon-toggle__sep" aria-hidden="true">· </span>{{ t_final }} <strong data-sn-coupon-final>{{ final_cents | money }}</strong><span class="sn-coupon-toggle__code-mob"> · {{ active_pdp_code }}</span>
           </span>
         </span>
-        <code class="sn-coupon-toggle__code-desk" data-sn-coupon-code>{%- if is_applied -%}({{ promo_code }}){%- else -%}{{ promo_code }}{%- endif -%}</code>
+        <code class="sn-coupon-toggle__code-desk" data-sn-coupon-code>{%- if is_applied -%}({{ active_pdp_code }}){%- else -%}{{ active_pdp_code }}{%- endif -%}</code>
         <span class="sn-coupon-toggle__switch" aria-hidden="true"></span>
       </button>
 

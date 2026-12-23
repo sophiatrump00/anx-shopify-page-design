@@ -1,21 +1,28 @@
 {%- liquid
-  assign highway_url = 'https://cdn.shopify.com/videos/c/vp/5496c65bf81e4ef79b927342ddd0a057/5496c65bf81e4ef79b927342ddd0a057.HD-1080p-4.8Mbps-103849372.mp4'
-  assign teardown_3d_url = 'https://cdn.shopify.com/videos/c/vp/7448a4f5a7c947759dfd9ac9a5417fc3/7448a4f5a7c947759dfd9ac9a5417fc3.HD-1080p-7.2Mbps-103849373.mp4'
+  assign highway_url = section.settings.highway_video_url | default: 'https://cdn.shopify.com/videos/c/vp/5496c65bf81e4ef79b927342ddd0a057/5496c65bf81e4ef79b927342ddd0a057.HD-1080p-4.8Mbps-103849372.mp4'
+  assign teardown_3d_url = section.settings.teardown_video_url | default: 'https://cdn.shopify.com/videos/c/vp/7448a4f5a7c947759dfd9ac9a5417fc3/7448a4f5a7c947759dfd9ac9a5417fc3.HD-1080p-7.2Mbps-103849373.mp4'
+  assign poster_a = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-pure-power-highway-poster.webp?v=1797298909&width=1280'
+  if section.settings.poster_a != blank
+    assign poster_a = section.settings.poster_a | image_url: width: 1280
+  endif
+  assign poster_b = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-pure-power-3d-poster.webp?v=1797298903&width=1280'
+  if section.settings.poster_b != blank
+    assign poster_b = section.settings.poster_b | image_url: width: 1280
+  endif
 -%}
 
-<!-- Screen 4: Locked onto Method 2 Dual-Lens Capsule (On the Road <-> Inside the Cell) -->
 <section id="pure-power" class="cn-statement">
   <div class="cn-statement__frame">
-    <video id="pure-power-video-a" class="cn-statement__video is-active" src="{{ highway_url }}" poster="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-pure-power-highway-poster.webp?v=1797298909&width=1280" muted loop playsinline preload="none"></video>
-    <video id="pure-power-video-b" class="cn-statement__video" src="{{ teardown_3d_url }}" poster="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-pure-power-3d-poster.webp?v=1797298903&width=1280" muted loop playsinline preload="none"></video>
+    <video id="pure-power-video-a" class="cn-statement__video is-active" src="{{ highway_url }}" poster="{{ poster_a }}" muted loop playsinline preload="none"></video>
+    <video id="pure-power-video-b" class="cn-statement__video" src="{{ teardown_3d_url }}" poster="{{ poster_b }}" muted loop playsinline preload="none"></video>
     <div class="cn-statement__scrim"></div>
     <div class="cn-statement__text">
-      <h2 class="cn-statement__h2">Pure Power</h2>
-      <p class="cn-statement__sub" id="pure-power-sub">Leave the noise behind. Quiet autonomy that goes further.</p>
+      <h2 class="cn-statement__h2">{{ section.settings.heading | default: 'Pure Power' | escape }}</h2>
+      <p class="cn-statement__sub" id="pure-power-sub">{{ section.settings.subtitle_a | default: 'Leave the noise behind. Quiet autonomy that goes further.' | escape }}</p>
     </div>
     <div class="cn-statement__lens" id="pp-lens-capsule" role="tablist" aria-label="Visual perspective selector">
-      <button type="button" class="cn-statement__lens-btn is-active" role="tab" aria-selected="true" data-pp-lens="highway"><span class="cn-statement__lens-dot"></span>On the Road</button>
-      <button type="button" class="cn-statement__lens-btn" role="tab" aria-selected="false" data-pp-lens="3d"><span class="cn-statement__lens-dot"></span>Inside the Cell</button>
+      <button type="button" class="cn-statement__lens-btn is-active" role="tab" aria-selected="true" data-pp-lens="highway"><span class="cn-statement__lens-dot"></span>{{ section.settings.tab_a_label | default: 'On the Road' | escape }}</button>
+      <button type="button" class="cn-statement__lens-btn" role="tab" aria-selected="false" data-pp-lens="3d"><span class="cn-statement__lens-dot"></span>{{ section.settings.tab_b_label | default: 'Inside the Cell' | escape }}</button>
     </div>
   </div>
 </section>
@@ -30,8 +37,8 @@
     if (!ppSec || !vidA || !vidB || !subEl) return;
 
     const LENSES = {
-      highway: { vid: vidA, other: vidB, sub: 'Leave the noise behind. Quiet autonomy that goes further.' },
-      '3d': { vid: vidB, other: vidA, sub: '4,000+ cycles. 200A precision BMS. Engineered from the cell up.' }
+      highway: { vid: vidA, other: vidB, sub: {{ section.settings.subtitle_a | default: 'Leave the noise behind. Quiet autonomy that goes further.' | json }} },
+      '3d': { vid: vidB, other: vidA, sub: {{ section.settings.subtitle_b | default: '4,000+ cycles. 200A precision BMS. Engineered from the cell up.' | json }} }
     };
 
     let activeLens = 'highway';
@@ -39,11 +46,8 @@
     const syncLensPlayback = () => {
       const cfg = LENSES[activeLens];
       cfg.other.pause();
-      if (inView && !document.hidden) {
-        cfg.vid.play().catch(() => {});
-      } else {
-        cfg.vid.pause();
-      }
+      if (inView && !document.hidden) cfg.vid.play().catch(() => {});
+      else cfg.vid.pause();
     };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
@@ -79,6 +83,19 @@
 {
   "name": "Canyon EU Statement",
   "tag": "div",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pure Power" },
+    { "type": "text", "id": "tab_a_label", "label": "Tab 1 label", "default": "On the Road" },
+    { "type": "text", "id": "subtitle_a", "label": "Tab 1 subtitle", "default": "Leave the noise behind. Quiet autonomy that goes further." },
+    { "type": "image_picker", "id": "poster_a", "label": "Tab 1 poster image" },
+    { "type": "text", "id": "highway_video_url", "label": "Tab 1 MP4 video URL" },
+    { "type": "text", "id": "tab_b_label", "label": "Tab 2 label", "default": "Inside the Cell" },
+    { "type": "text", "id": "subtitle_b", "label": "Tab 2 subtitle", "default": "4,000+ cycles. 200A precision BMS. Engineered from the cell up." },
+    { "type": "image_picker", "id": "poster_b", "label": "Tab 2 poster image" },
+    { "type": "text", "id": "teardown_video_url", "label": "Tab 2 MP4 video URL" }
+  ],
+  "presets": [
+    { "name": "Canyon EU Statement" }
+  ]
 }
 {% endschema %}

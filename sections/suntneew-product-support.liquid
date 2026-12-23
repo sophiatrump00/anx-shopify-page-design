@@ -105,13 +105,18 @@
         {%- for block in section.blocks -%}
           {%- if block.type == 'manual_section' -%}
             {%- assign manual_section_number = manual_section_number | plus: 1 -%}
-            <section id="manual-{{ block.id }}" class="sn-support__manual-section{% if block.settings.asset_name == blank %} sn-support__manual-section--text{% endif %}" aria-labelledby="manual-title-{{ block.id }}" {{ block.shopify_attributes }}>
+            <section id="manual-{{ block.id }}" class="sn-support__manual-section{% if block.settings.image == blank and block.settings.asset_name == blank %} sn-support__manual-section--text{% endif %}" aria-labelledby="manual-title-{{ block.id }}" {{ block.shopify_attributes }}>
               <div class="sn-support__manual-copy">
                 <span class="sn-support__section-number" aria-hidden="true">{{ manual_section_number | prepend: '0' | slice: -2, 2 }}</span>
                 <h3 id="manual-title-{{ block.id }}">{{ block.settings.title }}</h3>
                 <div class="sn-support__rte">{{ block.settings.body }}</div>
               </div>
-              {%- if block.settings.asset_name != blank -%}
+              {%- if block.settings.image != blank -%}
+                <figure class="sn-support__manual-figure">
+                  <img src="{{ block.settings.image | image_url: width: 1464 }}" alt="{{ block.settings.image_alt | default: block.settings.title | escape }}" loading="lazy" width="1464" height="600">
+                  {%- if block.settings.image_caption != blank -%}<figcaption>{{ block.settings.image_caption }}</figcaption>{%- endif -%}
+                </figure>
+              {%- elsif block.settings.asset_name != blank -%}
                 <figure class="sn-support__manual-figure">
                   <img src="{{ block.settings.asset_name | asset_url }}" alt="{{ block.settings.image_alt | escape }}" loading="lazy" width="1464" height="600">
                   {%- if block.settings.image_caption != blank -%}<figcaption>{{ block.settings.image_caption }}</figcaption>{%- endif -%}
@@ -225,6 +230,7 @@
       "settings": [
         {"type": "text", "id": "title", "label": "Section title", "default": "Before you begin"},
         {"type": "richtext", "id": "body", "label": "Section content", "default": "<p>Read the complete safety information before using the product.</p>"},
+        {"type": "image_picker", "id": "image", "label": "Section image"},
         {"type": "text", "id": "asset_name", "label": "Optional theme image filename"},
         {"type": "text", "id": "image_alt", "label": "Image alt text"},
         {"type": "text", "id": "image_caption", "label": "Image caption"}

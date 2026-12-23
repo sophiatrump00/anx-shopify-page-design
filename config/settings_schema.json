@@ -8,28 +8,61 @@
     "theme_support_url": "https://support.maestrooo.com/article/203-contact-us"
   },
   {
-    "name": "Core Assets (Code-Locked Theme)",
+    "name": "Brand Typography & Assets",
     "settings": [
       {
         "type": "paragraph",
-        "content": "All colors, typography sizes, spacing, layout, buttons, and cards are locked in code. Manage changes via Git."
+        "content": "Core brand colors, spacing, and layout tokens are managed by the design system. Configure fonts, favicon, and storewide promotions below."
       },
       {
         "type": "font_picker",
         "id": "heading_font",
-        "label": "Heading font (locked)",
+        "label": "Heading font",
         "default": "barlow_n7"
       },
       {
         "type": "font_picker",
         "id": "text_font",
-        "label": "Body font (locked)",
+        "label": "Body font",
         "default": "barlow_n4"
       },
       {
         "type": "image_picker",
         "id": "favicon",
         "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Storewide Promo & Coupons",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sn_promo_enabled",
+        "label": "Enable storewide promo bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sn_promo_code",
+        "label": "Default promo code",
+        "default": "SN5"
+      },
+      {
+        "type": "range",
+        "id": "sn_promo_percent",
+        "label": "Default discount percent",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "%",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "sn_promo_min_order",
+        "label": "Minimum order subtotal (EUR)",
+        "default": 45
       }
     ]
   }

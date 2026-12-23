@@ -17,6 +17,20 @@
   assign cat_url = p_prefix | append: '/collections/jump-starters'
   assign is_freight = false
   assign show_3d_btn = false
+  assign sn_enable_3d = true
+  if section.settings.enable_3d == false
+    assign sn_enable_3d = false
+  endif
+  assign sn_gallery_blocks = section.blocks | where: 'type', 'gallery_image'
+  assign sn_feature_blocks = section.blocks | where: 'type', 'feature_card'
+  assign sn_hl_raw = section.settings.highlights_lines | default: '' | strip
+  assign sn_hl_lines = '' | split: ''
+  if sn_hl_raw != blank
+    assign sn_hl_lines = sn_hl_raw | newline_to_br | split: '<br />'
+  endif
+  assign sn_promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign sn_promo_pct = settings.sn_promo_percent | default: 5
+  assign sn_promo_min = settings.sn_promo_min_order | default: 45
   assign lab_mode = 'jump'
   assign warranty_label = 'Up to 2-year EU booster warranty'
 
@@ -168,7 +182,16 @@
   <section class="pdp-buybox">
     <div>
       <div class="pdp-stage">
-        {%- if product.featured_image -%}
+        {%- if sn_gallery_blocks.size > 0 and sn_gallery_blocks.first.settings.image != blank -%}
+          <img
+            id="pdp-main-img"
+            src="{{ sn_gallery_blocks.first.settings.image | image_url: width: 1400 }}"
+            alt="{{ sn_gallery_blocks.first.settings.alt | default: product.title | escape }}"
+            width="1200"
+            height="900"
+            loading="eager"
+          />
+        {%- elsif product.featured_image -%}
           <img
             id="pdp-main-img"
             src="{{ product.featured_image | image_url: width: 1400 }}"
@@ -182,12 +205,27 @@
         {%- else -%}
           <img id="pdp-main-img" src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-cat-real-b21ap.webp?v=1797298889&width=800" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-cat-real-b21ap.webp?v=1797298889&width=480 480w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-cat-real-b21ap.webp?v=1797298889&width=800 800w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-cat-real-b21ap.webp?v=1797298889&width=1200 1200w" sizes="(max-width: 767px) 100vw, 50vw" alt="{{ product.title | escape }}" width="900" height="675" decoding="async" />
         {%- endif -%}
-        {%- if show_3d_btn -%}
+        {%- if show_3d_btn and sn_enable_3d -%}
           <a class="pdp-stage__3d-cta" href="#pdp-3d-lab">Inspect 3D Architecture ↓</a>
         {%- endif -%}
       </div>
 
-      {%- if product.images.size > 1 -%}
+      {%- if sn_gallery_blocks.size > 1 -%}
+        <div class="pdp-thumbs" id="pdp-thumbs">
+          {%- for block in sn_gallery_blocks -%}
+            {%- if block.settings.image != blank -%}
+              <button
+                type="button"
+                class="pdp-thumb{% if forloop.first %} is-active{% endif %}"
+                data-pdp-thumb="{{ block.settings.image | image_url: width: 1400 }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img src="{{ block.settings.image | image_url: width: 320 }}" alt="{{ block.settings.alt | default: product.title | escape }}" width="320" height="240" loading="lazy" />
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- elsif product.images.size > 1 -%}
         <div class="pdp-thumbs" id="pdp-thumbs">
           {%- for img in product.images limit: 4 -%}
             <button
@@ -204,17 +242,26 @@
     </div>
 
     <div class="pdp-info">
-      <span class="pdp-eyebrow">{{ eyebrow_text }}</span>
-      <h1 class="pdp-h1">{{ product.title | escape }}</h1>
+      <span class="pdp-eyebrow">{% if section.settings.eyebrow_override != blank %}{{ section.settings.eyebrow_override | escape }}{% else %}{{ eyebrow_text }}{% endif %}</span>
+      <h1 class="pdp-h1">{% if section.settings.title_override != blank %}{{ section.settings.title_override | escape }}{% else %}{{ product.title | escape }}{% endif %}</h1>
       {% render 'suntneew-eu-judgeme', placement: 'badge', is_de: is_de %}
-      <p class="pdp-sub">{{ sub_text }}</p>
+      <p class="pdp-sub">{% if section.settings.subtitle_override != blank %}{{ section.settings.subtitle_override | escape }}{% else %}{{ sub_text }}{% endif %}</p>
 
       <div class="pdp-price-row">
         <span class="pdp-price" id="pdp-live-price">{{ cur_var.price | money }}</span>
         <span class="pdp-vat-note">
-          {%- if is_freight -%}excl. UN3480 pallet freight{%- else -%}incl. EU VAT · Free German DE parcel · Code SN5 −5%{%- endif -%}
+          {%- if is_freight -%}excl. UN3480 pallet freight{%- else -%}incl. EU VAT · Free German DE parcel{% if settings.sn_promo_enabled != false and sn_promo_code != blank and sn_promo_pct > 0 %} · Code {{ sn_promo_code }} −{{ sn_promo_pct }}%{% endif %}{%- endif -%}
         </span>
       </div>
+
+      {%- render 'suntneew-promo-bar',
+        context: 'pdp',
+        pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+        pdp_coupon_code: section.settings.pdp_coupon_code,
+        pdp_coupon_amount: section.settings.pdp_coupon_amount,
+        pdp_coupon_percent: section.settings.pdp_coupon_percent,
+        pdp_coupon_label: section.settings.pdp_coupon_label
+      -%}
 
       <!-- Sibling Series Switcher (Real Shopify URLs) -->
       <span class="pdp-lbl">Explore sibling models in this series</span>
@@ -253,7 +300,14 @@
       {%- endunless -%}
 
       <ul class="pdp-bullets">
-        {%- if ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' -%}
+        {%- if sn_hl_lines.size > 0 -%}
+          {%- for line in sn_hl_lines -%}
+            {%- assign tline = line | strip -%}
+            {%- if tline != blank -%}
+              <li>{{ tline | escape }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif ph == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31' -%}
           <li>339 × 185 × 218 mm (9.6 kg)</li>
           <li>100A / 1,280W Continuous BMS</li>
           <li>Certified IP65 Sealed Enclosure</li>
@@ -310,7 +364,7 @@
       <div class="pdp-trust">
         <div><span>✓</span><span><strong>{% if cat_key == 'jump' %}Meerbusch (40670), Germany Warehouse:{% else %}Pfungstadt (64319), Germany Warehouse:{% endif %}</strong> {% if is_freight %}UN3480 Class 9 tail-lift pallet confirmed pre-order across 7 EU countries.{% else %}2 working days handling + 2–5 working days parcel across DE, AT, NL, BE, FR, IT, ES (€0 customs).{% endif %}</span></div>
         <div><span>✓</span><span><strong>Warranty &amp; Return:</strong> {{ warranty_label }} · 14-day EU statutory withdrawal right.</span></div>
-        <div><span>✓</span><span><strong>EU-REP Registered:</strong> VAT SPEED SL (Madrid, ES){% unless is_freight %} · Code SN5 saves 5% on €45+{% endunless %}.</span></div>
+        <div><span>✓</span><span><strong>EU-REP Registered:</strong> VAT SPEED SL (Madrid, ES){% unless is_freight %}{% if settings.sn_promo_enabled != false and sn_promo_code != blank and sn_promo_pct > 0 %} · Code {{ sn_promo_code }} saves {{ sn_promo_pct }}% on €{{ sn_promo_min }}+{% endif %}{% endunless %}.</span></div>
       </div>
     </div>
   </section>
@@ -325,7 +379,18 @@
   </div>
 
   <div class="pdp-hl-grid">
-    {%- if cat_key == 'rv' -%}
+    {%- if sn_feature_blocks.size > 0 -%}
+      {%- for block in sn_feature_blocks -%}
+        <article class="pdp-hl-card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <div class="pdp-hl-card__media"><img src="{{ block.settings.image | image_url: width: 1200 }}" srcset="{{ block.settings.image | image_url: width: 480 }} 480w, {{ block.settings.image | image_url: width: 800 }} 800w, {{ block.settings.image | image_url: width: 1200 }} 1200w" sizes="(max-width: 767px) 100vw, 50vw" alt="{{ block.settings.title | default: product.title | escape }}" width="1400" height="875" loading="lazy" decoding="async" /></div>
+          {%- endif -%}
+          {%- if block.settings.eyebrow != blank -%}<span class="pdp-hl-card__kicker">{{ block.settings.eyebrow | escape }}</span>{%- endif -%}
+          {%- if block.settings.title != blank -%}<h3 class="pdp-hl-card__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+          {%- if block.settings.body != blank -%}<p class="pdp-hl-card__body">{{ block.settings.body | escape }}</p>{%- endif -%}
+        </article>
+      {%- endfor -%}
+    {%- elsif cat_key == 'rv' -%}
       <article class="pdp-hl-card">
         <div class="pdp-hl-card__media"><img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=800" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=480 480w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=800 800w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=1200 1200w" sizes="(max-width: 767px) 100vw, 50vw" alt="RV battery inside campervan electrical bay" width="1400" height="875" loading="lazy" decoding="async" /></div>
         <span class="pdp-hl-card__kicker">SCREW-LOCKED 8G ARCHITECTURE</span>
@@ -380,6 +445,7 @@
   </div>
 </section>
 
+{%- if sn_enable_3d -%}
 <!-- Section 3: Embedded Inside the Cell Dark 3D Lab / Field Proof Stage -->
 <section class="pdp-lab-dark" id="pdp-3d-lab">
   <div class="pdp-lab-dark__inner">
@@ -451,6 +517,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 <!-- Section 4: Full Metric Specifications + EU Compliance & Manuals -->
 <section class="pdp-sec" id="pdp-specs">
@@ -771,6 +838,115 @@
 {
   "name": "Canyon EU Flagship PDP",
   "tag": "div",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_3d",
+      "label": "Enable 3D lab section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Product Copy Overrides"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_override",
+      "label": "Eyebrow override"
+    },
+    {
+      "type": "text",
+      "id": "title_override",
+      "label": "Title override"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle_override",
+      "label": "Subtitle override"
+    },
+    {
+      "type": "textarea",
+      "id": "highlights_lines",
+      "label": "Highlights / 5-point bullets",
+      "info": "One bullet per line. Leave blank to keep default model highlights."
+    },
+    {
+      "type": "header",
+      "content": "PDP Coupon Override"
+    },
+    {
+      "type": "checkbox",
+      "id": "pdp_coupon_enabled",
+      "label": "Show coupon bar on this PDP",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pdp_coupon_code",
+      "label": "Custom coupon code"
+    },
+    {
+      "type": "number",
+      "id": "pdp_coupon_amount",
+      "label": "Fixed discount amount (EUR)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "pdp_coupon_percent",
+      "label": "Percent discount (%)",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "pdp_coupon_label",
+      "label": "Coupon label override"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gallery_image",
+      "name": "Gallery image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        }
+      ]
+    },
+    {
+      "type": "feature_card",
+      "name": "Feature / A+ card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow / kicker"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20
 }
 {% endschema %}

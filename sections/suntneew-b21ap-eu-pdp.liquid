@@ -27,6 +27,39 @@
   if a20_prod != blank and a20_prod.price > 0
     assign a20_price_str = a20_prod.price | money
   endif
+  assign sn_enable_3d = true
+  if section.settings.enable_3d == false
+    assign sn_enable_3d = false
+  endif
+  assign sn_gallery_blocks = section.blocks | where: 'type', 'gallery_image'
+  assign sn_feature_blocks = section.blocks | where: 'type', 'feature_card'
+  assign sn_use_media = false
+  if section.settings.use_shopify_media and product.media.size > 0
+    assign sn_use_media = true
+  endif
+  assign sn_custom_gallery = false
+  assign sn_gal_count = 7
+  if sn_gallery_blocks.size > 0
+    assign sn_custom_gallery = true
+    assign sn_gal_count = sn_gallery_blocks.size
+  elsif sn_use_media
+    assign sn_custom_gallery = true
+    assign sn_gal_count = 0
+    for m in product.media
+      if m.media_type == 'image'
+        assign sn_gal_count = sn_gal_count | plus: 1
+      endif
+    endfor
+    if sn_gal_count == 0
+      assign sn_custom_gallery = false
+      assign sn_gal_count = 7
+    endif
+  endif
+  assign sn_hl_raw = section.settings.highlights_lines | default: '' | strip
+  assign sn_hl_lines = '' | split: ''
+  if sn_hl_raw != blank
+    assign sn_hl_lines = sn_hl_raw | newline_to_br | split: '<br />'
+  endif
 -%}
 
 {{ 'suntneew-a20-v8.css' | asset_url | stylesheet_tag }}
@@ -56,15 +89,48 @@
         <!-- LEFT: 7-Photo 1:1 Gallery + 360° Hero 3D Studio + 5 Expandable EU Assurances -->
         <div class="product-gallery">
           <div class="eu-gallery-mode-bar" role="tablist" aria-label="Produktansicht wählen">
-            <button type="button" class="eu-gmode-btn active" role="tab" aria-selected="true" data-gallery-mode="photos" data-i18n="gModePhotos">{% if is_de %}Fotos (7){% else %}Photos (7){% endif %}</button>
+            <button type="button" class="eu-gmode-btn active" role="tab" aria-selected="true" data-gallery-mode="photos"{% unless sn_custom_gallery %} data-i18n="gModePhotos"{% endunless %}>{% if is_de %}Fotos ({{ sn_gal_count }}){% else %}Photos ({{ sn_gal_count }}){% endif %}</button>
+            {%- if sn_enable_3d -%}
             <button type="button" class="eu-gmode-btn" role="tab" aria-selected="false" data-gallery-mode="3d">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3.5 7.25v9.5L12 21.5l8.5-4.75v-9.5L12 2.5Z"/><path d="M12 21.5V12"/><path d="M20.5 7.25 12 12 3.5 7.25"/></svg>
               <span data-i18n="gMode3d">{% if is_de %}3D Ansicht{% else %}3D View{% endif %}</span>
             </button>
+            {%- endif -%}
           </div>
 
           <div class="feature-pair gallery-pair" data-carousel="gallery">
             <div class="pair-track" id="pair-gallery" tabindex="0" role="region" aria-label="B21AP Produktbilder">
+              {%- if sn_gallery_blocks.size > 0 -%}
+                {%- for block in sn_gallery_blocks -%}
+                  {%- if block.settings.image != blank -%}
+                    {%- assign gi_alt = block.settings.alt | default: block.settings.image.alt | default: product.title -%}
+                    <article class="feature-card" id="feature-gallery-0{{ forloop.index }}" {{ block.shopify_attributes }}>
+                      <div class="image-module">
+                        <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ block.settings.image | image_url: width: 1600 }}" data-zoom-title="{{ gi_alt | escape }}">
+                          <img src="{{ block.settings.image | image_url: width: 1200 }}" srcset="{{ block.settings.image | image_url: width: 480 }} 480w, {{ block.settings.image | image_url: width: 800 }} 800w, {{ block.settings.image | image_url: width: 1200 }} 1200w" sizes="(max-width: 960px) 100vw, 55vw" width="1200" height="1200" alt="{{ gi_alt | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" draggable="false">
+                          <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                        </button>
+                      </div>
+                    </article>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- elsif sn_custom_gallery -%}
+                {%- assign sm_idx = 0 -%}
+                {%- for m in product.media -%}
+                  {%- if m.media_type == 'image' -%}
+                    {%- assign sm_idx = sm_idx | plus: 1 -%}
+                    {%- assign gi_alt = m.alt | default: product.title -%}
+                    <article class="feature-card" id="feature-gallery-0{{ sm_idx }}">
+                      <div class="image-module">
+                        <button class="image-button" type="button" data-zoom-trigger data-zoom-src="{{ m | image_url: width: 1600 }}" data-zoom-title="{{ gi_alt | escape }}">
+                          <img src="{{ m | image_url: width: 1200 }}" srcset="{{ m | image_url: width: 480 }} 480w, {{ m | image_url: width: 800 }} 800w, {{ m | image_url: width: 1200 }} 1200w" sizes="(max-width: 960px) 100vw, 55vw" width="1200" height="1200" alt="{{ gi_alt | escape }}" {% if sm_idx == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" draggable="false">
+                          <span class="zoom-label" aria-hidden="true" data-i18n="zoomBtn">Zoom +</span>
+                        </button>
+                      </div>
+                    </article>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
               <article class="feature-card" id="feature-gallery-01">
                 <div class="image-module">
                   <button class="image-button" type="button" data-zoom-trigger data-zoom-src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-gallery-01-main.webp?v=1797299072&width=1600" data-zoom-title="SuntNeew B21AP Komplettset">
@@ -127,11 +193,12 @@
                   </button>
                 </div>
               </article>
+              {%- endif -%}
             </div>
 
             <div class="pair-controls">
               <p class="pair-hint" aria-hidden="true"><span class="pair-hint-desktop">Maus über Bild bewegen oder Punkte wählen</span></p>
-              <span class="pair-counter" aria-live="polite">1 / 7</span>
+              <span class="pair-counter" aria-live="polite">1 / {{ sn_gal_count }}</span>
               <div class="pair-arrows">
                 <button type="button" data-carousel-prev aria-label="Vorheriges Bild" disabled>←</button>
                 <button type="button" data-carousel-next aria-label="Nächstes Bild">→</button>
@@ -139,6 +206,27 @@
             </div>
 
             <div class="pair-tabs gallery-thumbnails" aria-label="Produktbild-Miniaturen">
+              {%- if sn_gallery_blocks.size > 0 -%}
+                {%- assign gi_t = 0 -%}
+                {%- for block in sn_gallery_blocks -%}
+                  {%- if block.settings.image != blank -%}
+                    <button type="button" data-carousel-tab="{{ gi_t }}" aria-pressed="{% if gi_t == 0 %}true{% else %}false{% endif %}" aria-label="{{ block.settings.alt | default: product.title | escape }}">
+                      <img src="{{ block.settings.image | image_url: width: 160 }}" alt="" width="88" height="88" loading="lazy" decoding="async">
+                    </button>
+                    {%- assign gi_t = gi_t | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- elsif sn_custom_gallery -%}
+                {%- assign gi_t = 0 -%}
+                {%- for m in product.media -%}
+                  {%- if m.media_type == 'image' -%}
+                    <button type="button" data-carousel-tab="{{ gi_t }}" aria-pressed="{% if gi_t == 0 %}true{% else %}false{% endif %}" aria-label="{{ m.alt | default: product.title | escape }}">
+                      <img src="{{ m | image_url: width: 160 }}" alt="" width="88" height="88" loading="lazy" decoding="async">
+                    </button>
+                    {%- assign gi_t = gi_t | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
               <button type="button" data-carousel-tab="0" aria-pressed="true" aria-label="Bild 1: Komplettset">
                 <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-gallery-01-main.webp?v=1797299072&width=160" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
@@ -160,9 +248,11 @@
               <button type="button" data-carousel-tab="6" aria-pressed="false" aria-label="Bild 7: Lieferumfang Draufsicht">
                 <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-b21ap-gallery-07-inbox-flatlay.webp?v=1797299083&width=160" alt="" width="88" height="88" loading="lazy" decoding="async">
               </button>
+              {%- endif -%}
             </div>
           </div>
 
+          {%- if sn_enable_3d -%}
           <div class="eu-hero-3d-panel" id="eu-hero-3d-panel" hidden>
             <div class="eu-hero-3d-stage" id="eu-hero-3d-host">
               <div class="eu-hero-3d-loader">
@@ -181,6 +271,7 @@
               </div>
             </div>
           </div>
+          {%- endif -%}
 
           <p class="gallery-help" id="gallery-help-caption">
             <span class="gallery-help-desktop" data-i18n="galleryHelp">{% if is_de %}Über das Bild fahren zum Durchblättern · Klicken zum Vergrößern.{% else %}Move over the image to browse photos. Click to enlarge.{% endif %}</span>
@@ -260,10 +351,22 @@
 
         <!-- RIGHT: EU Buy Box -->
         <div class="product-summary" id="sales-summary">
-          <p class="eyebrow" data-i18n="heroEyebrow">B21AP · 12V STARTHILFE &amp; KOMPRESSOR</p>
-          <h1 data-i18n="heroTitle">{% if is_de %}SuntNeew B21AP 12V Starthilfegerät 5.000 A mit 11 BAR Kompressor{% else %}SuntNeew B21AP 12V 5,000A Jump Starter with 11 BAR Air Compressor{% endif %}</h1>
+          {%- if section.settings.eyebrow_override != blank -%}
+            <p class="eyebrow">{{ section.settings.eyebrow_override | escape }}</p>
+          {%- else -%}
+            <p class="eyebrow" data-i18n="heroEyebrow">B21AP · 12V STARTHILFE &amp; KOMPRESSOR</p>
+          {%- endif -%}
+          {%- if section.settings.title_override != blank -%}
+            <h1>{{ section.settings.title_override | escape }}</h1>
+          {%- else -%}
+            <h1 data-i18n="heroTitle">{% if is_de %}SuntNeew B21AP 12V Starthilfegerät 5.000 A mit 11 BAR Kompressor{% else %}SuntNeew B21AP 12V 5,000A Jump Starter with 11 BAR Air Compressor{% endif %}</h1>
+          {%- endif -%}
           {% render 'suntneew-eu-judgeme', placement: 'badge', is_de: is_de %}
-          <p class="product-spec-line" data-i18n="heroSpecLine">{% if is_de %}Geprüft für −10 °C bis +45 °C · EVA-Hartschalenkoffer (1,2 kg Gerät / 1,95 kg Set){% else %}Rated −10 °C to +45 °C · EVA Hard Case (1.2 kg unit / 1.95 kg kit){% endif %}</p>
+          {%- if section.settings.spec_line_override != blank -%}
+            <p class="product-spec-line">{{ section.settings.spec_line_override | escape }}</p>
+          {%- else -%}
+            <p class="product-spec-line" data-i18n="heroSpecLine">{% if is_de %}Geprüft für −10 °C bis +45 °C · EVA-Hartschalenkoffer (1,2 kg Gerät / 1,95 kg Set){% else %}Rated −10 °C to +45 °C · EVA Hard Case (1.2 kg unit / 1.95 kg kit){% endif %}</p>
+          {%- endif -%}
 
           <!-- Live Shopify EUR Price Block -->
           <div class="eu-price-block">
@@ -276,6 +379,15 @@
               <span data-i18n="stockLine">{% if cur_var.available %}{% if is_de %}Auf Lager in Deutschland — Versand in 2 Werktagen (+ 2–5 Werktage Laufzeit){% else %}In stock in Germany — dispatches in 2 business days (+ 2–5 days transit){% endif %}{% else %}{% if is_de %}Aktuell ausverkauft — Nachschub in Arbeit{% else %}Currently out of stock{% endif %}{% endif %}</span>
             </div>
           </div>
+
+          {%- render 'suntneew-promo-bar',
+            context: 'pdp',
+            pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+            pdp_coupon_code: section.settings.pdp_coupon_code,
+            pdp_coupon_amount: section.settings.pdp_coupon_amount,
+            pdp_coupon_percent: section.settings.pdp_coupon_percent,
+            pdp_coupon_label: section.settings.pdp_coupon_label
+          -%}
 
           <!-- 4-Cell Spec Strip -->
           <div class="eu-spec-strip" role="list" aria-label="{% if is_de %}Kernwerte{% else %}Key specs{% endif %}">
@@ -298,6 +410,16 @@
           </div>
 
           <!-- Technical Highlights -->
+          {%- if sn_hl_lines.size > 0 -%}
+            <ul class="product-highlights" id="product-highlights">
+              {%- for line in sn_hl_lines -%}
+                {%- assign tline = line | strip -%}
+                {%- if tline != blank -%}
+                  <li>{{ tline | escape }}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
           <ul class="product-highlights" id="product-highlights" data-collapsed="true">
             <li><strong data-i18n="hl1Strong">12V Motoren bis 9,0 L Benzin / 6,0 L Diesel</strong> <span data-i18n="hl1Text">— 2.500 A Startstrom, sicher von −10 °C bis +45 °C.</span></li>
             <li><strong data-i18n="hl2Strong">25-mm-Metallkompressor (11,0 BAR / ±1 PSI)</strong> <span data-i18n="hl2Text">— PKW-Reifen in ca. 4–6 Min. mit Auto-Stopp &amp; Lüfter.</span></li>
@@ -307,6 +429,7 @@
           </ul>
 
           <button type="button" class="sn-highlights-toggle" id="highlights-toggle" aria-controls="product-highlights" aria-expanded="false">+ 2 weitere Highlights ▾</button>
+          {%- endif -%}
 
           <!-- 12V Vehicle Compatibility Checker -->
           <div class="eu-fit-check" id="eu-fit-check">
@@ -374,7 +497,9 @@
       <!-- STICKY 7-TAB NAVIGATION -->
       <nav class="product-nav content" role="tablist" aria-label="Produktbereiche">
         <a id="b21ap-tab-features" class="active" href="#features" role="tab" aria-selected="true" aria-controls="b21ap-panel-features" data-pdp-tab="features" data-i18n="tabFeatures">{% if is_de %}Funktionen{% else %}Features{% endif %}</a>
+        {%- if sn_enable_3d -%}
         <a id="b21ap-tab-3d" href="#inside-3d" role="tab" aria-selected="false" aria-controls="b21ap-panel-3d" tabindex="-1" data-pdp-tab="3d"><span data-i18n="tab3d">{% if is_de %}3D Innenansicht{% else %}3D Inside{% endif %}</span> <span class="nav-badge">CAD</span></a>
+        {%- endif -%}
         <a id="b21ap-tab-specs" href="#specs" role="tab" aria-selected="false" aria-controls="b21ap-panel-specs" tabindex="-1" data-pdp-tab="specs" data-i18n="tabSpecs">{% if is_de %}Technische Daten{% else %}Technical Specs{% endif %}</a>
         <a id="b21ap-tab-box" href="#box" role="tab" aria-selected="false" aria-controls="b21ap-panel-box" tabindex="-1" data-pdp-tab="box" data-i18n="tabBox">{% if is_de %}Lieferumfang{% else %}In the Box{% endif %}</a>
         <a id="b21ap-tab-manuals" href="#manuals" role="tab" aria-selected="false" aria-controls="b21ap-panel-manuals" tabindex="-1" data-pdp-tab="manuals"><span data-i18n="tabManual">{% if is_de %}Handbuch{% else %}Manual{% endif %}</span> <span class="nav-badge">PDF</span></a>
@@ -419,6 +544,24 @@
               <span data-i18n="bentoSwipe">← Wischen: 3 Einsatz-Highlights →</span>
             </div>
             <div class="eu-bento-grid-3">
+              {%- if sn_feature_blocks.size > 0 -%}
+                {%- for block in sn_feature_blocks -%}
+                  <article class="eu-bento-card" {{ block.shopify_attributes }}>
+                    <div class="eu-bento-card__top">
+                      {%- if block.settings.eyebrow != blank -%}<span class="eu-bento-card__kicker">{{ block.settings.eyebrow | escape }}</span>{%- endif -%}
+                      {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+                      {%- if block.settings.body != blank -%}<p>{{ block.settings.body | escape }}</p>{%- endif -%}
+                    </div>
+                    {%- if block.settings.image != blank -%}
+                      <div class="eu-bento-card__media eu-bento-card__media--scene">
+                        <button type="button" data-zoom-trigger data-zoom-src="{{ block.settings.image | image_url: width: 1600 }}" data-zoom-title="{{ block.settings.title | default: product.title | escape }}">
+                          <img src="{{ block.settings.image | image_url: width: 800 }}" srcset="{{ block.settings.image | image_url: width: 480 }} 480w, {{ block.settings.image | image_url: width: 800 }} 800w, {{ block.settings.image | image_url: width: 1200 }} 1200w" sizes="(max-width: 960px) 100vw, 55vw" width="1200" height="1200" alt="{{ block.settings.title | default: product.title | escape }}" loading="lazy" draggable="false" decoding="async">
+                        </button>
+                      </div>
+                    {%- endif -%}
+                  </article>
+                {%- endfor -%}
+              {%- else -%}
               <article class="eu-bento-card">
                 <div class="eu-bento-card__top">
                   <span class="eu-bento-card__kicker" data-i18n="bC1Kick">KALTSTART &amp; RESERVE</span>
@@ -457,6 +600,7 @@
                   </button>
                 </div>
               </article>
+              {%- endif -%}
             </div>
 
             <div class="eu-bento-grid-2">
@@ -669,12 +813,14 @@
           </section>
         </div>
 
+        {%- if sn_enable_3d -%}
         <!-- TAB 1B: INTERACTIVE 3D CUTAWAY (Real CAD 5-Layer Explorer) -->
         <div class="pdp-tab-panel" id="b21ap-panel-3d" role="tabpanel" aria-labelledby="b21ap-tab-3d" data-tab-panel="3d" hidden>
           <section class="b3d-section" id="inside-3d">
             <div id="b21ap-3d-mount"></div>
           </section>
         </div>
+        {%- endif -%}
 
         <!-- TAB 2: SPECS -->
         <div class="pdp-tab-panel" id="b21ap-panel-specs" role="tabpanel" aria-labelledby="b21ap-tab-specs" data-tab-panel="specs" hidden>
@@ -1549,7 +1695,122 @@
       "type": "url",
       "id": "glb_url",
       "label": "3D GLB CDN URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_3d",
+      "label": "Enable interactive 3D view",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "use_shopify_media",
+      "label": "Use Shopify product media for gallery",
+      "info": "When enabled, Shopify product images replace the built-in gallery unless custom Gallery image blocks are added.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Product Copy Overrides"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_override",
+      "label": "Eyebrow override"
+    },
+    {
+      "type": "text",
+      "id": "title_override",
+      "label": "Title override"
+    },
+    {
+      "type": "text",
+      "id": "spec_line_override",
+      "label": "Spec line override"
+    },
+    {
+      "type": "textarea",
+      "id": "highlights_lines",
+      "label": "Highlights / 5-point bullets",
+      "info": "One bullet per line. Leave blank to keep default B21AP highlights."
+    },
+    {
+      "type": "header",
+      "content": "PDP Coupon Override"
+    },
+    {
+      "type": "checkbox",
+      "id": "pdp_coupon_enabled",
+      "label": "Show coupon bar on this PDP",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pdp_coupon_code",
+      "label": "Custom coupon code"
+    },
+    {
+      "type": "number",
+      "id": "pdp_coupon_amount",
+      "label": "Fixed discount amount (EUR)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "pdp_coupon_percent",
+      "label": "Percent discount (%)",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "pdp_coupon_label",
+      "label": "Coupon label override"
     }
-  ]
+  ],
+  "blocks": [
+    {
+      "type": "gallery_image",
+      "name": "Gallery image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text / badge"
+        }
+      ]
+    },
+    {
+      "type": "feature_card",
+      "name": "Feature / A+ card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow / kicker"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20
 }
 {% endschema %}

@@ -25,6 +25,11 @@
  endif
  assign product_form_id = 'g31-selected-form-' | append: section.id
  assign selected_min = selected_variant.quantity_rule.min | default: 1
+ assign sn_hl_raw = section.settings.highlights_lines | default: '' | strip
+ assign sn_hl_lines = '' | split: ''
+ if sn_hl_raw != blank
+  assign sn_hl_lines = sn_hl_raw | newline_to_br | split: '<br />'
+ endif
 %}
 <div class="sn-g31-pdp" data-g31-pdp data-form="{{ product_form_id }}">
 <script type="application/json" data-g31-product>{"currency":{{ cart.currency.iso_code | default: shop.currency | json }},"selectedId":{{ selected_variant.id | append: '' | json }},"variants":[{% for variant in product.variants %}{% liquid
@@ -45,14 +50,25 @@
     <div class="product-gallery"><div id="gallery-content" aria-busy="false"><div class="feature-pair gallery-pair"><div class="pair-track" role="region" aria-label="G31 product images"><article class="feature-card" data-image-id="G01"><div class="image-module"><button class="image-button" type="button" data-image-id="G01" aria-label="Enlarge Group 31 battery with Bluetooth monitoring image"><img data-image-id="G01" src="{{ 'sn-g31-selected-g01.webp' | asset_url }}" width="1100" height="887" alt="SuntNeew G31 — Group 31 battery with Bluetooth monitoring" loading="eager" decoding="async" draggable="false" fetchpriority="high"><span class="zoom-label" aria-hidden="true"></span></button></div></article><article class="feature-card" data-image-id="G02"><div class="image-module"><button class="image-button" type="button" data-image-id="G02" aria-label="Enlarge Battery status on your phone image"><img data-image-id="G02" src="{{ 'sn-g31-selected-g02.webp' | asset_url }}" width="1100" height="1100" alt="SuntNeew G31 — Battery status on your phone" loading="lazy" decoding="async" draggable="false"><span class="zoom-label" aria-hidden="true"></span></button></div></article><article class="feature-card" data-image-id="G03"><div class="image-module"><button class="image-button" type="button" data-image-id="G03" aria-label="Enlarge LiFePO4 cycle life image"><img data-image-id="G03" src="{{ 'sn-g31-selected-g03.webp' | asset_url }}" width="1100" height="1100" alt="SuntNeew G31 — LiFePO4 cycle life" loading="lazy" decoding="async" draggable="false"><span class="zoom-label" aria-hidden="true"></span></button></div></article><article class="feature-card" data-image-id="G04"><div class="image-module"><button class="image-button" type="button" data-image-id="G04" aria-label="Enlarge Low-temperature charge protection image"><img data-image-id="G04" src="{{ 'sn-g31-selected-g04.webp' | asset_url }}" width="1100" height="1100" alt="SuntNeew G31 — Low-temperature charge protection" loading="lazy" decoding="async" draggable="false"><span class="zoom-label" aria-hidden="true"></span></button></div></article><article class="feature-card" data-image-id="G05"><div class="image-module"><button class="image-button" type="button" data-image-id="G05" aria-label="Enlarge Series and parallel expansion image"><img data-image-id="G05" src="{{ 'sn-g31-selected-g05.webp' | asset_url }}" width="1097" height="1100" alt="SuntNeew G31 — Series and parallel expansion" loading="lazy" decoding="async" draggable="false"><span class="zoom-label" aria-hidden="true"></span></button></div></article><article class="feature-card" data-image-id="G06"><div class="image-module"><button class="image-button" type="button" data-image-id="G06" aria-label="Enlarge Trolling motor power image"><img data-image-id="G06" src="{{ 'sn-g31-selected-g06.webp' | asset_url }}" width="1100" height="1100" alt="SuntNeew G31 — Trolling motor power" loading="lazy" decoding="async" draggable="false"><span class="zoom-label" aria-hidden="true"></span></button></div></article><article class="feature-card" data-image-id="G08"><div class="image-module"><button class="image-button" type="button" data-image-id="G08" aria-label="Enlarge Dimensions and weight image"><img data-image-id="G08" src="{{ 'sn-g31-selected-g08.webp' | asset_url }}" width="1079" height="1100" alt="SuntNeew G31 — Dimensions and weight" loading="lazy" decoding="async" draggable="false"><span class="zoom-label" aria-hidden="true"></span></button></div></article><article class="feature-card" data-image-id="G07"><div class="image-module"><button class="image-button" type="button" data-image-id="G07" aria-label="Enlarge Three ways to recharge your G31 image"><img data-image-id="G07" src="{{ 'sn-g31-selected-g07.webp' | asset_url }}" width="1100" height="1059" alt="SuntNeew G31 — Three ways to recharge your G31" loading="lazy" decoding="async" draggable="false"><span class="zoom-label" aria-hidden="true"></span></button></div></article></div></div></div><p class="gallery-help"><span class="gallery-help-desktop">Move over the image to browse photos. Click to enlarge.</span><span class="gallery-help-mobile">Swipe to explore · Tap an image to enlarge.</span></p><div class="gallery-assurances-slot" id="gallery-assurances-slot"><div class="assurances" id="purchase-assurances" role="group" aria-label="Delivery, warranty and product support"><details name="g31-assurance" data-assurance-key="0"><summary><svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg><span><strong>5-year warranty</strong><small>Coverage follows the G31 model terms.</small></span><span class="assurance-chevron" aria-hidden="true"></span></summary><div class="assurance-panel"><div class="assurance-panel-heading"><strong>5-year warranty</strong><button type="button" class="assurance-close" aria-label="Close 5-year warranty details">×</button></div><p>Five years from delivery for manufacturing defects and component failure under normal use. Keep your proof of purchase and follow the model instructions.</p><a href="/pages/warranty" target="_blank" rel="noopener">Warranty &amp; service details ↗</a></div></details><details name="g31-assurance" data-assurance-key="1"><summary><svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M4 7h16v12H4z"></path><path d="m4 10 8 4 8-4M8 5h8"></path></svg><span><strong>{{ 'suntneew_eu.returns_14d' | t }}</strong><small>{{ 'suntneew_eu.returns_14d_sub' | t }}</small></span><span class="assurance-chevron" aria-hidden="true"></span></summary><div class="assurance-panel"><div class="assurance-panel-heading"><strong>{{ 'suntneew_eu.returns_14d' | t }}</strong><button type="button" class="assurance-close" aria-label="Close {{ 'suntneew_eu.returns_14d' | t | escape }} details">×</button></div><p>{{ 'suntneew_eu.returns_14d_detail' | t }}</p><a href="/pages/return-policy" target="_blank" rel="noopener">{{ 'suntneew_eu.return_policy_link' | t }}</a></div></details><details name="g31-assurance" data-assurance-key="2"><summary><svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><span><strong>{{ 'suntneew_eu.free_eu_shipping' | t }}</strong><small>{{ 'suntneew_eu.eu_shipping_sub' | t }}</small></span><span class="assurance-chevron" aria-hidden="true"></span></summary><div class="assurance-panel"><div class="assurance-panel-heading"><strong>{{ 'suntneew_eu.free_eu_shipping' | t }}</strong><button type="button" class="assurance-close" aria-label="Close {{ 'suntneew_eu.free_eu_shipping' | t | escape }} details">×</button></div><p>{{ 'suntneew_eu.eu_shipping_detail' | t }}</p><a href="/pages/shipping-policy" target="_blank" rel="noopener">{{ 'suntneew_eu.shipping_policy_link' | t }}</a></div></details><details name="g31-assurance" data-assurance-key="3"><summary><svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M3 12h18M12 3v18M6 6l12 12M18 6 6 18"></path></svg><span><strong>{{ 'suntneew_eu.vat_included' | t }}</strong><small>{{ 'suntneew_eu.buynow_shipping' | t }}</small></span><span class="assurance-chevron" aria-hidden="true"></span></summary><div class="assurance-panel"><div class="assurance-panel-heading"><strong>{{ 'suntneew_eu.vat_included' | t }}</strong><button type="button" class="assurance-close" aria-label="Close VAT details">×</button></div><p>{{ 'suntneew_eu.eu_shipping_detail' | t }}</p><a href="/pages/shipping-policy" target="_blank" rel="noopener">{{ 'suntneew_eu.shipping_policy_link' | t }}</a></div></details><details name="g31-assurance" data-assurance-key="4"><summary><svg viewBox="0 0 24 24" class="assurance-icon" aria-hidden="true"><path d="M4 5h16v12H8l-4 4zM8 9h8M8 13h5"></path></svg><span><strong>Product Support</strong><small>Help with product selection, setup and use.</small></span><span class="assurance-chevron" aria-hidden="true"></span></summary><div class="assurance-panel"><div class="assurance-panel-heading"><strong>Product Support</strong><button type="button" class="assurance-close" aria-label="Close Product Support details">×</button></div><p>Tell us the model and your question. For an order or service issue, include your order number and clear photos where useful.</p><a href="/pages/support-rv-g31" target="_blank" rel="noopener">G31 product support ↗</a></div></details></div></div></div>
     <div class="product-summary" id="sales-summary">
       <p class="eyebrow">SUNTNEEW / GROUP 31</p><h1 id="product-title">Group 31<br> LiFePO4 RV Battery</h1>
-      <p class="product-spec-line">12.8V · 100Ah · 1,280Wh · Bluetooth</p>
+      <p class="product-spec-line">{% if section.settings.headline_sub != blank %}{{ section.settings.headline_sub | escape }}{% else %}12.8V · 100Ah · 1,280Wh · Bluetooth{% endif %}</p>
       {%- assign rating = product.metafields.reviews.rating.value -%}{%- assign review_count = product.metafields.reviews.rating_count.value | default: 0 -%}{%- if rating != blank and review_count > 0 -%}<a class="rating-link" href="#reviews"><span class="stars" aria-label="{{ rating.rating }} out of {{ rating.scale_max }} stars">★★★★★</span><strong>{{ rating.rating | round: 1 }}</strong><span>{{ 'product.rating_count' | t: count: review_count }}</span></a>{%- endif -%}
       
       <p class="product-description">House power for the road. Deep-cycle power for the water. One lighter battery for your next setup.</p>
+      {%- if sn_hl_lines.size > 0 -%}
+      <ul class="product-highlights" aria-label="Product highlights">{%- for line in sn_hl_lines -%}{%- assign tline = line | strip -%}{%- if tline != blank -%}<li><span>{{ tline | escape }}</span></li>{%- endif -%}{%- endfor -%}</ul>
+      {%- else -%}
       <ul class="product-highlights" aria-label="Product highlights"><li><span><strong>Power for the way you travel.</strong> 12.8V 100Ah and 1,280Wh for RV house loads, compatible trolling motors and solar storage.</span></li><li><span><strong>A quick check from your phone.</strong> Bluetooth monitoring puts charge level, voltage, current and temperature close at hand.</span></li><li><span><strong>Built for repeat trips.</strong> LiFePO4 cells rated for 4,000+ cycles at 100% depth of discharge.</span></li><li><span><strong>Protection built in.</strong> 100A BMS, low-temperature charge protection and an IP65 enclosure.</span></li><li><span><strong>Lighter to lift. Room to expand.</strong> About 21.2 lb, with support for matched batteries in up to a 4P4S bank.</span></li></ul>
+      {%- endif -%}
       <div class="sn-pack-total" id="main-price" aria-live="polite" aria-atomic="true"><p class="sn-pack-total__label">Total price</p><div class="sn-pack-total__amounts"><strong id="total-price">{{ selected_variant.price | money }}</strong><del id="compare-price" hidden></del><span>{{ cart.currency.iso_code | default: shop.currency }}</span></div><p class="sn-pack-total__saving" id="total-saving" hidden></p></div>
       <p class="product-tax">{{ 'suntneew_eu.vat_included' | t }}</p>
-      {%- render 'suntneew-promo-bar', context: 'pdp' -%}
+      {%- render 'suntneew-promo-bar',
+        context: 'pdp',
+        pdp_coupon_enabled: section.settings.pdp_coupon_enabled,
+        pdp_coupon_code: section.settings.pdp_coupon_code,
+        pdp_coupon_amount: section.settings.pdp_coupon_amount,
+        pdp_coupon_percent: section.settings.pdp_coupon_percent,
+        pdp_coupon_label: section.settings.pdp_coupon_label
+      -%}
       <div class="product-options"><fieldset class="pack-options"><legend>Pack: <span id="chosen-pack">{{ selected_variant.option1 | escape }}</span></legend><div class="pack-choices" id="pack-choices">{% for variant in product.variants %}{% unless variant.option1 == 'Any quantity' %}<label class="sn-pack-choice"><input type="radio" name="pack" value="{{ variant.option1 | escape }}"{% if variant.id == selected_variant.id %} checked{% endif %}><span class="sn-pack-choice__body"><strong>{{ variant.option1 | escape }}</strong></span></label>{% endunless %}{% endfor %}</div></fieldset></div>
       <p class="sn-g31-fit-note">Drop-in Group 31 size (13.34 × 7.28 × 8.58 in) · Use a 14.4–14.6V LiFePO4 charger · Not for engine starting.</p>
       {% form 'product', product, is: 'product-form', id: product_form_id %}
@@ -112,7 +128,51 @@
   "name": "G31 selected PDP",
   "tag": "section",
   "class": "g31-selected-product-section",
-  "settings": [],
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline_sub",
+      "label": "Spec line subtitle"
+    },
+    {
+      "type": "textarea",
+      "id": "highlights_lines",
+      "label": "Highlights / 5-point bullets",
+      "info": "One bullet per line. Leave blank to keep default G31 highlights."
+    },
+    {
+      "type": "header",
+      "content": "PDP Coupon Override"
+    },
+    {
+      "type": "checkbox",
+      "id": "pdp_coupon_enabled",
+      "label": "Show coupon bar on this PDP",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pdp_coupon_code",
+      "label": "Custom coupon code"
+    },
+    {
+      "type": "number",
+      "id": "pdp_coupon_amount",
+      "label": "Fixed discount amount (EUR)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "pdp_coupon_percent",
+      "label": "Percent discount (%)",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "pdp_coupon_label",
+      "label": "Coupon label override"
+    }
+  ],
   "blocks": [
     {
       "type": "@app"

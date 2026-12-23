@@ -8,47 +8,96 @@
   if is_de
     assign p_prefix = '/de'
   endif
+
+  assign promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign promo_pct = settings.sn_promo_percent | default: 5
+  assign promo_min = settings.sn_promo_min_order | default: 45
+
+  assign slide_blocks = section.blocks | where: 'type', 'slide'
+  assign first_block = slide_blocks.first
+  assign init_desktop_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-g31-master.webp?v=1797298903'
+  assign init_mobile_url = 'suntneew-canyon-hero-g31-mobile.webp' | asset_url
+  assign init_title = '12.8V · 100Ah'
+  assign init_sub = 'Drop-in 12.8V autonomy. Wired for the road.'
+  assign init_cta1_lbl = 'Shop 100Ah'
+  assign init_cta1_url = p_prefix | append: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+  assign init_cta2_lbl = 'Inspect 3D Lab'
+  assign init_cta2_url = p_prefix | append: '/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31#architecture-3d'
+  assign init_alt = 'SuntNeew Group 31 100Ah LiFePO4 installed in European campervan'
+  if first_block != blank
+    if first_block.settings.desktop_image != blank
+      assign init_desktop_url = first_block.settings.desktop_image | image_url: width: 1920
+    elsif first_block.settings.desktop_url != blank
+      assign init_desktop_url = first_block.settings.desktop_url
+    endif
+    if first_block.settings.mobile_image != blank
+      assign init_mobile_url = first_block.settings.mobile_image | image_url: width: 1000
+    elsif first_block.settings.mobile_asset != blank
+      assign init_mobile_url = first_block.settings.mobile_asset | asset_url
+    endif
+    if first_block.settings.title != blank
+      assign init_title = first_block.settings.title
+    endif
+    if first_block.settings.subtitle != blank
+      assign init_sub = first_block.settings.subtitle
+    endif
+    if first_block.settings.primary_cta_label != blank
+      assign init_cta1_lbl = first_block.settings.primary_cta_label
+    endif
+    if first_block.settings.primary_cta_url != blank
+      assign init_cta1_url = first_block.settings.primary_cta_url
+    endif
+    if first_block.settings.secondary_cta_label != blank
+      assign init_cta2_lbl = first_block.settings.secondary_cta_label
+    endif
+    if first_block.settings.secondary_cta_url != blank
+      assign init_cta2_url = first_block.settings.secondary_cta_url
+    endif
+    if first_block.settings.image_alt != blank
+      assign init_alt = first_block.settings.image_alt
+    endif
+  endif
+  assign use_custom_slides = false
+  if slide_blocks.size > 0
+    assign use_custom_slides = true
+  endif
 -%}
-<!-- Non-sticky 34px dark bar placed in content flow so sticky 62px white header pins smoothly on scroll -->
 <div class="cn-util-bar">
-  <button type="button" id="cn-util-toggle">Direct from Germany · Free EU parcel delivery ⌄</button>
+  <button type="button" id="cn-util-toggle">{{ section.settings.utility_bar_text | default: 'Direct from Germany · Free EU parcel delivery ⌄' | escape }}</button>
 </div>
 
-{%- assign hero_g31_url = 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-g31-master.webp?v=1797298903' -%}
 <section id="top" class="cn-hero">
   <picture class="cn-hero__picture">
-    <source id="hero-mobile-source" media="(max-width: 767px)" srcset="{{ 'suntneew-canyon-hero-g31-mobile.webp' | asset_url }}">
-    <img
-      id="hero-still"
-      class="cn-hero__media"
-      src="{{ hero_g31_url }}&width=1280"
-      srcset="{{ hero_g31_url }}&width=768 768w, {{ hero_g31_url }}&width=1280 1280w, {{ hero_g31_url }}&width=1920 1920w"
-      sizes="100vw"
-      alt="SuntNeew Group 31 100Ah LiFePO4 installed in European campervan"
-      width="1920"
-      height="1071"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-    />
+    <source id="hero-mobile-source" media="(max-width: 767px)" srcset="{{ init_mobile_url }}">
+    {%- if init_desktop_url contains 'width=' -%}
+      <img id="hero-still" class="cn-hero__media" src="{{ init_desktop_url }}" sizes="100vw" alt="{{ init_alt | escape }}" width="1920" height="1071" loading="eager" decoding="async" fetchpriority="high" />
+    {%- else -%}
+      <img id="hero-still" class="cn-hero__media" src="{{ init_desktop_url }}&width=1280" srcset="{{ init_desktop_url }}&width=768 768w, {{ init_desktop_url }}&width=1280 1280w, {{ init_desktop_url }}&width=1920 1920w" sizes="100vw" alt="{{ init_alt | escape }}" width="1920" height="1071" loading="eager" decoding="async" fetchpriority="high" />
+    {%- endif -%}
   </picture>
   <canvas id="hero-canvas" class="cn-hero__media"></canvas>
   <div class="cn-hero__scrim"></div>
   <div class="cn-hero__inner">
     <div class="cn-hero__bottom">
       <div class="cn-hero__copy">
-        <h1 class="cn-hero__h1" id="hero-title">12.8V · 100Ah</h1>
-        <p class="cn-hero__sub" id="hero-sub">Drop-in 12.8V autonomy. Wired for the road.</p>
+        <h1 class="cn-hero__h1" id="hero-title">{{ init_title | escape }}</h1>
+        <p class="cn-hero__sub" id="hero-sub">{{ init_sub | escape }}</p>
         <div class="cn-hero__actions">
-          <a class="cn-pill cn-pill--white" id="hero-cta-primary" href="{{ p_prefix }}/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31">Shop 100Ah</a>
-          <a class="cn-pill cn-pill--ghost-white" id="hero-cta-secondary" href="{{ p_prefix }}/products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31#architecture-3d">Inspect 3D Lab</a>
+          <a class="cn-pill cn-pill--white" id="hero-cta-primary" href="{{ init_cta1_url }}">{{ init_cta1_lbl | escape }}</a>
+          <a class="cn-pill cn-pill--ghost-white" id="hero-cta-secondary" href="{{ init_cta2_url }}">{{ init_cta2_lbl | escape }}</a>
         </div>
       </div>
 
       <div class="cn-hero__dots" aria-label="Slide selector">
-        <button type="button" class="cn-hero__dot" data-slide="0" aria-label="Slide 1"><span class="cn-hero__dot-fill" id="dot-fill-0"></span></button>
-        <button type="button" class="cn-hero__dot" data-slide="1" aria-label="Slide 2"><span class="cn-hero__dot-fill" id="dot-fill-1"></span></button>
-        <button type="button" class="cn-hero__dot" data-slide="2" aria-label="Slide 3"><span class="cn-hero__dot-fill" id="dot-fill-2"></span></button>
+        {%- if use_custom_slides -%}
+          {%- for b in slide_blocks -%}
+            <button type="button" class="cn-hero__dot" data-slide="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"><span class="cn-hero__dot-fill" id="dot-fill-{{ forloop.index0 }}"></span></button>
+          {%- endfor -%}
+        {%- else -%}
+          <button type="button" class="cn-hero__dot" data-slide="0" aria-label="Slide 1"><span class="cn-hero__dot-fill" id="dot-fill-0"></span></button>
+          <button type="button" class="cn-hero__dot" data-slide="1" aria-label="Slide 2"><span class="cn-hero__dot-fill" id="dot-fill-1"></span></button>
+          <button type="button" class="cn-hero__dot" data-slide="2" aria-label="Slide 3"><span class="cn-hero__dot-fill" id="dot-fill-2"></span></button>
+        {%- endif -%}
       </div>
 
       <div class="cn-hero__arrows">
@@ -64,15 +113,56 @@
 </section>
 
 <div class="cn-anchor-bar" aria-label="German warehouse fulfillment metrics">
-  <span class="cn-anchor-bar__strong">Direct from Germany (DE)</span>
-  <span><span class="cn-anchor-bar__num">02</span><span class="cn-anchor-bar__lbl">working days handling</span></span>
-  <span><span class="cn-anchor-bar__num">2–5</span><span class="cn-anchor-bar__lbl">days EU transit</span></span>
-  <span><span class="cn-anchor-bar__num">SN5</span><span class="cn-anchor-bar__lbl">5% off €45+</span></span>
+  <span class="cn-anchor-bar__strong">{{ section.settings.anchor_origin | default: 'Direct from Germany (DE)' | escape }}</span>
+  <span><span class="cn-anchor-bar__num">{{ section.settings.anchor_metric1_num | default: '02' | escape }}</span><span class="cn-anchor-bar__lbl">{{ section.settings.anchor_metric1_lbl | default: 'working days handling' | escape }}</span></span>
+  <span><span class="cn-anchor-bar__num">{{ section.settings.anchor_metric2_num | default: '2–5' | escape }}</span><span class="cn-anchor-bar__lbl">{{ section.settings.anchor_metric2_lbl | default: 'days EU transit' | escape }}</span></span>
+  {%- if settings.sn_promo_enabled != false and promo_code != blank -%}
+    <span><span class="cn-anchor-bar__num">{{ promo_code | escape }}</span><span class="cn-anchor-bar__lbl">{{ promo_pct }}% off €{{ promo_min }}+</span></span>
+  {%- endif -%}
 </div>
 
 <script type="module">
   (() => {
     const P = '{{ p_prefix }}';
+    {%- if use_custom_slides -%}
+    const SLIDES = [
+      {%- for b in slide_blocks -%}
+        {%- liquid
+          assign b_desk = b.settings.desktop_url | default: 'https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-hero-g31-master.webp?v=1797298903'
+          if b.settings.desktop_image != blank
+            assign b_desk = b.settings.desktop_image | image_url: width: 1920
+          endif
+          assign b_mob = ''
+          if b.settings.mobile_image != blank
+            assign b_mob = b.settings.mobile_image | image_url: width: 1000
+          elsif b.settings.mobile_asset != blank
+            assign b_mob = b.settings.mobile_asset | asset_url
+          endif
+          assign b_mask = ''
+          if b.settings.mask_asset != blank
+            assign b_mask = b.settings.mask_asset | asset_url
+          endif
+        -%}
+        {
+          title: {{ b.settings.title | json }},
+          sub: {{ b.settings.subtitle | json }},
+          cta: {{ b.settings.primary_cta_label | json }},
+          primaryHref: {{ b.settings.primary_cta_url | default: '#' | json }},
+          secondaryLabel: {{ b.settings.secondary_cta_label | json }},
+          href: {{ b.settings.secondary_cta_url | default: '#' | json }},
+          alt: {{ b.settings.image_alt | default: b.settings.title | json }},
+          photoBase: {{ b_desk | json }},
+          mobileSrc: {{ b_mob | json }},
+          maskSrc: {{ b_mask | json }},
+          focus: [0.5, 0.5],
+          mistColor: [0.714, 0.780, 0.843],
+          mistAmp: 0.068,
+          dappleAmp: 0.052,
+          goboScale: 2.4
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ];
+    {%- else -%}
     const SLIDES = [
       {
         title: '12.8V · 100Ah',
@@ -126,6 +216,7 @@
         goboScale: 5.4
       }
     ];
+    {%- endif -%}
 
     const stillImg = document.getElementById('hero-still');
     const mobileSource = document.getElementById('hero-mobile-source');
@@ -135,17 +226,13 @@
     const subEl = document.getElementById('hero-sub');
     const ctaPrimary = document.getElementById('hero-cta-primary');
     const ctaSecondary = document.getElementById('hero-cta-secondary');
-    const fills = [
-      document.getElementById('dot-fill-0'),
-      document.getElementById('dot-fill-1'),
-      document.getElementById('dot-fill-2')
-    ];
+    const fills = SLIDES.map((_, i) => document.getElementById(`dot-fill-${i}`));
     const pauseIcon = document.getElementById('pause-icon');
     const playIcon = document.getElementById('play-icon');
     if (!stillImg || !canvas) return;
 
-    const stillSrc = (base, w) => `${base}&width=${w}`;
-    const stillSrcset = (base) => `${base}&width=768 768w, ${base}&width=1280 1280w, ${base}&width=1920 1920w`;
+    const stillSrc = (base, w) => base.includes('width=') ? base : `${base}&width=${w}`;
+    const stillSrcset = (base) => base.includes('width=') ? '' : `${base}&width=768 768w, ${base}&width=1280 1280w, ${base}&width=1920 1920w`;
 
     let active = 0;
     let paused = false;
@@ -191,7 +278,9 @@
       ctaSecondary.setAttribute('href', m.href);
       if (mobileSource && m.mobileSrc) mobileSource.srcset = m.mobileSrc;
       stillImg.src = stillSrc(m.photoBase, 1280);
-      stillImg.srcset = stillSrcset(m.photoBase);
+      const ss = stillSrcset(m.photoBase);
+      if (ss) stillImg.srcset = ss;
+      else stillImg.removeAttribute('srcset');
       stillImg.sizes = '100vw';
       stillImg.alt = m.alt;
       stillImg.style.objectPosition = window.matchMedia('(max-width: 767px)').matches
@@ -236,7 +325,9 @@
 
     syncBars(2);
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const allHaveMasks = SLIDES.every((s) => Boolean(s.maskSrc));
     const skipCinemagraph =
+      !allHaveMasks ||
       window.matchMedia('(max-width: 767px)').matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       Boolean(conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g'));
@@ -271,6 +362,37 @@
 {
   "name": "Canyon EU Hero",
   "tag": "div",
-  "settings": []
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "utility_bar_text", "label": "Top utility bar text", "default": "Direct from Germany · Free EU parcel delivery ⌄" },
+    { "type": "text", "id": "anchor_origin", "label": "Anchor bar origin label", "default": "Direct from Germany (DE)" },
+    { "type": "text", "id": "anchor_metric1_num", "label": "Metric 1 value", "default": "02" },
+    { "type": "text", "id": "anchor_metric1_lbl", "label": "Metric 1 label", "default": "working days handling" },
+    { "type": "text", "id": "anchor_metric2_num", "label": "Metric 2 value", "default": "2–5" },
+    { "type": "text", "id": "anchor_metric2_lbl", "label": "Metric 2 label", "default": "days EU transit" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Hero slide",
+      "settings": [
+        { "type": "image_picker", "id": "desktop_image", "label": "Desktop image" },
+        { "type": "text", "id": "desktop_url", "label": "Desktop CDN URL fallback" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
+        { "type": "text", "id": "mobile_asset", "label": "Mobile theme asset fallback" },
+        { "type": "text", "id": "mask_asset", "label": "Cinemagraph mask asset (optional)" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "text", "id": "title", "label": "Heading", "default": "12.8V · 100Ah" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Drop-in 12.8V autonomy. Wired for the road." },
+        { "type": "text", "id": "primary_cta_label", "label": "Primary button label", "default": "Shop 100Ah" },
+        { "type": "url", "id": "primary_cta_url", "label": "Primary button link" },
+        { "type": "text", "id": "secondary_cta_label", "label": "Secondary button label", "default": "Learn more" },
+        { "type": "url", "id": "secondary_cta_url", "label": "Secondary button link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Canyon EU Hero" }
+  ]
 }
 {% endschema %}

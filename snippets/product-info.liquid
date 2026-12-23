@@ -26,7 +26,7 @@ Renders the blocks that make up a product information panel.
   -%}
 
   {%- if section.blocks.size == 0 -%}
-    {%- comment -%}Locked EU static product info (ad19 / pre-order){%- endcomment -%}
+    {%- comment -%}Default EU static product info fallback (ad19 / pre-order){%- endcomment -%}
     {%- if template.suffix == 'ad19' -%}
       <div class="product-info__block-item" data-block-type="title"><h1 class="product-info__title h2">{{ product.title }}</h1></div>
       <div class="product-info__block-item" data-block-type="rating">{%- render 'product-rating', product: product, show_empty: false, block: nil -%}</div>
@@ -438,6 +438,16 @@ Renders the blocks that make up a product information panel.
 
         {%- when 'suntneew_bundle_selector' -%}
           {%- render 'suntneew-bundle-selector', product: product, product_form_id: product_form_id, block: block -%}
+
+        {%- when 'suntneew_promo_bar' -%}
+          {%- render 'suntneew-promo-bar',
+            context: 'pdp',
+            pdp_coupon_enabled: block.settings.pdp_coupon_enabled,
+            pdp_coupon_code: block.settings.pdp_coupon_code,
+            pdp_coupon_amount: block.settings.pdp_coupon_amount,
+            pdp_coupon_percent: block.settings.pdp_coupon_percent,
+            pdp_coupon_label: block.settings.pdp_coupon_label
+          -%}
 
         {%- when 'volume_pricing' -%}
           {%- render 'volume-pricing-table', variant: product.selected_or_first_available_variant -%}

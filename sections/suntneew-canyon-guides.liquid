@@ -8,47 +8,66 @@
   if is_de
     assign p_prefix = '/de'
   endif
+  assign promo_code = settings.sn_promo_code | default: 'SN5' | strip | upcase
+  assign promo_pct = settings.sn_promo_percent | default: 5
+  assign promo_min = settings.sn_promo_min_order | default: 45
+  assign guide_blocks = section.blocks | where: 'type', 'guide_card'
 -%}
-<!-- Screen 6 (Locked onto Option 2): 3-Column Editorial Buying Guides (ZERO Homepage FAQ) -->
 <section id="closing-showcase" class="cn-closing-showcase">
   <div class="cn-guides-head">
-    <h2 class="cn-section-h2">Sizing &amp; buying guides</h2>
-    <span style="font-size:13.5px;color:#555555;">Direct engineering notes for European routes</span>
+    <h2 class="cn-section-h2">{{ section.settings.heading | default: 'Sizing & buying guides' | escape }}</h2>
+    <span style="font-size:13.5px;color:#555555;">{{ section.settings.subtitle | default: 'Direct engineering notes for European routes' | escape }}</span>
   </div>
   <div class="cn-guides-grid">
-    <article class="cn-guide-card" data-open-guide="boosters">
-      <div class="cn-guide-card__media">
-        <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-b21ap-vs-m7.webp?v=1797298897&width=800" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-b21ap-vs-m7.webp?v=1797298897&width=480 480w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-b21ap-vs-m7.webp?v=1797298897&width=800 800w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-b21ap-vs-m7.webp?v=1797298897&width=1200 1200w" sizes="(max-width: 767px) 100vw, 33vw" alt="SuntNeew B21AP and M7 jump starter comparison" width="1400" height="875" loading="lazy" decoding="async" />
-      </div>
-      <span class="cn-guide-card__kicker">12V BOOSTERS · COMPARISON</span>
-      <h3 class="cn-guide-card__title">B21AP vs. M7: Choosing between 5,000A diesel reserve and 0.76 kg portability</h3>
-      <span class="cn-guide-card__link">Read comparison →</span>
-    </article>
+    {%- if guide_blocks.size > 0 -%}
+      {%- for b in guide_blocks -%}
+        <article class="cn-guide-card" data-open-guide="{{ b.settings.guide_key | default: 'rv' | escape }}" {{ b.shopify_attributes }}>
+          <div class="cn-guide-card__media">
+            {%- if b.settings.image != blank -%}
+              {{- b.settings.image | image_url: width: 1400 | image_tag: widths: '480,800,1200,1400', sizes: '(max-width: 767px) 100vw, 33vw', loading: 'lazy', decoding: 'async', alt: b.settings.title -}}
+            {%- elsif b.settings.image_url != blank -%}
+              <img src="{{ b.settings.image_url }}" sizes="(max-width: 767px) 100vw, 33vw" alt="{{ b.settings.title | escape }}" width="1400" height="875" loading="lazy" decoding="async" />
+            {%- endif -%}
+          </div>
+          <span class="cn-guide-card__kicker">{{ b.settings.kicker | escape }}</span>
+          <h3 class="cn-guide-card__title">{{ b.settings.title | escape }}</h3>
+          <span class="cn-guide-card__link">{{ b.settings.link_label | default: 'Read guide →' | escape }}</span>
+        </article>
+      {%- endfor -%}
+    {%- else -%}
+      <article class="cn-guide-card" data-open-guide="boosters">
+        <div class="cn-guide-card__media">
+          <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-b21ap-vs-m7.webp?v=1797298897&width=800" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-b21ap-vs-m7.webp?v=1797298897&width=480 480w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-b21ap-vs-m7.webp?v=1797298897&width=800 800w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-b21ap-vs-m7.webp?v=1797298897&width=1200 1200w" sizes="(max-width: 767px) 100vw, 33vw" alt="SuntNeew B21AP and M7 jump starter comparison" width="1400" height="875" loading="lazy" decoding="async" />
+        </div>
+        <span class="cn-guide-card__kicker">12V BOOSTERS · COMPARISON</span>
+        <h3 class="cn-guide-card__title">B21AP vs. M7: Choosing between 5,000A diesel reserve and 0.76 kg portability</h3>
+        <span class="cn-guide-card__link">Read comparison →</span>
+      </article>
 
-    <article class="cn-guide-card" data-open-guide="rv">
-      <div class="cn-guide-card__media">
-        <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=800" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=480 480w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=800 800w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=1200 1200w" sizes="(max-width: 767px) 100vw, 33vw" alt="SuntNeew 230Ah LiFePO4 fitted inside campervan electrical bay" width="1400" height="875" loading="lazy" decoding="async" />
-      </div>
-      <span class="cn-guide-card__kicker">12.8V LIFEPO4 · BAY SIZING</span>
-      <h3 class="cn-guide-card__title">100Ah vs. 230Ah vs. 314Ah: Millimeter bay fit, weight savings &amp; 2,560W inverters</h3>
-      <span class="cn-guide-card__link">Read sizing guide →</span>
-    </article>
+      <article class="cn-guide-card" data-open-guide="rv">
+        <div class="cn-guide-card__media">
+          <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=800" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=480 480w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=800 800w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-guide-rv-230ah-bay-v3.webp?v=1797314093&width=1200 1200w" sizes="(max-width: 767px) 100vw, 33vw" alt="SuntNeew 230Ah LiFePO4 fitted inside campervan electrical bay" width="1400" height="875" loading="lazy" decoding="async" />
+        </div>
+        <span class="cn-guide-card__kicker">12.8V LIFEPO4 · BAY SIZING</span>
+        <h3 class="cn-guide-card__title">100Ah vs. 230Ah vs. 314Ah: Millimeter bay fit, weight savings &amp; 2,560W inverters</h3>
+        <span class="cn-guide-card__link">Read sizing guide →</span>
+      </article>
 
-    <article class="cn-guide-card" data-open-guide="logistics">
-      <div class="cn-guide-card__media">
-        <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-home-daylight.webp?v=1797298903&width=800" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-home-daylight.webp?v=1797298903&width=480 480w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-home-daylight.webp?v=1797298903&width=800 800w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-home-daylight.webp?v=1797298903&width=1200 1200w" sizes="(max-width: 767px) 100vw, 33vw" alt="Daylight European garage with dual SuntNeew wall storage units" width="1600" height="1000" loading="lazy" decoding="async" />
-      </div>
-      <span class="cn-guide-card__kicker">GERMAN DISPATCH · UN3480</span>
-      <h3 class="cn-guide-card__title">Parcel vs. tail-lift pallet: How EU VAT-inclusive and &gt;31.5 kg home battery delivery works</h3>
-      <span class="cn-guide-card__link">Read delivery guide →</span>
-    </article>
+      <article class="cn-guide-card" data-open-guide="logistics">
+        <div class="cn-guide-card__media">
+          <img src="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-home-daylight.webp?v=1797298903&width=800" srcset="https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-home-daylight.webp?v=1797298903&width=480 480w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-home-daylight.webp?v=1797298903&width=800 800w, https://cdn.shopify.com/s/files/1/0821/1428/1621/files/suntneew-canyon-home-daylight.webp?v=1797298903&width=1200 1200w" sizes="(max-width: 767px) 100vw, 33vw" alt="Daylight European garage with dual SuntNeew wall storage units" width="1600" height="1000" loading="lazy" decoding="async" />
+        </div>
+        <span class="cn-guide-card__kicker">GERMAN DISPATCH · UN3480</span>
+        <h3 class="cn-guide-card__title">Parcel vs. tail-lift pallet: How EU VAT-inclusive and &gt;31.5 kg home battery delivery works</h3>
+        <span class="cn-guide-card__link">Read delivery guide →</span>
+      </article>
+    {%- endif -%}
   </div>
   <div class="cn-carousel-track" data-carousel-track="guides" aria-hidden="true">
     <span class="cn-carousel-track__thumb"></span>
   </div>
 </section>
 
-<!-- Guide Reader Modal -->
 <div class="cn-vmodal" id="guide-modal" hidden>
   <div class="cn-vmodal__panel cn-vmodal__panel--toolkit" style="max-width:min(760px,94vw);">
     <div class="cn-lab__head">
@@ -121,7 +140,7 @@
         title: 'Parcel vs. tail-lift pallet: Duty-free EU delivery explained',
         lead: '12V jump starters ship free from 40670 Meerbusch, Germany and 12.8V RV LiFePO4 batteries up to 314Ah ship free from 64319 Pfungstadt, Germany (2 working days handling + 2–5 parcel transit, VAT included, €0 customs). Residential WL5A/WL10B exceed 31.5 kg UN3480 limits and ship on pre-quoted tail-lift pallets from Pfungstadt.',
         rows: [
-          ['Parcel Dispatch (≤31.5 kg)', 'Free (incl. VAT)', 'DE, AT, NL, BE, FR, IT, ES · Code SN5 takes 5% off €45+'],
+          ['Parcel Dispatch (≤31.5 kg)', 'Free (incl. VAT)', 'DE, AT, NL, BE, FR, IT, ES · Code {{ promo_code | escape }} takes {{ promo_pct }}% off €{{ promo_min }}+'],
           ['Tail-Lift Pallet (>31.5 kg)', 'Quote Pre-Order', 'WL5A (5.12 kWh) & WL10B (10.24 kWh) UN3480 Class 9 Freight']
         ],
         ctaLabel: 'Read EU Shipping Policy →',
@@ -155,6 +174,31 @@
 {
   "name": "Canyon EU Buying Guides",
   "tag": "div",
-  "settings": []
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sizing & buying guides" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Direct engineering notes for European routes" }
+  ],
+  "blocks": [
+    {
+      "type": "guide_card",
+      "name": "Guide card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_url", "label": "Image CDN URL fallback" },
+        { "type": "text", "id": "kicker", "label": "Kicker label" },
+        { "type": "text", "id": "title", "label": "Card title" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Read guide →" },
+        { "type": "select", "id": "guide_key", "label": "Modal guide content", "default": "rv", "options": [
+          { "value": "boosters", "label": "12V Boosters comparison" },
+          { "value": "rv", "label": "RV battery bay sizing" },
+          { "value": "logistics", "label": "EU parcel vs pallet delivery" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Canyon EU Buying Guides" }
+  ]
 }
 {% endschema %}
