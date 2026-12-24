@@ -137,7 +137,8 @@ test('A20 multi-variant JS renders only 1/2/4 Pack labels and syncs radios, pric
   assert.equal(cards[1].getAttribute('aria-pressed'), 'true');
   assert.equal(document.querySelector('#pack-choices input[value="2 units"]').checked, true);
   assert.equal(document.getElementById('total-price').textContent, '$91.98');
-  assert.equal(document.getElementById('purchase-label').textContent, 'Add 2 Units to Cart — $91.98');
+  assert.equal(document.getElementById('purchase-label').textContent, 'Add 2 Units to Cart');
+  assert.equal(document.getElementById('sticky-purchase-label').textContent, 'Add 2 Units to Cart');
   assert.equal(events.at(-1).variantId, '52569105137959');
   assert.equal(events.at(-1).packQty, 2);
   assert.equal(events.at(-1).total, 9198);
@@ -150,7 +151,8 @@ test('A20 multi-variant JS renders only 1/2/4 Pack labels and syncs radios, pric
   assert.equal(cards[2].getAttribute('aria-pressed'), 'true');
   assert.equal(document.querySelector('#pack-choices input[value="4 units"]').checked, true);
   assert.equal(document.getElementById('total-price').textContent, '$177.96');
-  assert.equal(document.getElementById('purchase-label').textContent, 'Add 4 Units to Cart — $177.96');
+  assert.equal(document.getElementById('purchase-label').textContent, 'Add 4 Units to Cart');
+  assert.equal(document.getElementById('sticky-purchase-label').textContent, 'Add 4 Units to Cart');
   assert.equal(events.at(-1).variantId, '52569105170727');
   assert.equal(events.at(-1).packQty, 4);
   assert.equal(events.at(-1).total, 17796);
@@ -220,7 +222,7 @@ test('single-variant SKU (B21AP) applies 8% / 11% pack pricing and updates quant
   cards = assertCleanCards(document, 'Choose Quantity');
   assert.equal(document.getElementById('quantity').value, '2');
   assert.equal(document.getElementById('total-price').textContent, '$184.00');
-  assert.equal(document.getElementById('purchase-label').textContent, 'Add 2 Units to Cart — $184.00');
+  assert.equal(document.getElementById('purchase-label').textContent, 'Add 2 Units to Cart');
   assert.equal(events.at(-1).qty, 2);
   assert.equal(events.at(-1).total, 18400);
   assert.equal(events.at(-1).pct, 8);
@@ -229,7 +231,7 @@ test('single-variant SKU (B21AP) applies 8% / 11% pack pricing and updates quant
   cards[2].click();
   assert.equal(document.getElementById('quantity').value, '4');
   assert.equal(document.getElementById('total-price').textContent, '$356.00');
-  assert.equal(document.getElementById('purchase-label').textContent, 'Add 4 Units to Cart — $356.00');
+  assert.equal(document.getElementById('purchase-label').textContent, 'Add 4 Units to Cart');
   assert.equal(events.at(-1).qty, 4);
   assert.equal(events.at(-1).total, 35600);
   assert.equal(events.at(-1).pct, 11);

@@ -195,8 +195,7 @@
       }
 
       if (avail) {
-        const btnText =
-          sel.totalUnits > 1 ? `Add ${sel.totalUnits} Units to Cart — ${money(sel.total)}` : 'Add to cart';
+        const btnText = sel.totalUnits > 1 ? `Add ${sel.totalUnits} Units to Cart` : 'Add to cart';
         if (purchaseLabel) purchaseLabel.textContent = btnText;
         if (stickyLabel) stickyLabel.textContent = btnText;
       }
