@@ -169,49 +169,35 @@
       }
     </script>
 
+    {%- liquid
+      assign bp_v_title_lc = selected_variant.title | default: '' | downcase
+      assign bp_v_opt3_lc = selected_variant.option3 | default: '' | downcase
+      assign bp_init_pack = 1
+      if bp_v_title_lc contains '4 units' or bp_v_title_lc contains '4 pack' or bp_v_opt3_lc contains '4 units' or bp_v_opt3_lc contains '4 pack'
+        assign bp_init_pack = 4
+      elsif bp_v_title_lc contains '2 units' or bp_v_title_lc contains '2 pack' or bp_v_opt3_lc contains '2 units' or bp_v_opt3_lc contains '2 pack'
+        assign bp_init_pack = 2
+      endif
+      assign bp_pack_tiers = '1,2,4' | split: ','
+    -%}
+
     <div class="sn-bp-head">
       <p class="sn-bp-label">
         {%- if bp_cat == 'RV' -%}
-          System Configuration &amp; Bulk Savings
+          System Configuration
         {%- else -%}
-          Choose Quantity &amp; Bulk Savings
+          Choose Quantity
         {%- endif -%}
       </p>
-      <span class="sn-bp-unit-pill" data-sn-bp-unit-inline hidden></span>
     </div>
 
-    <div class="sn-bp-grid" data-sn-bp-grid role="group" aria-label="Pack tier selector"></div>
-    <button type="button" class="sn-bp-bulk-bar" data-sn-bp-bulk-bar aria-pressed="false"></button>
-
-    <div class="sn-bp-panel" data-sn-bp-panel hidden>
-      <div class="sn-bp-panel__top">
-        <label class="sn-bp-panel__label" for="sn-bp-qty-input">Enter quantity (5+ units)</label>
-        <div class="sn-bp-stepper">
-          <button type="button" data-sn-bp-minus aria-label="Decrease bulk quantity">−</button>
-          <input id="sn-bp-qty-input" data-sn-bp-input type="number" min="1" max="{{ bp_max_qty }}" step="1" value="5" inputmode="numeric" />
-          <button type="button" data-sn-bp-plus aria-label="Increase bulk quantity">+</button>
-        </div>
-      </div>
-
-      <div class="sn-bp-chips" data-sn-bp-chips></div>
-
-      <div class="sn-bp-amber" data-sn-bp-amber hidden>
-        Enter <strong>5+ units</strong> to enable Bulk Savings — or choose <strong>1 / 2 / 4 Pack</strong> above.
-      </div>
-
-      <div class="sn-bp-savings" data-sn-bp-savings>
-        <div class="sn-bp-savings__left">
-          <div class="sn-bp-savings__unit">
-            <strong data-sn-bp-unit></strong><span>/ea</span>
-            <s data-sn-bp-orig></s>
-          </div>
-          <div class="sn-bp-savings__total" data-sn-bp-total></div>
-        </div>
-        <div class="sn-bp-savings__pill" data-sn-bp-save-pill></div>
-      </div>
-
-      <div class="sn-bp-nudge" data-sn-bp-nudge></div>
-      <div class="sn-bp-cap" data-sn-bp-cap></div>
+    <div class="sn-bp-grid" data-sn-bp-grid role="group" aria-label="Pack tier selector">
+      {%- for bp_tier_str in bp_pack_tiers -%}
+        {%- assign bp_tier = bp_tier_str | plus: 0 -%}
+        <button type="button" class="sn-bp-card{% if bp_tier == bp_init_pack %} is-active{% endif %}" data-sn-bp-card="{{ bp_tier }}" aria-pressed="{% if bp_tier == bp_init_pack %}true{% else %}false{% endif %}">
+          <span class="sn-bp-card__title">{{ bp_tier }} Pack</span>
+        </button>
+      {%- endfor -%}
     </div>
   </div>
 {%- endif -%}

@@ -1,4 +1,4 @@
-/* SuntNeew 5+ Bulk Picker & Option 1 Dollar Savings UI */
+/* SuntNeew Simplified Pack Picker UI (1 Pack / 2 Pack / 4 Pack) */
 body.sn-has-bulk-picker .quantity-label,
 body.sn-has-bulk-picker .quantity-control,
 body.sn-has-bulk-picker [data-sn-rv-pack-picker],
@@ -30,18 +30,6 @@ body.sn-has-bulk-picker .quantity-summary {
   color: #111827;
 }
 
-.sn-bp-unit-pill {
-  font-size: 12px;
-  font-weight: 700;
-  color: #4B5563;
-  background: #F3F4F6;
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-  cursor: default;
-  user-select: none;
-}
-
 .sn-bp-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -51,14 +39,13 @@ body.sn-has-bulk-picker .quantity-summary {
 .sn-bp-card {
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  text-align: left;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   background: #FFFFFF;
   border: 1.5px solid #E5E7EB;
-  border-radius: 11px;
-  padding: 12px 11px 10px;
+  border-radius: 10px;
+  padding: 11px 12px;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
   min-width: 0;
@@ -80,373 +67,24 @@ body.sn-has-bulk-picker .quantity-summary {
 }
 
 .sn-bp-card__title {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: #111827;
   line-height: 1.2;
-}
-
-.sn-bp-card__price-row {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 3px;
-  margin-top: 5px;
-  line-height: 1.15;
-}
-
-.sn-bp-card__price {
-  font-size: 16px;
-  font-weight: 800;
-  color: #111827;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.sn-bp-card__suffix {
-  font-size: 11px;
-  font-weight: 500;
-  color: #6B7280;
   white-space: nowrap;
-}
-
-.sn-bp-card__deal {
-  margin-top: 7px;
-  width: 100%;
-  box-sizing: border-box;
-  background: #ECFDF3;
-  border-radius: 6px;
-  padding: 4px 6px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1px 4px;
-  line-height: 1.25;
-  font-size: 11px;
-}
-
-.sn-bp-card__deal--muted {
-  background: #F3F4F6;
-  color: #4B5563;
-}
-
-.sn-bp-card__deal--muted .sn-bp-card__ea {
-  color: #374151;
-}
-
-.sn-bp-card__coupon {
-  color: #0F7B47;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.sn-bp-card__dot {
-  color: #6EE7B7;
-  font-weight: 700;
-}
-
-.sn-bp-card__ea {
-  color: #065F46;
-  font-weight: 800;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.sn-bp-bulk-bar {
-  margin-top: 8px;
-  width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 12px;
-  border: 1.5px dashed #D1D5DB;
-  border-radius: 10px;
-  background: #FAFAFA;
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.sn-bp-bulk-bar:hover {
-  border-color: #9CA3AF;
-}
-
-.sn-bp-bulk-bar.is-active {
-  border-style: solid;
-  border-color: #DE580D;
-  background: #FFF7F2;
-  box-shadow: 0 0 0 1px #DE580D;
-}
-
-.sn-bp-bulk-bar > * {
-  pointer-events: none;
-}
-
-.sn-bp-bulk-bar__left {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 5px;
-  font-size: 12.5px;
-  color: #4B5563;
-  min-width: 0;
-}
-
-.sn-bp-bulk-bar__left strong {
-  color: #111827;
-  font-weight: 700;
-}
-
-.sn-bp-bulk-bar__price {
-  color: #0F7B47;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.sn-bp-bulk-bar__cta {
-  color: #DE580D;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.sn-bp-panel {
-  margin-top: 11px;
-  background: #FAFAFA;
-  border: 1.5px solid #FDBA8C;
-  border-radius: 12px;
-  padding: 13px;
-}
-
-.sn-bp-panel__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.sn-bp-panel__label {
-  font-size: 13px;
-  font-weight: 700;
-  color: #111827;
-}
-
-.sn-bp-stepper {
-  display: inline-flex;
-  align-items: center;
-  border: 1.5px solid #D1D5DB;
-  border-radius: 9px;
-  background: #FFFFFF;
-  overflow: hidden;
-}
-
-.sn-bp-stepper button {
-  width: 36px;
-  height: 36px;
-  border: none;
-  background: #F9FAFB;
-  color: #111827;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.sn-bp-stepper button:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
-}
-
-.sn-bp-stepper input {
-  width: 64px;
-  height: 36px;
-  border: none;
-  border-left: 1px solid #E5E7EB;
-  border-right: 1px solid #E5E7EB;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 700;
-  color: #111827;
-  outline: none;
-  -moz-appearance: textfield;
-}
-
-.sn-bp-stepper input::-webkit-outer-spin-button,
-.sn-bp-stepper input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.sn-bp-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 9px;
-}
-
-.sn-bp-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid #D1D5DB;
-  background: #FFFFFF;
-  color: #374151;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.sn-bp-chip.is-active {
-  background: #111827;
-  border-color: #111827;
-  color: #FFFFFF;
-}
-
-.sn-bp-amber {
-  margin-top: 9px;
-  padding: 8px 11px;
-  border-radius: 8px;
-  background: #FFFAEB;
-  border: 1px solid #FEDF89;
-  color: #B54708;
-  font-size: 12px;
-}
-
-.sn-bp-savings {
-  margin-top: 11px;
-  padding: 11px 13px;
-  border-radius: 10px;
-  background: #ECFDF3;
-  border: 1.5px solid #A6F4C5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.sn-bp-savings__unit {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-}
-
-.sn-bp-savings__unit strong {
-  font-size: 20px;
-  font-weight: 800;
-  color: #111827;
-}
-
-.sn-bp-savings__unit span {
-  font-size: 12px;
-  color: #6B7280;
-}
-
-.sn-bp-savings__unit s {
-  font-size: 12px;
-  color: #9CA3AF;
-  margin-left: 4px;
-}
-
-.sn-bp-savings__total {
-  font-size: 12px;
-  font-weight: 600;
-  color: #374151;
-  margin-top: 2px;
-}
-
-.sn-bp-savings__pill {
-  background: #0F7B47;
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 800;
-  padding: 6px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.sn-bp-nudge {
-  margin-top: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #374151;
-}
-
-.sn-bp-cap {
-  margin-top: 7px;
-  font-size: 11px;
-  color: #6B7280;
-  line-height: 1.45;
-}
-
-.sn-bp-cap a {
-  color: #111827;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.sn-bp-cap.is-at-cap {
-  padding: 6px 9px;
-  border-radius: 8px;
-  background: #FFFAEB;
-  border: 1px solid #FEDF89;
-  color: #B54708;
-}
-
-.sn-bp-cap.is-at-cap a {
-  color: #B54708;
 }
 
 @media (max-width: 767px) {
   .sn-bp-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
+    gap: 8px;
   }
 
   .sn-bp-card {
-    padding: 9px 7px 8px;
-    border-radius: 10px;
+    padding: 10px 8px;
+    border-radius: 9px;
   }
 
   .sn-bp-card__title {
-    font-size: 12px;
-  }
-
-  .sn-bp-card__price {
-    font-size: 13.5px;
-  }
-
-  .sn-bp-card__suffix {
-    font-size: 9.5px;
-  }
-
-  .sn-bp-card__deal {
-    padding: 3.5px 5px;
-    font-size: 10px;
-    gap: 1px 3px;
-    margin-top: 6px;
-  }
-
-  .sn-bp-card__dot {
-    display: none;
-  }
-
-  .sn-bp-bulk-bar {
-    padding: 8px 10px;
-  }
-
-  .sn-bp-bulk-bar__left,
-  .sn-bp-bulk-bar__cta {
-    font-size: 11.5px;
-  }
-}
-
-@media (max-width: 420px) {
-  .sn-bp-bulk-bar__range {
-    display: none;
+    font-size: 13px;
   }
 }
