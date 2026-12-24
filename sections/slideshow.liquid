@@ -96,14 +96,57 @@
     object-position: center center;
   }
 
+  #shopify-section-{{ section.id }} .slideshow__poster-ambient {
+    display: none;
+  }
+
   @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .slideshow__slide--poster {
+      overflow: hidden;
+      background: var(--slideshow-slide-background, #111827);
+    }
+
     #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media {
-      aspect-ratio: 2.8 / 1;
-      max-height: 600px;
+      position: relative;
+      z-index: 1;
+      width: min(100%, calc(var(--sn-poster-max-height, 600px) * var(--sn-poster-ratio, 2.6446)));
+      aspect-ratio: var(--sn-poster-ratio, 2.6446);
+      max-height: var(--sn-poster-max-height, 600px);
+      margin-inline: auto;
+      background: transparent;
     }
 
     #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media > picture > img {
-      object-position: center 48%;
+      object-position: center center;
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} .slideshow__poster-ambient {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: var(--sn-poster-ambient-image);
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) brightness(0.84) saturate(1.06);
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+  }
+
+  @media screen and (min-width: 1590px) {
+    #shopify-section-{{ section.id }} .slideshow__slide--poster[data-poster-theme="xmas-main"] .content-over-media > picture > img {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+    }
+  }
+
+  @media screen and (min-width: 1680px) {
+    #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media > picture > img {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
     }
   }
 
@@ -312,9 +355,12 @@
   @media screen and (min-width: 700px) {
     #shopify-section-{{ section.id }} .slideshow__slide--poster > .slideshow__poster-cta-wrap {
       position: absolute;
-      inset: 0;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
       display: block;
-      width: 100%;
+      width: min(100%, calc(var(--sn-poster-max-height, 600px) * var(--sn-poster-ratio, 2.6446)));
       height: 100%;
       padding: 0;
       background: transparent;
@@ -399,8 +445,8 @@
     }
 
     #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__controls {
-      right: 24px;
-      bottom: 20px;
+      right: max(24px, calc((100% - 1600px) / 2 + 24px));
+      bottom: 18px;
     }
 
     #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__poster-cta {
@@ -741,6 +787,37 @@
         else
           assign sn_slide_alt = 'SuntNeew Holiday Sale — LiFePO4 Batteries & Jump Starters'
         endif
+
+        if block.settings.image != blank
+          assign sn_poster_desktop_src = block.settings.image | image_url: width: 1600
+          assign sn_poster_desktop_w = block.settings.image.width | default: 1600
+          assign sn_poster_desktop_h = block.settings.image.height | default: 605
+          assign sn_poster_desktop_ratio = block.settings.image.aspect_ratio | default: 2.6446
+        elsif block.settings.image_asset != blank
+          assign sn_poster_desktop_src = block.settings.image_asset | asset_url
+          if block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
+            assign sn_poster_desktop_w = 1600
+            assign sn_poster_desktop_h = 605
+            assign sn_poster_desktop_ratio = '2.6446'
+          elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
+            assign sn_poster_desktop_w = 1600
+            assign sn_poster_desktop_h = 572
+            assign sn_poster_desktop_ratio = '2.7972'
+          elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop.webp'
+            assign sn_poster_desktop_w = 1280
+            assign sn_poster_desktop_h = 640
+            assign sn_poster_desktop_ratio = '2'
+          else
+            assign sn_poster_desktop_w = 1600
+            assign sn_poster_desktop_h = 605
+            assign sn_poster_desktop_ratio = '2.6446'
+          endif
+        else
+          assign sn_poster_desktop_src = blank
+          assign sn_poster_desktop_w = 1600
+          assign sn_poster_desktop_h = 605
+          assign sn_poster_desktop_ratio = '2.6446'
+        endif
       -%}
       {%- capture slide -%}
         <div class="content-over-media content-over-media--{{ section.settings.image_size }} {% unless section.settings.full_width %}rounded{% endunless %}" style="--content-over-media-content-max-width: {{ block.settings.content_max_width }}px; --content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
@@ -777,8 +854,8 @@
                 <img
                   src="{{ block.settings.image_asset | asset_url }}"
                   alt="{{ sn_slide_alt | escape }}"
-                  width="1920"
-                  height="960"
+                  width="{{ sn_poster_desktop_w }}"
+                  height="{{ sn_poster_desktop_h }}"
                   loading="{% if is_first_slide %}eager{% else %}lazy{% endif %}"
                   {% if is_first_slide %}fetchpriority="high"{% endif %}
                 >
@@ -862,9 +939,13 @@
           class="slideshow__slide slideshow__slide--poster {% if is_first_slide %}is-selected{% endif %}"
           data-slide-type="{{ block.type }}"
           data-poster-theme="{{ sn_poster_theme }}"
+          style="--sn-poster-ratio: {{ sn_poster_desktop_ratio }};{% if sn_poster_desktop_src != blank %} --sn-poster-ambient-image: url('{{ sn_poster_desktop_src }}');{% endif %}"
           role="group"
           {{ block.shopify_attributes }}
         >
+          {%- if sn_poster_desktop_src != blank -%}
+            <span class="slideshow__poster-ambient" aria-hidden="true"></span>
+          {%- endif -%}
           {{- slide -}}
           {%- if block.settings.button_text != blank and block.settings.button_link != blank -%}
             <div class="slideshow__poster-cta-wrap">
