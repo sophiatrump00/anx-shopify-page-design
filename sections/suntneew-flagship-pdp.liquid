@@ -1245,7 +1245,7 @@
                       {%- if v_badge != blank -%}
                         <span class="sn-rv-pack-card__badge">{{ v_badge }}</span>
                       {%- endif -%}
-                      <span class="sn-rv-pack-card__title">{{ v_units }} Pack</span>
+                      <span class="sn-rv-pack-card__title">{{ v_units }} {% if v_units == 1 %}Pack{% else %}Packs{% endif %}</span>
                       <span class="sn-rv-pack-card__sub">{{ v_sub }}</span>
                       <strong class="sn-rv-pack-card__price">{{ v.price | money }}</strong>
                       <span class="sn-rv-pack-card__unit">{{ v_per_unit_cents | money }}/unit</span>
@@ -1302,14 +1302,14 @@
                   </button>
                   <button type="button" class="sn-rv-pack-card" data-sn-pack-qty="2" aria-pressed="false">
                     <span class="sn-rv-pack-card__badge">Most Popular</span>
-                    <span class="sn-rv-pack-card__title">2 Pack</span>
+                    <span class="sn-rv-pack-card__title">2 Packs</span>
                     <span class="sn-rv-pack-card__sub">24V / Dual Bank</span>
                     <strong class="sn-rv-pack-card__price">{{ rv_p2_cents | money }}</strong>
                     <span class="sn-rv-pack-card__unit">{{ rv_after_unit_cents | money }}/unit</span>
                     <span class="sn-rv-pack-card__bonus is-free">+ FREE U32 ($74.99)</span>
                   </button>
                   <button type="button" class="sn-rv-pack-card" data-sn-pack-qty="4" aria-pressed="false">
-                    <span class="sn-rv-pack-card__title">4 Pack</span>
+                    <span class="sn-rv-pack-card__title">4 Packs</span>
                     <span class="sn-rv-pack-card__sub">48V / Off-Grid</span>
                     <strong class="sn-rv-pack-card__price">{{ rv_p4_cents | money }}</strong>
                     <span class="sn-rv-pack-card__unit">{{ rv_after_unit_cents | money }}/unit</span>

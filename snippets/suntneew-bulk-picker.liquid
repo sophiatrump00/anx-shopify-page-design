@@ -195,7 +195,7 @@
       {%- for bp_tier_str in bp_pack_tiers -%}
         {%- assign bp_tier = bp_tier_str | plus: 0 -%}
         <button type="button" class="sn-bp-card{% if bp_tier == bp_init_pack %} is-active{% endif %}" data-sn-bp-card="{{ bp_tier }}" aria-pressed="{% if bp_tier == bp_init_pack %}true{% else %}false{% endif %}">
-          <span class="sn-bp-card__title">{{ bp_tier }} Pack</span>
+          <span class="sn-bp-card__title">{{ bp_tier }} {% if bp_tier == 1 %}Pack{% else %}Packs{% endif %}</span>
         </button>
       {%- endfor -%}
     </div>

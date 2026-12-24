@@ -220,7 +220,7 @@
 
     const cardHtml = (packInfo, active) => `
       <button type="button" class="sn-bp-card${active ? ' is-active' : ''}" data-sn-bp-card="${packInfo.qty}" aria-pressed="${active}">
-        <span class="sn-bp-card__title">${packInfo.qty} Pack</span>
+        <span class="sn-bp-card__title">${packInfo.qty} ${packInfo.qty === 1 ? 'Pack' : 'Packs'}</span>
       </button>
     `;
 

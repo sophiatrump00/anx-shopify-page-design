@@ -86,7 +86,7 @@ function assertCleanCards(document, expectedHeading) {
   assert.equal(cards.length, 3);
   assert.deepEqual(
     cards.map((c) => c.textContent.trim()),
-    ['1 Pack', '2 Pack', '4 Pack']
+    ['1 Pack', '2 Packs', '4 Packs']
   );
   for (const card of cards) {
     assert.equal(card.querySelectorAll('*').length, 1);
