@@ -4,6 +4,11 @@
   ------------------------------------------------------------------------------------------------------------------------
 {%- endcomment -%}
 <style>
+  {%- assign sn_poster_size_mode = section.settings.poster_size_mode | default: 'auto' -%}
+  {%- assign sn_poster_image_fit = section.settings.poster_image_fit | default: 'cover' -%}
+  {%- assign sn_poster_desktop_height = section.settings.poster_desktop_height | default: 540 | plus: 0 -%}
+  {%- assign sn_poster_mobile_height = section.settings.poster_mobile_height | default: 460 | plus: 0 -%}
+  {%- assign sn_poster_desktop_max_height = section.settings.poster_desktop_max_height | default: 0 | plus: 0 -%}
   {%- if section.settings.controls_type == 'filled_arrows' -%}
     {%- assign controls_background = section.blocks.first.settings.button_background -%}
     {%- assign controls_color = section.blocks.first.settings.button_text_color -%}
@@ -51,12 +56,26 @@
   }
 
   #shopify-section-{{ section.id }} .slideshow__slide:not(.slideshow__slide--poster) .content-over-media {
-    --content-over-media-height: clamp(480px, 125vw, 600px);
+    {%- if sn_poster_size_mode == 'fixed_height' -%}
+      --content-over-media-height: {{ sn_poster_mobile_height }}px;
+    {%- else -%}
+      --content-over-media-height: clamp(480px, 125vw, 600px);
+    {%- endif -%}
   }
+
+  {%- if sn_poster_image_fit == 'contain' -%}
+    #shopify-section-{{ section.id }} .slideshow__slide:not(.slideshow__slide--poster) .content-over-media > picture > img {
+      object-fit: contain;
+    }
+  {%- endif -%}
 
   @media screen and (min-width: 700px) {
     #shopify-section-{{ section.id }} .slideshow__slide:not(.slideshow__slide--poster) .content-over-media {
-      --content-over-media-height: clamp(460px, 50vw, 800px);
+      {%- if sn_poster_size_mode == 'fixed_height' -%}
+        --content-over-media-height: {{ sn_poster_desktop_height }}px;
+      {%- else -%}
+        --content-over-media-height: clamp(460px, 50vw, 800px);
+      {%- endif -%}
     }
   }
 
@@ -64,12 +83,18 @@
     display: block;
     position: relative;
     width: 100%;
-    aspect-ratio: var(--sn-poster-mobile-ratio, 4 / 5);
+    {%- if sn_poster_size_mode == 'fixed_height' -%}
+      aspect-ratio: auto;
+      height: {{ sn_poster_mobile_height }}px;
+    {%- else -%}
+      aspect-ratio: var(--sn-poster-mobile-ratio, 4 / 5);
+    {%- endif -%}
     --content-over-media-height: auto;
     --content-over-media-gap: 0px;
     margin: 0;
     padding: 0;
     overflow: hidden;
+    background: var(--slideshow-slide-background, #111827);
   }
 
   #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media > picture {
@@ -92,7 +117,7 @@
     min-height: 100%;
     max-width: 100%;
     max-height: 100%;
-    object-fit: cover;
+    object-fit: {{ sn_poster_image_fit }};
     object-position: center center;
   }
 
@@ -104,8 +129,14 @@
 
     #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media {
       width: 100%;
-      aspect-ratio: var(--sn-poster-ratio, 2.6446);
-      max-height: none;
+      {%- if sn_poster_size_mode == 'fixed_height' -%}
+        aspect-ratio: auto;
+        height: {{ sn_poster_desktop_height }}px;
+        max-height: none;
+      {%- else -%}
+        aspect-ratio: var(--sn-poster-ratio, 2.6446);
+        max-height: {% if sn_poster_desktop_max_height > 0 %}{{ sn_poster_desktop_max_height }}px{% else %}none{% endif %};
+      {%- endif -%}
       margin: 0;
     }
 
@@ -113,6 +144,18 @@
       object-position: center center;
     }
   }
+
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'image' -%}
+      {%- assign sn_focal_x = block.settings.image_focal_x | default: 50 | plus: 0 -%}
+      {%- assign sn_focal_y = block.settings.image_focal_y | default: 50 | plus: 0 -%}
+      {%- if sn_focal_x != 50 or sn_focal_y != 50 -%}
+        #shopify-section-{{ section.id }} #block-{{ block.id }} .content-over-media > picture > img {
+          object-position: {{ sn_focal_x }}% {{ sn_focal_y }}% !important;
+        }
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
 
   #shopify-section-{{ section.id }} .slideshow__controls {
     z-index: 4;
@@ -444,6 +487,10 @@
   endif
   if sn_poster_deck_mobile_ratio == 0
     assign sn_poster_deck_mobile_ratio = 0.8
+  endif
+  if sn_poster_size_mode == 'aspect_ratio'
+    assign sn_poster_deck_desktop_ratio = section.settings.poster_desktop_ratio | default: '2.8' | times: 1.0
+    assign sn_poster_deck_mobile_ratio = section.settings.poster_mobile_ratio | default: '0.8' | times: 1.0
   endif
   assign sn_is_poster_deck = false
   if sn_rendered_slides > 0 and sn_poster_slides == sn_rendered_slides
@@ -800,6 +847,148 @@
   "max_blocks": 5,
   "settings": [
     {
+      "type": "header",
+      "content": "Hero image sizing & crop",
+      "info": "Unify all hero slides to the exact same size on desktop and mobile."
+    },
+    {
+      "type": "select",
+      "id": "poster_size_mode",
+      "label": "Hero size mode",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto (match tallest slide)"
+        },
+        {
+          "value": "aspect_ratio",
+          "label": "Unified aspect ratio (preset)"
+        },
+        {
+          "value": "fixed_height",
+          "label": "Manual height (drag sliders)"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "poster_desktop_ratio",
+      "label": "Desktop ratio preset",
+      "options": [
+        {
+          "value": "2.8",
+          "label": "2.8:1 Ultra-wide (~514px on 1440px)"
+        },
+        {
+          "value": "2.5",
+          "label": "2.5:1 Wide banner (~576px on 1440px)"
+        },
+        {
+          "value": "2.2",
+          "label": "2.2:1 Balanced (~655px on 1440px)"
+        },
+        {
+          "value": "2.0",
+          "label": "2:1 Large hero (~720px on 1440px)"
+        },
+        {
+          "value": "1.7778",
+          "label": "16:9 Widescreen (~810px on 1440px)"
+        },
+        {
+          "value": "1.5",
+          "label": "3:2 Tall banner"
+        }
+      ],
+      "default": "2.8",
+      "visible_if": "{{ section.settings.poster_size_mode == 'aspect_ratio' }}"
+    },
+    {
+      "type": "select",
+      "id": "poster_mobile_ratio",
+      "label": "Mobile ratio preset",
+      "options": [
+        {
+          "value": "0.8",
+          "label": "4:5 Portrait poster (recommended)"
+        },
+        {
+          "value": "0.75",
+          "label": "3:4 Tall portrait"
+        },
+        {
+          "value": "1.0",
+          "label": "1:1 Square"
+        },
+        {
+          "value": "1.25",
+          "label": "5:4 Compact landscape"
+        },
+        {
+          "value": "1.3333",
+          "label": "4:3 Landscape"
+        }
+      ],
+      "default": "0.8",
+      "visible_if": "{{ section.settings.poster_size_mode == 'aspect_ratio' }}"
+    },
+    {
+      "type": "range",
+      "id": "poster_desktop_height",
+      "label": "Desktop height",
+      "min": 300,
+      "max": 850,
+      "step": 10,
+      "unit": "px",
+      "default": 540,
+      "visible_if": "{{ section.settings.poster_size_mode == 'fixed_height' }}"
+    },
+    {
+      "type": "range",
+      "id": "poster_mobile_height",
+      "label": "Mobile height",
+      "min": 260,
+      "max": 720,
+      "step": 10,
+      "unit": "px",
+      "default": 460,
+      "visible_if": "{{ section.settings.poster_size_mode == 'fixed_height' }}"
+    },
+    {
+      "type": "range",
+      "id": "poster_desktop_max_height",
+      "label": "Desktop max height limit",
+      "info": "Optional height cap on wide screens. Set 0 for no limit.",
+      "min": 0,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.poster_size_mode != 'fixed_height' }}"
+    },
+    {
+      "type": "select",
+      "id": "poster_image_fit",
+      "label": "Image crop / fit mode",
+      "info": "Cover fills the frame cleanly (crops overflow). Contain shows the full image with background fill.",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover (fill frame, uniform size)"
+        },
+        {
+          "value": "contain",
+          "label": "Contain (show full image, no crop)"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "Layout & playback"
+    },
+    {
       "type": "checkbox",
       "id": "full_width",
       "label": "Full width",
@@ -960,6 +1149,33 @@
           "id": "mobile_image_asset",
           "label": "Theme mobile image asset filename",
           "info": "Optional. Uses a file from the theme assets folder when no mobile image picker image is selected."
+        },
+        {
+          "type": "header",
+          "content": "Image crop position",
+          "info": "To unify height or aspect ratio across all slides, click the parent Slideshow section in the left sidebar → Hero image sizing & crop."
+        },
+        {
+          "type": "range",
+          "id": "image_focal_x",
+          "label": "Crop horizontal position",
+          "info": "50% = center (0% = left, 100% = right).",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "image_focal_y",
+          "label": "Crop vertical position",
+          "info": "50% = center (0% = top, 100% = bottom).",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
         },
         {
           "type": "header",
