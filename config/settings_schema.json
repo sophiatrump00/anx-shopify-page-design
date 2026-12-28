@@ -191,5 +191,32 @@
         "default": 20
       }
     ]
+  },
+  {
+    "name": "Product Listing Price Display",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Controls how prices and discount badges appear on Shop and Collection product cards. Actual product prices always come live from Shopify Admin > Products."
+      },
+      {
+        "type": "checkbox",
+        "id": "plp_show_compare_at_price",
+        "label": "Show compare-at (strikethrough) price on listing cards",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "plp_show_discount_badge",
+        "label": "Show % OFF badge on listing cards",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "plp_show_from_prefix",
+        "label": "Show 'From' prefix for multi-variant cards",
+        "default": false
+      }
+    ]
   }
 ]

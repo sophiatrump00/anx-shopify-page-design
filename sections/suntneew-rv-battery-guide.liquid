@@ -984,7 +984,7 @@
   endfor
 -%}
 
-<section class="sn-rvg" id="{{ section.settings.anchor_id | default: 'rv-batteries' | escape }}" data-rv-guide>
+<section class="sn-rvg" id="{{ section.settings.anchor_id | default: 'rv-batteries' | escape }}" data-rv-guide data-show-compare="{{ settings.plp_show_compare_at_price | default: false }}" data-show-badge="{{ settings.plp_show_discount_badge | default: false }}">
   <header class="sn-rvg-hero">
     {%- if section.settings.hero_asset != blank -%}
       <picture>
@@ -1065,13 +1065,23 @@
               {%- liquid
                 assign default_variant = family_product.selected_or_first_available_variant
                 assign active_price = default_variant.price | default: family_product.price
-                assign active_compare = default_variant.compare_at_price | default: family_product.compare_at_price
-                assign has_sale = false
+                assign active_compare = default_variant.compare_at_price
+                assign show_plp_compare = settings.plp_show_compare_at_price
+                assign show_plp_badge = settings.plp_show_discount_badge
+                assign variant_has_sale = false
                 assign discount_pct = 0
-                if active_compare > active_price and active_compare > 0
-                  assign has_sale = true
+                if active_compare != blank and active_compare > active_price and active_compare > 0
+                  assign variant_has_sale = true
                   assign diff_price = active_compare | minus: active_price
                   assign discount_pct = diff_price | times: 100.0 | divided_by: active_compare | round
+                endif
+                assign has_sale = false
+                if show_plp_compare and variant_has_sale
+                  assign has_sale = true
+                endif
+                assign show_badge = false
+                if show_plp_badge and variant_has_sale and discount_pct > 0
+                  assign show_badge = true
                 endif
 
                 assign is_available = false
@@ -1087,7 +1097,7 @@
 
               <article class="sn-rvg-card" data-rvg-card {{ block.shopify_attributes }}>
                 <div class="sn-rvg-card__stage">
-                  <span class="sn-rvg-save" data-rvg-sale-badge{% unless has_sale and discount_pct > 0 %} hidden{% endunless %}>
+                  <span class="sn-rvg-save" data-rvg-sale-badge{% unless show_badge %} hidden{% endunless %}>
                     {{ discount_pct }}% OFF
                   </span>
                   <a class="sn-rvg-card__media-link" href="{{ family_url }}" data-rvg-product-link aria-label="{{ block.settings.title | default: family_product.title | escape }}">
@@ -1288,7 +1298,7 @@
                     <td><a href="{{ family_url }}" style="color:inherit;text-decoration:none;"><strong>{{ block.settings.title | default: block.settings.model_code | escape }}</strong></a></td>
                     <td>
                       {%- if row_variant.price != blank -%}
-                        {%- if row_variant.compare_at_price > row_variant.price -%}
+                        {%- if settings.plp_show_compare_at_price and row_variant.compare_at_price > row_variant.price -%}
                           <strong class="sn-rvg-table__sale">{{ row_variant.price | money }}</strong>
                           <span class="sn-rvg-compare">{{ row_variant.compare_at_price | money }}</span>
                         {%- else -%}
@@ -1371,6 +1381,8 @@
     root.dataset.ready = 'true';
 
     // Multi-pack selector (Group 31 1x / 2x / 4x)
+    const showCompare = root.dataset.showCompare === 'true';
+    const showBadge = root.dataset.showBadge === 'true';
     root.querySelectorAll('[data-rvg-card]').forEach((card) => {
       const packs = [...card.querySelectorAll('[data-rvg-pack]')];
       if (!packs.length) return;
@@ -1385,20 +1397,22 @@
         btn.addEventListener('click', () => {
           packs.forEach((item) => item.setAttribute('aria-pressed', item === btn ? 'true' : 'false'));
           const hasSale = btn.dataset.variantHasSale === 'true';
+          const showCardSale = showCompare && hasSale;
+          const pctText = btn.dataset.variantDiscount || '';
+          const showCardBadge = showBadge && hasSale && Boolean(pctText);
           const isAvailable = btn.dataset.variantAvailable === 'true';
 
           if (priceEl && btn.dataset.variantPrice) {
             priceEl.textContent = btn.dataset.variantPrice;
-            priceEl.classList.toggle('sn-rvg-price--regular', !hasSale);
+            priceEl.classList.toggle('sn-rvg-price--regular', !showCardSale);
           }
           if (compareEl) {
             compareEl.textContent = btn.dataset.variantCompare || '';
-            compareEl.hidden = !hasSale;
+            compareEl.hidden = !showCardSale;
           }
           if (saleBadgeEl) {
-            const pctText = btn.dataset.variantDiscount || '';
             saleBadgeEl.textContent = pctText;
-            saleBadgeEl.hidden = !hasSale || !pctText;
+            saleBadgeEl.hidden = !showCardBadge;
           }
           if (variantInput && btn.dataset.variantId) {
             variantInput.value = btn.dataset.variantId;

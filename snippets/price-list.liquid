@@ -101,89 +101,60 @@
       PRODUCT CASE (used on card)
       --------------------------------------------------------------------------------------------------------------------
     {%- endcomment -%}
-    {%- if product.price_varies and product.compare_at_price -%}
-      {%- assign cheapest_variant = product.variants | sort: 'price' | first -%}
+    {%- liquid
+      assign display_variant = product.selected_or_first_available_variant | default: product.variants.first
+      assign show_compare = settings.plp_show_compare_at_price
+      assign show_from = settings.plp_show_from_prefix
+      assign active_variant = display_variant
+      assign has_multiple_available_prices = false
 
-      {%- capture price_min -%}
-        {%- if false -%}
-          {{- cheapest_variant.price | money_with_currency -}}
-        {%- else -%}
-          {{- cheapest_variant.price | money -}}
-        {%- endif -%}
-      {%- endcapture -%}
+      if show_from and product.price_varies
+        assign min_avail_variant = nil
+        assign max_avail_price = 0
+        for v in product.variants
+          if v.available
+            if min_avail_variant == nil or v.price < min_avail_variant.price
+              assign min_avail_variant = v
+            endif
+            if v.price > max_avail_price
+              assign max_avail_price = v.price
+            endif
+          endif
+        endfor
+        if min_avail_variant != nil
+          assign active_variant = min_avail_variant
+          if max_avail_price > min_avail_variant.price
+            assign has_multiple_available_prices = true
+          endif
+        endif
+      endif
 
-      {%- if cheapest_variant.price < cheapest_variant.compare_at_price -%}
-        <sale-price class="{{ on_sale_price_classes }}">
-          <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
-          {{- 'product.price.from_price_html' | t: price_min: price_min -}}
-        </sale-price>
+      assign card_price = active_variant.price | default: product.price
+      assign card_compare_at = active_variant.compare_at_price
+      assign show_sale = false
+      if show_compare and card_compare_at != blank and card_compare_at > card_price
+        assign show_sale = true
+      endif
+    -%}
 
-        <compare-at-price class="{{ compare_at_price_classes }}">
-          <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
-
-          {%- if false -%}
-            {{- cheapest_variant.compare_at_price | money_with_currency -}}
-          {%- else -%}
-            {{- cheapest_variant.compare_at_price | money -}}
-          {%- endif -%}
-        </compare-at-price>
-      {%- else -%}
-        <sale-price class="{{ regular_price_classes }}">
-          <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
-          {{- 'product.price.from_price_html' | t: price_min: price_min -}}
-        </sale-price>
-      {%- endif -%}
-    {%- elsif product.price < product.compare_at_price -%}
-      <sale-price class="{{ on_sale_price_classes }}">
+    {%- if show_from and has_multiple_available_prices -%}
+      {%- capture price_min -%}{{- card_price | money -}}{%- endcapture -%}
+      <sale-price class="{% if show_sale %}{{ on_sale_price_classes }}{% else %}{{ regular_price_classes }}{% endif %}">
         <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
-
-        {%- if false -%}
-          {{- product.price | money_with_currency -}}
-        {%- else -%}
-          {{- product.price | money -}}
-        {%- endif -%}
-      </sale-price>
-
-      <compare-at-price class="{{ compare_at_price_classes }}">
-        <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
-
-        {%- if false -%}
-          {{- product.compare_at_price | money_with_currency -}}
-        {%- else -%}
-          {{- product.compare_at_price | money -}}
-        {%- endif -%}
-      </compare-at-price>
-    {%- elsif product.price_varies -%}
-      {%- capture price_min -%}
-        {%- if false -%}
-          {{ product.price_min | money_with_currency }}
-        {%- else -%}
-          {{ product.price_min | money }}
-        {%- endif -%}
-      {%- endcapture -%}
-
-      {%- capture price_max -%}
-        {%- if false -%}
-          {{- product.price_max | money_with_currency -}}
-        {%- else -%}
-          {{- product.price_max | money -}}
-        {%- endif -%}
-      {%- endcapture -%}
-
-      <sale-price class="{{ regular_price_classes }}">
-        <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
-        {{- 'product.price.from_price_html' | t: price_min: price_min, price_max: price_max -}}
+        {{- 'product.price.from_price_html' | t: price_min: price_min -}}
       </sale-price>
     {%- else -%}
-      <sale-price class="{{ regular_price_classes }}">
+      <sale-price class="{% if show_sale %}{{ on_sale_price_classes }}{% else %}{{ regular_price_classes }}{% endif %}">
         <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
-
-        {%- if false -%}
-          {{- product.price | money_with_currency -}}
-        {%- else -%}
-          {{- product.price | money -}}
-        {%- endif -%}
+        {{- card_price | money -}}
       </sale-price>
+    {%- endif -%}
+
+    {%- if show_sale -%}
+      <compare-at-price class="{{ compare_at_price_classes }}">
+        <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
+        {{- card_compare_at | money -}}
+      </compare-at-price>
     {%- endif -%}
   {%- endif -%}
 

@@ -17,7 +17,7 @@
 {%- endcomment -%}
 
 {%- assign badge_types = types | default: 'custom, sold_out, discount' | split: ',' -%}
-{%- assign variant = variant | default: product.selected_or_first_available_variant -%}
+{%- assign variant = variant | default: product.selected_or_first_available_variant | default: product.variants.first -%}
 
 {%- capture badges -%}
   {%- for badge_type in badge_types -%}
@@ -52,10 +52,10 @@
                 assign show_on_sale_badge = true
               endif
             elsif context == 'card'
-              if product.compare_at_price > product.price
+              if settings.plp_show_discount_badge and variant.compare_at_price > variant.price
                 assign show_on_sale_badge = true
-                assign badge_compare_at_price = product.compare_at_price
-                assign badge_price = product.price
+                assign badge_compare_at_price = variant.compare_at_price
+                assign badge_price = variant.price
               endif
             endif
           -%}

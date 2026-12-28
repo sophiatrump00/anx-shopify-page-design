@@ -46,6 +46,10 @@ const ALLOWED_JSON_TEMPLATES = new Set([
   'templates/blog.json',
   'templates/article.json',
   'templates/collection.json',
+  'templates/collection.series-rv.json',
+  'templates/collection.series-jump.json',
+  'templates/collection.series-home.json',
+  'templates/page.shop.json',
   // All product templates
   'templates/product.json',
   'templates/product.rv-g31.json',
@@ -103,6 +107,7 @@ const ALLOWED_PRESET_SECTIONS = new Set([
   'image-with-text-overlay.liquid',
   'media-with-text.liquid',
   'featured-collection.liquid',
+  'suntneew-shop-navigation.liquid',
   'collection-list.liquid',
   'multi-column.liquid',
   'scrolling-text.liquid',
