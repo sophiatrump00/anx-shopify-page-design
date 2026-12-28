@@ -18,6 +18,8 @@
           "settings": {
             "image_asset": "suntneew-xmas-2026-main-desktop-wide.webp",
             "mobile_image_asset": "suntneew-xmas-2026-main-mobile.webp",
+            "image_focal_x": 50,
+            "image_focal_y": 50,
             "content_max_width": 560,
             "mobile_text_position": "place-self-start text-start",
             "desktop_text_position": "sm:place-self-center-start sm:text-start",
@@ -42,6 +44,8 @@
             "image_asset": "suntneew-xmas-2026-g31-desktop-wide.webp",
             "mobile_image": "shopify://shop_images/2.5.jpg",
             "mobile_image_asset": "suntneew-xmas-2026-g31-mobile.webp",
+            "image_focal_x": 50,
+            "image_focal_y": 50,
             "content_max_width": 560,
             "mobile_text_position": "place-self-start text-start",
             "desktop_text_position": "sm:place-self-start sm:text-start",
@@ -64,6 +68,8 @@
           "settings": {
             "image_asset": "suntneew-xmas-2026-a20-desktop-wide.webp",
             "mobile_image_asset": "suntneew-xmas-2026-a20-mobile.webp",
+            "image_focal_x": 50,
+            "image_focal_y": 50,
             "content_max_width": 560,
             "mobile_text_position": "place-self-end-start text-start",
             "desktop_text_position": "sm:place-self-center-start sm:text-start",
@@ -88,6 +94,13 @@
         "jump_slide"
       ],
       "settings": {
+        "poster_size_mode": "fixed_height",
+        "poster_desktop_ratio": "2.8",
+        "poster_mobile_ratio": "0.8",
+        "poster_desktop_height": 500,
+        "poster_mobile_height": 460,
+        "poster_desktop_max_height": 0,
+        "poster_image_fit": "cover",
         "full_width": true,
         "allow_transparent_header": false,
         "show_initial_transition": false,
