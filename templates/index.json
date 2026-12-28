@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main_slideshow": {
@@ -5,6 +14,7 @@
       "blocks": {
         "holiday_slide": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image_asset": "suntneew-xmas-2026-main-desktop-wide.webp",
             "mobile_image_asset": "suntneew-xmas-2026-main-mobile.webp",
@@ -16,18 +26,21 @@
             "heading_tag": "h1",
             "button_text": "",
             "button_link": "shopify://pages/member-drops",
-            "text_color": "#FFFFFF",
-            "button_background": "#FFFFFF",
-            "button_text_color": "#1B2433",
-            "overlay_color": "#0F1C2E",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#1b2433",
+            "overlay_color": "#0f1c2e",
             "overlay_opacity": 0,
-            "background": "#5E0404"
+            "background": "#5e0404",
+            "background_gradient": ""
           }
         },
         "rv_slide": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/2.4.jpg",
             "image_asset": "suntneew-xmas-2026-g31-desktop-wide.webp",
+            "mobile_image": "shopify://shop_images/2.5.jpg",
             "mobile_image_asset": "suntneew-xmas-2026-g31-mobile.webp",
             "content_max_width": 560,
             "mobile_text_position": "place-self-start text-start",
@@ -37,12 +50,13 @@
             "heading_tag": "h2",
             "button_text": "",
             "button_link": "shopify://products/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31",
-            "text_color": "#FFFFFF",
-            "button_background": "#FFFFFF",
-            "button_text_color": "#1B2433",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#1b2433",
             "overlay_color": "#172033",
             "overlay_opacity": 0,
-            "background": "#0A1B33"
+            "background": "#0a1b33",
+            "background_gradient": ""
           }
         },
         "jump_slide": {
@@ -58,12 +72,13 @@
             "heading_tag": "h2",
             "button_text": "",
             "button_link": "shopify://products/suntneew-a20-jump-starter-8000mah",
-            "text_color": "#FFFFFF",
-            "button_background": "#FFFFFF",
-            "button_text_color": "#1B2433",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#1b2433",
             "overlay_color": "#101621",
             "overlay_opacity": 0,
-            "background": "#0B1E38"
+            "background": "#0b1e38",
+            "background_gradient": ""
           }
         }
       },
@@ -82,7 +97,8 @@
         "transition_type": "fade",
         "autoplay": true,
         "cycle_speed": 7,
-        "background": "#F7FAFF"
+        "background": "#f7faff",
+        "background_gradient": ""
       }
     },
     "ways_to_power": {
@@ -106,6 +122,7 @@
           "type": "path",
           "settings": {
             "fallback_asset": "suntneew-use-jump.jpg",
+            "mobile_fallback_asset": "",
             "image_alt": "SuntNeew jump starter connected to a vehicle battery",
             "eyebrow": "JUMP STARTERS",
             "product_label": "",
@@ -125,11 +142,11 @@
         "eyebrow": "POWER FOR REAL LIFE",
         "heading": "Built for the road.",
         "body": "",
+        "link_label": "",
+        "link_url": "",
         "columns": 2,
         "card_height": 480,
-        "dark_background": false,
-        "link_label": "",
-        "link_url": ""
+        "dark_background": false
       }
     },
     "power_planner_entry": {
@@ -140,7 +157,10 @@
         "heading": "A clearer route to the right power system.",
         "body": "Tell us whether you are powering an RV or starting a vehicle. Get a product starting point in a few steps.",
         "button_label": "Open Power Planner",
-        "link": "shopify://pages/power-calculator"
+        "link": "shopify://pages/power-calculator",
+        "comparison_mode": false,
+        "output_link": "",
+        "reserve_link": ""
       }
     },
     "rv_proof": {
@@ -328,13 +348,15 @@
         "button_text": "Contact support",
         "button_url": "shopify://pages/contact-us",
         "text_position": "start",
-        "background": "#F6F8FA",
-        "text_color": "#1B2433",
-        "heading_color": "#1B2433",
-        "button_background": "#263D63",
-        "button_text_color": "#FFFFFF",
-        "accordion_background": "#F2F7FD",
-        "accordion_text_color": "#1B2433"
+        "background": "#f6f8fa",
+        "background_gradient": "",
+        "text_color": "#1b2433",
+        "heading_color": "#1b2433",
+        "heading_gradient": "",
+        "button_background": "#263d63",
+        "button_text_color": "#ffffff",
+        "accordion_background": "#f2f7fd",
+        "accordion_text_color": "#1b2433"
       }
     },
     "newsletter": {
