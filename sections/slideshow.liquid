@@ -452,7 +452,7 @@
       assign sn_poster_slides = sn_poster_slides | plus: 1
       if block.settings.image != blank
         assign b_desk_ratio = block.settings.image.aspect_ratio | default: 2.6446 | times: 1.0
-      elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
+      elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
         assign b_desk_ratio = 2.6446
       elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
         assign b_desk_ratio = 2.7972
@@ -549,6 +549,10 @@
       {%- liquid
         if block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
           assign sn_poster_theme = 'xmas-main'
+        elsif block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp'
+          assign sn_poster_theme = 'hero-2027-g31'
+        elsif block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
+          assign sn_poster_theme = 'hero-2027-a20'
         elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp'
           assign sn_poster_theme = 'xmas-g31'
         elsif block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
@@ -561,6 +565,10 @@
           assign sn_slide_alt = block.settings.title
         elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
           assign sn_slide_alt = 'SuntNeew Merry Christmas Sale — Up to 50% Off LiFePO4 Lithium Batteries & Jump Starters'
+        elsif block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp'
+          assign sn_slide_alt = 'SuntNeew 12.8V 100Ah LiFePO4 Battery — Group 31 for RV and Off-Grid Power'
+        elsif block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
+          assign sn_slide_alt = 'Start 2027 with Confidence — SuntNeew A20 1500A 8000mAh Portable Jump Starter'
         elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp'
           assign sn_slide_alt = 'SuntNeew Holiday Special — 12.8V 100Ah Group 31 LiFePO4 Lithium Battery'
         elsif block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
@@ -573,7 +581,7 @@
           assign sn_poster_desktop_w = block.settings.image.width | default: 1600
           assign sn_poster_desktop_h = block.settings.image.height | default: 605
         elsif block.settings.image_asset != blank
-          if block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
+          if block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
             assign sn_poster_desktop_w = 1600
             assign sn_poster_desktop_h = 605
           elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
