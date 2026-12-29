@@ -670,7 +670,11 @@
           {%- comment -%}---------------- CONTENT ----------------{%- endcomment -%}
           {%- if is_poster_slide -%}
             {%- if is_first_slide -%}
-              <h1 class="sr-only">SuntNeew Holiday Sale — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters</h1>
+              {%- if sn_poster_theme == 'xmas-main' -%}
+                <h1 class="sr-only">SuntNeew Holiday Sale — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters</h1>
+              {%- else -%}
+                <h1 class="sr-only">SuntNeew — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters</h1>
+              {%- endif -%}
             {%- endif -%}
             {%- if block.settings.button_link != blank -%}
               <a

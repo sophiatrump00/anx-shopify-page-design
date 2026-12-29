@@ -241,38 +241,38 @@ test('per-slide focal overrides emit !important object-position only when change
   assert.doesNotMatch(html, /#block-jump_slide \.content-over-media > picture > img/);
 });
 
-test('templates/index.json renders 3 active poster slides unified at 2.6446:1 desktop and 0.8 mobile', () => {
+test('templates/index.json hides holiday_slide and renders 2 active poster slides unified at 2.6446:1 desktop and 0.8 mobile', () => {
   const rawIndex = fs.readFileSync(new URL('../templates/index.json', import.meta.url), 'utf8');
   const indexData = JSON.parse(rawIndex.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
   const slideshow = indexData.sections.main_slideshow;
   assert.ok(slideshow, 'main_slideshow must exist in templates/index.json');
   assert.deepEqual(slideshow.block_order, ['holiday_slide', 'rv_slide', 'jump_slide']);
+  assert.equal(slideshow.blocks.holiday_slide.disabled, true, 'holiday_slide should be hidden');
+  assert.equal(slideshow.blocks.rv_slide.settings.heading_tag, 'h1', 'rv_slide should be h1 as first active slide');
 
-  const blocks = slideshow.block_order.map((id) => {
-    const blk = slideshow.blocks[id];
-    assert.notEqual(blk.disabled, true, `${id} should be enabled`);
-    return {
+  // Mirror Shopify runtime behavior: disabled blocks are omitted from section.blocks
+  const blocks = slideshow.block_order
+    .filter((id) => !slideshow.blocks[id].disabled)
+    .map((id) => ({
       id,
-      type: blk.type,
+      type: slideshow.blocks[id].type,
       shopify_attributes: '',
-      settings: baseBlockSettings(blk.settings),
-    };
-  });
+      settings: baseBlockSettings(slideshow.blocks[id].settings),
+    }));
+  assert.equal(blocks.length, 2);
 
   const html = renderSlideshow(slideshow.settings, blocks);
   assert.match(html, /--sn-poster-ratio:\s*2\.6446;\s*--sn-poster-mobile-ratio:\s*0\.8;/);
-  assert.equal((html.match(/class="numbered-dots__item"/g) || []).length, 3);
-  assert.equal((html.match(/width="1600"\s+height="605"/g) || []).length, 3);
-  assert.match(html, /suntneew-xmas-2026-main-desktop-wide\.webp/);
+  assert.equal((html.match(/class="numbered-dots__item"/g) || []).length, 2);
+  assert.equal((html.match(/width="1600"\s+height="605"/g) || []).length, 2);
+  assert.doesNotMatch(html, /suntneew-xmas-2026-main/);
   assert.match(html, /suntneew-hero-2027-g31-desktop-wide\.webp/);
   assert.match(html, /suntneew-hero-2027-a20-desktop-wide\.webp/);
-  assert.match(html, /suntneew-xmas-2026-main-mobile\.webp/);
   assert.match(html, /suntneew-hero-2027-g31-mobile\.webp/);
   assert.match(html, /suntneew-hero-2027-a20-mobile\.webp/);
-  assert.match(html, /href="shopify:\/\/pages\/member-drops"/);
   assert.match(html, /href="shopify:\/\/products\/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31"/);
   assert.match(html, /href="shopify:\/\/products\/suntneew-a20-jump-starter-8000mah"/);
-  assert.match(html, /SuntNeew Merry Christmas Sale/);
   assert.match(html, /SuntNeew 12\.8V 100Ah LiFePO4 Battery — Group 31 for RV and Off-Grid Power/);
   assert.match(html, /Start 2027 with Confidence — SuntNeew A20 1500A 8000mAh Portable Jump Starter/);
+  assert.match(html, /<h1 class="sr-only">SuntNeew — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters<\/h1>/);
 });
