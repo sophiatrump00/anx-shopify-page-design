@@ -82,9 +82,6 @@
       {%- elsif product.featured_media != blank -%}
         <link rel="preload" as="image" href="{{ product.featured_media | image_url: width: 960 }}" imagesrcset="{{ product.featured_media | image_url: width: 480 }} 480w, {{ product.featured_media | image_url: width: 720 }} 720w, {{ product.featured_media | image_url: width: 960 }} 960w, {{ product.featured_media | image_url: width: 1200 }} 1200w" imagesizes="(max-width: 767px) 92vw, 560px" fetchpriority="high">
       {%- endif -%}
-    {%- elsif request.page_type == 'index' -%}
-      <link rel="preload" as="image" href="{{ 'suntneew-hero-2027-g31-desktop-wide.webp' | asset_url }}" media="(min-width: 700px)" fetchpriority="high">
-      <link rel="preload" as="image" href="{{ 'suntneew-hero-2027-g31-mobile.webp' | asset_url }}" media="(max-width: 699px)" fetchpriority="high">
     {%- endif -%}
 
     {%- render 'social-meta-tags' -%}

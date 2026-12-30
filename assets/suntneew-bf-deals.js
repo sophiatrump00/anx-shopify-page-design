@@ -3,12 +3,8 @@
 
   const SESSION_KEY = 'sn_active_promo_code';
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
-  const IS_HOLIDAY_ACTIVE = Date.now() >= Date.parse('2026-12-17T05:00:00Z') && Date.now() <= Date.parse('2027-01-04T04:59:59Z');
   const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
-  const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
   const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
-  const A20_CODES = new Set(['A20SAVE10', 'A20SAVE14', 'A20SAVE26', 'XMASA20', 'XMASA20P2', 'XMASA20P4']);
-  const HOLIDAY_CODES = new Set(['XMASA20', 'XMASA20P2', 'XMASA20P4', 'XMASM7', 'RVXMAS20']);
   const M7_HANDLE = 'suntneew-m7-4000a-jump-starter-air-compressor';
   const G24_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24';
   const RV230_HANDLE = 'suntneew-12-8v-230ah-lifepo4-rv-battery';
@@ -30,7 +26,19 @@
     return m ? m[1].toLowerCase() : '';
   }
 
-  function pickOptimalCartCode(cart, promoCode, promoPct, promoMinCents) {
+  function pickOptimalCartCode(cart, config, isSeasonalActive) {
+    const promoCode = String(config.promoCode || 'SN5').trim().toUpperCase();
+    const promoPct = Math.max(0, Number(config.promoPercent ?? 5));
+    const promoMinCents = Math.max(0, Number(config.promoMinCents ?? 4500));
+    const g31Codes = config.g31Codes || { 1: 'G31SAVE16', 2: 'G31SAVE49', 4: 'G31SAVE119' };
+    const a20Codes =
+      config.a20Codes ||
+      (isSeasonalActive
+        ? { 1: 'XMASA20', 2: 'XMASA20P2', 4: 'XMASA20P4' }
+        : { 1: 'A20SAVE10', 2: 'A20SAVE14', 4: 'A20SAVE26' });
+    const holidayM7Code = String(config.holidayM7Code || 'XMASM7').trim().toUpperCase();
+    const holidayG24Code = String(config.holidayG24Code || 'RVXMAS20').trim().toUpperCase();
+
     const items = Array.isArray(cart?.items) ? cart.items : [];
     let g31Code = '';
     let a20Code = '';
@@ -53,45 +61,37 @@
       }
 
       if (h === G31_HANDLE) {
-        if (vid === '52569095799079') {
-          g31Code = 'G31SAVE119';
-        } else if (vid === '52569095766311' && g31Code !== 'G31SAVE119') {
-          g31Code = 'G31SAVE49';
-        } else if (vid === '51847422509351' && q > 0 && q < 5 && !g31Code) {
-          g31Code = 'G31SAVE16';
+        if (vid === String(config.variants?.g31_4pk || '52569095799079')) {
+          g31Code = g31Codes[4];
+        } else if (vid === String(config.variants?.g31_2pk || '52569095766311') && g31Code !== g31Codes[4]) {
+          g31Code = g31Codes[2];
+        } else if (vid === String(config.variants?.g31 || '51847422509351') && q > 0 && q < 5 && !g31Code) {
+          g31Code = g31Codes[1];
         }
       } else if (h === A20_HANDLE) {
         if (A20_4PK_IDS.has(vid)) {
-          a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20P4' : 'A20SAVE26';
-        } else if (A20_2PK_IDS.has(vid) && a20Code !== 'A20SAVE26' && a20Code !== 'XMASA20P4') {
-          a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20P2' : 'A20SAVE14';
+          a20Code = a20Codes[4];
+        } else if (A20_2PK_IDS.has(vid) && a20Code !== a20Codes[4]) {
+          a20Code = a20Codes[2];
         } else if (!A20_2PK_IDS.has(vid) && !A20_4PK_IDS.has(vid) && q > 0 && q < 5 && !a20Code) {
-          a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20' : 'A20SAVE10';
+          a20Code = a20Codes[1];
         }
-      } else if (IS_HOLIDAY_ACTIVE && h === G24_HANDLE && q === 1) {
-        holidayUnitCode = 'RVXMAS20';
-      } else if (IS_HOLIDAY_ACTIVE && h === M7_HANDLE && q === 1 && !holidayUnitCode) {
-        holidayUnitCode = 'XMASM7';
+      } else if (isSeasonalActive && h === G24_HANDLE && q === 1) {
+        holidayUnitCode = holidayG24Code;
+      } else if (isSeasonalActive && h === M7_HANDLE && q === 1 && !holidayUnitCode) {
+        holidayUnitCode = holidayM7Code;
       } else if (q === 1 && !/\b(2|4)\s*units?\b/i.test(title) && unitCents >= promoMinCents) {
         hasEligibleSingle = true;
       }
     }
 
-    if (IS_HOLIDAY_ACTIVE && hasGiftBattery && hasKp700) {
+    if (isSeasonalActive && hasGiftBattery && hasKp700) {
       return '';
     }
-    if (g31Code) {
-      return g31Code;
-    }
-    if (a20Code) {
-      return a20Code;
-    }
-    if (holidayUnitCode) {
-      return holidayUnitCode;
-    }
-    if (hasEligibleSingle && promoCode && promoPct > 0) {
-      return promoCode;
-    }
+    if (g31Code) return g31Code;
+    if (a20Code) return a20Code;
+    if (holidayUnitCode) return holidayUnitCode;
+    if (hasEligibleSingle && promoCode && promoPct > 0) return promoCode;
     return '';
   }
 
@@ -117,12 +117,42 @@
       config = {};
     }
 
-    const isEvergreen = config.evergreen !== false;
     const endMs = config.endsAt ? Date.parse(config.endsAt) : NaN;
+    const isSeasonalActive = Boolean(config.holidayActive) && (!Number.isFinite(endMs) || Date.now() <= endMs);
+    const isEvergreen = config.evergreen !== false && !isSeasonalActive;
     const promoCode = String(config.promoCode || 'SN5').trim().toUpperCase();
     const promoPct = Math.max(0, Number(config.promoPercent ?? 5));
     const promoMinCents = Math.max(0, Number(config.promoMinCents ?? 4500));
-    const ALLOWED_CODES = new Set([promoCode, ...G31_CODES, ...A20_CODES, ...HOLIDAY_CODES]);
+    const holidayM7Code = String(config.holidayM7Code || 'XMASM7').trim().toUpperCase();
+    const holidayG24Code = String(config.holidayG24Code || 'RVXMAS20').trim().toUpperCase();
+    const holidayG24Off = Math.max(0, Number(config.holidayG24Off ?? 20));
+    const g31Codes = config.g31Codes || { 1: 'G31SAVE16', 2: 'G31SAVE49', 4: 'G31SAVE119' };
+    const a20Codes =
+      config.a20Codes ||
+      { 1: 'XMASA20', 2: 'XMASA20P2', 4: 'XMASA20P4' };
+
+    const ALLOWED_CODES = new Set([
+      promoCode,
+      holidayM7Code,
+      holidayG24Code,
+      g31Codes[1],
+      g31Codes[2],
+      g31Codes[4],
+      a20Codes[1],
+      a20Codes[2],
+      a20Codes[4],
+      'G31SAVE16',
+      'G31SAVE49',
+      'G31SAVE119',
+      'A20SAVE10',
+      'A20SAVE14',
+      'A20SAVE26',
+      'XMASA20',
+      'XMASA20P2',
+      'XMASA20P4',
+      'XMASM7',
+      'RVXMAS20',
+    ]);
     const variants = config.variants || {};
     const prices = config.prices || {};
     let isEnded = false;
@@ -146,9 +176,10 @@
       isEnded = ended;
       const endedBanner = rootEl.querySelector('[data-sn-bf-ended-banner]');
       if (endedBanner) endedBanner.hidden = !ended;
-      rootEl.querySelectorAll('[data-sn-bf-atc], [data-sn-bf-bundle]').forEach((btn) => {
-        btn.disabled = ended;
-      });
+      const cdLabel = rootEl.querySelector('[data-cd-label]');
+      if (cdLabel && ended) {
+        cdLabel.textContent = 'New Year Sale Ended · Standard Direct Deals Active';
+      }
     }
 
     if (!isEvergreen && Number.isFinite(endMs)) {
@@ -219,7 +250,7 @@
       });
     });
 
-    // Pack switcher for 230Ah and G24 (1pk = CW7 7%, 2pk = 8% auto, 4pk = 11% auto)
+    // Pack switcher (reads live PDP prices from card data attributes or config)
     rootEl.querySelectorAll('[data-sn-bf-pack-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const card = btn.closest('[data-sn-bf-card]');
@@ -228,17 +259,29 @@
         const key = btn.dataset.key;
         const pct = Math.max(0, Number(btn.dataset.pct || promoPct));
         const mode = btn.dataset.mode || 'coupon';
-        const unitPrice = Number(prices[key]?.price || 0);
-        const unitCompare = Number(prices[key]?.compareAt || 0);
+        const handle = String(card.dataset.snBfHandle || '').toLowerCase();
+        const unitPrice = Number(card.dataset.snBfPrice ?? prices[key]?.price ?? 0);
+        const unitCompare = Number(card.dataset.snBfCompare ?? prices[key]?.compareAt ?? 0);
+        const cardCode = String(card.dataset.snBfCode || promoCode).trim().toUpperCase();
+        const cardFixedOff = Math.max(0, Number(card.dataset.snBfFixedOff || 0));
+        const isFixedCard = card.dataset.snBfIsFixed === 'true';
 
         card.querySelectorAll('[data-sn-bf-pack-btn]').forEach((b) => {
           b.classList.toggle('is-active', b === btn);
         });
 
-        const isHolidayPack = IS_HOLIDAY_ACTIVE && key === 'g24' && qty === 1;
+        const isSeasonalG24Single =
+          isSeasonalActive && !isEnded && qty === 1 && (handle === G24_HANDLE || key === 'g24') && holidayG24Off > 0;
+        const isFixedSingle = mode !== 'auto' && qty === 1 && (isSeasonalG24Single || (isFixedCard && cardFixedOff > 0));
+        const activeFixedOff = isSeasonalG24Single ? holidayG24Off : cardFixedOff;
+        const activeCode = isSeasonalG24Single ? holidayG24Code : cardCode;
+
         const totalDisplay = unitPrice * qty;
         const totalCompare = unitCompare * qty;
-        const unitFinal = isHolidayPack ? Math.max(0, unitPrice - 20) : Math.round(unitPrice * (100 - pct)) / 100;
+        const hasCompare = totalCompare > totalDisplay;
+        const unitFinal = isFixedSingle
+          ? Math.max(0, unitPrice - activeFixedOff)
+          : Math.round(unitPrice * (100 - pct)) / 100;
         const totalFinal = unitFinal * qty;
 
         const nowEl = card.querySelector('[data-pack-now]');
@@ -249,21 +292,32 @@
         const atcBtn = card.querySelector('[data-sn-bf-atc]');
 
         if (nowEl) nowEl.textContent = fmt(totalFinal);
-        if (wasEl) wasEl.textContent = fmt(totalCompare);
+        if (wasEl) {
+          if (hasCompare) {
+            wasEl.hidden = false;
+            wasEl.textContent = fmt(totalCompare);
+          } else if (totalFinal < totalDisplay) {
+            wasEl.hidden = false;
+            wasEl.textContent = fmt(totalDisplay);
+          } else {
+            wasEl.hidden = true;
+            wasEl.textContent = '';
+          }
+        }
         if (gmcEl) {
           gmcEl.textContent =
             mode === 'auto'
               ? `List: ${fmt(totalDisplay)} · ${fmt(unitFinal)}/unit (${pct}% OFF auto-applied)`
-              : isHolidayPack
-              ? `List price: ${fmt(totalDisplay)} · -$20.00 w/ RVXMAS20`
+              : isFixedSingle
+              ? `List price: ${fmt(totalDisplay)} · -${fmt(activeFixedOff)} w/ ${activeCode}`
               : `List price: ${fmt(totalDisplay)} · ${pct}% OFF w/ ${promoCode}`;
         }
         if (barLabelEl) {
           barLabelEl.innerHTML =
             mode === 'auto'
               ? `Auto Bulk <strong>${pct}% OFF</strong> (${qty}× Pack) → <strong>${fmt(totalFinal)}</strong>`
-              : isHolidayPack
-              ? `Code <strong>RVXMAS20</strong> (-$20.00) → <strong>${fmt(totalFinal)}</strong>`
+              : isFixedSingle
+              ? `Code <strong>${activeCode}</strong> (-${fmt(activeFixedOff)}) → <strong>${fmt(totalFinal)}</strong>`
               : `Code <strong>${promoCode}</strong> (${pct}% OFF) → <strong>${fmt(totalFinal)}</strong>`;
         }
         if (giftEl) {
@@ -276,9 +330,7 @@
         }
         if (atcBtn) {
           atcBtn.dataset.qty = String(qty);
-          if (!isEnded) {
-            atcBtn.textContent = qty > 1 ? `Add ${qty}× to Cart` : 'Add to Cart';
-          }
+          atcBtn.textContent = qty > 1 ? `Add ${qty}× to Cart` : 'Add to Cart';
         }
       });
     });
@@ -339,7 +391,7 @@
           credentials: 'same-origin',
         });
         const cart = cartRes.ok ? await cartRes.json().catch(() => null) : null;
-        const codeExpr = cart ? pickOptimalCartCode(cart, promoCode, promoPct, promoMinCents) : '';
+        const codeExpr = cart ? pickOptimalCartCode(cart, config, isSeasonalActive && !isEnded) : '';
 
         if (codeExpr && ALLOWED_CODES.has(codeExpr)) {
           try {
@@ -400,8 +452,9 @@
 
     rootEl.querySelectorAll('[data-sn-bf-atc]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const directVid = Number(btn.dataset.snBfVariantId || 0);
         const key = btn.dataset.snBfAtc;
-        const vid = Number(variants[key] || 0);
+        const vid = directVid || Number(variants[key] || 0);
         const qty = Math.max(1, Number(btn.dataset.qty || 1));
         if (!vid) return;
         void addItemsAndOpenCart([{ id: vid, quantity: qty }], btn);
@@ -410,9 +463,10 @@
 
     rootEl.querySelectorAll('[data-sn-bf-gift-bundle]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const directVid = Number(btn.dataset.snBfGiftBundleVid || 0);
         const key = btn.dataset.snBfGiftBundle;
-        const batVid = Number(variants[key] || 0);
-        const kpVid = Number(variants.kp700 || 51917631881511);
+        const batVid = directVid || Number(variants[key] || 0);
+        const kpVid = Number(config.kp700VariantId || variants.kp700 || 51917631881511);
         if (!batVid || !kpVid) return;
         void addItemsAndOpenCart(
           [

@@ -86,6 +86,10 @@ const renderSlideshow = (sectionSettings = {}, blocks = null) => {
 
   return engine.parseAndRenderSync(liquidTemplate, {
     all_products: {},
+    settings: {
+      sn_holiday_start_iso: '2026-12-17T05:00:00Z',
+      sn_holiday_end_iso: '2027-01-11T04:59:59Z',
+    },
     section: {
       id: 'main_slideshow',
       settings: {
@@ -100,6 +104,7 @@ const renderSlideshow = (sectionSettings = {}, blocks = null) => {
         cycle_speed: 7,
         background: '#f7faff',
         background_gradient: '',
+        poster_desktop_max_width: 0,
         ...sectionSettings,
       },
       blocks: slideBlocks,
@@ -123,6 +128,7 @@ test('slideshow schema defines valid Theme Editor hero sizing and crop controls'
   assert.equal(sectionSettingsById.get('poster_mobile_ratio')?.default, '0.8');
   assert.equal(sectionSettingsById.get('poster_desktop_height')?.default, 540);
   assert.equal(sectionSettingsById.get('poster_mobile_height')?.default, 460);
+  assert.equal(sectionSettingsById.get('poster_desktop_max_width')?.default, 0);
   assert.equal(sectionSettingsById.get('poster_desktop_max_height')?.default, 0);
   assert.equal(sectionSettingsById.get('poster_image_fit')?.default, 'cover');
   assert.deepEqual(
@@ -137,10 +143,12 @@ test('slideshow schema defines valid Theme Editor hero sizing and crop controls'
   );
   assert.equal(imageSettingsById.get('image_focal_x')?.default, 50);
   assert.equal(imageSettingsById.get('image_focal_y')?.default, 50);
+  assert.equal(imageSettingsById.get('image_alt')?.type, 'text');
 
   const rangesToCheck = [
     sectionSettingsById.get('poster_desktop_height'),
     sectionSettingsById.get('poster_mobile_height'),
+    sectionSettingsById.get('poster_desktop_max_width'),
     sectionSettingsById.get('poster_desktop_max_height'),
     imageSettingsById.get('image_focal_x'),
     imageSettingsById.get('image_focal_y'),
@@ -241,38 +249,60 @@ test('per-slide focal overrides emit !important object-position only when change
   assert.doesNotMatch(html, /#block-jump_slide \.content-over-media > picture > img/);
 });
 
-test('templates/index.json hides holiday_slide and renders 2 active poster slides unified at 2.6446:1 desktop and 0.8 mobile', () => {
+test('poster_desktop_max_width supports boxed and full-width desktop sizing without cropping', () => {
+  const boxedHtml = renderSlideshow({ full_width: false, poster_desktop_max_width: 1200 });
+  assert.match(boxedHtml, /\.slideshow--poster-deck\s*\{\s*background:\s*var\(--slideshow-background\);\s*padding:\s*14px 20px 0;/);
+  assert.match(boxedHtml, /\.slideshow--poster-deck \.slideshow__carousel\s*\{[\s\S]*?max-width:\s*1200px;\s*margin-inline:\s*auto;\s*border-radius:\s*16px;/);
+
+  const fullWithMaxWidth = renderSlideshow({ full_width: true, poster_desktop_max_width: 1280 });
+  assert.match(fullWithMaxWidth, /\.slideshow--poster-deck \.slideshow__carousel\s*\{[\s\S]*?max-width:\s*none;\s*margin-inline:\s*0;\s*border-radius:\s*0;/);
+  assert.match(fullWithMaxWidth, /\.slideshow__slide--poster \.content-over-media\s*\{[\s\S]*?max-width:\s*1280px;\s*margin-inline:\s*auto;/);
+
+  const fullDefault = renderSlideshow({ full_width: true, poster_desktop_max_width: 0 });
+  assert.match(fullDefault, /\.slideshow--poster-deck \.slideshow__carousel\s*\{[\s\S]*?max-width:\s*none;\s*margin-inline:\s*0;\s*border-radius:\s*0;/);
+  assert.doesNotMatch(fullDefault, /\.slideshow__slide--poster \.content-over-media\s*\{[\s\S]*?max-width:\s*0px;/);
+});
+
+test('templates/index.json renders 3 active slides in boxed 1200px mode with New Year Sale h1 and uploaded shop_images', () => {
   const rawIndex = fs.readFileSync(new URL('../templates/index.json', import.meta.url), 'utf8');
   const indexData = JSON.parse(rawIndex.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
   const slideshow = indexData.sections.main_slideshow;
   assert.ok(slideshow, 'main_slideshow must exist in templates/index.json');
   assert.deepEqual(slideshow.block_order, ['holiday_slide', 'rv_slide', 'jump_slide']);
-  assert.equal(slideshow.blocks.holiday_slide.disabled, true, 'holiday_slide should be hidden');
-  assert.equal(slideshow.blocks.rv_slide.settings.heading_tag, 'h1', 'rv_slide should be h1 as first active slide');
+  assert.equal(Boolean(slideshow.blocks.holiday_slide.disabled), false, 'holiday_slide should be active');
+  assert.equal(slideshow.blocks.holiday_slide.settings.heading_tag, 'h1', 'holiday_slide should be h1 as first slide');
+  assert.equal(slideshow.blocks.rv_slide.settings.heading_tag, 'h2', 'rv_slide should be h2');
+  assert.equal(slideshow.settings.full_width, false);
+  assert.equal(slideshow.settings.poster_desktop_max_width, 1200);
+  assert.equal(slideshow.blocks.holiday_slide.settings.image, 'shopify://shop_images/02_0da2ce3d-3836-4d1a-af8a-b24132cd6597.jpg');
+  assert.equal(slideshow.blocks.holiday_slide.settings.mobile_image, 'shopify://shop_images/2_0e4d0ee7-a964-40b2-8b01-c79e8a7fb991.jpg');
+  assert.equal(slideshow.blocks.rv_slide.settings.image, 'shopify://shop_images/2-1.jpg');
+  assert.equal(slideshow.blocks.rv_slide.settings.mobile_image, 'shopify://shop_images/2-2.jpg');
 
-  // Mirror Shopify runtime behavior: disabled blocks are omitted from section.blocks
   const blocks = slideshow.block_order
     .filter((id) => !slideshow.blocks[id].disabled)
     .map((id) => ({
       id,
       type: slideshow.blocks[id].type,
       shopify_attributes: '',
-      settings: baseBlockSettings(slideshow.blocks[id].settings),
+      settings: baseBlockSettings({
+        ...slideshow.blocks[id].settings,
+        image: slideshow.blocks[id].settings.image
+          ? { src: `https://cdn.example/${id}.jpg`, width: 1920, height: 960, aspect_ratio: 2.0 }
+          : null,
+        mobile_image: slideshow.blocks[id].settings.mobile_image
+          ? { src: `https://cdn.example/${id}-mob.jpg`, width: 900, height: 1125, aspect_ratio: 0.8 }
+          : null,
+      }),
     }));
-  assert.equal(blocks.length, 2);
+  assert.equal(blocks.length, 3);
 
   const html = renderSlideshow(slideshow.settings, blocks);
-  assert.match(html, /--sn-poster-ratio:\s*2\.6446;\s*--sn-poster-mobile-ratio:\s*0\.8;/);
-  assert.equal((html.match(/class="numbered-dots__item"/g) || []).length, 2);
-  assert.equal((html.match(/width="1600"\s+height="605"/g) || []).length, 2);
-  assert.doesNotMatch(html, /suntneew-xmas-2026-main/);
-  assert.match(html, /suntneew-hero-2027-g31-desktop-wide\.webp/);
-  assert.match(html, /suntneew-hero-2027-a20-desktop-wide\.webp/);
-  assert.match(html, /suntneew-hero-2027-g31-mobile\.webp/);
-  assert.match(html, /suntneew-hero-2027-a20-mobile\.webp/);
-  assert.match(html, /href="shopify:\/\/products\/suntneew-12-8v-100ah-lifepo4-rv-battery-group-31"/);
-  assert.match(html, /href="shopify:\/\/products\/suntneew-a20-jump-starter-8000mah"/);
-  assert.match(html, /SuntNeew 12\.8V 100Ah LiFePO4 Battery — Group 31 for RV and Off-Grid Power/);
+  assert.match(html, /--sn-poster-ratio:\s*2(?:\.0)?;\s*--sn-poster-mobile-ratio:\s*0\.8;/);
+  assert.equal((html.match(/class="numbered-dots__item"/g) || []).length, 3);
+  assert.match(html, /max-width:\s*1200px;/);
+  assert.match(html, /<h1 class="sr-only">SuntNeew New Year Sale 2027 — Save Up to 50% on LiFePO4 Batteries &amp; Jump Starters<\/h1>/);
+  assert.match(html, /New Year, New Power — SuntNeew 12\.8V 100Ah Group 31 LiFePO4 RV Battery/);
   assert.match(html, /Start 2027 with Confidence — SuntNeew A20 1500A 8000mAh Portable Jump Starter/);
-  assert.match(html, /<h1 class="sr-only">SuntNeew — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters<\/h1>/);
+  assert.doesNotMatch(html, /Merry Christmas Sale/);
 });

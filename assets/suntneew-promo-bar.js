@@ -3,7 +3,17 @@
 
   const SESSION_KEY = 'sn_active_promo_code';
   const DISMISSED_KEY = 'sn_active_promo_dismissed';
-  const IS_HOLIDAY_ACTIVE = Date.now() >= Date.parse('2026-12-17T05:00:00Z') && Date.now() <= Date.parse('2027-01-04T04:59:59Z');
+  const FALLBACK_HOLIDAY_START_MS = Date.parse('2026-12-17T05:00:00Z');
+  const FALLBACK_HOLIDAY_END_MS = Date.parse('2027-01-11T04:59:59Z');
+  function isHolidayActive(bar) {
+    const targetBar = bar || document.querySelector('[data-sn-promo-bar][data-sn-holiday-active]');
+    const attr = targetBar?.dataset?.snHolidayActive;
+    if (attr === 'true') return true;
+    if (attr === 'false') return false;
+    const endIso = targetBar?.dataset?.snHolidayEndIso;
+    const endMs = endIso ? Date.parse(endIso) : FALLBACK_HOLIDAY_END_MS;
+    return Date.now() >= FALLBACK_HOLIDAY_START_MS && Date.now() <= (Number.isFinite(endMs) ? endMs : FALLBACK_HOLIDAY_END_MS);
+  }
   const G31_HANDLE = 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31';
   const G31_VARIANT_COUPONS = {
     '51847422509351': { code: 'G31SAVE16', cents: 1600 },
@@ -12,35 +22,34 @@
   };
   const G31_CODES = new Set(['G31SAVE16', 'G31SAVE49', 'G31SAVE119']);
   const A20_HANDLE = 'suntneew-a20-jump-starter-8000mah';
-  const A20_VARIANT_COUPONS = IS_HOLIDAY_ACTIVE
-    ? {
-        '51848503001383': { code: 'XMASA20', cents: 1400 },
-        '51847425032487': { code: 'XMASA20', cents: 1400 },
-        '51864706285863': { code: 'XMASA20', cents: 1400 },
-        '51864706318631': { code: 'XMASA20', cents: 1400 },
-        '52569105137959': { code: 'XMASA20P2', cents: 2200 },
-        '52569105039655': { code: 'XMASA20P2', cents: 2200 },
-        '52569105236263': { code: 'XMASA20P2', cents: 2200 },
-        '52569105334567': { code: 'XMASA20P2', cents: 2200 },
-        '52569105170727': { code: 'XMASA20P4', cents: 4200 },
-        '52569105072423': { code: 'XMASA20P4', cents: 4200 },
-        '52569105269031': { code: 'XMASA20P4', cents: 4200 },
-        '52569105367335': { code: 'XMASA20P4', cents: 4200 },
-      }
-    : {
-        '51848503001383': { code: 'A20SAVE10', cents: 1000 },
-        '51847425032487': { code: 'A20SAVE10', cents: 1000 },
-        '51864706285863': { code: 'A20SAVE10', cents: 1000 },
-        '51864706318631': { code: 'A20SAVE10', cents: 1000 },
-        '52569105137959': { code: 'A20SAVE14', cents: 1400 },
-        '52569105039655': { code: 'A20SAVE14', cents: 1400 },
-        '52569105236263': { code: 'A20SAVE14', cents: 1400 },
-        '52569105334567': { code: 'A20SAVE14', cents: 1400 },
-        '52569105170727': { code: 'A20SAVE26', cents: 2600 },
-        '52569105072423': { code: 'A20SAVE26', cents: 2600 },
-        '52569105269031': { code: 'A20SAVE26', cents: 2600 },
-        '52569105367335': { code: 'A20SAVE26', cents: 2600 },
-      };
+  const A20_VARIANT_COUPONS_HOLIDAY = {
+    '51848503001383': { code: 'XMASA20', cents: 1100 },
+    '51847425032487': { code: 'XMASA20', cents: 1100 },
+    '51864706285863': { code: 'XMASA20', cents: 1100 },
+    '51864706318631': { code: 'XMASA20', cents: 1100 },
+    '52569105137959': { code: 'XMASA20P2', cents: 2000 },
+    '52569105039655': { code: 'XMASA20P2', cents: 2000 },
+    '52569105236263': { code: 'XMASA20P2', cents: 2000 },
+    '52569105334567': { code: 'XMASA20P2', cents: 2000 },
+    '52569105170727': { code: 'XMASA20P4', cents: 4000 },
+    '52569105072423': { code: 'XMASA20P4', cents: 4000 },
+    '52569105269031': { code: 'XMASA20P4', cents: 4000 },
+    '52569105367335': { code: 'XMASA20P4', cents: 4000 },
+  };
+  const A20_VARIANT_COUPONS_REGULAR = {
+    '51848503001383': { code: 'A20SAVE10', cents: 1000 },
+    '51847425032487': { code: 'A20SAVE10', cents: 1000 },
+    '51864706285863': { code: 'A20SAVE10', cents: 1000 },
+    '51864706318631': { code: 'A20SAVE10', cents: 1000 },
+    '52569105137959': { code: 'A20SAVE14', cents: 1400 },
+    '52569105039655': { code: 'A20SAVE14', cents: 1400 },
+    '52569105236263': { code: 'A20SAVE14', cents: 1400 },
+    '52569105334567': { code: 'A20SAVE14', cents: 1400 },
+    '52569105170727': { code: 'A20SAVE26', cents: 2600 },
+    '52569105072423': { code: 'A20SAVE26', cents: 2600 },
+    '52569105269031': { code: 'A20SAVE26', cents: 2600 },
+    '52569105367335': { code: 'A20SAVE26', cents: 2600 },
+  };
   const A20_CODES = new Set(['A20SAVE10', 'A20SAVE14', 'A20SAVE26', 'XMASA20', 'XMASA20P2', 'XMASA20P4']);
   const HOLIDAY_CODES = new Set(['XMASA20', 'XMASA20P2', 'XMASA20P4', 'XMASM7', 'RVXMAS20']);
   const M7_HANDLE = 'suntneew-m7-4000a-jump-starter-air-compressor';
@@ -84,11 +93,14 @@
         fixedCode,
         fixedCents,
         variantCoupons:
-          targetBar.dataset.snVariantCouponsMode === 'g31'
+          parseVariantCoupons(targetBar.dataset.snVariantCoupons) ||
+          (targetBar.dataset.snVariantCouponsMode === 'g31'
             ? G31_VARIANT_COUPONS
             : targetBar.dataset.snVariantCouponsMode === 'a20'
-            ? A20_VARIANT_COUPONS
-            : parseVariantCoupons(targetBar.dataset.snVariantCoupons),
+            ? isHolidayActive(targetBar)
+              ? A20_VARIANT_COUPONS_HOLIDAY
+              : A20_VARIANT_COUPONS_REGULAR
+            : null),
       };
     }
     try {
@@ -669,6 +681,7 @@
       });
       if (hasCustomApplicableCode) return;
 
+      const holidayActive = isHolidayActive(bar);
       const items = Array.isArray(cart.items) ? cart.items : [];
       let g31Code = '';
       let a20Code = '';
@@ -696,20 +709,20 @@
           }
         } else if (h === A20_HANDLE) {
           if (A20_4PK_IDS.has(vid)) {
-            a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20P4' : 'A20SAVE26';
+            a20Code = holidayActive ? 'XMASA20P4' : 'A20SAVE26';
           } else if (A20_2PK_IDS.has(vid) && a20Code !== 'A20SAVE26' && a20Code !== 'XMASA20P4') {
-            a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20P2' : 'A20SAVE14';
+            a20Code = holidayActive ? 'XMASA20P2' : 'A20SAVE14';
           } else if (!A20_2PK_IDS.has(vid) && !A20_4PK_IDS.has(vid) && qty < 5 && !a20Code) {
-            a20Code = IS_HOLIDAY_ACTIVE ? 'XMASA20' : 'A20SAVE10';
+            a20Code = holidayActive ? 'XMASA20' : 'A20SAVE10';
           }
-        } else if (IS_HOLIDAY_ACTIVE && h === G24_HANDLE && qty === 1) {
+        } else if (holidayActive && h === G24_HANDLE && qty === 1) {
           holidayUnitCode = 'RVXMAS20';
-        } else if (IS_HOLIDAY_ACTIVE && h === M7_HANDLE && qty === 1 && !holidayUnitCode) {
+        } else if (holidayActive && h === M7_HANDLE && qty === 1 && !holidayUnitCode) {
           holidayUnitCode = 'XMASM7';
         }
       }
 
-      if (IS_HOLIDAY_ACTIVE && hasGiftRvBattery && hasKp700) {
+      if (holidayActive && hasGiftRvBattery && hasKp700) {
         const hasConfiguredApplied = existingCodes.some((d) => {
           const c = String(d?.code || '').trim().toUpperCase();
           return Boolean(c && isConfiguredCode(c));
@@ -730,7 +743,7 @@
         (item) =>
           extractItemHandle(item) !== G31_HANDLE &&
           extractItemHandle(item) !== A20_HANDLE &&
-          !(IS_HOLIDAY_ACTIVE && (extractItemHandle(item) === G24_HANDLE || extractItemHandle(item) === M7_HANDLE) && Number(item?.quantity || 0) === 1) &&
+          !(holidayActive && (extractItemHandle(item) === G24_HANDLE || extractItemHandle(item) === M7_HANDLE) && Number(item?.quantity || 0) === 1) &&
           Number(item?.quantity || 0) === 1 &&
           !/\b(2|4)\s*units?\b/i.test(String(item?.variant_title || '')) &&
           Number(item?.original_price ?? item?.price ?? 0) >= cfg.minCents

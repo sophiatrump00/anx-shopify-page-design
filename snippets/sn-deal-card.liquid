@@ -1,0 +1,447 @@
+{%- liquid
+  assign card_product = product
+  if card_product != blank and card_product.handle == blank
+    assign card_product = all_products[card_product]
+  endif
+
+  assign card_handle = card_product.handle | default: '' | downcase | strip
+  assign card_mode = mode | default: 'catalog'
+  assign b_settings = block.settings
+
+  assign v1 = card_product.selected_or_first_available_variant
+  assign v2 = blank
+  assign v4 = blank
+
+  if card_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+    for v in card_product.variants
+      assign v_tlc = v.title | default: '' | downcase
+      if v_tlc contains '1 unit' and v.available
+        assign v1 = v
+      elsif v_tlc contains '2 unit'
+        assign v2 = v
+      elsif v_tlc contains '4 unit'
+        assign v4 = v
+      endif
+    endfor
+  elsif card_handle == 'suntneew-a20-jump-starter-8000mah'
+    assign a20_v1_fallback = blank
+    for v in card_product.variants
+      assign v_tlc = v.title | default: '' | downcase
+      if v.id == 51847425032487 and v.available
+        assign v1 = v
+      elsif v_tlc contains '1 unit' and v.available and a20_v1_fallback == blank
+        assign a20_v1_fallback = v
+      elsif v.id == 52569105137959
+        assign v2 = v
+      elsif v_tlc contains '2 unit' and v2 == blank
+        assign v2 = v
+      elsif v.id == 52569105170727
+        assign v4 = v
+      elsif v_tlc contains '4 unit' and v4 == blank
+        assign v4 = v
+      endif
+    endfor
+    if v1.id != 51847425032487 and a20_v1_fallback != blank
+      assign v1 = a20_v1_fallback
+    endif
+  endif
+
+  assign v1_id = v1.id | default: ''
+  assign pr = v1.price | default: card_product.price | default: 0
+  assign cmp = v1.compare_at_price | default: card_product.compare_at_price | default: 0
+  assign has_cmp = false
+  if cmp > pr
+    assign has_cmp = true
+  endif
+
+  assign is_g31 = false
+  assign is_a20 = false
+  assign is_m7 = false
+  assign is_g24 = false
+  if card_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-31'
+    assign is_g31 = true
+  elsif card_handle == 'suntneew-a20-jump-starter-8000mah'
+    assign is_a20 = true
+  elsif card_handle == 'suntneew-m7-4000a-jump-starter-air-compressor'
+    assign is_m7 = true
+  elsif card_handle == 'suntneew-12-8v-100ah-lifepo4-rv-battery-group-24'
+    assign is_g24 = true
+  endif
+
+  assign card_code = ''
+  assign save_cents = 0
+  assign is_fixed_coupon = false
+  assign is_percent_coupon = false
+
+  if is_g31 and g31_1_off > 0 and g31_1_code != blank
+    assign card_code = g31_1_code
+    assign save_cents = g31_1_off | times: 100
+    assign is_fixed_coupon = true
+  elsif is_a20 and a20_1_off > 0 and a20_1_code != blank
+    assign card_code = a20_1_code
+    assign save_cents = a20_1_off | times: 100
+    assign is_fixed_coupon = true
+  elsif seasonal_active and is_m7 and m7_off > 0 and m7_code != blank
+    assign card_code = m7_code
+    assign save_cents = m7_off | times: 100
+    assign is_fixed_coupon = true
+  elsif seasonal_active and is_g24 and g24_off > 0 and g24_code != blank
+    assign card_code = g24_code
+    assign save_cents = g24_off | times: 100
+    assign is_fixed_coupon = true
+  elsif promo_enabled and promo_pct > 0 and pr >= promo_min_cents and promo_code != blank
+    assign card_code = promo_code
+    assign save_cents = pr | times: promo_pct | divided_by: 100.0 | round
+    assign is_percent_coupon = true
+  endif
+
+  assign final_cents = pr | minus: save_cents
+  if final_cents < 0
+    assign final_cents = 0
+  endif
+
+  assign ref_cents = pr
+  if has_cmp
+    assign ref_cents = cmp
+  endif
+
+  assign total_off_pct = 0
+  if ref_cents > 0 and final_cents < ref_cents
+    assign total_off_pct = ref_cents | minus: final_cents | times: 100.0 | divided_by: ref_cents | round
+  endif
+
+  assign list_off_pct = 0
+  if has_cmp and cmp > 0
+    assign list_off_pct = cmp | minus: pr | times: 100.0 | divided_by: cmp | round
+  endif
+
+  assign gift_active = false
+  if seasonal_active and b_settings.has_gift_offer
+    assign gift_active = true
+  endif
+
+  assign kp_cents = kp700_price_cents | default: 10599
+
+  assign badge_text = ''
+  if gift_active
+    assign badge_text = kp_cents | money | prepend: 'FREE ' | append: ' GIFT'
+  elsif b_settings.custom_badge != blank
+    assign badge_text = b_settings.custom_badge
+  elsif has_cmp and total_off_pct > 0
+    assign badge_text = total_off_pct | append: '% OFF'
+  elsif save_cents > 0 and is_fixed_coupon
+    assign badge_save_str = save_cents | money_without_trailing_zeros
+    assign badge_text = 'SAVE ' | append: badge_save_str
+  elsif save_cents > 0 and is_percent_coupon
+    assign badge_text = promo_pct | append: '% OFF'
+  endif
+
+  assign img_src = ''
+  if b_settings.custom_image != blank
+    assign img_src = b_settings.custom_image | image_url: width: 640
+  elsif b_settings.image_asset != blank
+    assign img_src = b_settings.image_asset | asset_url
+  elsif card_product.featured_image != blank
+    assign img_src = card_product.featured_image | image_url: width: 640
+  endif
+
+  assign card_title = b_settings.custom_title | default: card_product.title
+  assign card_url = card_product.url | default: '#'
+  assign cat_key = b_settings.category | default: 'jump-starters'
+  assign cat_label = 'Jump Starter'
+  if cat_key == 'rv-batteries'
+    assign cat_label = 'RV Battery'
+  elsif b_settings.category_label != blank
+    assign cat_label = b_settings.category_label
+  endif
+
+  assign card_key = ''
+  if is_g31
+    assign card_key = 'g31'
+  elsif is_a20
+    assign card_key = 'a20'
+  elsif is_m7
+    assign card_key = 'm7'
+  elsif is_g24
+    assign card_key = 'g24'
+  elsif card_handle == 'suntneew-12-8v-230ah-lifepo4-rv-battery'
+    assign card_key = '230ah'
+  elsif card_handle == 'suntneew-12-8v-314ah-lifepo4-rv-battery'
+    assign card_key = '314ah'
+  elsif card_handle == 'suntneew-a3-jump-starter-16000mah'
+    assign card_key = 'a3'
+  elsif card_handle == 'suntneew-b21ap-5000a-jump-starter-air-compressor'
+    assign card_key = 'b21ap'
+  elsif card_handle == 'suntneew-kb700-fan-jump-starter-7-200mah'
+    assign card_key = 'kp700'
+  elsif card_handle == 'suntneew-u32-portable-car-jump-starter-10-000mah'
+    assign card_key = 'u32'
+  elsif card_handle == 'suntneew-u23-portable-car-jump-starter-8-000mah'
+    assign card_key = 'u23'
+  elsif card_handle == 'suntneew-oj02-obd2-jump-starter'
+    assign card_key = 'oj02'
+  endif
+
+  assign multipack_note = ''
+  if is_g31 and v2 != blank and v4 != blank
+    assign g31_2_net = v2.price | minus: g31_2_off_cents
+    if g31_2_net < 0
+      assign g31_2_net = 0
+    endif
+    assign g31_4_net = v4.price | minus: g31_4_off_cents
+    if g31_4_net < 0
+      assign g31_4_net = 0
+    endif
+    assign g31_2_str = g31_2_net | money
+    assign g31_4_str = g31_4_net | money
+    assign multipack_note = '2pk ' | append: g31_2_str | append: ' / 4pk ' | append: g31_4_str
+  elsif is_a20 and v2 != blank and v4 != blank
+    assign a20_2_net = v2.price | minus: a20_2_off_cents
+    if a20_2_net < 0
+      assign a20_2_net = 0
+    endif
+    assign a20_4_net = v4.price | minus: a20_4_off_cents
+    if a20_4_net < 0
+      assign a20_4_net = 0
+    endif
+    assign a20_2_str = a20_2_net | money
+    assign a20_4_str = a20_4_net | money
+    assign multipack_note = '2pk ' | append: a20_2_str | append: ' / 4pk ' | append: a20_4_str
+  endif
+
+  assign coupon_off_label = ''
+  if save_cents > 0
+    if is_fixed_coupon
+      assign save_str = save_cents | money_without_trailing_zeros
+      assign coupon_off_label = '-' | append: save_str
+    else
+      assign coupon_off_label = promo_pct | append: '% OFF'
+    endif
+  endif
+-%}
+
+{%- if card_product != blank -%}
+  {%- if card_mode == 'highlight' -%}
+    <a href="{{ card_url }}" class="sn-bf-hero-mini-card" {{ block.shopify_attributes }}>
+      <div class="sn-bf-hero-mini-card__img">
+        {%- if badge_text != blank -%}
+          <span class="sn-bf-hero-mini-pill">{{ badge_text }}</span>
+        {%- endif -%}
+        {%- if img_src != blank -%}
+          <img src="{{ img_src }}" alt="{{ card_product.title | escape }}" width="240" height="240" loading="eager">
+        {%- endif -%}
+      </div>
+      <div class="sn-bf-hero-mini-tag">
+        {%- if card_code != blank and save_cents > 0 -%}
+          {{ coupon_off_label }} w/ {{ card_code }}
+        {%- elsif b_settings.tag_note != blank -%}
+          {{ b_settings.tag_note | escape }}
+        {%- else -%}
+          Direct Deal
+        {%- endif -%}
+      </div>
+      <div class="sn-bf-hero-mini-title">{{ card_title | escape }}</div>
+      <div class="sn-bf-hero-mini-price">
+        <strong>{{ final_cents | money }}</strong>
+        {%- if save_cents > 0 -%}
+          <span>({{ pr | money }} list)</span>
+        {%- endif -%}
+        {%- if has_cmp -%}
+          <del>{{ cmp | money }}</del>
+        {%- elsif save_cents > 0 -%}
+          <del>{{ pr | money }}</del>
+        {%- endif -%}
+      </div>
+    </a>
+
+  {%- elsif card_mode == 'featured' -%}
+    <article class="sn-bf-flash-card" {{ block.shopify_attributes }}>
+      <div class="sn-bf-flash-card__stage">
+        <div class="sn-bf-badge-row">
+          {%- if badge_text != blank -%}
+            <span class="sn-bf-badge-off">{{ badge_text }}</span>
+          {%- else -%}
+            <span></span>
+          {%- endif -%}
+          {%- if b_settings.secondary_badge != blank -%}
+            <span class="sn-bf-badge-warm">{{ b_settings.secondary_badge | escape }}</span>
+          {%- endif -%}
+        </div>
+        <a href="{{ card_url }}">
+          {%- if img_src != blank -%}
+            <img src="{{ img_src }}" alt="{{ card_product.title | escape }}" width="360" height="300" loading="lazy">
+          {%- endif -%}
+        </a>
+      </div>
+      <div class="sn-bf-flash-card__body">
+        <h3 class="sn-bf-flash-card__title"><a href="{{ card_url }}">{{ card_title | escape }}</a></h3>
+        {%- if b_settings.spec_1_value != blank or b_settings.spec_2_value != blank or b_settings.spec_3_value != blank or b_settings.spec_4_value != blank -%}
+          <div class="sn-bf-spec-strip">
+            <div class="sn-bf-spec-cell"><strong>{{ b_settings.spec_1_value | escape }}</strong><span>{{ b_settings.spec_1_label | escape }}</span></div>
+            <div class="sn-bf-spec-cell"><strong>{{ b_settings.spec_2_value | escape }}</strong><span>{{ b_settings.spec_2_label | escape }}</span></div>
+            <div class="sn-bf-spec-cell"><strong>{{ b_settings.spec_3_value | escape }}</strong><span>{{ b_settings.spec_3_label | escape }}</span></div>
+            <div class="sn-bf-spec-cell"><strong>{{ b_settings.spec_4_value | escape }}</strong><span>{{ b_settings.spec_4_label | escape }}</span></div>
+          </div>
+        {%- endif -%}
+        <div class="sn-bf-price-block">
+          <span class="sn-bf-price-now">{{ pr | money }}</span>
+          {%- if has_cmp -%}
+            <span class="sn-bf-price-compare">{{ cmp | money }}</span>
+          {%- endif -%}
+        </div>
+        {%- if card_code != blank and save_cents > 0 -%}
+          <div class="sn-bf-coupon-callout sn-bf-coupon-callout--warm">
+            <span>
+              Code <code>{{ card_code }}</code> (Save {{ save_cents | money }}{% if multipack_note != blank %} · {{ multipack_note }}{% endif %})
+            </span>
+            <strong>Final {{ final_cents | money }}</strong>
+          </div>
+        {%- elsif b_settings.subnote != blank -%}
+          <div class="sn-bf-coupon-callout sn-bf-coupon-callout--warm">
+            <span>{{ b_settings.subnote | escape }}</span>
+            <strong>{{ pr | money }}</strong>
+          </div>
+        {%- endif -%}
+        <div class="sn-bf-card-actions">
+          <button
+            type="button"
+            class="sn-bf-btn-atc"
+            data-sn-bf-atc="{{ card_key }}"
+            data-sn-bf-variant-id="{{ v1_id }}"
+            data-qty="1"
+          >Add to Cart</button>
+          <a class="sn-bf-btn-details" href="{{ card_url }}">View Details</a>
+        </div>
+      </div>
+    </article>
+
+  {%- else -%}
+    {%- assign specs_list = b_settings.specs_csv | split: ',' -%}
+    {%- assign has_bulk_attr = 'true' -%}
+    {%- if b_settings.has_bulk == false -%}
+      {%- assign has_bulk_attr = 'false' -%}
+    {%- endif -%}
+    <article
+      class="sn-bf-deal-card"
+      data-sn-bf-card
+      data-cat="{{ cat_key }}"
+      data-has-bulk="{{ has_bulk_attr }}"
+      data-sn-bf-price="{{ pr | divided_by: 100.0 }}"
+      data-sn-bf-compare="{{ cmp | divided_by: 100.0 }}"
+      data-sn-bf-handle="{{ card_handle }}"
+      data-sn-bf-code="{{ card_code }}"
+      data-sn-bf-fixed-off="{{ save_cents | divided_by: 100.0 }}"
+      data-sn-bf-is-fixed="{% if is_fixed_coupon %}true{% else %}false{% endif %}"
+      {{ block.shopify_attributes }}
+    >
+      <div class="sn-bf-deal-card__media">
+        <div class="sn-bf-badge-row">
+          {%- if badge_text != blank -%}
+            <span class="sn-bf-badge-off">{{ badge_text }}</span>
+          {%- endif -%}
+          {%- if gift_active and has_cmp and list_off_pct > 0 -%}
+            <span class="sn-bf-badge-warm">{{ list_off_pct }}% OFF</span>
+          {%- endif -%}
+        </div>
+        <a href="{{ card_url }}">
+          {%- if img_src != blank -%}
+            <img src="{{ img_src }}" alt="{{ card_product.title | escape }}" width="360" height="300" loading="lazy">
+          {%- endif -%}
+        </a>
+        {%- if gift_active -%}
+          <span class="sn-bf-deal-card__gift-pill" data-pack-gift>FREE {{ kp_cents | money }} KP700 + 1-Yr Warranty</span>
+        {%- elsif b_settings.gift_pill != blank -%}
+          <span class="sn-bf-deal-card__gift-pill" data-pack-gift>{{ b_settings.gift_pill | escape }}</span>
+        {%- endif -%}
+      </div>
+
+      <div class="sn-bf-deal-card__body">
+        <div class="sn-bf-deal-card__cat">{{ cat_label | escape }}</div>
+        <h3 class="sn-bf-deal-card__title"><a href="{{ card_url }}">{{ card_title | escape }}</a></h3>
+
+        {%- if b_settings.specs_csv != blank -%}
+          <div class="sn-bf-deal-card__specs">
+            {%- for chip in specs_list -%}
+              {%- assign chip_clean = chip | strip -%}
+              {%- if chip_clean != blank -%}
+                <span class="sn-bf-spec-chip">{{ chip_clean | escape }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if gift_active -%}
+          <div class="sn-bf-deal-card__prices">
+            <span class="now">{{ pr | money }}</span>
+            {%- if has_cmp -%}
+              <span class="was">{{ cmp | money }}</span>
+            {%- endif -%}
+            <span class="gmc-note">+ FREE {{ kp_cents | money }} KP700 + 1-Yr Bonus Warranty + 30-Day Price Match</span>
+          </div>
+          <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
+            <span>Auto Gift: <strong>FREE KP700 ({{ kp_cents | money }})</strong> in cart</span>
+            <a href="{{ card_url }}" class="sn-bf-copy-chip">Details</a>
+          </div>
+          <div class="sn-bf-deal-card__footer">
+            <button
+              type="button"
+              class="sn-bf-btn-atc"
+              data-sn-bf-gift-bundle="{{ card_key }}"
+              data-sn-bf-gift-bundle-vid="{{ v1_id }}"
+            >Add + Free KP700</button>
+            <a class="sn-bf-btn-details" href="{{ card_url }}">Details</a>
+          </div>
+        {%- else -%}
+          {%- if b_settings.show_pack_switcher -%}
+            <div class="sn-bf-pack-switcher" role="group" aria-label="{{ card_title | escape }} Pack Size">
+              <button type="button" class="sn-bf-pack-btn is-active" data-sn-bf-pack-btn data-key="{{ card_key }}" data-qty="1" data-pct="{% if is_percent_coupon %}{{ promo_pct }}{% else %}0{% endif %}" data-mode="coupon">1 Pack</button>
+              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="{{ card_key }}" data-qty="2" data-pct="8" data-mode="auto">2 Pack (8%)</button>
+              <button type="button" class="sn-bf-pack-btn" data-sn-bf-pack-btn data-key="{{ card_key }}" data-qty="4" data-pct="11" data-mode="auto">4 Pack (11%)</button>
+            </div>
+          {%- endif -%}
+
+          <div class="sn-bf-deal-card__prices">
+            <span class="now" data-pack-now>{{ final_cents | money }}</span>
+            {%- if has_cmp -%}
+              <span class="was" data-pack-was>{{ cmp | money }}</span>
+            {%- elsif save_cents > 0 -%}
+              <span class="was" data-pack-was>{{ pr | money }}</span>
+            {%- endif -%}
+            <span class="gmc-note" data-pack-gmc>
+              {%- if save_cents > 0 -%}
+                List price: {{ pr | money }}{% if multipack_note != blank %} · {{ multipack_note }}{% elsif b_settings.card_note != blank %} · {{ b_settings.card_note | escape }}{% else %} · {{ coupon_off_label }} w/ {{ card_code }}{% endif %}
+              {%- elsif pr < promo_min_cents and promo_enabled -%}
+                Orders ${{ promo_min_usd }}+ unlock {{ promo_pct }}% OFF ({{ promo_code }})
+              {%- elsif b_settings.card_note != blank -%}
+                {{ b_settings.card_note | escape }}
+              {%- endif -%}
+            </span>
+          </div>
+
+          {%- if card_code != blank and save_cents > 0 -%}
+            <div class="sn-bf-code-bar{% if is_fixed_coupon %} sn-bf-code-bar--tiered{% endif %}">
+              <span data-pack-bar-label>Code <strong>{{ card_code }}</strong> ({{ coupon_off_label }}) → <strong data-pack-code-final>{{ final_cents | money }}</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ card_code }}">Copy {{ card_code }}</button>
+            </div>
+          {%- elsif promo_enabled and promo_pct > 0 and pr < promo_min_cents -%}
+            <div class="sn-bf-code-bar sn-bf-code-bar--tiered">
+              <span>Orders ${{ promo_min_usd }}+ unlock <strong>{{ promo_pct }}% OFF ({{ promo_code }})</strong> · 2pk <strong>8% OFF</strong></span>
+              <button type="button" class="sn-bf-copy-chip" data-sn-bf-copy="{{ promo_code }}">Copy {{ promo_code }}</button>
+            </div>
+          {%- endif -%}
+
+          <div class="sn-bf-deal-card__footer">
+            <button
+              type="button"
+              class="sn-bf-btn-atc"
+              data-sn-bf-atc="{{ card_key }}"
+              data-sn-bf-variant-id="{{ v1_id }}"
+              data-qty="1"
+            >Add to Cart</button>
+            <a class="sn-bf-btn-details" href="{{ card_url }}">Details</a>
+          </div>
+        {%- endif -%}
+      </div>
+    </article>
+  {%- endif -%}
+{%- endif -%}

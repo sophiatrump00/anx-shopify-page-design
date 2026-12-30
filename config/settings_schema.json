@@ -84,7 +84,8 @@
         "type": "text",
         "id": "sn_holiday_end_iso",
         "label": "Campaign end (UTC ISO)",
-        "default": "2027-01-04T04:59:59Z"
+        "info": "US Eastern Jan 10, 2027 11:59 PM EST = 2027-01-11T04:59:59Z",
+        "default": "2027-01-11T04:59:59Z"
       },
       {
         "type": "header",
@@ -140,7 +141,7 @@
         "type": "number",
         "id": "sn_holiday_a20_1_off",
         "label": "A20 1-Pack seasonal off (USD)",
-        "default": 14
+        "default": 11
       },
       {
         "type": "text",
@@ -152,7 +153,7 @@
         "type": "number",
         "id": "sn_holiday_a20_2_off",
         "label": "A20 2-Pack seasonal off (USD)",
-        "default": 22
+        "default": 20
       },
       {
         "type": "text",
@@ -164,7 +165,7 @@
         "type": "number",
         "id": "sn_holiday_a20_4_off",
         "label": "A20 4-Pack seasonal off (USD)",
-        "default": 42
+        "default": 40
       },
       {
         "type": "text",

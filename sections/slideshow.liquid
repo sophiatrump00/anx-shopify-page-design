@@ -9,6 +9,7 @@
   {%- assign sn_poster_desktop_height = section.settings.poster_desktop_height | default: 540 | plus: 0 -%}
   {%- assign sn_poster_mobile_height = section.settings.poster_mobile_height | default: 460 | plus: 0 -%}
   {%- assign sn_poster_desktop_max_height = section.settings.poster_desktop_max_height | default: 0 | plus: 0 -%}
+  {%- assign sn_poster_desktop_max_width = section.settings.poster_desktop_max_width | default: 0 | plus: 0 -%}
   {%- if section.settings.controls_type == 'filled_arrows' -%}
     {%- assign controls_background = section.blocks.first.settings.button_background -%}
     {%- assign controls_color = section.blocks.first.settings.button_text_color -%}
@@ -129,6 +130,12 @@
 
     #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media {
       width: 100%;
+      {%- if section.settings.full_width and sn_poster_desktop_max_width > 0 -%}
+        max-width: {{ sn_poster_desktop_max_width }}px;
+        margin-inline: auto;
+      {%- else -%}
+        margin: 0;
+      {%- endif -%}
       {%- if sn_poster_size_mode == 'fixed_height' -%}
         aspect-ratio: auto;
         height: {{ sn_poster_desktop_height }}px;
@@ -137,7 +144,6 @@
         aspect-ratio: var(--sn-poster-ratio, 2.6446);
         max-height: {% if sn_poster_desktop_max_height > 0 %}{{ sn_poster_desktop_max_height }}px{% else %}none{% endif %};
       {%- endif -%}
-      margin: 0;
     }
 
     #shopify-section-{{ section.id }} .slideshow__slide--poster .content-over-media > picture > img {
@@ -191,20 +197,37 @@
   }
 
   @media screen and (min-width: 700px) {
-    #shopify-section-{{ section.id }} .slideshow--poster-deck {
-      background: var(--slideshow-background);
-      padding: 0;
-    }
+    {%- if section.settings.full_width -%}
+      #shopify-section-{{ section.id }} .slideshow--poster-deck {
+        background: var(--slideshow-background);
+        padding: 0;
+      }
 
-    #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__carousel {
-      width: 100%;
-      max-width: none;
-      margin-inline: 0;
-      border-radius: 0;
-      overflow: hidden;
-      background: var(--slideshow-background);
-      box-shadow: none;
-    }
+      #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__carousel {
+        width: 100%;
+        max-width: none;
+        margin-inline: 0;
+        border-radius: 0;
+        overflow: hidden;
+        background: var(--slideshow-background);
+        box-shadow: none;
+      }
+    {%- else -%}
+      #shopify-section-{{ section.id }} .slideshow--poster-deck {
+        background: var(--slideshow-background);
+        padding: 14px 20px 0;
+      }
+
+      #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__carousel {
+        width: 100%;
+        max-width: {% if sn_poster_desktop_max_width > 0 %}{{ sn_poster_desktop_max_width }}px{% else %}1280px{% endif %};
+        margin-inline: auto;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--slideshow-background);
+        box-shadow: 0 18px 42px -24px rgba(15, 28, 46, 0.28);
+      }
+    {%- endif -%}
 
     #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__controls {
       right: 24px;
@@ -433,8 +456,8 @@
 {%- assign slideshow_id = 'slideshow-' | append: section.id -%}
 {%- liquid
   assign sn_now_ts = 'now' | date: '%s' | plus: 0
-  assign sn_holiday_start_ts = '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
-  assign sn_holiday_end_ts = '2027-01-04T04:59:59Z' | date: '%s' | plus: 0
+  assign sn_holiday_start_ts = settings.sn_holiday_start_iso | default: '2026-12-17T05:00:00Z' | date: '%s' | plus: 0
+  assign sn_holiday_end_ts = settings.sn_holiday_end_iso | default: '2027-01-11T04:59:59Z' | date: '%s' | plus: 0
   assign sn_holiday_active = false
   if sn_now_ts >= sn_holiday_start_ts and sn_now_ts <= sn_holiday_end_ts
     assign sn_holiday_active = true
@@ -561,10 +584,18 @@
           assign sn_poster_theme = 'default'
         endif
 
-        if block.settings.title != blank
+        if block.settings.image_alt != blank
+          assign sn_slide_alt = block.settings.image_alt
+        elsif block.settings.title != blank
           assign sn_slide_alt = block.settings.title
+        elsif block.settings.image != blank and block.settings.image.alt != blank
+          assign sn_slide_alt = block.settings.image.alt
         elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
-          assign sn_slide_alt = 'SuntNeew Merry Christmas Sale — Up to 50% Off LiFePO4 Lithium Batteries & Jump Starters'
+          if block.settings.image != blank
+            assign sn_slide_alt = 'SuntNeew New Year Sale — Save Up to 50% on LiFePO4 Batteries & Jump Starters'
+          else
+            assign sn_slide_alt = 'SuntNeew Merry Christmas Sale — Up to 50% Off LiFePO4 Lithium Batteries & Jump Starters'
+          endif
         elsif block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp'
           assign sn_slide_alt = 'SuntNeew 12.8V 100Ah LiFePO4 Battery — Group 31 for RV and Off-Grid Power'
         elsif block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
@@ -670,7 +701,11 @@
           {%- comment -%}---------------- CONTENT ----------------{%- endcomment -%}
           {%- if is_poster_slide -%}
             {%- if is_first_slide -%}
-              {%- if sn_poster_theme == 'xmas-main' -%}
+              {%- if block.settings.image_alt != blank -%}
+                <h1 class="sr-only">{{ block.settings.image_alt | escape }}</h1>
+              {%- elsif sn_poster_theme == 'xmas-main' and block.settings.image != blank -%}
+                <h1 class="sr-only">SuntNeew New Year Sale — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters</h1>
+              {%- elsif sn_poster_theme == 'xmas-main' -%}
                 <h1 class="sr-only">SuntNeew Holiday Sale — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters</h1>
               {%- else -%}
                 <h1 class="sr-only">SuntNeew — 12V LiFePO4 RV Batteries &amp; Portable Car Jump Starters</h1>
@@ -969,6 +1004,17 @@
     },
     {
       "type": "range",
+      "id": "poster_desktop_max_width",
+      "label": "Desktop max width (0 = full screen)",
+      "info": "Shrinks the hero proportionally on desktop without cropping text or products. Set 0 for full viewport width.",
+      "min": 0,
+      "max": 1920,
+      "step": 40,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
       "id": "poster_desktop_max_height",
       "label": "Desktop max height limit",
       "info": "Optional height cap on wide screens. Set 0 for no limit.",
@@ -1161,6 +1207,12 @@
           "id": "mobile_image_asset",
           "label": "Theme mobile image asset filename",
           "info": "Optional. Uses a file from the theme assets folder when no mobile image picker image is selected."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text (SEO / accessibility)",
+          "info": "Overrides automatic alt text when using custom uploaded images."
         },
         {
           "type": "header",

@@ -28,7 +28,7 @@
     assign sn_holiday_enabled = true
   endif
   assign sn_holiday_start_iso = settings.sn_holiday_start_iso | default: '2026-12-17T05:00:00Z' | strip
-  assign sn_holiday_end_iso = settings.sn_holiday_end_iso | default: '2027-01-04T04:59:59Z' | strip
+  assign sn_holiday_end_iso = settings.sn_holiday_end_iso | default: '2027-01-11T04:59:59Z' | strip
   assign sn_now_ts = 'now' | date: '%s' | plus: 0
   assign sn_holiday_start_ts = sn_holiday_start_iso | date: '%s' | plus: 0
   assign sn_holiday_end_ts = sn_holiday_end_iso | date: '%s' | plus: 0
@@ -55,11 +55,11 @@
   assign a20_4_off = 26
   if sn_holiday_active
     assign a20_1_code = settings.sn_holiday_a20_1_code | default: 'XMASA20' | strip | upcase
-    assign a20_1_off = settings.sn_holiday_a20_1_off | default: 14 | plus: 0
+    assign a20_1_off = settings.sn_holiday_a20_1_off | default: 11 | plus: 0
     assign a20_2_code = settings.sn_holiday_a20_2_code | default: 'XMASA20P2' | strip | upcase
-    assign a20_2_off = settings.sn_holiday_a20_2_off | default: 22 | plus: 0
+    assign a20_2_off = settings.sn_holiday_a20_2_off | default: 20 | plus: 0
     assign a20_4_code = settings.sn_holiday_a20_4_code | default: 'XMASA20P4' | strip | upcase
-    assign a20_4_off = settings.sn_holiday_a20_4_off | default: 42 | plus: 0
+    assign a20_4_off = settings.sn_holiday_a20_4_off | default: 40 | plus: 0
   endif
   assign a20_1_cents = a20_1_off | times: 100
   assign a20_2_cents = a20_2_off | times: 100
@@ -360,6 +360,8 @@
       data-sn-promo-percent="{{ promo_pct }}"
       data-sn-promo-min-cents="{{ min_subtotal_cents }}"
       data-sn-promo-min-usd="{{ promo_min_usd }}"
+      data-sn-holiday-active="{{ sn_holiday_active }}"
+      data-sn-holiday-end-iso="{{ sn_holiday_end_iso | escape }}"
       {% if use_fixed_coupon %}
         data-sn-fixed-code="{{ fixed_coupon_code | escape }}"
         data-sn-fixed-cents="{{ fixed_coupon_cents }}"
@@ -385,8 +387,8 @@
           <div class="sn-rv-bonus-card__row">
             <img class="sn-rv-bonus-card__img" src="{{ kp700_pdp_img }}" alt="Free SuntNeew KP700 Jump Starter" width="48" height="48" loading="lazy">
             <div class="sn-rv-bonus-card__info">
-              <span class="sn-rv-bonus-card__badge is-free">HOLIDAY GIFT INCLUDED</span>
-              <strong class="sn-rv-bonus-card__title">FREE $79.99 KP700 Fan Jump Starter + 1-Yr Bonus Warranty</strong>
+              <span class="sn-rv-bonus-card__badge is-free">NEW YEAR GIFT INCLUDED</span>
+              <strong class="sn-rv-bonus-card__title">FREE {{ kp700_pdp_prod.price | default: 10599 | money }} KP700 Fan Jump Starter + 1-Yr Bonus Warranty</strong>
               <span class="sn-rv-bonus-card__price">Includes 30-Day Price Match · Auto-applied in cart</span>
             </div>
             <button type="button" class="sn-rv-bonus-card__btn is-free" data-sn-kp700-bundle-add="{{ pdp_variant_id_str }}">Add w/ Free Gift</button>
@@ -551,6 +553,8 @@
         data-sn-promo-percent="{{ promo_pct }}"
         data-sn-promo-min-cents="{{ min_subtotal_cents }}"
         data-sn-promo-min-usd="{{ promo_min_usd }}"
+        data-sn-holiday-active="{{ sn_holiday_active }}"
+        data-sn-holiday-end-iso="{{ sn_holiday_end_iso | escape }}"
         data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
       >
         <p class="sn-promo-bar__status" data-sn-promo-status role="status" aria-live="polite" hidden></p>
@@ -565,6 +569,8 @@
         data-sn-promo-percent="{{ promo_pct }}"
         data-sn-promo-min-cents="{{ min_subtotal_cents }}"
         data-sn-promo-min-usd="{{ promo_min_usd }}"
+        data-sn-holiday-active="{{ sn_holiday_active }}"
+        data-sn-holiday-end-iso="{{ sn_holiday_end_iso | escape }}"
         data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
       >
         <div class="sn-promo-bar__head sn-promo-bar__head--applied">
@@ -686,6 +692,8 @@
         data-sn-promo-percent="{{ promo_pct }}"
         data-sn-promo-min-cents="{{ min_subtotal_cents }}"
         data-sn-promo-min-usd="{{ promo_min_usd }}"
+        data-sn-holiday-active="{{ sn_holiday_active }}"
+        data-sn-holiday-end-iso="{{ sn_holiday_end_iso | escape }}"
         data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
       >
         <div class="sn-promo-bar__chips sn-promo-bar__chips--flush">
@@ -715,6 +723,8 @@
         data-sn-promo-percent="{{ promo_pct }}"
         data-sn-promo-min-cents="{{ min_subtotal_cents }}"
         data-sn-promo-min-usd="{{ promo_min_usd }}"
+        data-sn-holiday-active="{{ sn_holiday_active }}"
+        data-sn-holiday-end-iso="{{ sn_holiday_end_iso | escape }}"
         data-sn-cart-applied-code="{{ applied_codes_csv | escape }}"
       >
         <div class="sn-promo-bar__head">

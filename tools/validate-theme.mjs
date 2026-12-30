@@ -50,6 +50,7 @@ const ALLOWED_JSON_TEMPLATES = new Set([
   'templates/collection.series-jump.json',
   'templates/collection.series-home.json',
   'templates/page.shop.json',
+  'templates/page.member-drops.json',
   // All product templates
   'templates/product.json',
   'templates/product.rv-g31.json',
@@ -136,7 +137,7 @@ const listFilesRecursive = (dir) => {
 
 const parseTemplateJson = (raw) => JSON.parse(raw.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
 
-// 1. Enforce core boundary JSON template allowlist (power calculator, guides, shop, member-drops stay .liquid)
+// 1. Enforce core boundary JSON template allowlist (power calculator, guides remain .liquid; member-drops is editable JSON)
 const templateFiles = listFilesRecursive(path.join(theme, 'templates'));
 const jsonTemplates = templateFiles.filter((f) => f.endsWith('.json'));
 const liquidTemplates = templateFiles.filter((f) => f.endsWith('.liquid'));

@@ -2181,3 +2181,92 @@
   }
 }
 
+/* === New Year Sale 2027 Theme & Dynamic Hero Sizing === */
+.sn-bf-page .sn-bf-hero {
+  min-height: var(--sn-bf-hero-min-height, 460px);
+  display: flex;
+  align-items: center;
+}
+
+.sn-bf-page .sn-bf-hero::before {
+  background: linear-gradient(
+    95deg,
+    rgba(8, 17, 34, var(--sn-bf-hero-overlay, 0.75)) 0%,
+    rgba(12, 26, 50, calc(var(--sn-bf-hero-overlay, 0.75) * 0.85)) 55%,
+    rgba(12, 26, 50, calc(var(--sn-bf-hero-overlay, 0.75) * 0.55)) 100%
+  );
+}
+
+@media (max-width: 699px) {
+  .sn-bf-page .sn-bf-hero {
+    background-image: var(--sn-bf-hero-bg-mobile, var(--sn-bf-hero-bg));
+    min-height: 0;
+  }
+}
+
+.sn-bf-page .sn-bf-vault--new-year {
+  background: #F5F7FB;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-vault__pill {
+  background: #0F1C2E;
+  border-color: #D4AF37;
+  color: #FDE68A;
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-vault__group-head {
+  border-bottom-color: #CBD5E1;
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-vault__tag {
+  background: #0F1C2E;
+  color: #FDE68A;
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-vault__tag--orange {
+  background: #C84300;
+  color: #FFFFFF;
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-vault__note {
+  color: #1E3A5F;
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-ticket {
+  background: linear-gradient(145deg, #162844 0%, #0D1B2F 58%, #07101D 100%);
+  border-color: #D4AF37;
+  box-shadow: 0 14px 32px rgba(9, 20, 38, 0.22), inset 0 0 0 1px rgba(253, 230, 138, 0.16);
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-ticket:hover {
+  box-shadow: 0 20px 38px rgba(9, 20, 38, 0.3), inset 0 0 0 1px rgba(253, 230, 138, 0.32);
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-ticket::before,
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-ticket::after {
+  background: #F5F7FB;
+  border-color: #D4AF37;
+}
+
+.sn-bf-page .sn-bf-vault--new-year .sn-bf-ticket--featured {
+  box-shadow: 0 0 0 2px #F5C96B, 0 18px 36px rgba(9, 20, 38, 0.3);
+}
+
+.sn-bf-page .sn-bf-hero-mini-price del:empty,
+.sn-bf-page .sn-bf-price-compare:empty,
+.sn-bf-page .sn-bf-deal-card__prices .was[hidden],
+.sn-bf-page .sn-bf-deal-card__prices .was:empty {
+  display: none;
+}
+
+.sn-bf-page .sn-bf-hero__sub p {
+  margin: 0;
+}
+
+.sn-bf-page .sn-bf-faq-a p {
+  margin: 0;
+}
+
+
