@@ -10,6 +10,8 @@
   {%- assign sn_poster_mobile_height = section.settings.poster_mobile_height | default: 460 | plus: 0 -%}
   {%- assign sn_poster_desktop_max_height = section.settings.poster_desktop_max_height | default: 0 | plus: 0 -%}
   {%- assign sn_poster_desktop_max_width = section.settings.poster_desktop_max_width | default: 0 | plus: 0 -%}
+  {%- assign sn_poster_backdrop_style = section.settings.poster_backdrop_style | default: 'ambient_blur' -%}
+  {%- assign sn_ambient_base = section.settings.background | default: '#f6f8fa' -%}
   {%- if section.settings.controls_type == 'filled_arrows' -%}
     {%- assign controls_background = section.blocks.first.settings.button_background -%}
     {%- assign controls_color = section.blocks.first.settings.button_text_color -%}
@@ -19,6 +21,7 @@
 
   #shopify-section-{{ section.id }} {
     --slideshow-background: {{ section.blocks.first.settings.background_gradient | default: section.blocks.first.settings.background | default: section.settings.background_gradient | default: section.settings.background }};
+    --sn-ambient-base: {{ sn_ambient_base }};
     --slideshow-controls-background: {{ controls_background.rgb }};
     --slideshow-controls-color: {{ controls_color.rgb }};
 
@@ -232,6 +235,153 @@
     #shopify-section-{{ section.id }} .slideshow--poster-deck .slideshow__controls {
       right: 24px;
       bottom: 20px;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient,
+  #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--sn-ambient-base, #f6f8fa) !important;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient > .slideshow__slide-background,
+  #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light > .slideshow__slide-background {
+    visibility: hidden !important;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient .slideshow__carousel,
+  #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light .slideshow__carousel {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+  }
+
+  #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient .slideshow__slide--poster,
+  #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light .slideshow__slide--poster {
+    background: transparent;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--sn-ambient-base, #f6f8fa);
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-ambient__layer {
+    position: absolute;
+    inset: -48px;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    will-change: opacity;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-ambient__layer.is-active {
+    opacity: 1;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-ambient__layer picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-ambient__layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(1.18);
+    filter: blur(42px) saturate(1.45) brightness(1.24);
+    opacity: 0.56;
+  }
+
+  #shopify-section-{{ section.id }} .sn-hero-ambient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.06) 16%,
+        rgba(246, 248, 250, 0.04) 72%,
+        rgba(246, 248, 250, 0.62) 90%,
+        var(--sn-ambient-base, #f6f8fa) 100%
+      ),
+      radial-gradient(
+        ellipse 78% 100% at 50% 48%,
+        rgba(255, 255, 255, 0) 58%,
+        rgba(246, 248, 250, 0.38) 100%
+      );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .sn-hero-ambient__layer {
+      transition: none;
+    }
+  }
+
+  @media screen and (min-width: 700px) {
+    {%- unless section.settings.full_width -%}
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient,
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light {
+        padding: 20px 24px 28px;
+      }
+
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient .slideshow__carousel {
+        border-radius: 18px;
+        box-shadow: 0 22px 48px -20px rgba(15, 28, 46, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.48);
+      }
+
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light .slideshow__carousel {
+        border-radius: 18px;
+        box-shadow: 0 18px 42px -24px rgba(15, 28, 46, 0.22);
+      }
+
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient .slideshow__slide--poster .content-over-media,
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light .slideshow__slide--poster .content-over-media {
+        border-radius: 18px;
+      }
+    {%- else -%}
+      {%- if sn_poster_desktop_max_width > 0 -%}
+        #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient .slideshow__slide--poster .content-over-media {
+          box-shadow: 0 20px 44px -22px rgba(15, 28, 46, 0.3);
+        }
+      {%- endif -%}
+    {%- endunless -%}
+  }
+
+  @media screen and (max-width: 699px) {
+    {%- unless section.settings.full_width -%}
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient,
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light {
+        padding: 10px 12px 18px;
+      }
+
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient .slideshow__carousel,
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light .slideshow__carousel {
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 14px 32px -18px rgba(15, 28, 46, 0.22);
+      }
+
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient .slideshow__slide--poster .content-over-media,
+      #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-light .slideshow__slide--poster .content-over-media {
+        border-radius: 14px;
+      }
+    {%- endunless -%}
+
+    #shopify-section-{{ section.id }} .slideshow--poster-deck.slideshow--backdrop-ambient .sn-hero-ambient__layer img {
+      filter: blur(28px) saturate(1.35) brightness(1.22);
+      opacity: 0.5;
     }
   }
 
@@ -519,11 +669,23 @@
   if sn_rendered_slides > 0 and sn_poster_slides == sn_rendered_slides
     assign sn_is_poster_deck = true
   endif
+  assign sn_has_side_backdrop = false
+  if section.settings.full_width == false or sn_poster_desktop_max_width > 0
+    assign sn_has_side_backdrop = true
+  endif
+  assign sn_ambient_enabled = false
+  if sn_is_poster_deck and sn_has_side_backdrop and sn_poster_backdrop_style == 'ambient_blur'
+    assign sn_ambient_enabled = true
+  endif
+  assign sn_light_backdrop_enabled = false
+  if sn_is_poster_deck and sn_has_side_backdrop and sn_poster_backdrop_style == 'light_surface'
+    assign sn_light_backdrop_enabled = true
+  endif
   assign sn_slide_idx = 0
 -%}
 
 <x-slideshow
-  class="slideshow {% unless section.settings.full_width %}slideshow--boxed{% endunless %} {% if sn_rendered_slides > 1 %}slideshow--multiple-slides{% endif %} {% if sn_is_poster_deck %}slideshow--poster-deck{% endif %}"
+  class="slideshow {% unless section.settings.full_width %}slideshow--boxed{% endunless %} {% if sn_rendered_slides > 1 %}slideshow--multiple-slides{% endif %} {% if sn_is_poster_deck %}slideshow--poster-deck{% endif %}{% if sn_ambient_enabled %} slideshow--backdrop-ambient{% elsif sn_light_backdrop_enabled %} slideshow--backdrop-light{% endif %}"
   style="--sn-poster-ratio: {{ sn_poster_deck_desktop_ratio }}; --sn-poster-mobile-ratio: {{ sn_poster_deck_mobile_ratio }};"
   {% if section.settings.allow_transparent_header %}
     allow-transparent-header
@@ -532,6 +694,66 @@
   {%- unless section.settings.full_width -%}
     <span class="slideshow__slide-background"></span>
   {%- endunless -%}
+
+  {%- if sn_ambient_enabled -%}
+    <div class="sn-hero-ambient" aria-hidden="true">
+      {%- assign sn_ambient_idx = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.image_asset == 'suntneew-holiday-2026-hero-desktop.webp' and sn_holiday_active == false -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign sn_ambient_idx = sn_ambient_idx | plus: 1 -%}
+        {%- assign sn_ambient_is_first = false -%}
+        {%- assign sn_ambient_loading = 'lazy' -%}
+        {%- if sn_ambient_idx == 1 -%}
+          {%- assign sn_ambient_is_first = true -%}
+          {%- assign sn_ambient_loading = 'eager' -%}
+        {%- endif -%}
+        <div
+          class="sn-hero-ambient__layer{% if sn_ambient_is_first %} is-active{% endif %}"
+          data-ambient-for="block-{{ block.id }}"
+          data-ambient-index="{{ sn_ambient_idx | minus: 1 }}"
+        >
+          {%- if block.type == 'image' -%}
+            {%- if block.settings.image != blank -%}
+              <picture>
+                {%- if block.settings.mobile_image != blank -%}
+                  <source
+                    media="(max-width: 699px)"
+                    srcset="{{ block.settings.mobile_image | image_url: width: 400 }} 400w, {{ block.settings.mobile_image | image_url: width: 600 }} 600w"
+                    width="{{ block.settings.mobile_image.width }}"
+                    height="{{ block.settings.mobile_image.height }}"
+                  >
+                {%- endif -%}
+                {{- block.settings.image | image_url: width: 600 | image_tag: class: 'sn-hero-ambient__img', alt: '', loading: sn_ambient_loading, decoding: 'async', fetchpriority: 'low', widths: '320,480,600', sizes: '100vw' -}}
+              </picture>
+            {%- elsif block.settings.image_asset != blank -%}
+              <picture>
+                {%- if block.settings.mobile_image_asset != blank -%}
+                  <source
+                    media="(max-width: 699px)"
+                    srcset="{{ block.settings.mobile_image_asset | asset_url }}"
+                    width="900"
+                    height="1125"
+                  >
+                {%- endif -%}
+                <img
+                  class="sn-hero-ambient__img"
+                  src="{{ block.settings.image_asset | asset_url }}"
+                  alt=""
+                  width="1600"
+                  height="605"
+                  loading="{{ sn_ambient_loading }}"
+                  decoding="async"
+                  fetchpriority="low"
+                >
+              </picture>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
 
   <slideshow-carousel
     id="{{ slideshow_id }}"
@@ -844,6 +1066,49 @@
     {%- endif -%}
   </slideshow-carousel>
 </x-slideshow>
+
+{%- if sn_ambient_enabled -%}
+  <script>
+    (() => {
+      const sectionEl = document.getElementById('shopify-section-{{ section.id }}');
+      const root = sectionEl && sectionEl.querySelector('.slideshow--backdrop-ambient');
+      if (!root || root.dataset.snAmbientBound === 'true') return;
+      root.dataset.snAmbientBound = 'true';
+
+      const layers = Array.from(root.querySelectorAll('.sn-hero-ambient__layer'));
+      if (layers.length <= 1) return;
+
+      const syncAmbient = (slideId, index) => {
+        let matched = false;
+        if (slideId) {
+          layers.forEach((layer) => {
+            const active = layer.dataset.ambientFor === slideId;
+            if (active) matched = true;
+            layer.classList.toggle('is-active', active);
+          });
+        }
+        if (!matched && typeof index === 'number' && index >= 0) {
+          layers.forEach((layer) => {
+            layer.classList.toggle('is-active', Number(layer.dataset.ambientIndex) === index);
+          });
+        }
+      };
+
+      const initialSlide = root.querySelector('.slideshow__slide.is-selected');
+      if (initialSlide) {
+        const slides = Array.from(root.querySelectorAll('.slideshow__slide'));
+        syncAmbient(initialSlide.id, slides.indexOf(initialSlide));
+      }
+
+      root.addEventListener('carousel:select', (event) => {
+        const detail = event && event.detail ? event.detail : {};
+        const slideId = detail.slide && detail.slide.id ? detail.slide.id : '';
+        const index = typeof detail.index === 'number' ? detail.index : -1;
+        syncAmbient(slideId, index);
+      });
+    })();
+  </script>
+{%- endif -%}
 
 {%- if section.settings.show_holiday_promo_strip and sn_holiday_active -%}
   <div class="sn-hero-promo-strip" role="region" aria-label="Holiday featured deals">
@@ -1166,6 +1431,27 @@
       "type": "header",
       "content": "Background",
       "info": "When \"Full width\" is enabled, the background is shown while image is loading. You can override the background for each slide."
+    },
+    {
+      "type": "select",
+      "id": "poster_backdrop_style",
+      "label": "Side backdrop style (boxed / max-width)",
+      "info": "Controls what fills the left and right space around the hero when Full width is off or Desktop max width is set.",
+      "options": [
+        {
+          "value": "ambient_blur",
+          "label": "Ambient blurred image (soft glow)"
+        },
+        {
+          "value": "light_surface",
+          "label": "Clean light surface (section background)"
+        },
+        {
+          "value": "slide_color",
+          "label": "Per-slide solid color (legacy)"
+        }
+      ],
+      "default": "ambient_blur"
     },
     {
       "type": "color",

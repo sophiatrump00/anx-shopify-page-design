@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { JSDOM } from 'jsdom';
 import { Liquid } from 'liquidjs';
 
 const rawSection = fs.readFileSync(new URL('../sections/slideshow.liquid', import.meta.url), 'utf8');
@@ -135,6 +136,12 @@ test('slideshow schema defines valid Theme Editor hero sizing and crop controls'
     sectionSettingsById.get('poster_image_fit')?.options.map((o) => o.value),
     ['cover', 'contain'],
   );
+  assert.equal(sectionSettingsById.get('poster_backdrop_style')?.type, 'select');
+  assert.equal(sectionSettingsById.get('poster_backdrop_style')?.default, 'ambient_blur');
+  assert.deepEqual(
+    sectionSettingsById.get('poster_backdrop_style')?.options.map((o) => o.value),
+    ['ambient_blur', 'light_surface', 'slide_color'],
+  );
 
   const imageBlock = schema.blocks.find((b) => b.type === 'image');
   assert.ok(imageBlock, 'image block must exist');
@@ -263,6 +270,86 @@ test('poster_desktop_max_width supports boxed and full-width desktop sizing with
   assert.doesNotMatch(fullDefault, /\.slideshow__slide--poster \.content-over-media\s*\{[\s\S]*?max-width:\s*0px;/);
 });
 
+test('poster_backdrop_style supports ambient_blur, light_surface, slide_color, and skips ambient on edge-to-edge full width', () => {
+  const ambientBoxed = renderSlideshow({
+    full_width: false,
+    poster_desktop_max_width: 1200,
+    poster_backdrop_style: 'ambient_blur',
+    background: '#f6f8fa',
+  });
+  assert.match(ambientBoxed, /class="[^"]*\bslideshow--backdrop-ambient\b/);
+  assert.match(ambientBoxed, /class="sn-hero-ambient"/);
+  assert.equal((ambientBoxed.match(/class="sn-hero-ambient__layer\b/g) || []).length, 2);
+  assert.match(ambientBoxed, /class="sn-hero-ambient__layer is-active"\s+data-ambient-for="block-rv_slide"/);
+  assert.match(ambientBoxed, /data-ambient-for="block-jump_slide"/);
+  assert.match(ambientBoxed, />\s*\.slideshow__slide-background[\s\S]*?visibility:\s*hidden !important;/);
+  assert.match(ambientBoxed, /padding:\s*20px 24px 28px;/);
+  assert.match(ambientBoxed, /class="slideshow__slide-background"/);
+
+  const ambientFullMaxWidth = renderSlideshow({
+    full_width: true,
+    poster_desktop_max_width: 1280,
+    poster_backdrop_style: 'ambient_blur',
+  });
+  assert.match(ambientFullMaxWidth, /class="[^"]*\bslideshow--backdrop-ambient\b/);
+  assert.match(ambientFullMaxWidth, /class="sn-hero-ambient"/);
+  assert.equal((ambientFullMaxWidth.match(/class="sn-hero-ambient__layer\b/g) || []).length, 2);
+
+  const lightSurface = renderSlideshow({
+    full_width: false,
+    poster_desktop_max_width: 1200,
+    poster_backdrop_style: 'light_surface',
+  });
+  assert.match(lightSurface, /class="[^"]*\bslideshow--backdrop-light\b/);
+  assert.doesNotMatch(lightSurface, /class="sn-hero-ambient"/);
+  assert.match(lightSurface, />\s*\.slideshow__slide-background[\s\S]*?visibility:\s*hidden !important;/);
+
+  const legacyColor = renderSlideshow({
+    full_width: false,
+    poster_desktop_max_width: 1200,
+    poster_backdrop_style: 'slide_color',
+  });
+  assert.doesNotMatch(legacyColor, /class="[^"]*\bslideshow--backdrop-(?:ambient|light)\b/);
+  assert.doesNotMatch(legacyColor, /class="sn-hero-ambient"/);
+
+  const trueFullWidth = renderSlideshow({
+    full_width: true,
+    poster_desktop_max_width: 0,
+    poster_backdrop_style: 'ambient_blur',
+  });
+  assert.doesNotMatch(trueFullWidth, /class="[^"]*\bslideshow--backdrop-ambient\b/);
+  assert.doesNotMatch(trueFullWidth, /class="sn-hero-ambient"/);
+});
+
+test('ambient backdrop script toggles is-active layer on carousel:select', () => {
+  const html = renderSlideshow({
+    full_width: false,
+    poster_desktop_max_width: 1200,
+    poster_backdrop_style: 'ambient_blur',
+  });
+  const dom = new JSDOM(`<!doctype html><html><body><section id="shopify-section-main_slideshow">${html}</section></body></html>`, {
+    runScripts: 'dangerously',
+  });
+  const { window } = dom;
+  const { document } = window;
+  const carousel = document.querySelector('slideshow-carousel');
+  const slide2 = document.getElementById('block-jump_slide');
+  const layer0 = document.querySelector('.sn-hero-ambient__layer[data-ambient-for="block-rv_slide"]');
+  const layer1 = document.querySelector('.sn-hero-ambient__layer[data-ambient-for="block-jump_slide"]');
+  assert.ok(carousel && slide2 && layer0 && layer1, 'carousel, slide, and ambient layers must exist');
+  assert.equal(layer0.classList.contains('is-active'), true);
+  assert.equal(layer1.classList.contains('is-active'), false);
+
+  carousel.dispatchEvent(new window.CustomEvent('carousel:select', {
+    bubbles: true,
+    detail: { slide: slide2, index: 1 },
+  }));
+
+  assert.equal(layer0.classList.contains('is-active'), false);
+  assert.equal(layer1.classList.contains('is-active'), true);
+  dom.window.close();
+});
+
 test('templates/index.json renders 3 active slides in boxed 1200px mode with New Year Sale h1 and uploaded shop_images', () => {
   const rawIndex = fs.readFileSync(new URL('../templates/index.json', import.meta.url), 'utf8');
   const indexData = JSON.parse(rawIndex.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
@@ -274,6 +361,8 @@ test('templates/index.json renders 3 active slides in boxed 1200px mode with New
   assert.equal(slideshow.blocks.rv_slide.settings.heading_tag, 'h2', 'rv_slide should be h2');
   assert.equal(slideshow.settings.full_width, false);
   assert.equal(slideshow.settings.poster_desktop_max_width, 1200);
+  assert.equal(slideshow.settings.poster_backdrop_style, 'ambient_blur');
+  assert.equal(slideshow.settings.background, '#f6f8fa');
   assert.equal(slideshow.blocks.holiday_slide.settings.image, 'shopify://shop_images/02_0da2ce3d-3836-4d1a-af8a-b24132cd6597.jpg');
   assert.equal(slideshow.blocks.holiday_slide.settings.mobile_image, 'shopify://shop_images/2_0e4d0ee7-a964-40b2-8b01-c79e8a7fb991.jpg');
   assert.equal(slideshow.blocks.rv_slide.settings.image, 'shopify://shop_images/2-1.jpg');
@@ -300,6 +389,8 @@ test('templates/index.json renders 3 active slides in boxed 1200px mode with New
   const html = renderSlideshow(slideshow.settings, blocks);
   assert.match(html, /--sn-poster-ratio:\s*2(?:\.0)?;\s*--sn-poster-mobile-ratio:\s*0\.8;/);
   assert.equal((html.match(/class="numbered-dots__item"/g) || []).length, 3);
+  assert.equal((html.match(/class="sn-hero-ambient__layer\b/g) || []).length, 3);
+  assert.match(html, /class="[^"]*\bslideshow--backdrop-ambient\b/);
   assert.match(html, /max-width:\s*1200px;/);
   assert.match(html, /<h1 class="sr-only">SuntNeew New Year Sale 2027 — Save Up to 50% on LiFePO4 Batteries &amp; Jump Starters<\/h1>/);
   assert.match(html, /New Year, New Power — SuntNeew 12\.8V 100Ah Group 31 LiFePO4 RV Battery/);
