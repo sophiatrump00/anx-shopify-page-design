@@ -24,11 +24,32 @@
     --sn-ambient-base: {{ sn_ambient_base }};
     --slideshow-controls-background: {{ controls_background.rgb }};
     --slideshow-controls-color: {{ controls_color.rgb }};
-
-    {%- if section.settings.allow_transparent_header -%}
-      margin-block-start: calc(-1 * var(--header-height) * var(--section-is-first));
-    {%- endif -%}
   }
+
+  {%- if section.settings.allow_transparent_header -%}
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} {
+        margin-block-start: calc(-1 * var(--header-height) * var(--section-is-first));
+      }
+
+      #shopify-section-{{ section.id }} .slideshow--poster-deck[allow-transparent-header] .slideshow__carousel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 140px;
+        z-index: 3;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(6, 12, 24, 0.5) 0%,
+          rgba(6, 12, 24, 0.18) 55%,
+          rgba(6, 12, 24, 0) 100%
+        );
+      }
+    }
+  {%- endif -%}
 
   {%- for block in section.blocks -%}
     {%- assign is_poster_slide = false -%}
@@ -625,7 +646,9 @@
       assign sn_poster_slides = sn_poster_slides | plus: 1
       if block.settings.image != blank
         assign b_desk_ratio = block.settings.image.aspect_ratio | default: 2.6446 | times: 1.0
-      elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
+      elsif block.settings.image_asset == 'suntneew-hero-2027-sale-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-g31-ny-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
+        assign b_desk_ratio = 2.5
+      elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp'
         assign b_desk_ratio = 2.6446
       elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
         assign b_desk_ratio = 2.7972
@@ -729,7 +752,14 @@
               </picture>
             {%- elsif block.settings.image_asset != blank -%}
               <picture>
-                {%- if block.settings.mobile_image_asset != blank -%}
+                {%- if block.settings.mobile_image != blank -%}
+                  <source
+                    media="(max-width: 699px)"
+                    srcset="{{ block.settings.mobile_image | image_url: width: 400 }} 400w, {{ block.settings.mobile_image | image_url: width: 600 }} 600w"
+                    width="{{ block.settings.mobile_image.width }}"
+                    height="{{ block.settings.mobile_image.height }}"
+                  >
+                {%- elsif block.settings.mobile_image_asset != blank -%}
                   <source
                     media="(max-width: 699px)"
                     srcset="{{ block.settings.mobile_image_asset | asset_url }}"
@@ -794,6 +824,10 @@
       {%- liquid
         if block.settings.image_asset == 'suntneew-xmas-2026-main-desktop.webp' or block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp'
           assign sn_poster_theme = 'xmas-main'
+        elsif block.settings.image_asset == 'suntneew-hero-2027-sale-desktop-wide.webp'
+          assign sn_poster_theme = 'hero-2027-sale'
+        elsif block.settings.image_asset == 'suntneew-hero-2027-g31-ny-desktop-wide.webp'
+          assign sn_poster_theme = 'hero-2027-g31-ny'
         elsif block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp'
           assign sn_poster_theme = 'hero-2027-g31'
         elsif block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
@@ -818,6 +852,10 @@
           else
             assign sn_slide_alt = 'SuntNeew Merry Christmas Sale — Up to 50% Off LiFePO4 Lithium Batteries & Jump Starters'
           endif
+        elsif block.settings.image_asset == 'suntneew-hero-2027-sale-desktop-wide.webp'
+          assign sn_slide_alt = 'SuntNeew New Year Sale 2027 — Save Up to 50% on LiFePO4 Batteries & Jump Starters'
+        elsif block.settings.image_asset == 'suntneew-hero-2027-g31-ny-desktop-wide.webp'
+          assign sn_slide_alt = 'New Year, New Power — SuntNeew 12.8V 100Ah Group 31 LiFePO4 RV Battery'
         elsif block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp'
           assign sn_slide_alt = 'SuntNeew 12.8V 100Ah LiFePO4 Battery — Group 31 for RV and Off-Grid Power'
         elsif block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
@@ -834,7 +872,10 @@
           assign sn_poster_desktop_w = block.settings.image.width | default: 1600
           assign sn_poster_desktop_h = block.settings.image.height | default: 605
         elsif block.settings.image_asset != blank
-          if block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
+          if block.settings.image_asset == 'suntneew-hero-2027-sale-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-g31-ny-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-a20-desktop-wide.webp'
+            assign sn_poster_desktop_w = 2400
+            assign sn_poster_desktop_h = 960
+          elsif block.settings.image_asset == 'suntneew-xmas-2026-main-desktop-wide.webp' or block.settings.image_asset == 'suntneew-hero-2027-g31-desktop-wide.webp'
             assign sn_poster_desktop_w = 1600
             assign sn_poster_desktop_h = 605
           elsif block.settings.image_asset == 'suntneew-xmas-2026-g31-desktop-wide.webp' or block.settings.image_asset == 'suntneew-xmas-2026-a20-desktop-wide.webp'
@@ -876,7 +917,14 @@
               </picture>
             {%- elsif block.settings.image_asset != blank -%}
               <picture>
-                {%- if block.settings.mobile_image_asset != blank -%}
+                {%- if block.settings.mobile_image != blank -%}
+                  <source
+                    media="(max-width: 699px)"
+                    srcset="{{ block.settings.mobile_image | image_url: width: 400 }} 400w, {{ block.settings.mobile_image | image_url: width: 600 }} 600w, {{ block.settings.mobile_image | image_url: width: 800 }} 800w, {{ block.settings.mobile_image | image_url: width: 1000 }} 1000w, {{ block.settings.mobile_image | image_url: width: 1200 }} 1200w"
+                    width="{{ block.settings.mobile_image.width }}"
+                    height="{{ block.settings.mobile_image.height }}"
+                  >
+                {%- elsif block.settings.mobile_image_asset != blank -%}
                   <source
                     media="(max-width: 699px)"
                     srcset="{{ block.settings.mobile_image_asset | asset_url }}"

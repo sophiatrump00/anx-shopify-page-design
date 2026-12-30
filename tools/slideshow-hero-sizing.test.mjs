@@ -350,7 +350,44 @@ test('ambient backdrop script toggles is-active layer on carousel:select', () =>
   dom.window.close();
 });
 
-test('templates/index.json renders 3 active slides in boxed 1200px mode with New Year Sale h1 and uploaded shop_images', () => {
+test('allow_transparent_header scopes negative pull and top scrim to desktop only', () => {
+  const html = renderSlideshow({
+    full_width: true,
+    allow_transparent_header: true,
+    poster_desktop_max_width: 0,
+    poster_desktop_max_height: 740,
+  });
+  assert.match(html, /@media screen and \(min-width: 700px\)\s*\{\s*#shopify-section-main_slideshow\s*\{\s*margin-block-start:\s*calc\(-1 \* var\(--header-height\) \* var\(--section-is-first\)\);/);
+  assert.match(html, /\.slideshow--poster-deck\[allow-transparent-header\] \.slideshow__carousel::before\s*\{[\s\S]*?height:\s*140px;[\s\S]*?z-index:\s*3;[\s\S]*?pointer-events:\s*none;/);
+  assert.match(html, /allow-transparent-header/);
+});
+
+test('image_asset slide prefers uploaded mobile_image over mobile_image_asset on mobile', () => {
+  const html = renderSlideshow(
+    {
+      full_width: true,
+      poster_desktop_max_width: 0,
+    },
+    [
+      {
+        id: 'sale_slide',
+        type: 'image',
+        shopify_attributes: '',
+        settings: baseBlockSettings({
+          image: null,
+          image_asset: 'suntneew-hero-2027-sale-desktop-wide.webp',
+          mobile_image: { src: 'https://cdn.example/sale-mob.jpg', width: 800, height: 1000, aspect_ratio: 0.8 },
+          mobile_image_asset: 'suntneew-xmas-2026-main-mobile.webp',
+        }),
+      },
+    ],
+  );
+  assert.match(html, /<source\s+media="\(max-width: 699px\)"\s+srcset="https:\/\/cdn\.example\/sale-mob\.jpg 400w,/);
+  assert.doesNotMatch(html, /suntneew-xmas-2026-main-mobile\.webp/);
+  assert.match(html, /width="2400"\s+height="960"/);
+});
+
+test('templates/index.json renders 3 active full-bleed 2.5:1 slides with transparent desktop header and numbered controls', () => {
   const rawIndex = fs.readFileSync(new URL('../templates/index.json', import.meta.url), 'utf8');
   const indexData = JSON.parse(rawIndex.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
   const slideshow = indexData.sections.main_slideshow;
@@ -359,14 +396,19 @@ test('templates/index.json renders 3 active slides in boxed 1200px mode with New
   assert.equal(Boolean(slideshow.blocks.holiday_slide.disabled), false, 'holiday_slide should be active');
   assert.equal(slideshow.blocks.holiday_slide.settings.heading_tag, 'h1', 'holiday_slide should be h1 as first slide');
   assert.equal(slideshow.blocks.rv_slide.settings.heading_tag, 'h2', 'rv_slide should be h2');
-  assert.equal(slideshow.settings.full_width, false);
-  assert.equal(slideshow.settings.poster_desktop_max_width, 1200);
-  assert.equal(slideshow.settings.poster_backdrop_style, 'ambient_blur');
+  assert.equal(slideshow.settings.full_width, true);
+  assert.equal(slideshow.settings.allow_transparent_header, true);
+  assert.equal(slideshow.settings.poster_desktop_max_width, 0);
+  assert.equal(slideshow.settings.poster_desktop_max_height, 740);
+  assert.equal(slideshow.settings.controls_type, 'numbers');
   assert.equal(slideshow.settings.background, '#f6f8fa');
-  assert.equal(slideshow.blocks.holiday_slide.settings.image, 'shopify://shop_images/02_0da2ce3d-3836-4d1a-af8a-b24132cd6597.jpg');
+  assert.equal(slideshow.blocks.holiday_slide.settings.image, undefined);
+  assert.equal(slideshow.blocks.holiday_slide.settings.image_asset, 'suntneew-hero-2027-sale-desktop-wide.webp');
   assert.equal(slideshow.blocks.holiday_slide.settings.mobile_image, 'shopify://shop_images/2_0e4d0ee7-a964-40b2-8b01-c79e8a7fb991.jpg');
-  assert.equal(slideshow.blocks.rv_slide.settings.image, 'shopify://shop_images/2-1.jpg');
+  assert.equal(slideshow.blocks.rv_slide.settings.image, undefined);
+  assert.equal(slideshow.blocks.rv_slide.settings.image_asset, 'suntneew-hero-2027-g31-ny-desktop-wide.webp');
   assert.equal(slideshow.blocks.rv_slide.settings.mobile_image, 'shopify://shop_images/2-2.jpg');
+  assert.equal(slideshow.blocks.jump_slide.settings.image_asset, 'suntneew-hero-2027-a20-desktop-wide.webp');
 
   const blocks = slideshow.block_order
     .filter((id) => !slideshow.blocks[id].disabled)
@@ -377,21 +419,26 @@ test('templates/index.json renders 3 active slides in boxed 1200px mode with New
       settings: baseBlockSettings({
         ...slideshow.blocks[id].settings,
         image: slideshow.blocks[id].settings.image
-          ? { src: `https://cdn.example/${id}.jpg`, width: 1920, height: 960, aspect_ratio: 2.0 }
+          ? { src: `https://cdn.example/${id}.jpg`, width: 2400, height: 960, aspect_ratio: 2.5 }
           : null,
         mobile_image: slideshow.blocks[id].settings.mobile_image
-          ? { src: `https://cdn.example/${id}-mob.jpg`, width: 900, height: 1125, aspect_ratio: 0.8 }
+          ? { src: `https://cdn.example/${id}-mob.jpg`, width: 800, height: 1000, aspect_ratio: 0.8 }
           : null,
       }),
     }));
   assert.equal(blocks.length, 3);
 
   const html = renderSlideshow(slideshow.settings, blocks);
-  assert.match(html, /--sn-poster-ratio:\s*2(?:\.0)?;\s*--sn-poster-mobile-ratio:\s*0\.8;/);
+  assert.match(html, /--sn-poster-ratio:\s*2\.5;\s*--sn-poster-mobile-ratio:\s*0\.8;/);
+  assert.match(html, /max-height:\s*740px;/);
+  assert.match(html, /allow-transparent-header/);
   assert.equal((html.match(/class="numbered-dots__item"/g) || []).length, 3);
-  assert.equal((html.match(/class="sn-hero-ambient__layer\b/g) || []).length, 3);
-  assert.match(html, /class="[^"]*\bslideshow--backdrop-ambient\b/);
-  assert.match(html, /max-width:\s*1200px;/);
+  assert.equal((html.match(/class="sn-hero-ambient__layer\b/g) || []).length, 0);
+  assert.doesNotMatch(html, /class="sn-hero-ambient"/);
+  assert.equal((html.match(/width="2400"\s+height="960"/g) || []).length, 3);
+  assert.match(html, /suntneew-hero-2027-sale-desktop-wide\.webp/);
+  assert.match(html, /suntneew-hero-2027-g31-ny-desktop-wide\.webp/);
+  assert.match(html, /suntneew-hero-2027-a20-desktop-wide\.webp/);
   assert.match(html, /<h1 class="sr-only">SuntNeew New Year Sale 2027 — Save Up to 50% on LiFePO4 Batteries &amp; Jump Starters<\/h1>/);
   assert.match(html, /New Year, New Power — SuntNeew 12\.8V 100Ah Group 31 LiFePO4 RV Battery/);
   assert.match(html, /Start 2027 with Confidence — SuntNeew A20 1500A 8000mAh Portable Jump Starter/);
